@@ -474,17 +474,6 @@
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
-    "embedded-captions": {
-      "source": "thaddeushackz/the-ai-video-editor",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
-      "skillPath": "skills/embedded-captions/SKILL.md",
-      "skillFolderHash": "d1692f97f5847f349872d12f623e3e5b9c0ba41d",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
     "esm": {
       "source": "k-dense-ai/scientific-agent-skills",
       "sourceType": "github",
@@ -650,17 +639,6 @@
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T04:23:39.477Z"
     },
-    "general-video": {
-      "source": "langchain-ai/design-agent",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/langchain-ai/design-agent.git",
-      "commit": "86d8f667796890eb6d3612dbd1b9e941782fe03f",
-      "skillPath": "skills/general-video/SKILL.md",
-      "skillFolderHash": "ce11f731c639aab22d08c6f6d6c97499ddfb0b64",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
     "generate-image": {
       "source": "k-dense-ai/scientific-agent-skills",
       "sourceType": "github",
@@ -815,50 +793,6 @@
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
-    "hyperframes-audio": {
-      "source": "thaddeushackz/the-ai-video-editor",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
-      "skillPath": "skills/hyperframes-audio/SKILL.md",
-      "skillFolderHash": "a0f60ce0e9bfc8f7b406b8f366cd899150b3f765",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "hyperframes-core": {
-      "source": "langchain-ai/design-agent",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/langchain-ai/design-agent.git",
-      "commit": "86d8f667796890eb6d3612dbd1b9e941782fe03f",
-      "skillPath": "skills/hyperframes-core/SKILL.md",
-      "skillFolderHash": "2585691179d4e90b29fc406fb6cac55ff30b6699",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "hyperframes-creative": {
-      "source": "ybngf/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ybngf/hyperframes.git",
-      "commit": "76222e41d7760f94426484ceb9f76d0007813fcc",
-      "skillPath": "skills/hyperframes-creative/SKILL.md",
-      "skillFolderHash": "240b73aca6fa12575f473909b99dc96527fe0d6a",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "hyperframes-keyframes": {
-      "source": "thaddeushackz/the-ai-video-editor",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
-      "skillPath": "skills/hyperframes-keyframes/SKILL.md",
-      "skillFolderHash": "3f631bbe5e46e487c9d73af4cbc60a0cc4f48cd3",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
     "hyperframes-registry": {
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
@@ -869,17 +803,6 @@
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T04:23:39.477Z"
-    },
-    "hyperframes-studio": {
-      "source": "ybngf/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ybngf/hyperframes.git",
-      "commit": "76222e41d7760f94426484ceb9f76d0007813fcc",
-      "skillPath": "skills/hyperframes-studio/SKILL.md",
-      "skillFolderHash": "d6839000fac37b56ff86526e115074f8d7ecc2bd",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hypogenic": {
       "source": "k-dense-ai/scientific-agent-skills",
@@ -1185,17 +1108,6 @@
       "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
       "skillPath": "skills/molfeat/SKILL.md",
       "skillFolderHash": "a4e302b684a9038f11a8ac18170b82284495630a",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "music-to-video": {
-      "source": "ybngf/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ybngf/hyperframes.git",
-      "commit": "76222e41d7760f94426484ceb9f76d0007813fcc",
-      "skillPath": "skills/music-to-video/SKILL.md",
-      "skillFolderHash": "cd5cb49b2ccc621f3dc5a7f21b7d88d4d1880a27",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T03:36:45.925Z"
@@ -2146,17 +2058,6 @@
       "installedAt": "2026-11-26T03:36:45.925Z",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
-    "talking-head-recut": {
-      "source": "ybngf/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ybngf/hyperframes.git",
-      "commit": "76222e41d7760f94426484ceb9f76d0007813fcc",
-      "skillPath": "skills/talking-head-recut/SKILL.md",
-      "skillFolderHash": "75c87dc69aabf334e1ce771e6b7acf147cb163ad",
-      "installMode": "copy",
-      "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
     "tamarind": {
       "source": "k-dense-ai/scientific-agent-skills",
       "sourceType": "github",
@@ -2378,15 +2279,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "web-design-guidelines": {
-      "source": "openmontageinc/openmontage",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/openmontageinc/openmontage.git",
-      "commit": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
-      "skillPath": ".agents/skills/web-design-guidelines/SKILL.md",
-      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "skillFolderHash": "8ff770c9b25b9fdb5a97503fc98d86b723813031",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:25:23.749Z"
     },
     "what-if-oracle": {
       "source": "k-dense-ai/scientific-agent-skills",
