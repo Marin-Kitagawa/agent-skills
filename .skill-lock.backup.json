@@ -35,15 +35,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "algorithmic-art": {
-      "source": "mavcui/agent-skills-hunter",
+      "source": "anthropics/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/mavcui/agent-skills-hunter.git",
-      "commit": "849c38a32dbbbf47f95b931d6d694aa105a37f76",
-      "skillPath": "creative/algorithmic-art/SKILL.md",
-      "skillFolderHash": "086a9e136b108f1a3938a9efb533e81c0b681b02",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "skillFolderHash": "4aef6bcad51d058ec32b1acb9da436851863e56e",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "alphagenome": {
       "source": "k-dense-ai/scientific-agent-skills",
@@ -123,15 +123,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "awwwards": {
-      "source": "eaztoday/-awwards",
+      "source": "juliobsz/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/eaztoday/-awwards.git",
-      "commit": "ea8f1455c2b0e71469d4ecfd32f47862b834d2d0",
+      "sourceUrl": "https://github.com/juliobsz/skills.git",
+      "commit": "add880bd6ec9f5592a1482846fc0dd282c9161bc",
       "skillPath": "awwwards/SKILL.md",
-      "skillFolderHash": "402e801b5628bc896c7d0f75bd9e21c1a8993511",
+      "skillFolderHash": "4da0edcdade21b59ec1ad863b3b0dee3a1d95f2d",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "benchling-integration": {
       "source": "k-dense-ai/scientific-agent-skills",
@@ -233,15 +233,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "canvas-design": {
-      "source": "mavcui/agent-skills-hunter",
+      "source": "anthropics/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/mavcui/agent-skills-hunter.git",
-      "commit": "849c38a32dbbbf47f95b931d6d694aa105a37f76",
-      "skillPath": "creative/canvas-design/SKILL.md",
-      "skillFolderHash": "88f3b802f8f13606ed2d4ee73c8ce38c6bddc3f3",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "skillFolderHash": "95095faaee2ea943e85a5d1d562fde06841e835e",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "cellprofiler": {
       "source": "k-dense-ai/scientific-agent-skills",
@@ -563,15 +563,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "figma": {
-      "source": "thaddeushackz/the-ai-video-editor",
+      "source": "heygen-com/hyperframes",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "c143250d6d3155389ec06671cb86d78baef2f108",
       "skillPath": "skills/figma/SKILL.md",
-      "skillFolderHash": "00d8cd2eb6b34cd994bb391b556dda13b1b1e71c",
+      "skillFolderHash": "65c549b13d446caaf1c71e97a2d9e54688d5f494",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -640,15 +640,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "frontend-design": {
-      "source": "spiosifidis/my-claude-skills",
+      "source": "anthropics/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/spiosifidis/my-claude-skills.git",
-      "commit": "33325078201a89e32baf74716ed42ab30149a079",
-      "skillPath": "frontend-design/SKILL.md",
-      "skillFolderHash": "28af03c1c2b14d1ebe9ae5e4358a18498cc83b8c",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "general-video": {
       "source": "langchain-ai/design-agent",
@@ -783,15 +783,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hallmark": {
-      "source": "lukavtz/steerloop",
+      "source": "nutlope/hallmark",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/lukavtz/steerloop.git",
-      "commit": "dd4ae3314350c85761483e9ad0a8ce2dae632569",
+      "sourceUrl": "https://github.com/nutlope/hallmark.git",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
       "skillPath": "skills/hallmark/SKILL.md",
-      "skillFolderHash": "db9a8a1db6ecc8b41e2e75fcd73898ffe285ab8a",
+      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "histolab": {
       "source": "k-dense-ai/scientific-agent-skills",
@@ -860,15 +860,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hyperframes-registry": {
-      "source": "thaddeushackz/the-ai-video-editor",
+      "source": "heygen-com/hyperframes",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "c143250d6d3155389ec06671cb86d78baef2f108",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "skillFolderHash": "44e994d09c67b38791680e8f3ee33d454f7b98e2",
+      "skillFolderHash": "36c5ff182a62d97203b7af84ace031a5b9ea02d6",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "hyperframes-studio": {
       "source": "ybngf/hyperframes",
@@ -1817,15 +1817,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "remotion-to-hyperframes": {
-      "source": "thaddeushackz/the-ai-video-editor",
+      "source": "heygen-com/hyperframes",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/thaddeushackz/the-ai-video-editor.git",
-      "commit": "d2a6541566554a3323098f8b4a1c1cdf13d0eb44",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "c143250d6d3155389ec06671cb86d78baef2f108",
       "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
-      "skillFolderHash": "5053f1396fbb4e34c5c768e1ff66d99b179231d9",
+      "skillFolderHash": "46c2da706d8ffcb86f58d801319982988d0d2371",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "requesting-code-review": {
       "source": "obra/superpowers",
@@ -2191,15 +2191,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "theme-factory": {
-      "source": "mavcui/agent-skills-hunter",
+      "source": "anthropics/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/mavcui/agent-skills-hunter.git",
-      "commit": "849c38a32dbbbf47f95b931d6d694aa105a37f76",
-      "skillPath": "creative/theme-factory/SKILL.md",
-      "skillFolderHash": "132a443faafbcc8bc98c835b2413deb0efb10dcd",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "skillFolderHash": "e05534d132fb1b21f9917840874758e30f0a9b1a",
       "installMode": "copy",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "tiledbvcf": {
       "source": "k-dense-ai/scientific-agent-skills",
