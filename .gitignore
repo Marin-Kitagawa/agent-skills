@@ -5,3 +5,9 @@ __pycache__/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# html-anything is a full upstream repository; only its agent bundle belongs in
+# this collection. Demo videos/screenshots (docs/) and test output are repo-only
+# material and would add ~36 MB of binaries.
+html-anything/docs/
+html-anything/test-results/
