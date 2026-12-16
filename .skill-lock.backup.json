@@ -2529,6 +2529,39 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/erkamyaman/rust-anything.git",
       "updatedAt": "2026-12-16T12:50:18.093Z"
+    },
+    "archify": {
+      "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "installMode": "copy",
+      "installedAt": "2026-12-16T13:03:58.743Z",
+      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "skillPath": "archify/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tt-a1i/archify.git",
+      "updatedAt": "2026-12-16T13:03:58.743Z"
+    },
+    "archify-pr": {
+      "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "installMode": "copy",
+      "installedAt": "2026-12-16T13:03:58.743Z",
+      "skillFolderHash": "ee7137550535d3927cd6a433b240225b9ab17a44",
+      "skillPath": "archify-pr/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tt-a1i/archify.git",
+      "updatedAt": "2026-12-16T13:03:58.743Z"
+    },
+    "opengame": {
+      "commit": "434ae6a45cbaf12243823c8e71fe5d9e04ecc033",
+      "installMode": "copy",
+      "installedAt": "2026-12-16T13:03:58.743Z",
+      "skillFolderHash": "2da832fb35313064dd1fd04af25f57f408e5288b",
+      "skillPath": "skills/opengame/SKILL.md",
+      "source": "nexu-io/opengame",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nexu-io/opengame.git",
+      "updatedAt": "2026-12-16T13:03:58.743Z"
     }
   },
   "version": 3
