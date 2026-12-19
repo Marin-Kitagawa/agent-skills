@@ -1,0 +1,23 @@
+{
+  "name": "kubai-icons-static",
+  "version": "0.28.0",
+  "description": "Kubai Icons as standalone SVG files, for <img>, design tools, native apps and CDNs.",
+  "license": "MIT",
+  "files": ["svg", "svg-soft", "svg-duotone", "svg-duotone-mono", "svg-line", "icons.json", "duotone.json", "line.json", "categories.json", "LICENSE", "README.md"],
+  "exports": {
+    "./svg/*": "./svg/*",
+    "./svg-soft/*": "./svg-soft/*",
+    "./svg-duotone/*": "./svg-duotone/*",
+    "./svg-duotone-mono/*": "./svg-duotone-mono/*",
+    "./svg-line/*": "./svg-line/*",
+    "./line.json": "./line.json",
+    "./duotone.json": "./duotone.json",
+    "./icons.json": "./icons.json",
+    "./categories.json": "./categories.json",
+    "./package.json": "./package.json"
+  },
+  "keywords": ["icons", "svg", "static", "kubai"],
+  "homepage": "https://icons.kubai.design/",
+  "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/static" },
+  "publishConfig": { "access": "public", "provenance": true }
+}

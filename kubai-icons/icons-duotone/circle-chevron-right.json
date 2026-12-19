@@ -1,0 +1,34 @@
+{
+ "name": "circle-chevron-right",
+ "zh": "圆形向右折角",
+ "key": "circle",
+ "layers": [
+  {
+   "n": 0,
+   "d": "M1 8A7 7 0 1 1 15 8A7 7 0 1 1 1 8Z",
+   "tone": "b",
+   "part": "#0"
+  },
+  {
+   "n": 1,
+   "d": "M6.5 5L9.5 8L6.5 11",
+   "sw": 1.5,
+   "part": "#1"
+  }
+ ],
+ "moves": {
+  "1": {
+   "x": [
+    1,
+    0
+   ]
+  }
+ },
+ "category": "arrows",
+ "tags": [
+  "circle",
+  "chevron",
+  "right",
+  "chevron.right.circle"
+ ]
+}

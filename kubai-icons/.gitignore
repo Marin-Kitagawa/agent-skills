@@ -1,0 +1,37 @@
+check-out/
+export/
+dist/
+.DS_Store
+node_modules/
+packages/*/dist/
+packages/core/.gen/
+packages/static/svg/
+packages/static/svg-soft/
+packages/static/svg-duotone/
+packages/static/svg-duotone-mono/
+packages/static/duotone.json
+packages/static/svg-line/
+packages/static/line.json
+packages/static/icons.json
+packages/static/categories.json
+packages/*/LICENSE
+# The Go modules keep their licences in git: Go publishes a module from its directory in the repository.
+!packages/go/LICENSE
+!packages/mygo/LICENSE
+!packages/nsgo/LICENSE
+site/.next/
+site/out/
+site/next-env.d.ts
+site/*.tsbuildinfo
+site/public/data/
+site/public/assets/
+site/src/generated/
+.claude/
+site/public/llms.txt
+site/public/llms-full.txt
+styles/line/index.html
+# The Swift package's build output, and the files tools/build.mjs generates for it
+packages/swift/.build/
+packages/swift/.swiftpm/
+packages/swift/Sources/KubaiIcons/Resources/
+packages/swift/Sources/KubaiIcons/Names.swift

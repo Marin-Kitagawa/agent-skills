@@ -1,0 +1,34 @@
+{
+ "name": "circle-arrow-right",
+ "zh": "圆形向右箭头",
+ "key": "circle",
+ "layers": [
+  {
+   "n": 0,
+   "d": "M1 8A7 7 0 1 1 15 8A7 7 0 1 1 1 8Z",
+   "tone": "b",
+   "part": "#0"
+  },
+  {
+   "n": 1,
+   "d": "M4.75 8H11.25M8.5 5.25L11.25 8L8.5 10.75",
+   "sw": 1.5,
+   "part": "#1"
+  }
+ ],
+ "moves": {
+  "1": {
+   "x": [
+    1,
+    0
+   ]
+  }
+ },
+ "category": "arrows",
+ "tags": [
+  "circle",
+  "arrow",
+  "right",
+  "arrow.right.circle"
+ ]
+}

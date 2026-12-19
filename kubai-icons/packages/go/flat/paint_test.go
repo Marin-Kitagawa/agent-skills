@@ -1,0 +1,53 @@
+package flat
+
+import "testing"
+
+func TestPaint(t *testing.T) {
+	line := &Icon{scenes: []scene{{V: "outline", Tone: "#16A34A"}}}
+	duo := &Icon{scenes: []scene{{}}}
+	for _, c := range []struct {
+		ic   *Icon
+		o    Options
+		want Paint
+	}{
+		// Line icons are black, their light and fill tones black mixed toward white at 42% and 20%.
+		{line, Options{}, Paint{Ink: "#000000", Light: "#949494", Fill: "#CCCCCC", Badge: "#000000"}},
+		{line, Options{BadgeColor: defaultBlue}, Paint{Ink: "#000000", Light: "#949494", Fill: "#CCCCCC", Badge: "#5A76F2"}},
+		{line, Options{BadgeColor: defaultBlue, SemanticBadge: true}, Paint{Ink: "#000000", Light: "#949494", Fill: "#CCCCCC", Badge: "#16A34A"}},
+		{line, Options{Light: defaultBlue, FillColor: defaultBlue}, Paint{Ink: "#000000", Light: "#5A76F2", Fill: "#5A76F2", Badge: "#000000"}},
+		// A two-tone icon without a semantic tone keeps its badge in the accent.
+		{duo, Options{SemanticBadge: true}, Paint{Ink: "#5A76F2", Light: "#BDC8FA", Badge: "#5A76F2"}},
+	} {
+		if got := c.ic.paint(c.o); got != c.want {
+			t.Errorf("%+v: %+v, want %+v", c.o, got, c.want)
+		}
+	}
+}
+
+func TestStrokeWidth(t *testing.T) {
+	for w, want := range map[float64]float64{0: 2, -1: 2, 1.25: 1.25, 3: 3, 0.12345: .123} {
+		if got := StrokeWidth(w); got != want {
+			t.Errorf("StrokeWidth(%g) = %g, want %g", w, got, want)
+		}
+	}
+	// Geometries in the web's order; a width between two picks the first, as on the web.
+	ic := &Icon{}
+	for _, g := range []float64{2, 1.5, 2.5} {
+		for _, v := range variantNames {
+			ic.scenes = append(ic.scenes, scene{V: v, G: g})
+		}
+	}
+	for _, c := range []struct {
+		v    Variant
+		w, g float64
+	}{{Outline, 1.25, 1.5}, {Outline, 1.75, 2}, {Fill, 2.25, 2}, {SolidTint, 3, 2.5}, {LineDuo, 0.5, 1.5}, {Variant(9), 2, 2}} {
+		s := ic.scene(c.v, c.w)
+		want := variantNames[0]
+		if c.v >= 0 && int(c.v) < len(variantNames) {
+			want = variantNames[c.v]
+		}
+		if s.G != c.g || s.V != want {
+			t.Errorf("variant %d at %g: %s at %g", c.v, c.w, s.V, s.G)
+		}
+	}
+}

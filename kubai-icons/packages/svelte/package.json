@@ -1,0 +1,30 @@
+{
+  "name": "kubai-icons-svelte",
+  "version": "0.28.0",
+  "description": "Kubai Icons as animated SVG components for Svelte 5.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "svelte": "./dist/index.js", "default": "./dist/index.js" },
+    "./icons/*": { "types": "./dist/icon-module.d.ts", "svelte": "./dist/icons/*.svelte", "default": "./dist/icons/*.svelte" },
+    "./dynamic": { "types": "./dist/dynamic.d.ts", "svelte": "./dist/dynamic.js", "default": "./dist/dynamic.js" },
+    "./duotone": { "types": "./dist/duotone/index.d.ts", "svelte": "./dist/duotone/index.js", "default": "./dist/duotone/index.js" },
+    "./duotone/icons/*": { "types": "./dist/icon-module.d.ts", "svelte": "./dist/duotone/icons/*.svelte", "default": "./dist/duotone/icons/*.svelte" },
+    "./duotone/dynamic": { "types": "./dist/duotone/dynamic.d.ts", "svelte": "./dist/duotone/dynamic.js", "default": "./dist/duotone/dynamic.js" },
+    "./line": { "types": "./dist/line/index.d.ts", "svelte": "./dist/line/index.js", "default": "./dist/line/index.js" },
+    "./line/icons/*": { "types": "./dist/icon-module.d.ts", "svelte": "./dist/line/icons/*.svelte", "default": "./dist/line/icons/*.svelte" },
+    "./line/dynamic": { "types": "./dist/line/dynamic.d.ts", "svelte": "./dist/line/dynamic.js", "default": "./dist/line/dynamic.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE", "README.md"],
+  "peerDependencies": { "svelte": "^5.20.0" },
+  "dependencies": { "kubai-icons": "0.28.0" },
+  "keywords": ["icons", "svelte", "svg", "animated-icons", "kubai"],
+  "homepage": "https://icons.kubai.design/",
+  "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/svelte" },
+  "bugs": { "url": "https://github.com/kubai087/kubai-icons/issues" },
+  "publishConfig": { "access": "public", "provenance": true }
+}

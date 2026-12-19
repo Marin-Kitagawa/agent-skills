@@ -1,0 +1,4 @@
+/.nsgo/
+**/.nsgo/
+*.test
+.DS_Store

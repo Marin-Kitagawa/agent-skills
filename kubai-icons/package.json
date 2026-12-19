@@ -1,0 +1,46 @@
+{
+  "name": "kubai-icons-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "Kubai Icons: an agent skill for drawing icons, with its icon library and website.",
+  "license": "SEE LICENSE IN LICENSING.md",
+  "workspaces": [
+    "packages/*",
+    "site"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:packages": "node tools/build.mjs --only core,react,vue,svelte,solid,static",
+    "validate": "node tools/validate.mjs",
+    "audit": "node tools/audit.mjs",
+    "check": "node tools/check.mjs",
+    "test": "vitest run",
+    "site:dev": "npm run build -- --only core,react,site && npm run dev -w site",
+    "site:build": "npm run build -- --only core,react,site && npm run build -w site",
+    "skill:check": "node scripts/check.mjs",
+    "skill:pack": "node scripts/pack.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node tools/stamp-versions.mjs && node packages/go/generate.mjs",
+    "release": "npm run build:packages && changeset publish"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/parser": "^8.1.5",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
+    "babel-preset-solid": "1.9.19",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "solid-js": "1.9.20",
+    "solid-js-min": "npm:solid-js@1.9.0",
+    "svelte": "^5.60.2",
+    "svelte-v5-min": "npm:svelte@5.20.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}
