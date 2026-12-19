@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "React, Vue, Svelte, Solid, SwiftUI, Go, 웹 컴포넌트, 정적 SVG에서 쓸 수 있는 오픈소스 레이어드 아이콘으로, 마우스를 올리면 움직입니다. 폴더가 열리고, 종이 울리고, 자물쇠가 풀립니다.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "모든 Kubai 아이콘을 이름으로 검색하고, 색상과 변형을 바꾼 뒤 React, Vue, Svelte, Solid, SwiftUI, Go, HTML용 코드로 복사하거나 SVG, PNG로 다운로드하세요.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "오픈소스 애니메이션 아이콘 {count}개. React, Vue, Svelte, Solid, SwiftUI, Go, 순수 JavaScript, 웹 컴포넌트와 정적 SVG로 제공하며, 모든 아이콘에 고유한 호버 모션이 있습니다.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{name} 카테고리의 오픈소스 애니메이션 아이콘 {count}개. React, Vue, Svelte, Solid, SwiftUI, Go, 순수 JavaScript, 웹 컴포넌트와 정적 SVG로 제공하며, 모든 아이콘에 고유한 호버 모션이 있습니다."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{name} 카테고리의 오픈소스 애니메이션 아이콘 {count}개. React, Vue, Svelte, Solid, SwiftUI, Go, 순수 JavaScript, 웹 컴포넌트와 정적 SVG로 제공하며, 모든 아이콘에 고유한 호버 모션이 있습니다.",
+ "All projects ({count})": "모든 프로젝트 ({count})",
+ "Projects": "프로젝트",
+ "Projects using Kubai Icons": "Kubai Icons를 사용하는 프로젝트",
+ "Submit a project": "프로젝트 등록",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Kubai Icons를 사용하는 유명 앱, 오픈소스 도구 및 디자인 시스템.",
+ "Trusted by projects": "다양한 프로젝트에서 신뢰합니다"
 }

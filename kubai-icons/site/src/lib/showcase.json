@@ -1,0 +1,552 @@
+[
+  {
+    "slug": "typora",
+    "name": "Typora 2.0",
+    "logo": "typora.webp",
+    "site": "https://v2.typora.io/",
+    "category": "commercial",
+    "featured": true,
+    "badge": "Credits",
+    "via": "kubai-icons-react",
+    "iconCount": 12,
+    "icons": [
+      "settings",
+      "folder",
+      "sparkles",
+      "palette",
+      "pencil",
+      "mouse",
+      "quote",
+      "image",
+      "printer",
+      "keyboard",
+      "puzzle",
+      "info"
+    ],
+    "summary": {
+      "en": "Minimal Markdown editor using Kubai layered icons in its Settings sidebar.",
+      "zh": "极简 Markdown 编辑器，在设置侧边栏中使用 Kubai 分层动效图标。"
+    }
+  },
+  {
+    "slug": "ecopaste",
+    "name": "EcoPaste",
+    "logo": "ecopaste.webp",
+    "site": "https://github.com/ayangweb/EcoPaste",
+    "category": "opensource",
+    "featured": true,
+    "badge": "7.7k ★",
+    "via": "nsgo-icons-kubai",
+    "iconCount": 21,
+    "icons": [
+      "settings",
+      "palette",
+      "clipboard",
+      "mouse",
+      "database",
+      "info",
+      "tag",
+      "link",
+      "message-square",
+      "heart-pulse",
+      "folder-open",
+      "circle-check"
+    ],
+    "summary": {
+      "en": "Cross-platform open-source clipboard manager with offline OCR and native Go UI.",
+      "zh": "跨平台开源剪贴板管理工具，Go/NSGo 重构版直接接入 Kubai 图标。"
+    }
+  },
+  {
+    "slug": "openless",
+    "name": "OpenLess",
+    "logo": "openless.webp",
+    "site": "https://github.com/Open-Less/openless",
+    "category": "opensource",
+    "featured": true,
+    "badge": "4.3k ★",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 9,
+    "icons": [
+      "more-horizontal",
+      "import",
+      "list-checks",
+      "trash",
+      "pencil",
+      "copy",
+      "clipboard-check"
+    ],
+    "summary": {
+      "en": "Open-source voice input for macOS & Windows that polishes speech at your cursor.",
+      "zh": "跨平台开源 AI 语音输入工具，按住说话松开即得润色文本。"
+    }
+  },
+  {
+    "slug": "angellive",
+    "name": "Angel Live",
+    "logo": "angellive.webp",
+    "site": "https://github.com/pcccccc/AngelLive",
+    "category": "opensource",
+    "featured": true,
+    "badge": "2.0k ★",
+    "via": "kubai-icons-swift",
+    "icons": [
+      "heart",
+      "rotate-cw",
+      "triangle-alert",
+      "tv",
+      "play",
+      "search",
+      "circle-check",
+      "puzzle",
+      "trash",
+      "copy",
+      "sparkles",
+      "info"
+    ],
+    "summary": {
+      "en": "Open-source Apple-ecosystem live streaming app (iOS, macOS, tvOS) using Kubai SwiftUI icons.",
+      "zh": "覆盖 iOS、macOS 与 tvOS 的开源聚合直播应用，原生接入 Kubai SwiftUI 图标。"
+    }
+  },
+  {
+    "slug": "liveagent",
+    "name": "LiveAgent",
+    "logo": "liveagent.svg",
+    "site": "https://github.com/Stack-Cairn/LiveAgent",
+    "category": "opensource",
+    "featured": true,
+    "badge": "2.3k ★",
+    "via": "kubai-icons-react",
+    "iconCount": 72,
+    "icons": [
+      "user",
+      "users",
+      "astronaut",
+      "crown",
+      "glasses",
+      "id-badge",
+      "code",
+      "terminal",
+      "bug",
+      "database",
+      "git-branch",
+      "git-pull-request"
+    ],
+    "summary": {
+      "en": "Extensible AI Agent desktop client with browser automation and WebUI.",
+      "zh": "支持 WebUI 与浏览器自动化的开源桌面端 AI Agent 客户端。"
+    }
+  },
+  {
+    "slug": "devot",
+    "name": "Devot",
+    "logo": "devot.svg",
+    "site": "https://github.com/devot-notes/devot",
+    "category": "opensource",
+    "featured": true,
+    "badge": "89 ★",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 118,
+    "icons": [
+      "notepad",
+      "network",
+      "calendar",
+      "pin",
+      "notebook",
+      "trash",
+      "copy",
+      "sidebar",
+      "search",
+      "file-text",
+      "folder",
+      "settings"
+    ],
+    "summary": {
+      "en": "Local-first Markdown notes for Mac & iPhone with encrypted sync and MCP.",
+      "zh": "本地优先的 Mac 与 iPhone Markdown 笔记应用，内置加密同步与 MCP。"
+    }
+  },
+  {
+    "slug": "monkeys",
+    "name": "Monkeys Design",
+    "logo": "monkeys.webp",
+    "site": "https://www.npmjs.com/package/@inf-monkeys-tech/monkeys-design",
+    "category": "design",
+    "featured": true,
+    "badge": "4.5w+/mo",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 325,
+    "icons": [
+      "home",
+      "folder",
+      "search",
+      "settings",
+      "star",
+      "clock",
+      "sparkles",
+      "workflow",
+      "wrench",
+      "copy",
+      "trash",
+      "rotate-cw"
+    ],
+    "summary": {
+      "en": "Open-source React component library powering the Inf-Monkeys AI workflow platform.",
+      "zh": "Inf-Monkeys 开源 AI 工作流平台的企业级 React 组件库。"
+    }
+  },
+  {
+    "slug": "xg-dsh-picks",
+    "name": "DeepSeek Harness Picks",
+    "logo": "xg-dsh-picks.webp",
+    "site": "https://github.com/Snailclimb/xg-dsh-picks",
+    "category": "opensource",
+    "featured": true,
+    "badge": "Snailclimb",
+    "via": "kubai-icons-react",
+    "iconCount": 113,
+    "icons": [
+      "menu",
+      "search",
+      "circle-x",
+      "monitor",
+      "moon",
+      "sun",
+      "home",
+      "arrow-right",
+      "arrow-up-right",
+      "book-open",
+      "code",
+      "pencil"
+    ],
+    "summary": {
+      "en": "Curated DeepSeek Harness plugin directory built by JavaGuide author Snailclimb.",
+      "zh": "JavaGuide 作者 Snailclimb 出品的 DeepSeek Harness 插件指南站。"
+    }
+  },
+  {
+    "slug": "nsgo-website",
+    "name": "NSGo Website",
+    "logo": "nsgo-website.webp",
+    "site": "https://github.com/nsgo-dev/nsgo-website",
+    "category": "design",
+    "featured": true,
+    "badge": "Solid",
+    "via": "kubai-icons",
+    "iconCount": 111,
+    "icons": [
+      "languages",
+      "sun",
+      "moon",
+      "monitor",
+      "heart",
+      "globe",
+      "play",
+      "test-tube",
+      "layers",
+      "app-window",
+      "folder-open",
+      "bot"
+    ],
+    "summary": {
+      "en": "Documentation and project site for the NSGo native Go UI framework.",
+      "zh": "NSGo 原生 Go UI 框架官网与双语文档站。"
+    }
+  },
+  {
+    "slug": "s1",
+    "name": "Search1API",
+    "logo": "s1.webp",
+    "site": "https://s1.dev/",
+    "category": "commercial",
+    "featured": true,
+    "badge": "SaaS",
+    "via": "kubai-icons",
+    "style": "duotone",
+    "iconCount": 21,
+    "icons": [
+      "search",
+      "newspaper",
+      "link",
+      "camera",
+      "sitemap",
+      "trending-up",
+      "scan-text",
+      "workflow",
+      "package",
+      "plug",
+      "bot",
+      "terminal"
+    ],
+    "summary": {
+      "en": "Real-time web search, RAG retrieval, and crawling API for AI agents.",
+      "zh": "面向 AI Agent 的实时全网搜索、RAG 检索与网页抓取 API 平台。"
+    }
+  },
+  {
+    "slug": "aino",
+    "name": "Aino",
+    "logo": "aino.webp",
+    "site": "https://aino.md/",
+    "category": "commercial",
+    "featured": true,
+    "badge": "Markdown",
+    "via": "kubai-icons",
+    "style": "duotone",
+    "iconCount": 6,
+    "icons": [
+      "globe",
+      "search",
+      "folder",
+      "plug",
+      "paintbrush",
+      "sync"
+    ],
+    "summary": {
+      "en": "Local Markdown LifeOS workbench combining notes, task scheduling, and AI review.",
+      "zh": "将日常记录、任务排程与 AI 回顾融为一体的本地 Markdown 工作台。"
+    }
+  },
+  {
+    "slug": "teletidy",
+    "name": "TeleTidy",
+    "logo": "teletidy.svg",
+    "site": "https://www.teletidy.com/",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons",
+    "iconCount": 22,
+    "icons": [
+      "broom",
+      "bot",
+      "megaphone",
+      "users-round",
+      "ban",
+      "user-round",
+      "inbox",
+      "key-round",
+      "lock",
+      "settings",
+      "log-out",
+      "trash"
+    ],
+    "summary": {
+      "en": "Native desktop app built with MyGo to bulk-clean Telegram bots, channels, and groups.",
+      "zh": "基于 MyGo 打造的跨平台桌面工具，高效批量清理 Telegram 会话与联系人。"
+    }
+  },
+  {
+    "slug": "agytracker",
+    "name": "agytracker",
+    "logo": "agytracker.svg",
+    "site": "https://agytracker.com/",
+    "category": "opensource",
+    "featured": false,
+    "badge": "Tracker",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 18,
+    "icons": [
+      "bell",
+      "send",
+      "globe",
+      "settings",
+      "activity",
+      "history",
+      "list",
+      "rotate-ccw",
+      "layers",
+      "sparkles",
+      "terminal",
+      "triangle-alert"
+    ],
+    "summary": {
+      "en": "Live Antigravity global quota reset tracker, history log, and notification site.",
+      "zh": "Antigravity 全球配额重置实时追踪站与更新日志订阅平台。"
+    }
+  },
+  {
+    "slug": "loomr",
+    "name": "Loomr",
+    "logo": "loomr.svg",
+    "site": "https://github.com/victorGPT/loomr",
+    "category": "opensource",
+    "featured": true,
+    "badge": "58★",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 50,
+    "icons": [
+      "layers",
+      "bot",
+      "search",
+      "messages-square",
+      "quote",
+      "inbox",
+      "send",
+      "activity",
+      "alarm-clock",
+      "copy",
+      "circle-alert",
+      "rotate-cw"
+    ],
+    "summary": {
+      "en": "Open-source SolidJS control plane and workbench mod for Herdr Core.",
+      "zh": "面向 Herdr Core 自主编程智能体的开源 SolidJS 控制平面与工作台。"
+    }
+  },
+  {
+    "slug": "samzhong",
+    "name": "Samzhong",
+    "logo": "samzhong.svg",
+    "site": "https://samzhong.cc/",
+    "category": "design",
+    "featured": false,
+    "badge": "Design",
+    "via": "kubai-icons-react",
+    "iconCount": 60,
+    "icons": [
+      "folder",
+      "image",
+      "film",
+      "file-text",
+      "puzzle",
+      "lightbulb",
+      "user-round",
+      "mouse-pointer-click",
+      "search",
+      "bookmark",
+      "lock",
+      "compass"
+    ],
+    "summary": {
+      "en": "Portfolio and interactive UX showcase built by AI product designer Samzhong.",
+      "zh": "AI 产品设计师钟庆标的个人网站与交互作品集，首页动效墙采用分层图标。"
+    }
+  },
+  {
+    "slug": "hishark777",
+    "name": "hishark777",
+    "logo": "hishark777.svg",
+    "site": "https://hishark777.com/",
+    "category": "opensource",
+    "featured": false,
+    "badge": "Tools",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 10,
+    "icons": [
+      "menu",
+      "search",
+      "play",
+      "external-link",
+      "copy",
+      "flask",
+      "chevron-left",
+      "chevron-right"
+    ],
+    "summary": {
+      "en": "Maker studio, video log, and handy web toolbox by indie creator hishark777.",
+      "zh": "独立创作者 hishark777 的个人主页与实用网页工具箱，全站使用线性图标。"
+    }
+  },
+  {
+    "slug": "sniptick",
+    "name": "SnipTick",
+    "logo": "sniptick.webp",
+    "site": "https://sniptick.soaring-labs.com/",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons/packages/mygo",
+    "iconCount": 17,
+    "icons": [
+      "camera",
+      "history",
+      "settings",
+      "sparkles",
+      "file-image",
+      "shield-check",
+      "folder",
+      "rocket",
+      "monitor",
+      "keyboard",
+      "pin",
+      "pipette"
+    ],
+    "summary": {
+      "en": "Free, lightweight open-source Mac screenshot tool built with MyGo and on-device OCR.",
+      "zh": "基于 MyGo 开发的免费轻量级开源 Mac 截图工具，支持贴图、标注与本地 OCR。"
+    }
+  },
+  {
+    "slug": "iconify",
+    "name": "Iconify",
+    "site": "https://icon-sets.iconify.design/kubai-line/",
+    "category": "ecosystem",
+    "featured": false,
+    "badge": "Official",
+    "via": "kubai-line / duotone",
+    "summary": {
+      "en": "Official static Iconify sets for Tailwind CSS, UnoCSS, and Figma plugins.",
+      "zh": "官方同步至 Iconify 生态的图标集，支持 Tailwind CSS、UnoCSS 与 Figma。"
+    }
+  },
+  {
+    "slug": "mygo-kubai",
+    "name": "Kubai Icons for MyGo",
+    "site": "https://kubai.yldm.ai/",
+    "category": "ecosystem",
+    "featured": false,
+    "badge": "Go · MyGo",
+    "via": "yldm-tech/mygo-kubai-icons",
+    "summary": {
+      "en": "Community Go port rendering 2,871 layered animated icons natively on MyGo.",
+      "zh": "官方 README 推荐的 MyGo 原生 UI 社区移植库（2,871 个分层动效图标）。"
+    }
+  },
+  {
+    "slug": "nsgo-kubai",
+    "name": "NSGo Icons Kubai",
+    "site": "https://github.com/nsgo-dev/nsgo-icons-kubai",
+    "category": "ecosystem",
+    "featured": false,
+    "badge": "Go · NSGo",
+    "via": "nsgo-dev/nsgo-icons-kubai",
+    "summary": {
+      "en": "2,871 layered animated icons for native Go desktop apps on NSGo, used by EcoPaste.",
+      "zh": "面向 NSGo 原生 Go 应用的 2,871 个动效图标库，已被 EcoPaste 采用。"
+    }
+  },
+  {
+    "slug": "compose-flutter",
+    "name": "Compose & Flutter Ports",
+    "site": "https://github.com/cuberwu/kubai-icons-compose",
+    "category": "ecosystem",
+    "featured": false,
+    "badge": "Maven / pub.dev",
+    "via": "Kotlin · Dart",
+    "summary": {
+      "en": "Community mobile & desktop ports published on Maven Central and pub.dev.",
+      "zh": "上架 Maven Central（Compose Multiplatform）与 pub.dev（Flutter）的社区移植版。"
+    }
+  },
+  {
+    "slug": "dotnet-ports",
+    "name": "Avalonia & IconifyBundle",
+    "site": "https://github.com/Sylinko/KubaiIcons.Avalonia",
+    "category": "ecosystem",
+    "featured": false,
+    "badge": "NuGet (.NET)",
+    "via": "C# · Blazor",
+    "summary": {
+      "en": "Animated Avalonia UI vector icons and strongly-typed Blazor bundles on NuGet.",
+      "zh": "发布于 NuGet 的 Avalonia UI 动效图标移植与 Blazor 强类型图标包。"
+    }
+  }
+]

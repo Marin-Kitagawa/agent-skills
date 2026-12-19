@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "React, Vue, Svelte, Solid, SwiftUI, Go, web components और स्टैटिक SVG के लिए होवर मोशन वाले ओपन-सोर्स परतदार आइकन। फ़ोल्डर खुलते हैं, घंटियाँ बजती हैं और ताले खुलते हैं।",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "नाम से हर Kubai आइकन खोजें, उसका रंग और वेरिएंट बदलें, और React, Vue, Svelte, Solid, SwiftUI, Go या HTML के लिए कॉपी करें, या SVG अथवा PNG में डाउनलोड करें।",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go और सादे JavaScript के लिए {count} ओपन-सोर्स एनिमेटेड आइकन, हर एक का अपना होवर मोशन है और स्टैटिक SVG में भी उपलब्ध है।",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go और सादे JavaScript के लिए {name} श्रेणी के {count} ओपन-सोर्स एनिमेटेड आइकन, हर एक का अपना होवर मोशन है और स्टैटिक SVG में भी उपलब्ध है।"
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go और सादे JavaScript के लिए {name} श्रेणी के {count} ओपन-सोर्स एनिमेटेड आइकन, हर एक का अपना होवर मोशन है और स्टैटिक SVG में भी उपलब्ध है।",
+ "All projects ({count})": "सभी प्रोजेक्ट ({count})",
+ "Projects": "प्रोजेक्ट्स",
+ "Projects using Kubai Icons": "Kubai Icons उपयोग करने वाले प्रोजेक्ट्स",
+ "Submit a project": "प्रोजेक्ट सबमिट करें",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Kubai Icons का उपयोग करने वाले प्रसिद्ध ऐप्स, ओपन-सोर्स टूल्स और डिज़ाइन सिस्टम।",
+ "Trusted by projects": "प्रोजेक्ट्स का भरोसेमंद"
 }

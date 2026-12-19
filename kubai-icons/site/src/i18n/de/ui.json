@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Open-Source-Icons mit Ebenen und Hover-Bewegung für React, Vue, Svelte, Solid, SwiftUI, Go, Web Components und statisches SVG. Ordner öffnen sich, Glocken läuten, Schlösser entriegeln sich.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Durchsuchen Sie alle Kubai-Icons nach Namen, ändern Sie Farbe und Variante und kopieren Sie sie für React, Vue, Svelte, Solid, SwiftUI, Go oder HTML oder laden Sie sie als SVG oder PNG herunter.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Kategorie {name}, Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Kategorie {name}, Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar.",
+ "All projects ({count})": "Alle Projekte ({count})",
+ "Projects": "Projekte",
+ "Projects using Kubai Icons": "Projekte mit Kubai Icons",
+ "Submit a project": "Projekt einreichen",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Bekannte Apps, Open-Source-Tools und Design-Systeme, die Kubai Icons nutzen.",
+ "Trusted by projects": "Vertraut von Projekten"
 }

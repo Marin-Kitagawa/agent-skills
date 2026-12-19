@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Biểu tượng nhiều lớp mã nguồn mở có chuyển động khi rê chuột, dùng cho React, Vue, Svelte, Solid, SwiftUI, Go, web component và SVG tĩnh. Thư mục mở, chuông reo, khóa mở.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Tìm mọi biểu tượng Kubai theo tên, đổi màu và kiểu, sao chép cho React, Vue, Svelte, Solid, SwiftUI, Go hoặc HTML, hoặc tải về dưới dạng SVG hoặc PNG.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở thuộc danh mục “{name}” cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở thuộc danh mục “{name}” cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh.",
+ "All projects ({count})": "Tất cả dự án ({count})",
+ "Projects": "Dự án",
+ "Projects using Kubai Icons": "Dự án sử dụng Kubai Icons",
+ "Submit a project": "Gửi dự án",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Các ứng dụng nổi tiếng, công cụ mã nguồn mở và hệ thống thiết kế dùng Kubai Icons.",
+ "Trusted by projects": "Được nhiều dự án tin dùng"
 }

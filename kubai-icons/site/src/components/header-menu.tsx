@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { ChevronDownIcon, ExternalLinkIcon, GithubIcon, LanguagesIcon, MessageIcon, MoreIcon, UploadIcon, Link2Icon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
+import { ChevronDownIcon, ExternalLinkIcon, GithubIcon, LanguagesIcon, LayoutGridIcon, MessageIcon, MoreIcon, UploadIcon, Link2Icon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { track } from "@/lib/analytics";
@@ -83,6 +83,9 @@ function HeaderMenuPanel({ className }: { className?: string }) {
               </Collapsible.Panel>
             </Collapsible.Root>
             <DropdownMenuSeparator className="mx-1 my-1.5" />
+            <DropdownMenuItem className={ITEM} render={<Link href={loc("/showcase/")} />}>
+              <LayoutGridIcon />{tr("Projects", "项目墙")}
+            </DropdownMenuItem>
             <DropdownMenuItem className={ITEM} render={<Link href={loc("/links/")} />}>
               <Link2Icon />{tr("Partners", "合作伙伴")}
             </DropdownMenuItem>

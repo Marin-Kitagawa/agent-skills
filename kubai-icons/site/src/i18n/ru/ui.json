@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Многослойные иконки с открытым кодом и анимацией при наведении для React, Vue, Svelte, Solid, SwiftUI, Go, веб-компонентов и статичного SVG. Папки открываются, колокольчики звенят, замки отпираются.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Найдите любую иконку Kubai по названию, измените цвет и вариант, скопируйте код для React, Vue, Svelte, Solid, SwiftUI, Go или HTML либо скачайте иконку в SVG или PNG.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Иконок с открытым кодом: {count}. Для React, Vue, Svelte, Solid, SwiftUI, Go и чистого JavaScript, у каждой своя анимация при наведении, есть и статичный SVG.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Категория «{name}»: {count} иконок с открытым кодом для React, Vue, Svelte, Solid, SwiftUI, Go и чистого JavaScript, у каждой своя анимация при наведении, есть и статичный SVG."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Категория «{name}»: {count} иконок с открытым кодом для React, Vue, Svelte, Solid, SwiftUI, Go и чистого JavaScript, у каждой своя анимация при наведении, есть и статичный SVG.",
+ "All projects ({count})": "Все проекты ({count})",
+ "Projects": "Проекты",
+ "Projects using Kubai Icons": "Проекты на Kubai Icons",
+ "Submit a project": "Добавить проект",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Популярные приложения, open-source инструменты и дизайн-системы на базе Kubai Icons.",
+ "Trusted by projects": "Нам доверяют проекты"
 }

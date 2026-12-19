@@ -70,3 +70,6 @@ export function relatedTo(meta: IconMeta, limit = 12) {
     .slice(0, limit)
     .map(({ i }) => i);
 }
+
+/** The icons on the showcase page's wall, as the build put them in their own chunk. */
+export const showcaseIcons = () => index().showcase ?? [];

@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "أيقونات مفتوحة المصدر متعددة الطبقات بحركة عند التمرير لـ React و Vue و Svelte و Solid و SwiftUI و Go ومكوّنات الويب و SVG الثابت. المجلدات تنفتح، والأجراس ترن، والأقفال تنفتح.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "ابحث في كل أيقونات Kubai بالاسم، وغيّر لونها ونمطها، وانسخها لـ React أو Vue أو Svelte أو Solid أو SwiftUI أو Go أو HTML، أو نزّلها بصيغة SVG أو PNG.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "الأيقونات المفتوحة المصدر: {count}. متاحة لـ React و Vue و Svelte و Solid و SwiftUI و Go و JavaScript الخالص وبصيغة SVG ثابت، ولكل أيقونة حركتها الخاصة عند التمرير.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "فئة {name}، الأيقونات المفتوحة المصدر: {count}. متاحة لـ React و Vue و Svelte و Solid و SwiftUI و Go و JavaScript الخالص وبصيغة SVG ثابت، ولكل أيقونة حركتها الخاصة عند التمرير."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "فئة {name}، الأيقونات المفتوحة المصدر: {count}. متاحة لـ React و Vue و Svelte و Solid و SwiftUI و Go و JavaScript الخالص وبصيغة SVG ثابت، ولكل أيقونة حركتها الخاصة عند التمرير.",
+ "All projects ({count})": "كل المشاريع ({count})",
+ "Projects": "المشاريع",
+ "Projects using Kubai Icons": "مشاريع تستخدم Kubai Icons",
+ "Submit a project": "أضف مشروعاً",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "تطبيقات معروفة وأدوات مفتوحة المصدر وأنظمة تصميم تستخدم Kubai Icons.",
+ "Trusted by projects": "موثوق به من قِبل المشاريع"
 }

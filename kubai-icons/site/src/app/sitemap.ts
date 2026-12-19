@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 /** Icon sets are written in English and Simplified Chinese only. */
 const EN_ZH_PAGES = SET_STYLES.flatMap((style) => [setsPath(style), ...setsOf(style).map((c) => setPath(style, c.id))]);
 
-const PAGES = ["/", "/icons/", "/icons/submit/", "/docs/", "/docs/react/", "/docs/vue/", "/docs/svelte/", "/docs/solid/", "/docs/javascript/", "/docs/static/", "/docs/swift/", "/docs/mygo/", "/docs/nsgo/", "/docs/customize/", "/docs/design/", "/docs/accessibility/", "/docs/performance/", "/docs/analytics/", "/docs/contributing/", "/skill/", "/links/", "/license/", ...GUIDES.map((p) => p.href), ...COMPARISONS.map((p) => p.href)];
+const PAGES = ["/", "/icons/", "/icons/submit/", "/docs/", "/docs/react/", "/docs/vue/", "/docs/svelte/", "/docs/solid/", "/docs/javascript/", "/docs/static/", "/docs/swift/", "/docs/mygo/", "/docs/nsgo/", "/docs/customize/", "/docs/design/", "/docs/accessibility/", "/docs/performance/", "/docs/analytics/", "/docs/contributing/", "/skill/", "/showcase/", "/links/", "/license/", ...GUIDES.map((p) => p.href), ...COMPARISONS.map((p) => p.href)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return LANGUAGES.map((l) => l.code).flatMap((locale) => [

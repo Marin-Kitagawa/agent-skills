@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "React, Vue, Svelte, Solid, SwiftUI, Go, web bileşenleri ve statik SVG için üzerine gelince hareket eden, katmanlı açık kaynaklı simgeler. Klasörler açılır, zil çalar, kilitler açılır.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Her Kubai simgesini ada göre arayın, rengini ve varyantını değiştirin, React, Vue, Svelte, Solid, SwiftUI, Go veya HTML için kopyalayın ya da SVG veya PNG olarak indirin.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go ve saf JavaScript için {count} açık kaynaklı hareketli simge. Her birinin kendine özgü bir üzerine gelme hareketi vardır ve statik SVG olarak da sunulur.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go ve saf JavaScript için {count} açık kaynaklı hareketli simge ({name} kategorisi). Her birinin kendine özgü bir üzerine gelme hareketi vardır ve statik SVG olarak da sunulur."
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "React, Vue, Svelte, Solid, SwiftUI, Go ve saf JavaScript için {count} açık kaynaklı hareketli simge ({name} kategorisi). Her birinin kendine özgü bir üzerine gelme hareketi vardır ve statik SVG olarak da sunulur.",
+ "All projects ({count})": "Tüm projeler ({count})",
+ "Projects": "Projeler",
+ "Projects using Kubai Icons": "Kubai Icons kullanan projeler",
+ "Submit a project": "Proje gönder",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "Kubai Icons kullanan tanınmış uygulamalar, açık kaynak araçlar ve tasarım sistemleri.",
+ "Trusted by projects": "Projeler tarafından güveniliyor"
 }

@@ -1,6 +1,6 @@
 [
+  { "slug": "typora", "name": "Typora 2.0", "site": "https://v2.typora.io/" },
   { "slug": "openbroca", "name": "Openbroca", "site": "https://openbroca.com/?utm_source=kubai&utm_medium=sponsorship&utm_campaign=friends_wall", "preview": "https://openbroca.com/", "sponsored": true, "ownImage": true },
-  { "slug": "kubai-icons-for-mygo", "name": "Kubai Icons for MyGo", "site": "https://kubai.yldm.ai/" },
   { "slug": "coldstoneboy", "name": "冷石Boy", "site": "https://coldstoneboy.cn/" },
   { "slug": "uiroot", "name": "UI root", "site": "https://uiroot.com/" },
   { "slug": "happyhands", "name": "HappyHands", "site": "https://happyhands.cc/apps/portal/" },

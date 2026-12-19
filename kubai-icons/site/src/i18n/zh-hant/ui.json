@@ -293,5 +293,11 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "適用於 React、Vue、Svelte、Solid、SwiftUI、Go、Web Component 和靜態 SVG 的開源分層圖示，懸停時有動態效果。資料夾開啟、鈴鐺響起、鎖頭解開。",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "依名稱搜尋所有 Kubai 圖示，可變更顏色和樣式，複製為 React、Vue、Svelte、Solid、SwiftUI、Go 或 HTML 程式碼，或下載為 SVG 或 PNG。",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "共 {count} 個開源圖示，提供 React、Vue、Svelte、Solid、SwiftUI、Go 元件、Web Component 和靜態 SVG，每個圖示都有各自的懸停動態",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "「{name}」分類共有 {count} 個開源圖示，提供 React、Vue、Svelte、Solid、SwiftUI、Go 元件、Web Component 和靜態 SVG，每個圖示都有各自的懸停動態"
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "「{name}」分類共有 {count} 個開源圖示，提供 React、Vue、Svelte、Solid、SwiftUI、Go 元件、Web Component 和靜態 SVG，每個圖示都有各自的懸停動態",
+ "All projects ({count})": "全部專案 ({count})",
+ "Projects": "專案牆",
+ "Projects using Kubai Icons": "使用 Kubai Icons 的專案",
+ "Submit a project": "提交專案",
+ "Well-known apps, open-source tools and design systems using Kubai Icons.": "收錄使用 Kubai Icons 的知名商業應用、開源專案與設計系統。",
+ "Trusted by projects": "深受這些專案信賴"
 }

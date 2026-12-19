@@ -23,7 +23,7 @@ export type IconMeta = {
 };
 export type IconStyle = "layered" | "duotone" | "line";
 export type Category = { id: string; en: string; zh?: string };
-export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
+export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
 
 let indexPromise: Promise<IconIndex> | null = null;
 export function loadIndex(): Promise<IconIndex> {
@@ -75,6 +75,11 @@ export function loadIcon(meta: IconMeta): Promise<void> {
     const chunk = firstScreens.has(meta.name) ? "_first" : meta.base ? `${meta.category}.badged` : meta.category;
     return loadChunk(chunk, hashes[chunk]);
   });
+}
+
+/** The showcase page's icon wall, one chunk holding every icon on it. */
+export function loadShowcaseIcons(): Promise<void> {
+  return loadIndex().then(({ hashes }) => (hashes._showcase ? loadChunk("_showcase", hashes._showcase) : undefined));
 }
 
 // ---------- Search ----------

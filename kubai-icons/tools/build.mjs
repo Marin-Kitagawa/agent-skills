@@ -341,12 +341,38 @@ if (targets.has('site')) {
   }
   const firstScreens = icons.filter((ic) => !ic.base).slice(0, FIRST_SCREEN_ICONS);
   chunks.set('_first', firstScreens);
+  // The showcase page's icon wall, in one small chunk of its own: every icon the listed
+  // projects use (plus any duotone/line styles those projects use), then base icons to fill rows.
+  const SHOWCASE_ICONS = 210;
+  const plainByName = new Map(icons.filter((ic) => !ic.base).map((ic) => [ic.name, ic]));
+  const duoNames = new Set(duo.filter((x) => !x.def.base).map((x) => x.def.name));
+  const lineNames = new Set(lineIcons.filter((x) => !x.def.base).map((x) => x.def.name));
+  const fnv = (s) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261) >>> 0;
+  const showcaseList = JSON.parse(fs.readFileSync(path.join(root, 'site/src/lib/showcase.json'), 'utf8'));
+  const showcaseUsed = showcaseList.flatMap((p) => p.icons ?? []).filter((n) => plainByName.has(n));
+  const showcaseFill = [...plainByName.keys()].sort((a, b) => fnv(a) - fnv(b));
+  const showcaseNames = [...new Set([...showcaseUsed, ...showcaseFill])].slice(0, Math.max(SHOWCASE_ICONS, new Set(showcaseUsed).size));
+  const showcaseExtras = [];
+  const seenExtras = new Set();
+  for (const p of showcaseList) {
+    if (p.style !== 'duotone' && p.style !== 'line') continue;
+    const pool = p.style === 'duotone' ? duoNames : lineNames;
+    for (const n of p.icons ?? []) {
+      const key = `${p.style}:${n}`;
+      if (pool.has(n) && !seenExtras.has(key)) {
+        seenExtras.add(key);
+        showcaseExtras.push({ name: n, _dir: p.style });
+      }
+    }
+  }
+  chunks.set('_showcase', [...showcaseNames.map((n) => plainByName.get(n)), ...showcaseExtras]);
   const tmp = path.join(core, '.gen', 'site');
   clean(tmp);
   const entries = [];
   for (const [chunk, list] of chunks) {
     const file = path.join(tmp, `${chunk}.js`);
-    write(file, `${list.map((ic, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'icons', `${ic.name}.js`))};`).join('\n')}\nexport default [${list.map((_, i) => `i${i}`).join(',')}];\n`);
+    const modPath = (ic) => ic._dir ? path.join(core, 'dist', ic._dir, 'icons', `${ic.name}.js`) : path.join(core, 'dist', 'icons', `${ic.name}.js`);
+    write(file, `${list.map((ic, i) => `import i${i} from ${JSON.stringify(modPath(ic))};`).join('\n')}\nexport default [${list.map((_, i) => `i${i}`).join(',')}];\n`);
     entries.push({ in: file, out: chunk });
   }
   // The two-tone icons, few enough for one chunk, loaded when the browser switches style.
@@ -367,7 +393,7 @@ if (targets.has('site')) {
   const added = Object.keys(releases).sort(compareVersions);
   const fresh = added.length > 1 ? added[added.length - 1] : null;
   const siteMeta = meta.map((m) => (!m.since || m.since === fresh ? { ...m, new: true } : m));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), icons: siteMeta, duotone: duoMeta, line: lineMeta }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: duoMeta, line: lineMeta }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
