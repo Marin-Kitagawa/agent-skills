@@ -114,26 +114,26 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "archify": {
-      "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "commit": "7c60afd49a38c8b3475acd426df907494669e956",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
-      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "skillFolderHash": "d30c4c1501229edfcdd598c1d9f96044c2c4e65e",
       "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-16T13:03:58.743Z"
+      "updatedAt": "2026-12-19T04:50:31.514Z"
     },
     "archify-pr": {
-      "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "commit": "7c60afd49a38c8b3475acd426df907494669e956",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
-      "skillFolderHash": "ee7137550535d3927cd6a433b240225b9ab17a44",
+      "skillFolderHash": "f8c4377250c6461f7c0fa82dcead7c27031357d2",
       "skillPath": "archify-pr/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-16T13:03:58.743Z"
+      "updatedAt": "2026-12-19T04:50:32.597Z"
     },
     "astropy": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -229,14 +229,14 @@
       "updatedAt": "2026-12-12T01:51:12.264Z"
     },
     "brand": {
-      "commit": "b8120d26abb98dd435d8fdc47f780e44475b357b",
+      "commit": "babcba7506f82f64221d38b2899698dcd046bced",
       "installedAt": "2026-12-05T12:12:36Z",
-      "skillFolderHash": "d782077c0e306ded0d3ee2a39a4b45faa58a11ef",
+      "skillFolderHash": "21f46000b082b3b3f7909ed3765440aa2d747fba",
       "skillPath": "cli/assets/skills/brand/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-18T03:47:13.690Z"
+      "updatedAt": "2026-12-19T04:50:32.619Z"
     },
     "build-awwwards-quality-sites": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -499,14 +499,14 @@
       "updatedAt": "2026-12-17T15:19:24.582Z"
     },
     "design-system": {
-      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "commit": "babcba7506f82f64221d38b2899698dcd046bced",
       "installedAt": "2026-12-05T12:12:36Z",
-      "skillFolderHash": "57bb921714745b513fd5853d047a59b40d66dba4",
+      "skillFolderHash": "b854631133e2cc260da8265db31a124423b85a43",
       "skillPath": "cli/assets/skills/design-system/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-12T01:51:12.044Z"
+      "updatedAt": "2026-12-19T04:50:33.443Z"
     },
     "design-taste-frontend": {
       "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
@@ -539,15 +539,15 @@
       "updatedAt": "2026-12-12T01:51:13.214Z"
     },
     "diagram-design": {
-      "commit": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "commit": "ff5f21a83c6d9376c111024d0fa8f375c01627fd",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "e310ac9ff4e3ebc4bbf9c3be9d974105df9e71ba",
+      "skillFolderHash": "777bc461ae5ca0162dd9e59c18132eef073acb95",
       "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-19T04:50:34.255Z"
     },
     "diffdock": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -950,15 +950,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hyperframes": {
-      "commit": "08a9f3fa509f39db5f663b2936d4cfcf23c2a87c",
+      "commit": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "9f61df0d85d520cfec5bf620ee64580a7b391f1b",
+      "skillFolderHash": "7d162d184eeb6f6201f80d218382e31ac165e9bd",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-18T12:33:56.240Z"
+      "updatedAt": "2026-12-19T04:50:34.912Z"
     },
     "hyperframes-animation": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -985,15 +985,15 @@
       "updatedAt": "2026-12-16T12:48:56.003Z"
     },
     "hyperframes-cli": {
-      "commit": "53de54da1687be447312fdbf0efaf11ea837fdc8",
+      "commit": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "94e0819927e2fa4ade604e13c0611aa6980e374c",
+      "skillFolderHash": "14f7c7715ada161c8f7446eebea22fe81b15bc94",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-18T03:47:22.953Z"
+      "updatedAt": "2026-12-19T04:50:37.296Z"
     },
     "hyperframes-core": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -1128,6 +1128,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/juliobsz/skills.git",
       "updatedAt": "2026-12-07T03:25:23.291Z"
+    },
+    "kubai-icons": {
+      "commit": "be2793ce65535978f1a8a07e828a58dcbcd769db",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T03:06:59.283Z",
+      "skillFolderHash": "be2793ce65535978f1a8a07e828a58dcbcd769db",
+      "skillPath": "SKILL.md",
+      "source": "kubai087/kubai-icons",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kubai087/kubai-icons.git",
+      "updatedAt": "2026-12-19T04:50:41.499Z"
     },
     "lab-hardware-cad": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1981,15 +1992,15 @@
       "updatedAt": "2026-12-16T12:48:56.003Z"
     },
     "reverse-engineer-anything": {
-      "commit": "f22a0e0b0d64a7de367014126fcadc5052ec0cd7",
+      "commit": "101f57c3cde8df749f16f04697712fb8c717baaa",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "965433c5c8ee7e3b7c7e8427acd39acfe2908dc9",
+      "skillFolderHash": "e465bcfca5886b402cf816f3ccbd9e5126f78b65",
       "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
       "source": "morluto/rea",
       "sourceType": "github",
       "sourceUrl": "https://github.com/morluto/rea.git",
-      "updatedAt": "2026-12-18T12:34:00.066Z"
+      "updatedAt": "2026-12-19T04:50:38.190Z"
     },
     "router": {
       "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
@@ -2584,17 +2595,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "kubai-icons": {
-      "commit": "7b2e805d228581df27dfdae513f1a4f50641dcbe",
-      "installMode": "copy",
-      "installedAt": "2026-12-19T03:06:59.283Z",
-      "skillFolderHash": "7b2e805d228581df27dfdae513f1a4f50641dcbe",
-      "skillPath": "SKILL.md",
-      "source": "kubai087/kubai-icons",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kubai087/kubai-icons.git",
-      "updatedAt": "2026-12-19T03:06:59.283Z"
     }
   },
   "version": 3
