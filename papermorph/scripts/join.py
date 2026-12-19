@@ -10,7 +10,9 @@ silence with no clip of its own (a stare or a tag after the last line; its start
 name appears once in a scene (its start and marks are keyed by it), and a scene is not named like a clip. A
 hole belongs after a word's sound has ended, not where the next word starts; one that falls inside the sound (within
 30 dB of the clip's loud parts) gets a WARNING naming the scene, the clip and time, the word (with --words) and the
-nearest pause to move it to. A short pause (0.35 s) goes between clips. Writes AUDIO_DIR/SCENE.mp3 and
+nearest pause to move it to. Each clip is laid out by its file's own length; one that differs from its dur in timings.js
+by more than 0.05 s (trimmed or treated after tts.py) gets a WARNING, since its marks and cues may have moved too. A
+short pause (0.35 s) goes between clips. Writes AUDIO_DIR/SCENE.mp3 and
 AUDIO_DIR/shots.js: TIMINGS.SCENE = {dur, marks, cues, parts} with each clip's start in `parts` (marks become
 "clip.mark") and the caption cues moved along; the mouth cues of clips with holes are moved too (MOUTHS.clip). Load
 shots.js after timings.js and mouths.js. A scene not on the command line keeps what an earlier run wrote for it in
@@ -19,7 +21,8 @@ later; mouths.py moves its cues the same) and end at the first pause of 0.45 s o
 pause inside the sentence, or the clip's silence without word times, never ends one early. With --words, writes NARRATION.words.txt next to the narration (outside the site): each clip's start, its holes and
 every word's heard time in the joined scene clip, which a scene's author times actions against (the beat clock is the
 scene's `pre` plus these). Keep the join command in a script beside the book's notes and rerun it after any change.
-Run after tts.py and mouths.py; needs ffmpeg.
+Last it prints the length on screen the scenes come to at least: each clip plus the hold the engine adds after every beat
+(0.6 s, or the chapter's <html data-hold="S">), before any scene's pre. Run after tts.py and mouths.py; needs ffmpeg.
 """
 import array, json, math, re, subprocess, sys, pathlib, tempfile
 if len(sys.argv) < 3 or sys.argv[1] in ('-h', '--help'):
@@ -54,6 +57,12 @@ for arg in args:
         sys.exit(f"{shot}: {', '.join(dup)} more than once; each clip or silence in a scene needs a name of its own "
                  "(a repeated line: voice it again as a beat of its own; a silence: hush1:1, hush2:1)")
     holes = {}   # beat -> [(at, seconds)]: silences inserted inside a clip, room for action
+    for n in names:   # the clip's own length lays the scene out: timings.js's dur is what tts.py measured back then
+        if n in T and not T[n].get('silent') and (f := d / f'{n}.mp3').exists() and abs((real := duration(f)) - T[n]['dur']) > .05:
+            print(f"WARNING {shot}: {n}.mp3 is {real:.2f} s, timings.js says {T[n]['dur']} s (trimmed or treated since tts.py "
+                  f"wrote it?): laid out by the file's {real:.2f} s; its marks and cues are still timings.js's, so if the start "
+                  "was cut, voice it again or move them, and set dur in timings.js to match", file=sys.stderr)
+            T[n] = {**T[n], 'dur': round(real, 3)}
     for i, b in enumerate(beats):
         if ':' in b:   # NAME:S, a stretch of silence
             name, sec = b.split(':'); beats[i] = name; holes[name] = []
@@ -144,3 +153,10 @@ if words:   # every word where it is heard in its scene clip
         lines = [x for x in blocks if x.split(' ', 1)[0] in kept] + lines
     wf.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 print({k: (v['dur'], v['parts']) for k, v in out.items()})
+# what the reader sits through: every beat holds its last picture HOLD s after its voice (0.6, or <html data-hold>)
+page = d.parent.parent / 'index.html'
+m = re.search(r'<html[^>]*\sdata-hold="([\d.]+)"', page.read_text(encoding='utf-8')) if page.exists() else None
+hold = float(m.group(1)) if m else .6
+total = sum(v['dur'] for v in scenes.values()) + hold * len(scenes)
+print(f"on screen: at least {total:.1f} s for these {len(scenes)} scenes, each clip plus the {hold:g} s hold after it"
+      f"{' (data-hold)' if m else ''}; each scene's pre and any tween past its voice add to that")

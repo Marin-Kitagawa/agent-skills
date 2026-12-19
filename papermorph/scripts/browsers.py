@@ -14,6 +14,22 @@ changes, so a review on one machine matches another's.
 """
 import os, sys, urllib.error, urllib.request
 
+INSTALL = "uv run --with playwright playwright install chromium firefox"
+
+
+def _no_browser(kind, e, tb):
+    """Every script here imports this file, so one hook turns Playwright's long traceback for a browser it has not
+    downloaded yet into the command that downloads it."""
+    if "Executable doesn't exist" in str(e):
+        at = next((ln.split(" at ", 1)[1] for ln in str(e).splitlines() if "Executable doesn't exist at" in ln), "?")
+        sys.stderr.write(f"Playwright's browser is not installed (no {at}).\nInstall it: {INSTALL}\n"
+                         "or set CHROME to an installed Chrome, Chromium, Brave or Edge for the Chromium runs.\n")
+        return   # the exit status stays 1, as for any uncaught error
+    _prev(kind, e, tb)
+
+
+_prev, sys.excepthook = sys.excepthook, _no_browser   # chained: tts.py's hook names a missing ffmpeg
+
 ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
 
 
@@ -47,10 +63,15 @@ NOT_BEATS = ("{url}: no BEATS, so not a beat chapter{explore}; check.py, shot.py
              "An explorable map is checked with explore.py check, shots and perf (references/explore/explore.md)")
 
 
-async def not_beats(pg, url):
-    """The message for a page with no BEATS, or None for a beat chapter."""
+async def not_beats(pg, url, errs=()):
+    """The message for a page with no BEATS, or None for a beat chapter. errs: the page errors caught at load; a page
+    that stopped at load (a clash with an engine global, a syntax error) has no BEATS either, and its first error is
+    the one to name, not the missing BEATS that follows from it."""
     if not await pg.evaluate(NO_BEATS):
         return None
+    if errs:
+        return (f"{url}: the page stopped at load, so it has no BEATS. Its page errors, first one first:\n  "
+                + "\n  ".join(dict.fromkeys(map(str, errs))))
     explore = await pg.evaluate("!!window.MAP")
     return NOT_BEATS.format(url=url, explore=" (it has window.MAP: an explorable map)" if explore else "")
 
@@ -68,6 +89,17 @@ def answers(url):
     try:
         urllib.request.urlopen(url, timeout=10).close()
     except urllib.error.HTTPError as e:
+        # the book answers but not the chapter: a chapter name that is not in the book, not a wrong server
+        parts = url.split("?")[0].removesuffix("index.html").rstrip("/").rsplit("/", 1)
+        if e.code == 404 and len(parts) == 2 and parts[0].count("/") > 2 and _ok(parts[0] + "/"):
+            sys.exit(f"{url} answers 404, though {parts[0]}/ answers: this book has no {parts[1]} (a chapter name is chNN, as its folder)")
         sys.exit(f"{url} answers {e.code}: is the server on that port serving this book's site? (serve.py PORT site)")
     except OSError as e:
         sys.exit(f"{url} does not answer ({getattr(e, 'reason', e)}): start the preview with serve.py PORT site")
+
+
+def _ok(url):
+    try:
+        urllib.request.urlopen(url, timeout=10).close(); return True
+    except OSError:
+        return False

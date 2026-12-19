@@ -23,19 +23,26 @@ the sheets first). --out is required: give each review its own folder (books/<bo
               (stories.md: 1400 wide); --name NAME names it OUT/NAME.webp (one moment only)
 
 A file the page asks for and the server lacks is named (missing file (404): URL) and makes the exit status 1; the
-shots are still taken. Any other page error at load stops the run before the shots.
+shots are still taken. Before the voice exists (key frames for a storyboard) the voice scripts' own files
+(audio/<lang>/timings.js, mouths.js, shots.js) are named in a note instead and do not count as errors. Any other page error at load stops the run before the shots.
+Math.random runs from a seed (--seed, default 1; 0 leaves the browser's own), so a page that draws its question's
+numbers at random shows the same ones in every shot and on every run; --seed 2 shows another draw.
 --query adds to the page's query (tags: the source and AI tags an upright film's export shows). Uses ?beat=N&t=0,
 then sets the beat clock to the moment, as playback would reach it, and waits for the stage's pictures to decode. The page runs with reduced
 motion, which stops the CSS-only motion that runs on the wall clock (page cross-fades, cards sliding in, the mascot):
 a shot is the same picture however busy the machine is, so several runs at once (parallel scene workers) are safe.
 """
-import argparse, asyncio, io
+import argparse, asyncio, io, re
+# Math.random as mulberry32 from a seed, run before the page's scripts
+SEEDED = """(() => { let s = SEED >>> 0; Math.random = () => { s = s + 0x6D2B79F5 >>> 0; let t = s;
+  t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })()"""
 import sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 from browsers import IMAGES_READY, LOAD_FAILED, answers, exe, missing, not_beats
 from PIL import Image, ImageDraw
 
+VOICE_FILES = re.compile(r"/audio/[\w-]+/(timings|mouths|shots)\.js$")
 CLEAN = """#bar, #caption, #ui, #soundNote, #help, #cover, .paused-mark { display: none !important; }
 #frame { border-radius: 0 !important; box-shadow: none !important; }"""
 
@@ -46,6 +53,8 @@ async def main(a):
     async with async_playwright() as p:
         b = await p.chromium.launch(**exe())
         pg = await b.new_page(viewport={"width": 1600, "height": 960}, reduced_motion="reduce")
+        if a.seed:   # every load draws the same numbers: a random question shows the same values in every shot
+            await pg.add_init_script(SEEDED.replace("SEED", str(a.seed)))
         errs, miss = [], []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         # a desktop browser ($CHROME) also asks the server for /favicon.ico, which is not the book's
@@ -54,7 +63,7 @@ async def main(a):
         missing(pg, miss.append)   # a missing file is named, and the shots are still taken
         base = f"{a.url}{a.chapter}/index.html?{a.query + '&' if a.query else ''}"
         await pg.goto(base + "beat=0&t=0"); await pg.wait_for_timeout(500)
-        if msg := await not_beats(pg, base):
+        if msg := await not_beats(pg, base, errs):
             print(msg); await b.close(); return 1
         if errs:
             print("page errors, so no shots:", *errs, *miss, sep="\n  "); await b.close(); return 1
@@ -124,7 +133,12 @@ async def main(a):
             for j, f in enumerate(fs[k:k + 4]):
                 sheet.paste(Image.open(f).resize((w, h)), ((j % 2) * w, (j // 2) * h))
             sheet.save(a.out / f"{a.chapter}_sheet_{t}_{k // 4}.png")
-    errs += miss
+    # before the voice (a storyboard's key frames) the voice scripts' files do not exist yet: a note, not an error
+    voice = [m for m in miss if VOICE_FILES.search(m)]
+    if voice:
+        print(f"not voiced yet, so these are missing (tts.py or eleven.py, mouths.py and join.py write them): "
+              f"{', '.join(sorted({m.rsplit('/', 1)[-1] for m in voice}))}; the beats ran at the lengths the page gives them")
+    errs += [m for m in miss if m not in voice]
     print("errors:", sorted(set(errs))[:8] or "none", "| shots in", a.out)
     return 1 if errs else 0
 
@@ -139,7 +153,7 @@ if __name__ == "__main__":
                     help="moments as BEAT:TIME; BEAT is the index in BEATS from 0 (the player shows BEAT+1) or the beat id, "
                          "TIME is seconds, open, mid or end; e.g. 3:end 5:4.5 (default: every beat at open and end)")
     ap.add_argument("--moments", nargs="*", default=[], choices=["mid"], help="extra moments for every beat")
-    ap.add_argument("--url", default="http://localhost:8765/")
+    ap.add_argument("--url", required=True, help="the book served over HTTP, e.g. http://localhost:8765/<book>/")
     ap.add_argument("--out", type=Path, required=True, help="folder for the shots, e.g. books/<book>/review/chNN-shots")
     ap.add_argument("--clean", action="store_true", help="the stage alone, no player UI")
     ap.add_argument("--cuts", nargs="*", metavar="BEAT", help="cut sheet: each beat's last frame beside the next one's first; "
@@ -147,6 +161,7 @@ if __name__ == "__main__":
     ap.add_argument("--webp", type=int, metavar="W", help="also save each shot as a W-wide WebP of the stage's shape (clean)")
     ap.add_argument("--name", help="file name (without .webp) for the one --webp still")
     ap.add_argument("--query", default="", help="extra page query, e.g. tags")
-    a = ap.parse_args()
+    ap.add_argument("--seed", type=int, default=1, help="Math.random's seed, the same on every load (default 1; 0: the browser's own)")
+    a = ap.parse_intermixed_args()   # moments after the options too, as the examples above write them
     a.url = a.url if a.url.endswith("/") else a.url + "/"
     sys.exit(asyncio.run(main(a)))

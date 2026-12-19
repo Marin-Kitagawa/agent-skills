@@ -9,10 +9,13 @@ Errors (exit status 1):
   global    a top-level name in the chapter or a lib file it loads (every name of const a = 1, b = 2) is also
             declared by the engine or another of its scripts; a second const/let/class stops the page script, a
             second function silently replaces one
+  syntax    a script the page loads, or an inline <script>, does not parse (node --check): a // comment that swallows
+            the rest of a line, a brace left open; the browser runs none of that script. Without Node a warning says
+            nothing was parsed
   math      the chapter uses a maths helper from lib/math.js but does not load it after engine.js
   beat      a beat id has no entry in audio/<lang>/timings.js or no MP3 (a silent beat, { dur: s } in its fourth slot,
             needs neither)
-  mark      m('name') is not a mark of any beat
+  mark      m('name') is not a mark of any beat; a narration [[...]] that is no mark ([[two words]], [[a-b]]), read aloud
   stale     the narration's text differs from timings.js, or a narration [[mark]] is missing there: run tts.py again
   style     style.json is not valid JSON or lacks schema, tier, book, words, look or voice
   sound     sfx(beat, t, 'name') names an audio/sfx/<name>.mp3 that is missing, or music('file') a file that is (calls
@@ -22,8 +25,11 @@ Errors (exit status 1):
   word      a listen-and-find stop (findWords) plays a clip that is missing: a thing's (clip:, else w-<word>), an
             ask's question (its clip:) and its again (r-<word> by default), the stop's end (q-done) and there (q-there)
             lines, audio/sfx/chime.mp3 after each find; or an ask's word is no thing's word. Each clip is a narration line, "w-<word>": "<word>", voiced by tts.py
+With no chapters named, a page in another folder that declares its own BEATS (a special edition, special-ch22/index.html)
+is checked as a chapter, and named; every other page of the book that loads engine.js (a banner, a poster, a scratch
+page) gets the global and syntax checks: such a page stops at load the same way, and shot.py on it names only the first error.
 Warnings: a top-level name of the page that is one of the engine's sound properties on window (sfx music SFX
-  SFX_BED BGM MUSIC_OFF MUSIC_UP_IN_PRE: const BGM = .4 hides the engine's list from export.py's mix); a chapter that calls findWords() without CHAPTER.film true, or whose things and asks do not write their word
+  SFX_BED BGM MUSIC_OFF MUSIC_UP_IN_PRE MUSIC_UP MUSIC_LEVELS: const BGM = .4 hides the engine's list from export.py's mix); a chapter that calls findWords() without CHAPTER.film true, or whose things and asks do not write their word
   and clip as literals (word: 'bird', clip: 'q-bird'; an ask list built with .map does not), whose clips were not
   checked; a beat's m('name') not among that beat's own marks (beats built by shared helpers can mislead this);
   a mark in timings.js that the narration lacks (added by hand: the next tts.py or eleven.py run drops it, so a
@@ -32,7 +38,7 @@ Warnings: a top-level name of the page that is one of the engine's sound propert
 layout), --brief to books/<book>. Both folders are git-ignored, so in a git worktree that lacks them they are taken
 from the main checkout (the worktree's git common dir), with a note. ElevenLabs audio tags such as [whispers] are not counted as narration text.
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 DECL = re.compile(r'(?<![\w$.])(?:async\s+)?(function\*?|const|let|var|class)\s+([A-Za-z_$][\w$]*)')
@@ -45,12 +51,14 @@ SFXCALL = re.compile(r"""(?<![\w$.])sfx\(\s*(?:'[^']*'|"[^"]*"|[\w$.\[\]]+)\s*,\
 MUSICCALL = re.compile(r"""(?<![\w$.])music\(\s*['"]([^'"]+)['"]""")
 MCALL = re.compile(r"(?<![\w$.])m\(\s*'(\w+)'\s*[,)]")
 MARK = re.compile(r'\[\[(\w+)\]\]')
+SAY = re.compile(r'\{\{([^|{}]+)\|([^{}]+)\}\}')   # {{shown|spoken}} (tts.py's): the page shows "shown"
 TAG = re.compile(r'(?<!\[)\[[^\[\]]+\](?!\])')   # an ElevenLabs v4 audio tag, [whispers]: performed, not in captions (eleven.py's)
-WINDOW_PROPS = {'sfx', 'music', 'SFX', 'SFX_BED', 'BGM', 'MUSIC_OFF', 'MUSIC_UP_IN_PRE'}   # set on window by engine.js, not declared
+WINDOW_PROPS = {'sfx', 'music', 'SFX', 'SFX_BED', 'BGM', 'MUSIC_OFF', 'MUSIC_UP_IN_PRE', 'MUSIC_UP', 'MUSIC_LEVELS'}   # set on window by engine.js, not declared
 ENGINE_FILES = {'engine.js', 'math.js', 'volume.js', 'contents.js', 'units.js'}
 LOCAL = re.compile(r'[,(]\s*([A-Za-z_$][\w$]*)\s*=(?![=>])')   # a, name = … or (p, name = 1): declared in a list
 PARAMS = re.compile(r'function\s*[\w$]*\s*\(([^)]*)\)|\(([^()]*)\)\s*=>|([A-Za-z_$][\w$]*)\s*=>')   # parameters
 METHOD = re.compile(r'^\s*([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*\{', re.M)   # name(a, b) { … } in an object
+OWN_BEATS = re.compile(r'(?<![\w$.])(?:const|let|var)\s+BEATS\b')   # a page with beats of its own, wherever its folder
 DESTRUCT = re.compile(r'(?:const|let|var)\s*([\[{][^;]*?[\]}])\s*(?:=|of\b|in\b)')   # const {a, b: c, d = 1} = …, for (const [x, y] of …)
 DKEY = re.compile(r'[A-Za-z_$][\w$]*\s*:|=[^,\]}]*')   # in a pattern, a key (b: c declares c) and a default (= 1) declare nothing
 FIND = re.compile(r'(?<![\w$.])(?<!function )findWords\s*\(')   # a call, not the engine's definition
@@ -158,16 +166,18 @@ def timings(path):
 
 
 def words(s):
-    return re.sub(r'[^\w]+', ' ', TAG.sub(' ', MARK.sub('', s))).lower().split()
+    # a pair's shown form is the page's, taken whole (so "{{[2]|two}}" reads 2); marks and audio tags come out elsewhere
+    parts = SAY.split(s)   # text, shown, spoken, text, ...
+    s = ' '.join(p if i % 3 == 1 else '' if i % 3 == 2 else TAG.sub(' ', MARK.sub('', p)) for i, p in enumerate(parts))
+    return re.sub(r'[^\w]+', ' ', s).lower().split()
 
 
-def lint_chapter(ch, content, out):
-    err = lambda kind, msg: out.append(('E', kind, f'{ch.name}: {msg}'))
-    warn = lambda kind, msg: out.append(('W', kind, f'{ch.name}: {msg}'))
-    html = re.sub(r'<!--.*?-->', '', (ch / 'index.html').read_text(encoding='utf-8'), flags=re.S)   # a commented-out <script> loads nothing
+def page_globals(page, html, err):
+    """Every top-level name of the scripts a page loads, in order: a second declaration is an error. Returns the
+    names seen (name -> (file, kind)), the book's own code (not the engine's) and the files it loaded."""
+    ch = page.parent
     inline = '\n'.join(INLINE.findall(html))
-    # globals: every script the page loads, in order
-    seen, own = {}, [inline]   # own: the chapter's code and the book's scripts, not the engine's
+    seen, own, files = {}, [inline], []   # own: the chapter's code and the book's scripts, not the engine's
     for src in SRC.findall(html) + ['(chapter)']:
         if src == '(chapter)':
             text, name = inline, 'chapter'
@@ -176,6 +186,7 @@ def lint_chapter(ch, content, out):
             if f.suffix != '.js' or not f.exists() or f.name in ('timings.js', 'mathjax.js'):   # MathJax declares no globals
                 continue
             text, name = f.read_text(encoding='utf-8'), f.name
+            files.append(f)
             if (f.parent.name != 'lib' or f.name not in ENGINE_FILES) and not f.name.endswith('.min.js'):   # a vendored library is not the book's code
                 own.append(text)
         for ident, kind, line in decls(text):
@@ -185,6 +196,60 @@ def lint_chapter(ch, content, out):
                 err('global', f'{name}:{line} {what} {ident} from {first}')
             else:
                 seen[ident] = (name, kind)
+    return seen, own, files
+
+
+NODE = {}   # file -> node --check's first message (None when it parses), so a lib file shared by chapters runs once
+
+
+def node_check(f, label, err, warn):
+    """A syntax error stops the whole script in the browser (a stray // that swallows the rest of a line, a brace
+    left open), which the regex checks here cannot see: node --check parses it as the browser would."""
+    if 'node' not in NODE:
+        NODE['node'] = shutil.which('node')
+        if not NODE['node']:
+            warn('syntax', 'node is not installed, so no script was parsed: a syntax error would pass (install Node to check)')
+    if not NODE['node']:
+        return
+    if f not in NODE:
+        r = subprocess.run([NODE['node'], '--check', str(f)], capture_output=True, text=True)
+        lines = [x for x in r.stderr.splitlines() if x.strip()]
+        where = next((x for x in lines if re.search(r':\d+$', x)), '')
+        what = next((x for x in lines if re.match(r'\w*Error\b', x)), lines[-1] if lines else 'does not parse')
+        NODE[f] = None if r.returncode == 0 else f"{what} at line {where.rsplit(':', 1)[-1] or '?'}"
+    if NODE[f]:
+        err('syntax', f'{label}: {NODE[f]}; the browser stops this whole script there')
+
+
+def syntax(page, html, files, err, warn):
+    """node --check on each script the page loads and on each inline <script>."""
+    for f in files:
+        if not f.name.endswith('.min.js'):
+            node_check(f, f.name, err, warn)
+    with tempfile.TemporaryDirectory() as tmp:
+        for k, body in enumerate(INLINE.findall(html)):
+            if body.strip():
+                f = Path(tmp) / f'{k}.js'; f.write_text(body, encoding='utf-8')
+                node_check(f, f'{page.name} <script> #{k + 1}', err, warn)
+                NODE.pop(f, None)   # temp names repeat between pages
+
+
+def lint_page(page, label, out):
+    """A page beside the chapters that loads the engine (a banner, a poster, a scratch page): its globals and syntax."""
+    err = lambda kind, msg: out.append(('E', kind, f'{label}: {msg}'))
+    warn = lambda kind, msg: out.append(('W', kind, f'{label}: {msg}'))
+    html = re.sub(r'<!--.*?-->', '', page.read_text(encoding='utf-8'), flags=re.S)
+    _, _, files = page_globals(page, html, err)
+    syntax(page, html, files, err, warn)
+
+
+def lint_chapter(ch, content, out):
+    err = lambda kind, msg: out.append(('E', kind, f'{ch.name}: {msg}'))
+    warn = lambda kind, msg: out.append(('W', kind, f'{ch.name}: {msg}'))
+    html = re.sub(r'<!--.*?-->', '', (ch / 'index.html').read_text(encoding='utf-8'), flags=re.S)   # a commented-out <script> loads nothing
+    inline = '\n'.join(INLINE.findall(html))
+    seen, own, files = page_globals(ch / 'index.html', html, err)
+    syntax(ch / 'index.html', html, files, err, warn)
     # the engine's window properties (sound), which a page's own top-level name hides from the engine and export.py
     if 'engine.js' in {Path(x).name for x in SRC.findall(html)}:
         for ident in sorted(WINDOW_PROPS & set(seen)):
@@ -259,7 +324,8 @@ def lint_chapter(ch, content, out):
                 thing = re.search(r'(?<![\w$.])g\s*:', o)
                 if not w:
                     loose += 1; continue
-                slug = re.sub(r'[\W_]+', '-', w.lower()).strip('-')   # as the engine names it
+                bare = ''.join(c for c in w.lower() if not unicodedata.category(c).startswith('M') and c != 'ـ')
+                slug = re.sub(r'[\W_]+', '-', bare).strip('-')   # as the engine names it: no vowel marks, no ـ
                 if thing:
                     things.add(w)
                     clips.setdefault(lit(at, o, 'clip') or 'w-' + slug, f'the thing "{w}"')
@@ -298,6 +364,9 @@ def lint_chapter(ch, content, out):
                 err('stale', f'narration beat {b} has no timings')
                 continue
             said_marks, timed = set(MARK.findall(said)), set(T[b].get('marks', {}))
+            if bad := re.search(r'\[\[[^\]]*\]?\]?|\]\]', MARK.sub('', said)):
+                err('mark', f"beat {b}: {bad.group(0)!r} is not a [[mark]] (a mark's name is letters, digits and _): the voice "
+                            "reads it aloud and the captions show it")
             if said_marks - timed:
                 err('stale', f"beat {b}: narration marks {', '.join(sorted(said_marks - timed))} are not in timings.js")
             if timed - said_marks:
@@ -352,14 +421,26 @@ def main():
             print(f'note: {name}/{slug} is not in this worktree: using the main checkout\'s {d}')
             content, brief = (d, brief) if name == 'content' else (content, d)
     chs = [a.book / c for c in a.chapters] if a.chapters else sorted(a.book.glob('ch[0-9]*'))
-    out = []
+    out, pages = [], []
+    if not a.chapters:   # the book's other pages that load the engine; one with its own BEATS (a special edition) is a chapter
+        for page in sorted(a.book.rglob('*.html')):
+            if page.parent in chs or page == a.book / 'index.html' or 'engine.js' not in page.read_text(encoding='utf-8'):
+                continue
+            if page.name == 'index.html' and OWN_BEATS.search(page.read_text(encoding='utf-8')):
+                chs.append(page.parent); print(f'note: {page.parent.relative_to(a.book).as_posix()} has BEATS: checked as a chapter')
+            else:
+                pages.append(page)
     if not chs:
-        sys.exit(f'{a.book}: no chNN folders here: is this the book folder in site/?')
+        sys.exit(f'{a.book}: no chNN folders here' + (
+            ': a page with no chapters (a scroll story or a map you explore) is not for lint: check it with the scroll '
+            "kit's e2e.py or explore.py check" if (a.book / 'index.html').exists() else ': is this the book folder in site/?'))
     for ch in chs:
         if (ch / 'index.html').exists():
             lint_chapter(ch, content, out)
         else:
             out.append(('E', 'path', f'{ch}: no index.html (a wrong chapter name?)'))
+    for page in pages:   # a clash or a syntax error stops them too
+        lint_page(page, page.relative_to(a.book).as_posix(), out)
     lint_style(brief, out)
     for level, kind, msg in out:
         print(f'{"error" if level == "E" else "warn "} {kind:6} {msg}')
