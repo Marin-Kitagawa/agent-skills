@@ -5,7 +5,7 @@
 :icons: font
 :experimental:
 
-A curated, versioned collection of *273 agent skills* spanning scientific research, engineering, data analysis, design, software development, game development, and media production. Every skill is a self-contained package with its own `SKILL.md` instructions, supporting references, scripts, and assets. Each skill is committed and released with signed Git commits and signed annotated tags, and every installed package is tracked in a global lock file with its upstream source, commit, path, and folder-tree hash.
+A curated, versioned collection of *275 agent skills* spanning scientific research, engineering, data analysis, design, software development, game development, and media production. Every skill is a self-contained package with its own `SKILL.md` instructions, supporting references, scripts, and assets. Each skill is committed and released with signed Git commits and signed annotated tags, and every installed package is tracked in a global lock file with its upstream source, commit, path, and folder-tree hash.
 
 The collection is designed to be cloned directly into an agent skill directory (for example `~/.agents/skills`), where compatible agents discover skills by reading each package frontmatter.
 
@@ -15,15 +15,15 @@ The collection is designed to be cloned directly into an agent skill directory (
 |===
 | Property | Value
 
-| Skills | 273
+| Skills | 275
 | Categories | 22
-| Tracked skill files | 14,605
+| Tracked skill files | 14,615
 | Skill content size | about 333 MB on disk (driven by media- and icon-heavy packages such as `design-taste-frontend`, `kubai-icons`, and the video skills)
 | Default branch | `main`
 | Origin | `https://github.com/Marin-Kitagawa/agent-skills`
 | Release model | Signed commits and signed annotated tags per skill; first release uses the skill name, re-releases use `_1`-style tags
 | Package format | Folder per skill with a YAML-frontmatter `SKILL.md`
-| Tracking | 273 skills tracked in `~/.agents/.skill-lock.json` (0 untracked at last sync); backup in `.skill-lock.backup.json`
+| Tracking | 275 skills tracked in `~/.agents/.skill-lock.json` (0 untracked at last sync); backup in `.skill-lock.backup.json`
 |===
 
 Each skill folder is independent: it can be copied, installed, versioned, or checked out from its tag without pulling unrelated skills.
@@ -70,7 +70,7 @@ link:docs/diagrams/architecture.html[Open the interactive HTML version of the ar
 
 _Diagram built with the `diagram-design` skill using its shipped default editorial skin (the repository has no custom `.diagram-design` profile) and validated with `self_check.py` and `verify_geometry.py`._
 
-. *External sources.* Skills originate in GitHub repositories (for example, `k-dense-ai/scientific-agent-skills`, `heygen-com/hyperframes`, `obra/superpowers`, and 33 other upstream repos in the lock) and can be discovered through the `skills.sh` registry.
+. *External sources.* Skills originate in GitHub repositories (for example, `k-dense-ai/scientific-agent-skills`, `heygen-com/hyperframes`, `obra/superpowers`, and 34 other upstream repos in the lock) and can be discovered through the `skills.sh` registry.
 . *Skills CLI.* `bunx skills` installs and updates packages. It copies a skill folder into the local store, links or copies it for the selected agents, and records provenance in the global lock.
 . *Local store and lock.* Copies live under `~/.agents/skills/<skill-name>/`. Provenance lives in `~/.agents/.skill-lock.json`: every entry records the upstream repository, commit, path to `SKILL.md`, folder-tree hash, and install mode. The repository keeps a backup copy at `.skill-lock.backup.json`.
 . *Agent runtime.* Compatible agents scan installed skill directories, read each frontmatter `description`, and load only the full `SKILL.md` (and its supporting files) when a task matches. The lock is for tracking and updates; it is not read by the agent at runtime.
@@ -111,7 +111,7 @@ link:docs/diagrams/anatomy/skill-cartridge-bench-light.html[Open the light inter
 
 _Anatomy figure built with the `anatomy` skill kit from `docs/diagrams/anatomy/build.mjs`. The carriage slides along two rails and its lit probe reads whichever cartridge it is aligned with; the interactive page responds to pointer, touch, and arrow keys. The Anatomy line-end audit reports zero floating ends._
 
-The bench makes the collection's shape concrete: the row of cartridges stands for the 273 independent skill packages (six sample domains are shown so the rack stays legible), and the sliding carriage with its lit probe stands in for skill discovery. An agent reads the index of descriptions, then brings one complete package to the task while every other cartridge stays where it is.
+The bench makes the collection's shape concrete: the row of cartridges stands for the 275 independent skill packages (six sample domains are shown so the rack stays legible), and the sliding carriage with its lit probe stands in for skill discovery. An agent reads the index of descriptions, then brings one complete package to the task while every other cartridge stays where it is.
 
 == Installation, Tracking and Updates
 
@@ -158,8 +158,8 @@ bunx skills update -g -y --bypass-audit
 
 === Lock coverage at a glance
 
-* 273 installed skills, 273 tracked, 0 untracked.
-* 36 upstream source repositories.
+* 275 installed skills, 275 tracked, 0 untracked.
+* 37 upstream source repositories.
 * 14 skills pinned to the last commit where those upstream workflow skills existed because the source repository later retired them (see <<Provenance>>).
 * A current count can be checked at any time with `bunx skills ls -g --json`.
 
@@ -577,9 +577,9 @@ Skill discovery and creation, research harnesses, resource detection, context-mo
 |===
 
 [[agent-workflows]]
-=== Agent Workflows, Planning & Memory (20 skills)
+=== Agent Workflows, Planning & Memory (22 skills)
 
-Planning, specification, execution and verification of engineering work; subagent orchestration, code review, worktrees, debugging and TDD; adversarial brainstorming, design interviews, and MemPalace memory and task handoff.
+Planning, specification, execution and verification of engineering work; subagent orchestration, code review, worktrees, debugging and TDD; adversarial brainstorming, design interviews, learning-first VibeWise modes, and MemPalace memory and task handoff.
 
 [cols="2,2,7",options="header"]
 |===
@@ -592,11 +592,13 @@ Planning, specification, execution and verification of engineering work; subagen
 | `finishing-a-development-branch` | link:finishing-a-development-branch/[finishing-a-development-branch] | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 | `grill-me` | link:grill-me/[grill-me] | A relentless interview to sharpen a plan or design.
 | `grilling` | link:grilling/[grilling] | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+| `learn` | link:learn/[learn] | Activate or resume learning-first development. You lead the design; Claude gives feedback, explains concepts, asks follow-ups, and writes the agreed code.
 | `mempalace` | link:mempalace/[mempalace] | Install, configure, and operate MemPalace, including a private local palace, a shared-brain hub, or a client joining an existing hub. Use for first-time setup, MCP wiring, mining, status, palace...
 | `mempalace-recall` | link:mempalace-recall/[mempalace-recall] | Recall protocol for MemPalace — search the palace before answering about past work, people, projects, or prior decisions. Apply when the user asks what was decided, what happened before, who...
 | `mempalace-task` | link:mempalace-task/[mempalace-task] | Create, hand off, claim, execute, and close agent tasks through the MemPalace logstream. Use when the user wants to delegate work, prepare a ready-to-paste task for another agent, receive a...
 | `receiving-code-review` | link:receiving-code-review/[receiving-code-review] | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not...
 | `requesting-code-review` | link:requesting-code-review/[requesting-code-review] | Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+| `reset` | link:reset/[reset] | Back up this project's learning notes and restart onboarding after confirmation. Does not reset application code.
 | `subagent-driven-development` | link:subagent-driven-development/[subagent-driven-development] | Use when executing implementation plans with independent tasks in the current session
 | `systematic-debugging` | link:systematic-debugging/[systematic-debugging] | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
 | `test-driven-development` | link:test-driven-development/[test-driven-development] | Use when implementing any feature or bugfix, before writing implementation code
@@ -702,7 +704,7 @@ Each skill has its own history:
 * The initial import stages and adds one skill folder in one signed commit and marks it with one signed annotated tag named after the folder.
 * Updates and fixes use focused conventional commits and may split a large skill update into several signed commits (for example by subsystem, docs, tests, or assets).
 * Re-releases receive signed annotated `_1`, `_2`, … tags while the folder name stays the same. Current history includes `diagram-design_1`, `hyperframes_1`, `hyperframes-cli_1`, `papermorph_1`, and `reverse-engineer-anything_1`; newer skills such as `archify`, `archify-pr`, `kubai-icons`, and `flawless-ui-ux` carry their first-release tag under the plain skill name.
-* The repository history currently holds more than 350 signed commits and 248 signed annotated tags.
+* The repository history currently holds more than 350 signed commits and 250 signed annotated tags.
 
 Inspect or verify releases:
 
@@ -746,7 +748,7 @@ The diagram HTML files are self-contained apart from the approved Google Fonts s
 
 == Licensing
 
-There is no single license at the repository root. Each skill declares its own terms in frontmatter; some packages include an additional `LICENSE` file. The normalized distribution across the 273 packages is:
+There is no single license at the repository root. Each skill declares its own terms in frontmatter; some packages include an additional `LICENSE` file. The normalized distribution across the 275 packages is:
 
 [cols="4,2",options="header"]
 |===
@@ -755,12 +757,12 @@ There is no single license at the repository root. Each skill declares its own t
 | MIT | 126
 | Apache-2.0 | 23
 | BSD (2/3-clause) | 20
-| Unknown / unspecified | 85
+| Unknown / unspecified | 87
 | Other / see package license | 12
 | GPL | 3
 | Creative Commons | 3
 | PolyForm Noncommercial | 1
-| *Total* | *273*
+| *Total* | *275*
 |===
 
 The "Unknown / unspecified" group includes packages whose frontmatter has no `license` field. "Other / see package license" includes custom or per-package terms (for example the Biopython License Agreement, the source-available Kubai Icons License, and packages that point to a bundled or upstream LICENSE file). Before redistributing or using a skill commercially, read its `SKILL.md` and any bundled license text; when terms are unclear, contact the original author. The presence of a permissive license in one skill does not license the repository as a whole.
@@ -802,7 +804,7 @@ Install the skill through the Skills CLI so `~/.agents/.skill-lock.json` records
 
 Skills were assembled from a working agent skill library and preserve their original frontmatter, references, scripts, and license notices. Many packages identify their author or upstream project in `metadata`. Where a skill wraps an upstream library or service, the authoritative documentation remains the upstream project; this repository provides agent-facing integration guidance.
 
-The global lock records *36 upstream source repositories* for the 273 installed skills. The complete source breakdown is below; the per-skill mapping (source, commit, path, and folder-tree hash) lives in `.skill-lock.backup.json`.
+The global lock records *37 upstream source repositories* for the 275 installed skills. The complete source breakdown is below; the per-skill mapping (source, commit, path, and folder-tree hash) lives in `.skill-lock.backup.json`.
 
 [cols="1,5",options="header"]
 |===
@@ -820,6 +822,7 @@ The global lock records *36 upstream source repositories* for the 273 installed 
 | 2 | `GoogleChrome/modern-web-guidance`
 | 2 | `heshengtao/super-agent-party`
 | 2 | `juliobsz/skills`
+| 2 | `nykooi1/vibe-wise`
 | 2 | `tt-a1i/archify`
 | 1 | `amElnagdy/design-hillclimb`
 | 1 | `cathrynlavery/diagram-design`
