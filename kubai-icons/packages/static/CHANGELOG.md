@@ -1,5 +1,17 @@
 # kubai-icons-static
 
+## 0.28.2
+
+### Patch Changes
+
+- Redraw the line style on larger keylines with more open counters: shapes fill more of the 24 grid, details keep at least 2 clear of their outline, and every icon now reaches a common visual size. Names, grid and stroke widths are unchanged. ([#260](https://github.com/kubai087/kubai-icons/pull/260))
+
+## 0.28.1
+
+### Patch Changes
+
+- Enlarge the lens of the line `search`, `search-check`, `search-x`, `search-slash`, `zoom-in` and `zoom-out` to the size of `search-code`, so the magnifier icons match.
+
 ## 0.28.0
 
 ### Minor Changes
