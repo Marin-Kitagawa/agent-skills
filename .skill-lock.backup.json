@@ -2606,6 +2606,28 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/smokeeaasd/flawless-ui-ux.git",
       "updatedAt": "2026-12-19T10:34:19.925Z"
+    },
+    "learn": {
+      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T12:14:14.366Z",
+      "skillFolderHash": "b2f79c3e37e6ca0548974b3d1e36a109a78857be",
+      "skillPath": "skills/learn/SKILL.md",
+      "source": "nykooi1/vibe-wise",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
+      "updatedAt": "2026-12-19T12:14:14.366Z"
+    },
+    "reset": {
+      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T12:14:14.366Z",
+      "skillFolderHash": "1636f2af90609aef300d5ce46a5f9b3f7ca1a1b6",
+      "skillPath": "skills/reset/SKILL.md",
+      "source": "nykooi1/vibe-wise",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
+      "updatedAt": "2026-12-19T12:14:14.366Z"
     }
   },
   "version": 3
