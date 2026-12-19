@@ -17,6 +17,9 @@
 //     stroke   a line or outline drawn at another width than the icon's stroke
 //     reach    a motion frame puts ink outside the canvas 0..24
 //     pixel    at regular (stroke 2), a straight horizontal or vertical edge off the pixel grid
+//     size     how large it looks (square root of the ink's convex hull) is under LOOK.min, or a
+//              long object (fit) is narrower than LOOK allows (GUIDE.md §1.2.1)
+//     counter  a detail inside the outline it sits on is closer to it than counterOf (§1.2.1)
 //     optical  the optical centre (halfway between the box centre and the centre of the filled
 //              silhouette) more than 0.75 from the canvas centre; icons on a base (anchor:
 //              'base') only across. Variants follow their base icon and are not measured.
@@ -34,7 +37,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { render, layersOf, WEIGHTS, STROKES, keyBox, clearOf, ROLE_NAME } from './kit.mjs';
+import { render, layersOf, WEIGHTS, STROKES, keyBox, clearOf, counterOf, LOOK, ROLE_NAME } from './kit.mjs';
 import { ALL } from './icons.mjs';
 import { audit } from './pixel.mjs';
 import { measure } from './optical.mjs';
@@ -76,7 +79,7 @@ for (const n of names) for (const [w, s] of STEP) for (const v of ['outline', 'f
     n, w, v, s,
     svg: render(icon, { s, variant: v, size: 240, id: `c${jobs.length}` }),
     role: w === 'regular' && v === 'outline' && icon.weights ? render(icon, { s, size: 240, id: `r${jobs.length}`, roleColors: Object.fromEntries(Object.entries(ROLE_RGB).map(([k, c]) => [k, hex(c)])) }) : null,
-    els: layersOf(icon, s, v).filter((l) => !l.ghost && !(v === 'fill' && l.on)).map((l) => ({ d: l.d, k: l.k, cap: l.cap ?? 'round', part: l.part ?? null, n: l.n ?? null, tf: l.tf ?? '', gap: !!(l.gap || l.occ || l.cutD) }))
+    els: layersOf(icon, s, v).filter((l) => !l.ghost && !(v === 'fill' && l.on)).map((l) => ({ d: l.d, k: l.k, cap: l.cap ?? 'round', part: l.part ?? null, n: l.n ?? null, on: l.on ?? null, tf: l.tf ?? '', gap: !!(l.gap || l.occ || l.cutD) }))
   });
 }
 // The jobs are measured a page at a time: one page holding a full set at every stroke is so large
@@ -134,12 +137,15 @@ jobs.forEach((job, i) => {
   }
   // Two parts that are each joined to a third read as one connected piece (a headboard and the
   // legs of a bed): the space between them is the shape of that piece, not a near miss.
-  let worst = null;
+  let worst = null, inner = null;
   for (const { a, c, clear } of pairs) {
+    // a detail inside the outline it sits on keeps the wider inner clear space (GUIDE.md §1.2.1)
+    const host = (x, y) => pts[x].on && pts[x].on === pts[y].n && pts[y].k === 'shell';
+    if ((host(a, c) || host(c, a)) && (!inner || clear < inner.clear)) inner = { a: pts[a].n || a, b: pts[c].n || c, clear: +clear.toFixed(2) };
     if (top(a) === top(c)) continue;
     if (!worst || clear < worst.clear) worst = { a: pts[a].n || a, b: pts[c].n || c, clear: +clear.toFixed(2) };
   }
-  res[i].worst = worst;
+  res[i].worst = worst; res[i].inner = inner;
 });
 // ink share by role, from the role-coloured render
 const ctx = document.getElementById('cv').getContext('2d', { willReadFrequently: true });
@@ -191,18 +197,23 @@ jobs.forEach((j, i) => {
   }
   if (r.box[0] < 1 || r.box[1] < 1 || r.box[2] > 23 || r.box[3] > 23) add('canvas', `范围 ${r.box.join(', ')}`);
   if (r.worst && r.worst.clear < clearOf(j.s) - 0.05) add('clear', `${r.worst.a} 与 ${r.worst.b} 只隔 ${r.worst.clear}`);
+  if (j.v === 'outline' && r.inner && r.inner.clear < counterOf(j.s) - 0.05) add('counter', `${r.inner.a} 离 ${r.inner.b} 内缘只有 ${r.inner.clear}`);
   const odd = r.widths.filter((w) => Math.abs(w - j.s) > 0.02);
   if (odd.length) add('stroke', `出现了 ${odd.join(', ')} 的线宽（应为 ${j.s}）`);
 });
 
 // optical centre (GUIDE.md §1.5)
 const own = names.filter((n) => !ALL[n].kind);
-const opt = measure(own);
+const opt = own.length ? measure(own) : {};
 for (const n of own) {
   const { box, mass } = opt[n], icon = ALL[n];
   const o = [0, 1].map((k) => +(((box[k] + box[k + 2]) / 2 + mass[k]) / 2 - 12).toFixed(2));
   const TOL = 0.75, off = icon.anchor === 'base' ? Math.abs(o[0]) > TOL : Math.abs(o[0]) > TOL || Math.abs(o[1]) > TOL;
   if (off && !(icon.allow || {}).optical) find.push(`- \`${n}\` **optical**: 光学中心偏离画布中心 ${o[0]}, ${o[1]}`);
+  // how large it looks, and how narrow a long object may get (GUIDE.md §1.2.1)
+  const w = box[2] - box[0], h = box[3] - box[1];
+  const thin = icon.fit === 'y' ? w / h < LOOK.portrait - 0.02 : icon.fit === 'x' ? h / w < LOOK.landscape - 0.02 : false;
+  if ((opt[n].size < LOOK.min - 0.05 || thin) && !(icon.allow || {}).size) find.push(`- \`${n}\` **size**: 视觉尺寸 ${opt[n].size}，外框 ${w.toFixed(1)}×${h.toFixed(1)}`);
 }
 
 // scraps of a line or outline cut off on their own by a part in front (GUIDE.md §3.1)

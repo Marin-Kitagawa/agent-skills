@@ -2,10 +2,10 @@
 // Geometry and rendering for the line style that follows SF Symbols (线性·SF 风格). The rules
 // are in GUIDE.md; this file implements them.
 //
-// Canvas (GUIDE.md §1): 24 x 24, padding 2, live area 2..22, as in Fluent, Material Rounded,
-//   Tabler and Phosphor. Key shapes on whole pixels: circle Ø20, square 18, landscape 20 x 16,
-//   portrait 16 x 20. With this style's rounder corners the square has about 3% less ink than
-//   the circle; whole pixels come first (§1.4).
+// Canvas (GUIDE.md §1): 24 x 24, ink inside 1..23. Key shapes about as large as Lucide's and
+//   Hugeicons', so the insides stay open: circle Ø21.5, square 20 (2..22), landscape 22 x 18,
+//   portrait 18 x 22, live 1..23. Their outer edges are whole numbers, so at the regular stroke
+//   the centre lines are too and straight edges land on whole pixels (§1.4).
 // Strokes (§2): one width per icon, set by the weight of the text beside it; round caps and
 //   round joins. A butt cap or a solid fill only where §2 allows it.
 // Parts (§3): every layer has a role, primary / secondary / detail, and each icon states the
@@ -46,17 +46,24 @@ export const dotOf = (s) => n(0.8 * s);
 // one stroke (2); here 1.5 up to regular and 1.25 for the heavier weights, where strokes take
 // the room.
 export const clearOf = (s) => (s <= 2 ? 1.5 : 1.25);
+// A detail inside the outline it sits on (text lines, dots, hands, a mark in a lens) keeps half a
+// unit more, so the inside of the icon stays open (GUIDE.md §1.2.1).
+export const counterOf = (s) => clearOf(s) + 0.5;
+// How large an icon must look at the regular weight (GUIDE.md §1.2.1): the square root of its
+// ink's convex hull at least min; a long object (fit) keeps its short side at least this share
+// of the long one (portrait: width / height for fit 'y', landscape: height / width for fit 'x').
+export const LOOK = { min: 16, portrait: 0.7, landscape: 0.6 };
 // Outer corner radius by the short side of a part: 0.24 of it, to the nearest quarter.
 export const cornerOf = (side) => n(Math.round(side * 0.24 * 4) / 4);
 
 // Key shapes (GUIDE.md §1). fit says which axes an icon must fill: both, or only the long one
 // for objects that are long in life (a battery, an eye, a link).
 export const KEYLINES = {
-  live: [2, 2, 20, 20],
-  circle: [12, 12, 10],
-  square: [3, 3, 18, 18],
-  portrait: [4, 2, 16, 20],
-  landscape: [2, 4, 20, 16]
+  live: [1, 1, 22, 22],
+  circle: [12, 12, 10.75],
+  square: [2, 2, 20, 20],
+  portrait: [3, 1, 18, 22],
+  landscape: [1, 3, 22, 18]
 };
 export function keyBox(key) {
   const k = KEYLINES[key];
@@ -716,11 +723,11 @@ export function keylineSvg({ size = 240, key, strong = '#2F5BFF', round = '#FF3B
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}">${grid}
 <rect x="0" y="0" width="24" height="24" fill="none" stroke="${faint}" stroke-width="${n(w * 2)}"/>
 <path d="M0 0L24 24M24 0L0 24M12 0V24M0 12H24" stroke="${round}" stroke-width="${n(w * 1.2)}" stroke-dasharray="${n(w * 5)} ${n(w * 4)}" opacity="0.7"/>
-<rect x="2" y="2" width="20" height="20" fill="none" stroke="${strong}" stroke-width="${n(w * 2 * hl('live'))}"/>
-<rect x="3" y="3" width="18" height="18" rx="4.25" fill="none" stroke="${strong}" stroke-width="${n(w * 2 * hl('square'))}"/>
-<rect x="4" y="2" width="16" height="20" rx="4" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('portrait'))}" opacity="0.5"/>
-<rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('landscape'))}" opacity="0.5"/>
-<circle cx="12" cy="12" r="10" fill="none" stroke="${round}" stroke-width="${n(w * 2 * hl('circle'))}"/></svg>`;
+<rect x="1" y="1" width="22" height="22" fill="none" stroke="${strong}" stroke-width="${n(w * 2 * hl('live'))}"/>
+<rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="${strong}" stroke-width="${n(w * 2 * hl('square'))}"/>
+<rect x="3" y="1" width="18" height="22" rx="4.25" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('portrait'))}" opacity="0.5"/>
+<rect x="1" y="3" width="22" height="18" rx="4.25" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('landscape'))}" opacity="0.5"/>
+<circle cx="12" cy="12" r="10.75" fill="none" stroke="${round}" stroke-width="${n(w * 2 * hl('circle'))}"/></svg>`;
 }
 
 // --- Variants made by rule ----------------------------------------------------------------------
@@ -777,7 +784,7 @@ export function enclose(icon, shape = 'circle', { label, k = 0.56 } = {}) {
     ...icon, key: shape === 'circle' ? 'circle' : 'square', label: label ?? icon.label, base: icon.name, kind: shape, weights: null, fit: null, nudge: null,
     draw(g, ctx) {
       const tf = `translate(12 12) scale(${k}) translate(-12 -12)`;
-      const outer = shape === 'circle' ? g.ring(12, 12, 10) : g.box(3, 3, 18, 18, 4.5);
+      const outer = shape === 'circle' ? g.ring(12, 12, 10.75) : g.box(2, 2, 20, 20, 5);
       const inner = icon.draw(geo(g.s / k), ctx).map((l) => ({ ...l, tf: l.tf ? `${tf} ${l.tf}` : tf, sc: k * (l.sc ?? 1), on: l.on ?? 'encl', role: 'primary' }));
       return [shell(outer, { n: 'encl', role: 'secondary' }), ...inner];
     }

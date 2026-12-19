@@ -6,6 +6,7 @@
 // measure(names) renders each icon's silhouette in headless Chrome and returns, per icon,
 //   box   the ink's bounding box [x0, y0, x1, y1] on the 24 grid
 //   mass  the centre of the silhouette's area [x, y]
+//   size  how large it looks: the square root of the area of the ink's convex hull
 // Silhouette = the fill variant at the regular weight, without its knock-outs (a hole is a detail
 // on the face, not a change in where the object's weight sits), with every enclosed area filled in (a lens
 // or a door changes what is inside, not where the object stands); open space between separate
@@ -47,8 +48,18 @@ svgs.forEach((svg, i) => {
       A++; sx += k + 0.5; sy += y + 0.5;
       if (ink(y * PX + k)) b = [Math.min(b[0], k), Math.min(b[1], y), Math.max(b[2], k + 1), Math.max(b[3], y + 1)];
     }
+    // The convex hull of the ink (from the ends of each row): how large the icon looks, open
+    // shapes included (GUIDE.md §1.2.1).
+    const P = [];
+    for (let y = 0; y < PX; y++) { let l = -1, rr = -1; for (let k = 0; k < PX; k++) if (ink(y * PX + k)) { if (l < 0) l = k; rr = k; } if (l >= 0) P.push([l, y], [rr + 1, y], [l, y + 1], [rr + 1, y + 1]); }
+    P.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]), lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    const H = lo.slice(0, -1).concat(up.slice(0, -1)); let hull = 0;
+    for (let k = 0; k < H.length; k++) { const p = H[k], q = H[(k + 1) % H.length]; hull += p[0] * q[1] - q[0] * p[1]; }
     const u = 24 / PX, r = (v) => +(v * u).toFixed(2);
-    res[names[i]] = { box: b.map(r), mass: [r(sx / A), r(sy / A)] };
+    res[names[i]] = { box: b.map(r), mass: [r(sx / A), r(sy / A)], size: +Math.sqrt(Math.abs(hull) / 2 * u * u).toFixed(2) };
     if (--left === 0) document.getElementById('out').textContent = JSON.stringify(res);
   };
   img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));

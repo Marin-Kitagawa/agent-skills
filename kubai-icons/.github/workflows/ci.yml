@@ -74,9 +74,10 @@ jobs:
   # previous commit can't be fetched.
   #
   # The line check takes about 25 minutes for the whole set, so it runs in shards, and only as far
-  # as needed: a change to the line engine (anything in styles/line/ but the icon sets and the
-  # docs) checks every icon; a change to the icon sets checks the icons whose icons-line/*.json
-  # changed (tools/line-import.mjs keeps those in step, and npm test fails when they aren't).
+  # as needed: a change to the line engine (anything in styles/line/ but the icon sets, icons.mjs
+  # and set/, and the docs) checks every icon; a change to the icon sets checks the icons whose
+  # icons-line/*.json changed (tools/line-import.mjs keeps those in step, and npm test fails when
+  # they aren't).
   changes:
     name: What changed
     runs-on: ubuntu-latest
@@ -121,7 +122,7 @@ jobs:
           skill=false
           [ "$gallery$duotone" != falsefalse ] && skill=true
           # the line engine: styles/line/ apart from the icon sets and the Markdown docs
-          engine=$(printf '%s\n' "$files" | grep -E '^styles/line/' | grep -vE '^styles/line/(set/|.*\.md$)' || true)
+          engine=$(printf '%s\n' "$files" | grep -E '^styles/line/' | grep -vE '^styles/line/(set/|icons\.mjs$|.*\.md$)' || true)
           names=$(git diff --name-only --diff-filter=d "$base" -- icons-line | sed -n 's#^icons-line/\([a-z0-9-]*\)\.json$#\1#p' | paste -sd, -)
           if [ -n "$engine" ]; then
             out line=all line_names= "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
@@ -248,12 +249,17 @@ jobs:
   # generated from the icons here by packages/go/generate.mjs; the copy in git is refreshed by
   # each release's version pull request, so a pull request that changes icons need not commit
   # it. This job generates it afresh and tests both packages on it, so an icon the generator
-  # cannot handle, such as text in a character the MyGo glyph table lacks, fails here.
+  # cannot handle, such as text in a character the MyGo glyph table lacks, fails here. Each
+  # package runs in its own job, so the two generate and test side by side.
   go:
-    name: Go packages
+    name: Go package ${{ matrix.module }}
     needs: changes
     if: needs.changes.outputs.go == 'true'
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [mygo, nsgo]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -265,13 +271,14 @@ jobs:
         with:
           go-version-file: packages/nsgo/go.mod
           cache-dependency-path: packages/*/go.sum
-      - name: Generate the Go packages from the icons
-        run: node packages/go/generate.mjs
-      - name: Record Line and Duotone motion for both Go modules
+      - name: Generate the Go package from the icons
+        run: node packages/go/generate.mjs --target ${{ matrix.module }}
+      - name: Record Line and Duotone motion
         run: node tools/swift-reference.mjs "$RUNNER_TEMP/go-motion" --skip-layered
       - name: gofmt
         run: test -z "$(gofmt -l packages/go packages/mygo packages/nsgo)" || (gofmt -l packages/go packages/mygo packages/nsgo && exit 1)
       - name: Test the MyGo package
+        if: matrix.module == 'mygo'
         working-directory: packages/mygo
         env:
           KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
@@ -279,12 +286,15 @@ jobs:
           go vet ./...
           go test -count=1 ./...
       - name: The MyGo gallery builds for the browser
+        if: matrix.module == 'mygo'
         working-directory: packages/mygo
         run: GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -o /dev/null ./examples/gallery
       - name: The glyph table is up to date
+        if: matrix.module == 'mygo'
         working-directory: packages/mygo
         run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
       - name: Test the NSGo package
+        if: matrix.module == 'nsgo'
         working-directory: packages/nsgo
         env:
           KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion

@@ -2,7 +2,7 @@
 // development: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: code terminal database bug git-branch git-commit git-merge git-pull-request git-fork braces brackets function variable regex cube layers puzzle component workflow network
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, enclose, clearOf } from '../kit.mjs';
+import { slash, badge, enclose, clearOf, counterOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import { markBadge, clearNotch, playMark, boltMark, lineFix } from './devices.mjs';
 import { tidy } from '../tidy.mjs';
@@ -11,23 +11,24 @@ import { tidy } from '../tidy.mjs';
 // a whole number (6, 12 or 18), so the vertical lines through them sit on whole pixels; lines
 // end on the ring's centre line, so they join it at every weight. Nodes and lines are one
 // part: two lines that meet at a node join through it.
-const NODE = 3.25;
+const NODE = 3.75;
 const node = (g, x, y, name, o = {}) => shell(g.ring(x, y, NODE), { n: name, role: P, part: 'graph', ...o });
 const rim = (g) => NODE - g.h; // the ring's centre line
 
 // git-branch with a mark (a plus or a minus, 6 across) where its upper node was: the branch
-// arc stops one clear space below the plus's foot. The mark is lighter than a node, so the whole
-// graph moves right 1 and up 1 (the icon's nudge); mark(x, y) draws it about its centre.
-const MARK_AT = [19, 5];
-// Webhook hook centres: an upright triangle of side 11.
-const WEB = [[12, 6.5], [17.5, 16], [6.5, 16]];
+// arc runs from the node's side to under the mark and stops one clear space below its foot. The
+// mark is lighter than a node, so the whole graph moves right 1 and up 1 (the icon's nudge);
+// mark(x, y) draws it about its centre.
+const MARK_AT = [20, 4];
+// Webhook hook centres: an upright triangle of side 11.8.
+const WEB = [[12, 6.03], [17.91, 16.24], [6.09, 16.24]];
 function branchEnd(g, mark) {
-  const r = rim(g), [dx, dy] = [1, -1], c = 6 + r, R = 18 - c, cx = c + dx, cy = c + dy;
+  const r = rim(g), [nx, ny] = [7, 17], R = MARK_AT[0] - nx - r, cx = nx + r, cy = ny - R;
   const a = (Math.asin((MARK_AT[1] + 3 + g.clear + g.h - cy) / R) * 180) / Math.PI;
   return [
-    line(g.seg(6 + dx, 3 + g.h + dy, 6 + dx, 18 - r + dy), { n: 'main', role: S, part: 'graph' }),
+    line(g.seg(nx, 1 + g.h, nx, ny - r), { n: 'main', role: S, part: 'graph' }),
     line(g.arc(cx, cy, R, 90, a), { n: 'branch', role: S, part: 'graph' }),
-    node(g, 6 + dx, 18 + dy, 'n2'),
+    node(g, nx, ny, 'n2'),
     mark(...MARK_AT)
   ];
 }
@@ -60,15 +61,15 @@ function hexPts(g, a, flat) {
 
 // The globe of icons.mjs: a sphere with two meridians at longitudes ∓GLOBE_LON and an equator; a
 // third meridian waits behind the western rim and comes round when the globe turns (GUIDE.md §5.1).
-const DEG = Math.PI / 180, GLOBE_LON = +(Math.asin(4.6 / 9) / DEG).toFixed(2);
+const DEG = Math.PI / 180, GLOBE_LON = +(Math.asin(4.95 / 9.75) / DEG).toFixed(2);
 function globeParts(g, ctx) {
-  const { h, s } = g, R = ctx?.variant === 'fill' ? 10 - 1.5 * s : 10 - h, W = 4.6 * Math.sqrt(R / (10 - h));
+  const { h, s } = g, R = ctx?.variant === 'fill' ? 10.75 - 1.5 * s : 10.75 - h, W = 4.95 * Math.sqrt(R / (10.75 - h));
   const half = (lon) => `M12 ${n(12 - R)}A${n(Math.abs(W * Math.sin(lon * DEG) / Math.sin(GLOBE_LON * DEG)))} ${n(R)} 0 0 ${lon > 0 ? 1 : 0} 12 ${n(12 + R)}`;
   return [
-    shell(g.ring(12, 12, 10), { n: 'ring', role: P }),
+    shell(g.ring(12, 12, 10.75), { n: 'ring', role: P }),
     line(half(-GLOBE_LON), { n: 'west', role: S, on: 'ring', part: 'meridian' }),
     line(half(GLOBE_LON), { n: 'east', role: S, on: 'ring', part: 'meridian' }),
-    line(g.seg(2 + h, 12, 22 - h, 12), { n: 'equator', role: D, on: 'ring', ends: 'in' }),
+    line(g.seg(1.25 + h, 12, 22.75 - h, 12), { n: 'equator', role: D, on: 'ring', ends: 'in' }),
     line(half(-3 * GLOBE_LON), { n: 'back', role: S, on: 'ring', part: 'meridian', ghost: true })
   ];
 }
@@ -121,6 +122,18 @@ function halfBrain(g) {
   return { d: `M${pt(T)}${arc(C[0], T, M1)}${arc(C[1], M1, M2)}${arc(C[2], M2, B)}Z`, M1, M2 };
 }
 
+// The can of database and its badged variants: x 3..21, y 1..23, its ends half ellipses.
+const can = (g) => { const { h } = g, x0 = 3 + h, x1 = 21 - h, ry = 3.25; return { x0, x1, rx: (x1 - x0) / 2, ry, top: 1 + h + ry, bot: 23 - h - ry }; };
+// The prompt of terminal and square-terminal: a chevron with its left side at x0 and the cursor
+// line on y 12 + L, both kept the counter clear of the window at every weight.
+const prompt = (g, x0, right, e) => {
+  const { s, h } = g, c = counterOf(s), L = 4 - 2 * Math.max(0, s - 2), xa = x0 + s + c + h;
+  return [
+    line(g.pl([[xa - e, 12 - L], [xa + L - e, 12], [xa - e, 12 + L]]), { n: 'prompt', role: D, on: 'window' }),
+    line(g.seg(xa + L + 2.5 + e, 12 + L, right - s - c - h, 12 + L), { n: 'cursor', role: D, on: 'window' })
+  ];
+};
+
 const SET = {
   code: {
     label: '代码', key: 'landscape', fit: 'x',
@@ -128,10 +141,12 @@ const SET = {
     plan: '主体：左右两个尖括号和中间的斜杠（一组字形，一个整体）',
     weights: { [P]: 1 },
     draw(g) {
+      // the tips are placed by their outer edges, 1 and 23
+      const { h } = g;
       return [
-        line(g.pl([[7.5, 7], [3, 12], [7.5, 17]]), { n: 'left', role: P }),
-        line(g.seg(13, 4, 11, 20), { n: 'slash', role: P }),
-        line(g.pl([[16.5, 7], [21, 12], [16.5, 17]]), { n: 'right', role: P })
+        line(g.pl([[7, 6], [1 + h, 12], [7, 18]]), { n: 'left', role: P }),
+        line(g.seg(13, 3, 11, 21), { n: 'slash', role: P }),
+        line(g.pl([[17, 6], [23 - h, 12], [17, 18]]), { n: 'right', role: P })
       ];
     },
     // 写代码: the marks are written one after another
@@ -145,11 +160,7 @@ const SET = {
       // filled, the prompt's tip and the cursor keep a stroke of ink between them: at heavy
       // weights they move apart by e each
       const e = ctx?.variant === 'fill' ? Math.max(0, (Math.sqrt(Math.max(0, 4 * g.s * g.s - 9)) - 2.5) / 2) : 0;
-      return [
-        shell(g.box(2, 4, 20, 16, 4), { n: 'window', role: P }),
-        line(g.pl([[7 - e, 9], [10 - e, 12], [7 - e, 15]]), { n: 'prompt', role: D, on: 'window' }),
-        line(g.seg(12.5 + e, 15, 16.5 + e, 15), { n: 'cursor', role: D, on: 'window' })
-      ];
+      return [shell(g.box(1, 3, 22, 18, 4.25), { n: 'window', role: P }), ...prompt(g, 1, 23, e)];
     },
     // 等待输入: the cursor blinks
     fx: { t: 'keys', on: ['cursor'], a: [0, 1, 0, 1], ms: 720 }
@@ -159,7 +170,7 @@ const SET = {
     plan: '主体：圆柱（上下两个半椭圆和两条侧边）；细节：顶面的前沿和中间一道分层弧线。两道弧和柱身一样宽，细节约占四成',
     weights: { [P]: 0.56, [D]: 0.44 },
     draw(g, ctx) {
-      const { h } = g, x0 = 4 + h, x1 = 20 - h, rx = (x1 - x0) / 2, ry = 3, top = 2 + h + ry, bot = 22 - h - ry, mid = 12;
+      const { x0, x1, rx, ry, top, bot } = can(g), mid = 12;
       let half = (y) => `M${n(x0)} ${n(y)}A${n(rx)} ${ry} 0 0 0 ${n(x1)} ${n(y)}`;
       if (ctx?.variant === 'fill') {
         // filled, an arc stops where a stroke of ink stays between its round end and the
@@ -191,19 +202,21 @@ const SET = {
     plan: '主体：虫身（圆头长条）；辅助：头（半圆）和三对腿（接在虫身上，中间一对平伸，前后两对斜伸，六条线墨量约占一半）；细节：背上的中缝（从头下方开始）。下方的腿偏重，整体上移 0.5',
     weights: { [P]: 0.36, [S]: 0.48, [D]: 0.16 },
     draw(g) {
-      const { h } = g, x0 = 7, x1 = 17, y0 = 7.5, y1 = 20.5, R = (x1 - x0) / 2;
+      const { h } = g, x0 = 6, x1 = 18, y0 = 7, y1 = 21.5, R = (x1 - x0) / 2;
       const edge = (y) => { const cy = y < y0 + R ? y0 + R : y > y1 - R ? y1 - R : y; return 12 - R + (R - Math.sqrt(Math.max(R * R - (y - cy) ** 2, 0))); };
       const L = (y0p, x1, y1p) => { const x0p = edge(y0p) + 0.2; return g.seg(x0p, y0p, x1, y1p) + g.seg(24 - x0p, y0p, 24 - x1, y1p); };
-      const legs = L(12, 4, 9.6) + g.span(3, 14, edge(14) + g.s, 14) + g.span(24 - edge(14) - g.s, 14, 21, 14) + L(18.1, 4, 20.5 - h);
+      const legs = L(12, 3, 9.4) + g.span(2, 14, edge(14) + g.s, 14) + g.span(24 - edge(14) - g.s, 14, 22, 14) + L(18.6, 3, 21.5 - h);
+      // the head's sides end on the body's centre line
+      const foot = y0 + R - Math.sqrt((R - h) ** 2 - (4 - h) ** 2);
       return [
-        line(arch(9 + h, 15 - h, 2.5 + h, y0 + h), { n: 'head', role: S }),
+        line(arch(8 + h, 16 - h, 1.5 + h, foot), { n: 'head', role: S }),
         line(legs, { n: 'legs', role: S }),
         shell(g.box(x0, y0, x1 - x0, y1 - y0, R), { n: 'body', role: P }),
-        line(g.seg(12, y0 + 4.5 + (g.s - 2) * 0.6, 12, y1 - h), { n: 'seam', role: D, on: 'body' })
+        line(g.seg(12, y0 + 5 + (g.s - 2) * 1.2, 12, y1 - h), { n: 'seam', role: D, on: 'body' })
       ];
     },
     // 爬: the bug sways as it walks
-    fx: { t: 'wiggle', on: 'all', o: [12, 14], deg: 8, hz: 3.4 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 14.5], deg: 7, hz: 3.4 }
   },
   'git-branch': {
     nudge: [0, 0.5],
@@ -213,7 +226,7 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 6 + r, R = 18 - c, y = 0.5;
       return [
-        line(g.seg(6, 3 + g.h + y, 6, 18 - r + y), { n: 'main', role: S, part: 'graph' }),
+        line(g.seg(6, 2 + g.h + y, 6, 18 - r + y), { n: 'main', role: S, part: 'graph' }),
         line(g.arc(c, c + y, R, 90, 0), { n: 'branch', role: S, part: 'graph' }),
         node(g, 18, 6 + y, 'n1'),
         node(g, 6, 18 + y, 'n2')
@@ -224,12 +237,13 @@ const SET = {
   },
   'git-commit': {
     label: '提交', key: 'landscape', fit: 'x',
+    allow: { size: '提交是一条横线穿过一个节点，本身扁长' },
     plan: '主体：节点（圆环）；辅助：穿过节点的一条横线',
     weights: { [P]: 0.52, [S]: 0.48 },
     draw(g) {
       const r = rim(g);
       return [
-        line(g.seg(2 + g.h, 12, 12 - r, 12) + g.seg(12 + r, 12, 22 - g.h, 12), { n: 'line', role: S, part: 'graph' }),
+        line(g.seg(1 + g.h, 12, 12 - r, 12) + g.seg(12 + r, 12, 23 - g.h, 12), { n: 'line', role: S, part: 'graph' }),
         node(g, 12, 12, 'node')
       ];
     },
@@ -295,7 +309,7 @@ const SET = {
     plan: '主体：一对花括号（直线和圆弧，中间是尖）',
     weights: { [P]: 1 },
     draw(g) {
-      const brace = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(10)} 4H${x(9)}A2 2 0 0 ${sw} ${x(7)} 6V9A3 3 0 0 ${1 - sw} ${x(4)} 12A3 3 0 0 ${1 - sw} ${x(7)} 15V18A2 2 0 0 ${sw} ${x(9)} 20H${x(10)}`; };
+      const brace = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(10)} 3H${x(9)}A3 3 0 0 ${sw} ${x(6)} 6V9A3 3 0 0 ${1 - sw} ${x(3)} 12A3 3 0 0 ${1 - sw} ${x(6)} 15V18A3 3 0 0 ${sw} ${x(9)} 21H${x(10)}`; };
       return [line(brace(1), { n: 'left', role: P }), line(brace(-1), { n: 'right', role: P })];
     },
     // 展开: the braces open out and close again
@@ -307,7 +321,7 @@ const SET = {
     plan: '主体：一对方括号（圆角和花括号的上下角一致）',
     weights: { [P]: 1 },
     draw(g) {
-      const bracket = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(8.5)} 4H${x(6)}A2 2 0 0 ${sw} ${x(4)} 6V18A2 2 0 0 ${sw} ${x(6)} 20H${x(8.5)}`; };
+      const bracket = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(8.5)} 3H${x(6)}A3 3 0 0 ${sw} ${x(3)} 6V18A3 3 0 0 ${sw} ${x(6)} 21H${x(8.5)}`; };
       return [line(bracket(1), { n: 'left', role: P }), line(bracket(-1), { n: 'right', role: P })];
     },
     // 展开: the brackets open out and close again
@@ -321,9 +335,9 @@ const SET = {
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       return [
-        line(`M7 20V7A3 3 0 0 1 10 4H12`, { n: 'f', role: P }),
-        line(g.span(3, 11, 11, 11), { n: 'bar', role: P }),
-        line(g.seg(14, 14, 20, 20) + g.seg(20, 14, 14, 20), { n: 'x', role: S })
+        line(`M7 21V7A4 4 0 0 1 11 3H13`, { n: 'f', role: P }),
+        line(g.span(2, 11, 12, 11), { n: 'bar', role: P }),
+        line(g.seg(15, 15, 21, 21) + g.seg(21, 15, 15, 21), { n: 'x', role: S })
       ];
     },
     // 求值: the x is written after the f
@@ -335,31 +349,32 @@ const SET = {
     plan: '主体：中间的字母 x；辅助：两侧的圆括号（圆弧）',
     weights: { [P]: 0.36, [S]: 0.64 },
     draw(g) {
-      const R = 10, a = (Math.atan2(8, 6) * 180) / Math.PI;
+      const R = 11, a = (Math.asin(9 / R) * 180) / Math.PI;
       return [
         line(g.arc(14, 12, R, 180 - a, 180 + a), { n: 'lp', role: S }),
         line(g.arc(10, 12, R, -a, a), { n: 'rp', role: S }),
-        line(g.seg(9, 9, 15, 15) + g.seg(15, 9, 9, 15), { n: 'x', role: P })
+        line(g.seg(8.5, 8.5, 15.5, 15.5) + g.seg(15.5, 8.5, 8.5, 15.5), { n: 'x', role: P })
       ];
     },
     // 赋值: the x turns a quarter turn, landing on itself
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] }
   },
   regex: {
-    nudge: [-1, 1],
+    nudge: [-1, 0],
     label: '正则表达式', key: 'square',
     light: [], // one expression, .*: no mark changes tone
-    plan: '主体：星号（三条线交于一点）；辅助：左下的句点（实心圆），合起来是 .*。星号在右上偏重，整体向左下移 1',
+    plan: '主体：星号（三条线交于一点）；辅助：左下的句点（实心圆），合起来是 .*。星号在右上偏重，整体左移 1',
     weights: { [P]: 0.74, [S]: 0.26 },
     draw(g) {
-      const cx = 15, cy = 9.5, L = 5.5 - g.h, k = Math.cos(Math.PI / 6);
+      // the dot is placed by its outer edge, so it stays in the corner at every weight
+      const cx = 14, cy = 10, L = 8.2 - g.h, k = Math.cos(Math.PI / 6), rd = 1.8 * g.dr;
       return [
         line(g.seg(cx, cy - L, cx, cy + L) + g.seg(cx - L * k, cy - L / 2, cx + L * k, cy + L / 2) + g.seg(cx - L * k, cy + L / 2, cx + L * k, cy - L / 2), { n: 'star', role: P }),
-        solid(g.dot(4.5, 19.5, 1.5), { n: 'dot', role: S })
+        solid(g.dot(1 + rd, 22 - rd, 1.8), { n: 'dot', role: S })
       ];
     },
     // 匹配: the asterisk turns a sixth of a turn, landing on itself
-    fx: { t: 'rotate', on: ['star'], deg: 60, o: [15, 9.5] }
+    fx: { t: 'rotate', on: ['star'], deg: 60, o: [14, 10] }
   },
   cube: {
     label: '立方体', key: 'circle',
@@ -369,10 +384,10 @@ const SET = {
     // they would leave sharp tips of ink
     ends: 'in',
     draw(g, ctx) {
-      const pts = hexPts(g, 9, false), c = [12, 12], cube = shell(g.polygon(pts, 1.5), { n: 'cube', role: P });
-      // the edges end on the rounded corners' centre line (radius 1.5, half-angle 60°), not at the
+      const C = 3, pts = hexPts(g, 10, false), c = [12, 12], cube = shell(g.polygon(pts, C), { n: 'cube', role: P });
+      // the edges end on the rounded corners' centre line (radius C, half-angle 60°), not at the
       // sharp vertices
-      const k = 1 - 1.5 * (2 / Math.sqrt(3) - 1) / Math.hypot(pts[1][0] - 12, pts[1][1] - 12);
+      const k = 1 - C * (2 / Math.sqrt(3) - 1) / Math.hypot(pts[1][0] - 12, pts[1][1] - 12);
       const [p1, p3, p5] = [pts[1], pts[3], pts[5]].map(([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k]);
       const top = g.pl([p3, c, p5]), front = g.seg(12, 12, ...p1);
       // filled, the front edge is its own line, so all three ends can be moved
@@ -380,15 +395,15 @@ const SET = {
       return [cube, line(top + front, { n: 'edges', role: D, on: 'cube' })];
     },
     // 放下: the cube drops onto its bottom corner and settles
-    fx: { t: 'bounce', on: 'all', o: [12, 21], amp: 1.2 },
-    allow: { keyline: '正六边形按整像素放竖边，左右各缩进 1' }
+    fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 0.6 },
+    allow: { keyline: '正六边形按整像素放竖边，左右各缩进 0.75' }
   },
   layers: {
     label: '图层', key: 'square',
     plan: '主体：最上面的一层（扁菱形）；辅助：下面两层（只露出下沿的折线）',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g) {
-      const { h } = g, k = 0.42, hd = 4, w = hd / k, yc = 7.82, d = 4.1, xe = 4;
+      const { h } = g, k = 0.42, hd = 4.4, w = hd / k, yc = 7.22, d = 4.6, xe = 3;
       const fold = (dy) => g.pl([[xe, yc + hd + dy - (12 - xe) * k], [12, yc + hd + dy], [24 - xe, yc + hd + dy - (12 - xe) * k]]);
       return [
         line(fold(2 * d), { n: 'l3', role: S }),
@@ -397,7 +412,7 @@ const SET = {
       ];
     },
     // 叠放: the layers spread apart and settle back
-    fx: [{ t: 'keys', on: ['top'], y: [-1.6, 0.3], ms: 320 }, { t: 'keys', on: ['l2'], y: [-0.8, 0.15], ms: 320 }]
+    fx: [{ t: 'keys', on: ['top'], y: [-1.2, 0.3], ms: 320 }, { t: 'keys', on: ['l2'], y: [-0.6, 0.15], ms: 320 }]
   },
   puzzle: {
     nudge: [1, -1],
@@ -405,7 +420,7 @@ const SET = {
     plan: '主体：拼图块（方块，上边和右边各凸出一个圆，左边和下边各凹进一个圆，一个闭合形）。凸起在右上，整体向右上移 1',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, dx = 1, dy = -1, x0 = 3 + h + dx, x1 = 17 - h + dx, y0 = 7 + h + dy, y1 = 21 - h + dy, c = 2.5, r = 2.5, e = 1.5, hw = Math.sqrt(r * r - e * e);
+      const { h } = g, dx = 1, dy = -1, x0 = 2 + h + dx, x1 = 18 - h + dx, y0 = 6 + h + dy, y1 = 22 - h + dy, c = 2.75, r = 2.75, e = 1.25, hw = Math.sqrt(r * r - e * e);
       const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
       const d = `M${n(x0)} ${n(y0 + c)}A${c} ${c} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(mx - hw)}A${r} ${r} 0 1 1 ${n(mx + hw)} ${n(y0)}H${n(x1 - c)}A${c} ${c} 0 0 1 ${n(x1)} ${n(y0 + c)}`
         + `V${n(my - hw)}A${r} ${r} 0 1 1 ${n(x1)} ${n(my + hw)}V${n(y1 - c)}A${c} ${c} 0 0 1 ${n(x1 - c)} ${n(y1)}H${n(mx + hw)}A${r} ${r} 0 1 0 ${n(mx - hw)} ${n(y1)}`
@@ -413,15 +428,16 @@ const SET = {
       return [shell(d, { n: 'piece', role: P })];
     },
     // 拼上: the piece lifts out and snaps back into place
-    fx: { t: 'keys', on: 'all', x: [1.2, -0.25], y: [-1.2, 0.25], ms: 300 }
+    fx: { t: 'keys', on: 'all', x: [0.9, -0.25], y: [-0.9, 0.25], ms: 300 }
   },
   component: {
     label: '组件', key: 'square',
     plan: '主体：四个菱形（转 45° 的圆角方块，排成一圈），一个整体',
     weights: { [P]: 1 },
     light: [],
+    allow: { size: '四个菱形排成一圈，凸包是转 45° 的方块，撑满方框也到不了 16' },
     draw(g) {
-      const { s } = g, o = 5.5, a = 3.1, side = 2 * a - s, c = 1.5 - g.h;
+      const { s } = g, o = 5.9, a = 3.35, side = 2 * a - s, c = 1.6 - g.h;
       return [[12, 12 - o], [12 + o, 12], [12, 12 + o], [12 - o, 12]].map(([x, y], i) => shell(g.rot(x, y, side, side, 45, c), { n: `d${i}`, role: P }));
     },
     // 实例: the four parts spread out and come back together
@@ -434,9 +450,9 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(3, 3, 8, 8, 2), { n: 'a', role: P, vc: 0 }),
-        line(`M7 ${11 - h}V15A2 2 0 0 0 9 17H${13 + h}`, { n: 'link', role: S, vc: 1 }),
-        shell(g.box(13, 13, 8, 8, 2), { n: 'b', role: P, vc: 2 })
+        shell(g.box(2, 2, 10, 10, 2.5), { n: 'a', role: P, vc: 0 }),
+        line(`M7 ${12 - h}V15A2 2 0 0 0 9 17H${12 + h}`, { n: 'link', role: S, vc: 1 }),
+        shell(g.box(12, 12, 10, 10, 2.5), { n: 'b', role: P, vc: 2 })
       ];
     },
     // 流转: the steps light up in order along the link
@@ -450,10 +466,10 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M12 ${8 - h}V11` + `M7 ${14 + h}V13A2 2 0 0 1 9 11H15A2 2 0 0 1 17 13V${14 + h}`, { n: 'links', role: S, vc: 1 }),
-        shell(g.box(8, 2, 8, 6, 1.5), { n: 'top', role: P, vc: 0 }),
-        shell(g.box(3, 14, 8, 6, 1.5), { n: 'left', role: P, vc: 2 }),
-        shell(g.box(13, 14, 8, 6, 1.5), { n: 'right', role: P, vc: 2 })
+        line(`M12 ${8 - h}V11` + `M6 ${14 + h}V13A2 2 0 0 1 8 11H16A2 2 0 0 1 18 13V${14 + h}`, { n: 'links', role: S, vc: 1 }),
+        shell(g.box(7, 1, 10, 7, 1.75), { n: 'top', role: P, vc: 0 }),
+        shell(g.box(2, 14, 8, 7, 1.75), { n: 'left', role: P, vc: 2 }),
+        shell(g.box(14, 14, 8, 7, 1.75), { n: 'right', role: P, vc: 2 })
       ];
     },
     // 连通: the signal runs from the top node down to the other two
@@ -466,11 +482,7 @@ const SET = {
     draw(g, ctx) {
       // filled, the prompt's tip and the cursor move apart at heavy weights, as in terminal
       const e = ctx?.variant === 'fill' ? Math.max(0, (Math.sqrt(Math.max(0, 4 * g.s * g.s - 9)) - 2.5) / 2) : 0;
-      return [
-        shell(g.box(3, 3, 18, 18, 4.25), { n: 'window', role: P }),
-        line(g.pl([[8 - e, 9], [11 - e, 12], [8 - e, 15]]), { n: 'prompt', role: D, on: 'window' }),
-        line(g.seg(13.5 + e, 15, 16 + e, 15), { n: 'cursor', role: D, on: 'window' })
-      ];
+      return [shell(g.box(2, 2, 20, 20, 5), { n: 'window', role: P }), ...prompt(g, 2, 22, e)];
     },
     // 等待输入: the cursor blinks
     fx: { t: 'keys', on: ['cursor'], a: [0, 1, 0, 1], ms: 720 }
@@ -498,8 +510,8 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 3, a = 2.25;
       return [
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H12` + g.pl([[12 + a, 6 - a], [12, 6], [12 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H12` + g.pl([[12 - a, 18 - a], [12, 18], [12 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
+        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H12.5` + g.pl([[12.5 + a, 6 - a], [12.5, 6], [12.5 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
+        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H11.5` + g.pl([[11.5 - a, 18 - a], [11.5, 18], [11.5 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 18, 18, 'n2')
       ];
@@ -510,9 +522,9 @@ const SET = {
   'git-pull-request-closed': {
     label: '已关闭的合并请求', key: 'square',
     plan: '主体：三个节点（圆环）和右上的叉号（请求已关闭）；辅助：左边的主线和右边节点上方的一小段请求线',
-    weights: { [P]: 0.8, [S]: 0.2 },
+    weights: { [P]: 0.89, [S]: 0.11 },
     draw(g) {
-      const r = rim(g), k = 2.75 - g.h * 0.7;
+      const r = rim(g), k = 3 - g.h * 0.7;
       return [
         line(g.seg(6, 6 + r, 6, 18 - r), { n: 'main', role: S, part: 'graph' }),
         line(g.seg(18, 18 - r, 18, 12), { n: 'req', role: S, part: 'graph' }),
@@ -529,7 +541,7 @@ const SET = {
     nudge: [1, 0],
     label: '合并请求草稿', key: 'square',
     plan: '主体：三个节点（圆环）；辅助：左边的主线；细节：右边节点上方两段短线（还没画完的请求线）。右上空，整体右移 1',
-    weights: { [P]: 0.72, [S]: 0.16, [D]: 0.12 },
+    weights: { [P]: 0.84, [S]: 0.08, [D]: 0.08 },
     draw(g) {
       const r = rim(g), x = 1;
       return [
@@ -548,19 +560,19 @@ const SET = {
     nudge: [1, 0],
     label: '新建合并请求', key: 'square',
     plan: '主体：两个节点（左边）和右下的加号（新建）；辅助：左边的主线，和从加号上方向上再折向左边的请求线。加号比节点轻，整体右移 1',
-    weights: { [P]: 0.62, [S]: 0.38 },
+    weights: { [P]: 0.72, [S]: 0.28 },
     draw(g) {
       const r = rim(g), c = 3, x = 1;
       return [
         line(g.seg(6 + x, 6 + r, 6 + x, 18 - r), { n: 'main', role: S, part: 'graph' }),
-        line(`M${18 + x} 12.5V${6 + c}A${c} ${c} 0 0 0 ${18 + x - c} 6H${13 + x}`, { n: 'req', role: S, part: 'graph' }),
+        line(`M${19 + x} 12.5V${6 + c}A${c} ${c} 0 0 0 ${19 + x - c} 6H${13 + x}`, { n: 'req', role: S, part: 'graph' }),
         node(g, 6 + x, 6, 'n1'),
         node(g, 6 + x, 18, 'n2'),
-        line(g.span(18 + x, 15, 18 + x, 21) + g.span(15 + x, 18, 21 + x, 18), { n: 'plus', role: P })
+        line(g.span(19 + x, 15, 19 + x, 21) + g.span(16 + x, 18, 22 + x, 18), { n: 'plus', role: P })
       ];
     },
     // 新建: the plus turns a quarter turn, landing on itself
-    fx: { t: 'rotate', on: ['plus'], deg: 90, o: [19, 18] }
+    fx: { t: 'rotate', on: ['plus'], deg: 90, o: [20, 18] }
   },
   'git-branch-plus': {
     nudge: [1, -1],
@@ -582,12 +594,13 @@ const SET = {
   },
   'git-commit-vertical': {
     label: '提交（竖向）', key: 'portrait', fit: 'y',
+    allow: { size: '提交是一条竖线穿过一个节点，本身细长' },
     plan: '主体：节点（圆环）；辅助：穿过节点的一条竖线（提交横放后竖起来）',
     weights: { [P]: 0.52, [S]: 0.48 },
     draw(g) {
       const r = rim(g);
       return [
-        line(g.seg(12, 2 + g.h, 12, 12 - r) + g.seg(12, 12 + r, 12, 22 - g.h), { n: 'line', role: S, part: 'graph' }),
+        line(g.seg(12, 1 + g.h, 12, 12 - r) + g.seg(12, 12 + r, 12, 23 - g.h), { n: 'line', role: S, part: 'graph' }),
         node(g, 12, 12, 'node')
       ];
     },
@@ -604,11 +617,11 @@ const SET = {
       // the tips keep a clear space from the sides and the open ends from each other; filled,
       // a stroke of ink instead
       const { s, clear } = g, fill = ctx?.variant === 'fill';
-      const tip = 3 + 1.5 * s + (fill ? 0.6 : clear), end = 12 - (fill ? s : (clear + s) / 2);
+      const tip = 2 + 1.5 * s + (fill ? 0.6 : counterOf(s)), end = 12 - (fill ? s : (clear + s) / 2);
       return [
-        shell(g.box(3, 3, 18, 18, 4.25), { n: 'window', role: P }),
-        line(g.pl([[end, 8.5], [tip, 12], [end, 15.5]]), { n: 'left', role: D, on: 'window' }),
-        line(g.pl([[24 - end, 8.5], [24 - tip, 12], [24 - end, 15.5]]), { n: 'right', role: D, on: 'window' })
+        shell(g.box(2, 2, 20, 20, 5), { n: 'window', role: P }),
+        line(g.pl([[end, 8], [tip, 12], [end, 16]]), { n: 'left', role: D, on: 'window' }),
+        line(g.pl([[24 - end, 8], [24 - tip, 12], [24 - end, 16]]), { n: 'right', role: D, on: 'window' })
       ];
     },
     // 编辑代码: the brackets open out and close again
@@ -620,7 +633,7 @@ const SET = {
     plan: '主体：三个钩子（各是一段圆弧，接着一条直线伸向下一个钩子的圆心，围成三角形），一个整体',
     weights: { [P]: 1 },
     draw(g) {
-      return hooks(g, WEB, 3.5, 200).map((d, i) => line(d, { n: `h${i}`, role: P }));
+      return hooks(g, WEB, 3.76, 200).map((d, i) => line(d, { n: `h${i}`, role: P }));
     },
     // 回调: the hooks are drawn one after another round the triangle
     fx: { t: 'draw', on: ['h0', 'h1', 'h2'], stagger: 140 }
@@ -632,12 +645,13 @@ const SET = {
     weights: { [P]: 0.72, [D]: 0.28 },
     draw(g) {
       return [
-        shell(g.box(2, 5, 20, 14, 3), { n: 'box', role: P }),
-        ...[7, 12, 17].map((x, i) => line(g.seg(x, 10, x, 14), { n: `r${i}`, role: D, on: 'box', vc: i }))
+        shell(g.box(1, 4, 22, 16, 3.5), { n: 'box', role: P }),
+        // the ribs keep the counter clear of the box's top and bottom
+        ...[7, 12, 17].map((x, i) => { const y0 = 4 + g.s + counterOf(g.s) + g.h; return line(g.seg(x, y0, x, 24 - y0), { n: `r${i}`, role: D, on: 'box', vc: i }); })
       ];
     },
     // 装载: the box is lifted and set down
-    fx: { t: 'bounce', on: 'all', o: [12, 19], amp: 1.2 }
+    fx: { t: 'bounce', on: 'all', o: [12, 20], amp: 1 }
   },
   binary: {
     label: '二进制', key: 'square', fit: 'y',
@@ -645,9 +659,9 @@ const SET = {
     plan: '主体：两行数字 0 1 / 1 0（0 是圆头竖条，1 是竖、斜钩和底横），一组字形；0 是笔画，面性中也不填实',
     weights: { [P]: 1 },
     draw(g) {
-      const zero = (x, y) => line(g.box(x, y, 6, 8, 3), { n: `z${y > 10 ? 2 : 1}`, role: P });
-      const one = (x, y, k) => line(g.pl([[x - 2, y + 1.5], [x, y + g.h], [x, y + 7]]) + g.seg(x - 2, y + 7, x + 2, y + 7), { n: `o${k}`, role: P });
-      return [zero(4, 3), one(17, 3, 1), one(7, 13, 2), zero(14, 13)];
+      const zero = (x, y) => line(g.box(x, y, 6, 9, 3), { n: `z${y > 10 ? 2 : 1}`, role: P });
+      const one = (x, y, k) => line(g.pl([[x - 2.5, y + 2], [x, y + g.h], [x, y + 9 - g.h]]) + g.seg(x - 2.5, y + 9 - g.h, x + 2.5, y + 9 - g.h), { n: `o${k}`, role: P });
+      return [zero(3, 2), one(18, 2, 1), one(6, 13, 2), zero(15, 13)];
     },
     // 运算: the digits blink one after another
     fx: { t: 'keys', on: ['z1', 'o1', 'o2', 'z2'], by: true, a: [0.2, 1], stagger: 90 }
@@ -661,15 +675,15 @@ const SET = {
       const { h, s } = g;
       // filled, the three blocks stand apart, a stroke between them where the seams run
       if (ctx?.variant === 'fill') return [
-        shell(g.box(3, 7, 7, 7, 1.5), { n: 'base', role: P }),
-        shell(g.box(3, 14 + s, 7 - s, 7 - s, 1.5), { n: 'b2', role: P }),
-        shell(g.box(10, 14 + s, 7, 7 - s, 1.5), { n: 'b3', role: P }),
-        shell(g.box(14, 3, 7, 7, 1.5), { n: 'block', role: P })
+        shell(g.box(2, 6, 8, 8, 2), { n: 'base', role: P }),
+        shell(g.box(2, 14 + s, 8 - s, 8 - s, 2), { n: 'b2', role: P }),
+        shell(g.box(10, 14 + s, 8, 8 - s, 2), { n: 'b3', role: P }),
+        shell(g.box(14, 2, 8, 8, 2), { n: 'block', role: P })
       ];
       return [
-        shell(g.polygon([[3 + h, 7 + h], [10 - h, 7 + h], [10 - h, 14 + h], [17 - h, 14 + h], [17 - h, 21 - h], [3 + h, 21 - h]], [1.5 - h, 1.5 - h, 0, 1.5 - h, 1.5 - h, 1.5 - h]), { n: 'base', role: P }),
-        line(g.seg(3 + h, 14 + h, 10 - h, 14 + h) + g.seg(10 - h, 14 + h, 10 - h, 21 - h), { n: 'seams', role: D, on: 'base' }),
-        shell(g.box(14, 3, 7, 7, 1.5), { n: 'block', role: P })
+        shell(g.polygon([[2 + h, 6 + h], [10 - h, 6 + h], [10 - h, 14 + h], [18 - h, 14 + h], [18 - h, 22 - h], [2 + h, 22 - h]], [2 - h, 2 - h, 0, 2 - h, 2 - h, 2 - h]), { n: 'base', role: P }),
+        line(g.seg(2 + h, 14 + h, 10 - h, 14 + h) + g.seg(10 - h, 14 + h, 10 - h, 22 - h), { n: 'seams', role: D, on: 'base' }),
+        shell(g.box(14, 2, 8, 8, 2), { n: 'block', role: P })
       ];
     },
     // 拼装: the loose block is set down into the corner and springs back
@@ -681,8 +695,8 @@ const SET = {
     plan: '主体：一对圆括号（两段圆弧，和变量的括号同样的弧度）',
     weights: { [P]: 1 },
     draw(g) {
-      const R = 10, a = (Math.asin((9 - g.h) / R) * 180) / Math.PI;
-      return [line(g.arc(15, 12, R, 180 - a, 180 + a), { n: 'left', role: P }), line(g.arc(9, 12, R, -a, a), { n: 'right', role: P })];
+      const R = 11, a = (Math.asin((10 - g.h) / R) * 180) / Math.PI;
+      return [line(g.arc(14.5, 12, R, 180 - a, 180 + a), { n: 'left', role: P }), line(g.arc(9.5, 12, R, -a, a), { n: 'right', role: P })];
     },
     // 展开: the brackets open out and close again
     fx: [{ t: 'keys', on: ['left'], x: [-1, 0.2], ms: 300 }, { t: 'keys', on: ['right'], x: [1, -0.2], ms: 300 }]
@@ -694,11 +708,11 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(g.seg(12, 4, 12, 8), { n: 'antenna', role: S, part: 'head' }),
-        solid(g.circ(12, 3.6, 1.6), { n: 'tip', role: S, part: 'head' }),
-        line(g.span(2, 14, 4 + h, 14) + g.span(20 - h, 14, 22, 14), { n: 'ears', role: S, part: 'head' }),
-        shell(g.box(4, 8, 16, 12, 4), { n: 'head', role: P, part: 'head' }),
-        line(g.seg(9, 13, 9, 15) + g.seg(15, 13, 15, 15), { n: 'eyes', role: D, on: 'head' })
+        line(g.seg(12, 3.5, 12, 7), { n: 'antenna', role: S, part: 'head' }),
+        solid(g.circ(12, 3, 1.6), { n: 'tip', role: S, part: 'head' }),
+        line(g.span(1, 14, 3 + h, 14) + g.span(21 - h, 14, 23, 14), { n: 'ears', role: S, part: 'head' }),
+        shell(g.box(3, 7, 18, 14, 4.5), { n: 'head', role: P, part: 'head' }),
+        line(g.seg(9, 12.5, 9, 15.5) + g.seg(15, 12.5, 15, 15.5), { n: 'eyes', role: D, on: 'head' })
       ];
     },
     // 眨眼: the eyes blink
@@ -712,9 +726,9 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(3, 3, 18, 18, 4.25), { n: 'board', role: P }),
-        line(`M11 9H12A2 2 0 0 0 14 7V${n(3 + h)}`, { n: 't1', role: D, on: 'board', ends: 'out' }),
-        line(`M10 ${n(21 - h)}V17A2 2 0 0 1 12 15H13`, { n: 't2', role: D, on: 'board', ends: 'out' }),
+        shell(g.box(2, 2, 20, 20, 5), { n: 'board', role: P }),
+        line(`M11 9H12A2 2 0 0 0 14 7V${n(2 + h)}`, { n: 't1', role: D, on: 'board', ends: 'out' }),
+        line(`M10 ${n(22 - h)}V17A2 2 0 0 1 12 15H13`, { n: 't2', role: D, on: 'board', ends: 'out' }),
         solid(g.circ(9, 9, 2), { n: 'p1', role: D, on: 'board' }),
         solid(g.circ(15, 15, 2), { n: 'p2', role: D, on: 'board' })
       ];
@@ -723,17 +737,17 @@ const SET = {
     fx: { t: 'draw', on: ['t1', 't2'] }
   },
   diff: {
-    label: '差异', key: 'square', fit: 'y',
-    plan: '主体：上面的加号（增加的行）；辅助：下面的减号（删除的行）',
+    label: '差异', key: 'square', fit: 'y', nudge: [0, -1],
+    plan: '主体：上面的加号（增加的行）；辅助：下面的减号（删除的行）。减号在下，加号的中心偏下，整体上移 1',
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
       return [
-        line(g.span(12, 3, 12, 17) + g.span(5, 10, 19, 10), { n: 'plus', role: P }),
-        line(g.span(5, 20, 19, 20), { n: 'minus', role: S })
+        line(g.span(12, 1, 12, 17) + g.span(4, 9, 20, 9), { n: 'plus', role: P }),
+        line(g.span(4, 20, 20, 20), { n: 'minus', role: S })
       ];
     },
     // 对比: the plus turns a quarter turn, the minus is drawn after it
-    fx: [{ t: 'rotate', on: ['plus'], deg: 90, o: [12, 10] }, { t: 'draw', on: ['minus'], delay: 160 }]
+    fx: [{ t: 'rotate', on: ['plus'], deg: 90, o: [12, 9] }, { t: 'draw', on: ['minus'], delay: 160 }]
   },
   inspect: {
     label: '检查元素', key: 'square',
@@ -741,26 +755,26 @@ const SET = {
     weights: { [P]: 0.3, [S]: 0.7 },
     light: ['arrow'],
     draw(g) {
-      const { h } = g, c = 4.25 - h, a = 3 + h, b = 21 - h;
+      const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h;
       return [
         line(`M${n(b)} 11V${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(b - c)} ${n(a)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(a)} ${n(a + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 0 ${n(a + c)} ${n(b)}H11`, { n: 'frame', role: S }),
-        shell(kite(g, [11.5 + g.h, 11.5 + g.h], 11 - g.s), { n: 'arrow', role: P })
+        shell(kite(g, [11.5 + g.h, 11.5 + g.h], 12 - g.s), { n: 'arrow', role: P })
       ];
     },
-    area: (g) => [{ n: 'frame', d: g.rr(3 + g.h, 3 + g.h, 18 - g.s, 18 - g.s, 4.25 - g.h) }],
+    area: (g) => [{ n: 'frame', d: g.rr(2 + g.h, 2 + g.h, 20 - g.s, 20 - g.s, 5 - g.h) }],
     // 选取: the pointer presses in toward its tip
     fx: { t: 'keys', on: ['arrow'], o: [12, 12], s: [0.86], ms: 200 }
   },
   sitemap: {
     label: '站点地图', key: 'live',
-    plan: '主体：上面的首页（宽 10，比子页面大，让上下的分量相当）和下面三个子页面（圆角方框，中间一页宽 6，两边宽 5）；辅助：把它们连起来的树状连线（一条横线带两侧的竖线，和从首页穿下来的中线）',
+    plan: '主体：上面的首页（宽 10，比子页面大，让上下的分量相当）和下面三个子页面（圆角方框，各宽 6）；辅助：把它们连起来的树状连线（一条横线带两侧的竖线，和从首页穿下来的中线）',
     weights: { [P]: 0.7, [S]: 0.3 },
     draw(g) {
       const { h } = g, top = 17 + h;
       return [
-        line(`M5 ${n(top)}V14A2 2 0 0 1 7 12H17A2 2 0 0 1 19 14V${n(top)}M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
-        shell(g.box(7, 2, 10, 7, 1.75), { n: 'root', role: P, part: 'map' }),
-        shell(g.box(2, 17, 5, 5, 1.5) + g.box(9, 17, 6, 5, 1.5) + g.box(17, 17, 5, 5, 1.5), { n: 'pages', role: P, part: 'map' })
+        line(`M4 ${n(top)}V14A2 2 0 0 1 6 12H18A2 2 0 0 1 20 14V${n(top)}M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
+        shell(g.box(7, 1, 10, 8, 2), { n: 'root', role: P, part: 'map' }),
+        shell(g.box(1, 17, 6, 6, 1.5) + g.box(9, 17, 6, 6, 1.5) + g.box(17, 17, 6, 6, 1.5), { n: 'pages', role: P, part: 'map' })
       ];
     },
     // The map is laid out: the links run down from the home page, then the pages below light up.
@@ -773,7 +787,7 @@ const SET = {
     draw(g) {
       const r = rim(g);
       return [
-        line(g.seg(6, 6 + r, 6, 18 - r) + g.seg(12, 3 + g.h, 12, 21 - g.h), { n: 'lines', role: S, part: 'graph' }),
+        line(g.seg(6, 6 + r, 6, 18 - r) + g.seg(12, 2 + g.h, 12, 22 - g.h), { n: 'lines', role: S, part: 'graph' }),
         line(`M18 ${n(6 + r)}C18 12 12 11.5 12 16.5`, { n: 'branch', role: S, part: 'graph' }),
         shell(g.ring(6, 6, NODE) + g.ring(6, 18, NODE), { n: 'nodes', role: P, part: 'graph' }),
         node(g, 18, 6, 'n3')
@@ -784,12 +798,12 @@ const SET = {
   },
   'git-merge-conflict': {
     label: '合并冲突', key: 'square',
-    plan: '主体：左上的叉号（冲突）和右下的节点（圆环），叉号按方形参考线缩小到 6；辅助：从叉号右边折下到节点的合并线，和叉号下方的主线',
+    plan: '主体：左上的叉号（冲突）和右下的节点（圆环），叉号按方形参考线缩小到 8；辅助：从叉号右边折下到节点的合并线，和叉号下方的主线',
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
-      const r = rim(g), k = 2.5 - g.h * 0.5;
+      const r = rim(g), k = 3.5 - g.h * 0.5;
       return [
-        line(g.seg(6, 12.5, 6, 21 - g.h), { n: 'main', role: S }),
+        line(g.seg(6, 12.5, 6, 22 - g.h), { n: 'main', role: S }),
         line(`M12 6H15A3 3 0 0 1 18 9V${n(18 - r)}`, { n: 'req', role: S, part: 'graph' }),
         node(g, 18, 18, 'node'),
         line(g.seg(6 - k, 6 - k, 6 + k, 6 + k) + g.seg(6 + k, 6 - k, 6 - k, 6 + k), { n: 'x', role: P })
@@ -803,10 +817,10 @@ const SET = {
     plan: '主体：三行记录的正文（长线）；辅助：每行前面的时间和级别（两个实心点，六个点作为一组，比正文轻）',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
-      const ys = [4, 12, 20];
+      const ys = [3, 12, 21];
       return [
-        solid(ys.map((y) => g.dot(4.5, y, 0.8) + g.dot(8.5, y, 0.8)).join(''), { n: 'marks', role: S }),
-        ...ys.map((y, i) => line(g.span(12, y, 21, y), { n: `l${i}`, role: P }))
+        solid(ys.map((y) => g.dot(3.5, y, 0.8) + g.dot(7.5, y, 0.8)).join(''), { n: 'marks', role: S }),
+        ...ys.map((y, i) => line(g.span(11, y, 22, y), { n: `l${i}`, role: P }))
       ];
     },
     // New lines are written to the log, one after another.
@@ -818,9 +832,11 @@ const SET = {
     plan: '主体：字母 λ（从左上的钩向右下的长笔画，和从中间斜向左下的短腿）',
     weights: { [P]: 1 },
     draw(g) {
+      // the letter runs from 1 to 23 by its outer edges; the leg starts on the long stroke
+      const t = 1 + g.h, b = 23 - g.h;
       return [
-        line('M5 3H6.5Q8.7 3 9.6 5.1L15.4 18.9Q16.3 21 18.5 21H19', { n: 'stroke', role: P, part: 'l' }),
-        line(g.seg(12.1, 11, 6, 21), { n: 'leg', role: P, part: 'l' })
+        line(`M4 ${t}H5.7Q8.2 ${t} 9.2 ${t + 2.4}L15.6 ${b - 2.4}Q16.6 ${b} 19.1 ${b}H20`, { n: 'stroke', role: P, part: 'l' }),
+        line(g.seg(9.2 + (10.5 - t - 2.4) * 6.4 / (b - t - 4.8), 10.5, 4.5, b), { n: 'leg', role: P, part: 'l' })
       ];
     },
     // The letter is written: the long stroke first, then the leg.
@@ -832,44 +848,45 @@ const SET = {
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       return [
-        line('M5 3V17A2 2 0 0 0 7 19H21', { n: 'axes', role: P }),
-        ...[[9, 15], [12.8, 11.2], [16.6, 7.4]].map(([x, y], i) => line(g.seg(x, y, x + 1, y - 1), { n: `d${i}`, role: S }))
+        line(`M4 ${1 + g.h}V17.5A2.5 2.5 0 0 0 6.5 20H${23 - g.h}`, { n: 'axes', role: P }),
+        ...[[8.4, 15.6], [12.6, 11.4], [16.8, 7.2]].map(([x, y], i) => line(g.seg(x, y, x + 1.1, y - 1.1), { n: `d${i}`, role: S }))
       ];
     },
     // The axes are drawn out from the origin, then the depth axis comes forward dash by dash.
     fx: [{ t: 'draw', on: ['axes'] }, { t: 'keys', on: [['d0'], ['d1'], ['d2']], by: true, stagger: 120, a: [0.15, 1], ms: 320 }]
   },
   'scale-3d': {
-    label: '三维缩放', key: 'live', nudge: [1, -1],
-    plan: '主体：L 形的两条轴和从原点斜出的一条轴；辅助：两条轴末端的拖动手柄（小圆环，比轴略轻）。L 形的分量在左下，整体向右上移 1',
+    label: '三维缩放', key: 'live',
+    plan: '主体：L 形的两条轴和从原点斜出的一条轴；辅助：两条轴末端的拖动手柄（小圆环，比轴略轻）。L 形的分量在左下，整体放在右上',
+    allow: { keyline: '两个手柄已到可用区域的上边和右边，左下的 L 形偏重，左边和下边各留 1' },
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
       return [
-        line('M6 9.5V16A2 2 0 0 0 8 18H14.5M6.6 17.4L12 12', { n: 'axes', role: P }),
-        line(g.ring(6, 4, 2.75), { n: 'ha', role: S }),
-        line(g.ring(20, 18, 2.75), { n: 'hb', role: S })
+        line('M5 9.75V16.75A2.25 2.25 0 0 0 7.25 19H14.25M5.7 18.3L12 12', { n: 'axes', role: P }),
+        line(g.ring(5, 4, 3), { n: 'ha', role: S }),
+        line(g.ring(20, 19, 3), { n: 'hb', role: S })
       ];
     },
     // Scaling: the two handles are pulled in toward the origin and the axes shorten with them.
     fx: [
-      { t: 'keys', on: ['axes'], o: [6, 18], gx: [0.82], gy: [0.82], ms: 380 },
-      { t: 'keys', on: ['ha'], y: [1.53], ms: 380 },
-      { t: 'keys', on: ['hb'], x: [-1.53], ms: 380 }
+      { t: 'keys', on: ['axes'], o: [5, 19], gx: [0.82], gy: [0.82], ms: 380 },
+      { t: 'keys', on: ['ha'], y: [1.85], ms: 380 },
+      { t: 'keys', on: ['hb'], x: [-1.85], ms: 380 }
     ]
   },
   'search-code': {
     label: '代码搜索', key: 'square',
     light: ['code'],
-    plan: '主体：镜片里的一对尖括号 <>；辅助：放大镜（与搜索同形，镜片放大到半径 8，给括号留位置）。括号离镜片至少 1.5，两只之间也留出间距',
+    plan: '主体：镜片里的一对尖括号 <>；辅助：放大镜（与搜索同形）。括号离镜片至少 2（中宫），两只之间也留出间距',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g, ctx) {
       // the brackets fit in the lens with clear space round them; the gap between them widens with
       // the stroke (in the fill a stroke and a half, so the ink between them keeps its width)
-      const R = 8, c = 11, k = (R - g.h) / Math.SQRT2, m = R - g.s - g.clear - g.h;
+      const R = 9, c = 11, k = (R - g.h) / Math.SQRT2, m = R - g.s - (ctx?.variant === 'fill' ? g.clear : counterOf(g.s)) - g.h;
       const gap = Math.max(3.5, (ctx?.variant === 'fill' ? 1.75 : 1.5) * g.s + 0.5), w = m - gap / 2, a = Math.min(2.5, 0.72 * m);
       return [
         shell(g.ring(c, c, R), { n: 'lens', role: S }),
-        line(g.seg(c + k, c + k, 21 - g.h, 21 - g.h), { n: 'handle', role: S }),
+        line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S }),
         line(g.pl([[c - gap / 2, c - a], [c - gap / 2 - w, c], [c - gap / 2, c + a]]) + g.pl([[c + gap / 2, c - a], [c + gap / 2 + w, c], [c + gap / 2, c + a]]), { n: 'code', role: P, on: 'lens' })
       ];
     },
@@ -887,7 +904,7 @@ const canPts = {
   draw(g, ctx) {
     const L = SET.database.draw(g, ctx);
     if (ctx?.variant !== 'fill') return L;
-    const { h } = g, x0 = 4 + h, x1 = 20 - h, rx = (x1 - x0) / 2, ry = 3, top = 2 + h + ry, bot = 22 - h - ry, pts = [];
+    const { rx, ry, top, bot } = can(g), pts = [];
     for (let k = 0; k <= 24; k++) { const a = Math.PI + (Math.PI * k) / 24; pts.push([12 + rx * Math.cos(a), top + ry * Math.sin(a)]); }
     for (let k = 0; k <= 24; k++) { const a = (Math.PI * k) / 24; pts.push([12 + rx * Math.cos(a), bot + ry * Math.sin(a)]); }
     return L.map((l) => (l.n === 'can' ? { ...l, d: g.pl(pts, true) } : l));
@@ -933,11 +950,11 @@ export default {
   'webhook-off': off({ ...slash(SET.webhook, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
   // the right eye lies along the slash: only a sliver of it would show, so it is left out; the left
   // eye starts lower as the stroke grows, so it keeps clear of the slash
-  'bot-off': off({ ...slash(lineFix(SET.bot, (L, g) => L.map((l) => (l.n === 'eyes' ? { ...l, d: g.seg(9, 13 + Math.max(0, Math.SQRT2 * (g.s + clearOf(g.s)) - 4 + 0.05), 9, 15) } : l))), { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),
+  'bot-off': off({ ...slash(lineFix(SET.bot, (L, g) => L.map((l) => (l.n === 'eyes' ? { ...l, d: g.seg(9, 12.5 + Math.max(0, Math.SQRT2 * (g.s + clearOf(g.s)) - 3.5 + 0.05), 9, 15.5) } : l))), { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),
   'database-x': { ...tidy(notched(badge(canPts, 'x', { label: '删除数据库' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'layers-minus': { ...tidy(notched(badge(SET.layers, 'minus', { label: '移除图层' }), foldClear)), fx: { t: 'draw', on: ['badge'] } },
   // A bug with a play mark: the program is run under the debugger.
-  'bug-play': { ...tidy(notched(markBadge(SET.bug, playMark, { label: '调试运行' }), clearNotch(['legs', 'seam']))), fx: { t: 'wiggle', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], deg: 8, hz: 3.4 } },
+  'bug-play': { ...tidy(notched(markBadge(SET.bug, playMark, { label: '调试运行' }), clearNotch(['legs', 'seam']))), allow: { poke: '徽标的缺口正好切在右上那条腿和虫身的接点上，虫身的断口压在腿下，只在细字重露出一点' }, fx: { t: 'wiggle', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], deg: 8, hz: 3.4 } },
   // A database with a circling arrow: a backup is made.
   'database-backup': { ...tidy(notched(markBadge(canPts, (g, x, y) => {
     const r = 3 - g.h, a1 = 200, e = [x + r * Math.cos(a1 * Math.PI / 180), y + r * Math.sin(a1 * Math.PI / 180)], k = 1.6;

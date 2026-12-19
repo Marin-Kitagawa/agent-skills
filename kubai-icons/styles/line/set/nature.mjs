@@ -3,6 +3,7 @@
 // To draw: leaf sprout tree tree-pine flower mountain flame waves planet paw cat dog bird fish butterfly
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { hit } from './commerce.mjs';
+import { counterOf } from '../kit.mjs';
 
 const p2 = (q) => `${n(q[0])} ${n(q[1])}`;
 const deg = (a) => (a * Math.PI) / 180;
@@ -22,6 +23,34 @@ function flameShape(g, cx, cy, R, tip) {
   // the side arc is tangent to the upright at the circle's side, so its centre is level with it
   const q = ((r * r) + (dy * dy)) / (2 * r);
   return `M${p2(L)}A${n(r)} ${n(r)} 0 0 0 ${p2(Rt)}A${n(q)} ${n(q)} 0 0 0 ${n(cx)} ${n(tip)}A${n(q)} ${n(q)} 0 0 0 ${p2(L)}Z`;
+}
+/**
+ * A free-form closed outline drawn by its centre line at stroke 2 inside the outer box
+ * [x0, y0, x1, y1], stretched about the box centre so its outer edge stays on the box at every
+ * stroke. segs: [x, y] to start, then ['C', x1, y1, x2, y2, x, y] cubics.
+ */
+function flex(g, [x0, y0, x1, y1], segs) {
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, kx = ((x1 - x0) / 2 - g.h) / ((x1 - x0) / 2 - 1), ky = ((y1 - y0) / 2 - g.h) / ((y1 - y0) / 2 - 1);
+  const P = (x, y) => `${n(cx + (x - cx) * kx)} ${n(cy + (y - cy) * ky)}`;
+  const [[sx, sy], ...rest] = segs;
+  return `M${P(sx, sy)}` + rest.map(([, ...v]) => `C${P(v[0], v[1])} ${P(v[2], v[3])} ${P(v[4], v[5])}`).join('') + 'Z';
+}
+// A symmetric outline from its right half (start on the axis x = 12, end on it): the half, then
+// its mirror image traced back to the start.
+function mirror(half) {
+  const m = (x) => 24 - x, out = [...half];
+  for (let i = half.length - 1; i > 0; i--) {
+    const [, a, b, c, d] = half[i], [px, py] = i > 1 ? half[i - 1].slice(-2) : half[0];
+    out.push(['C', m(c), d, m(a), b, m(px), py]);
+  }
+  return out;
+}
+/** An ellipse by its outer size W x L (L along its long axis), centred on c, leant rot degrees from upright. */
+function ellipse(g, c, W, L, rot) {
+  const rx = W / 2 - g.h, ry = L / 2 - g.h, a = deg(rot), u = [Math.cos(a), Math.sin(a)], v = [-Math.sin(a), Math.cos(a)];
+  const at = (x, y) => p2([c[0] + u[0] * x + v[0] * y, c[1] + u[1] * x + v[1] * y]);
+  const q = `A${n(rx)} ${n(ry)} ${n(rot)} 0 1 `;
+  return `M${at(0, -ry)}${q}${at(rx, 0)}${q}${at(0, ry)}${q}${at(-rx, 0)}${q}${at(0, -ry)}Z`;
 }
 /** Petals: n circles (outer radius R) round (cx, cy) at distance d, as one scalloped outline. */
 function petals(g, cx, cy, count, d, R, a0 = -90) {
@@ -67,7 +96,9 @@ function scallop(g, cx, cy, count, d, R, a0 = -90) {
   return path + 'Z';
 }
 // The two peaks of mountain, by their centre-line corners (the base follows the stroke).
-const PEAKS = (yb) => [[2.6, yb], [8.8, 3.3], [13, 11.2], [16.2, 7.3], [21.4, yb]];
+// Above the regular weight the base corners and the high peak move in, so the sharp corners
+// stay on the canvas.
+const PEAKS = (yb, h = 1) => { const e = Math.max(0, h - 1); return [[1.65 + e * 0.75, yb], [8.5, 2.45 + e * 0.6], [13.1, 11.2], [16.6, 6.9], [22.35 - e * 0.75, yb]]; };
 // x on the straight line from p to q at height y.
 const xAt = (p, q, y) => p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]);
 const set = {
@@ -79,15 +110,15 @@ const set = {
     draw(g) {
       // the stem and the vein are one straight line, split where it crosses the centre line of
       // the leaf's corner, so the fill variant can knock the vein out of the blade
-      const { h } = g, blade = g.box(6, 3, 15, 15, [7, 1, 7, 1]), c = hit(blade, [14.5, 9.5], [3, 21]);
+      const { h } = g, blade = g.box(6, 2, 16, 16, [7.5, 1, 7.5, 1]), c = hit(blade, [15, 9], [2, 22]);
       return [
         shell(blade, { n: 'blade', role: P }),
-        line(g.seg(3 + h * 0.7, 21 - h * 0.7, ...c), { n: 'stem', role: S }),
-        line(g.seg(...c, 14.5, 9.5), { n: 'vein', role: D, on: 'blade' })
+        line(g.seg(2 + h * 0.7, 22 - h * 0.7, ...c), { n: 'stem', role: S }),
+        line(g.seg(...c, 15, 9), { n: 'vein', role: D, on: 'blade' })
       ];
     },
     // 叶子: the leaf sways on its stem
-    fx: { t: 'wiggle', on: 'all', o: [4, 20], deg: 7, hz: 2.4 }
+    fx: { t: 'wiggle', on: 'all', o: [3.5, 20.5], deg: 7, hz: 2.4 }
   },
   sprout: {
     anchor: 'base',
@@ -97,13 +128,13 @@ const set = {
     weights: { [P]: 0.88, [S]: 0.12 },
     draw(g) {
       return [
-        line(g.seg(12, 21 - g.h, 12, 12), { n: 'stem', role: S }),
-        shell(g.box(3, 3, 10, 10, [1, 5, 1, 5]), { n: 'left', role: P }),
-        shell(g.box(11, 6, 10, 9, [5, 1, 5, 1]), { n: 'right', role: P })
+        line(g.seg(12, 22 - g.h, 12, 13), { n: 'stem', role: S }),
+        shell(g.box(2, 2, 11, 11, [1, 5.5, 1, 5.5]), { n: 'left', role: P }),
+        shell(g.box(11, 5, 11, 10, [5.5, 1, 5.5, 1]), { n: 'right', role: P })
       ];
     },
     // 生长: the sprout grows up from the ground
-    fx: { t: 'keys', on: 'all', o: [12, 21], sy: [0.55, 1.06], s: [0.9, 1], ms: 420 }
+    fx: { t: 'keys', on: 'all', o: [12, 22], sy: [0.55, 1.04], s: [0.9, 1], ms: 420 }
   },
   tree: {
     anchor: 'base',
@@ -113,15 +144,15 @@ const set = {
     draw(g, ctx) {
       // filled, the middle branch ends 0.5 lower, so no thin wedge of ink is left between it
       // and the left branch
-      const { h } = g, rim = 17 - h, top = ctx?.variant === 'fill' ? 12 : 11.5;
+      const { h } = g, rim = 18 - h, top = ctx?.variant === 'fill' ? 12.5 : 11.5;
       return [
-        shell(g.ring(12, 9.5, 7.5), { n: 'crown', role: P }),
-        line(g.seg(12, 22 - h, 12, rim), { n: 'trunk', role: S }),
-        line(g.seg(12, rim, 12, top) + g.seg(12, 14, 9.5, 11.5) + g.seg(12, 13, 14.5, 10.5), { n: 'branches', role: D, on: 'crown' })
+        shell(g.ring(12, 9.5, 8.5), { n: 'crown', role: P }),
+        line(g.seg(12, 23 - h, 12, rim), { n: 'trunk', role: S }),
+        line(g.seg(12, rim, 12, top) + g.seg(12, 14.5, 9.25, 11.75) + g.seg(12, 13.5, 14.75, 10.75), { n: 'branches', role: D, on: 'crown' })
       ];
     },
-    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 4, hz: 2 },
-    allow: { keyline: '树冠直径 15，比纵向方框窄' }
+    fx: { t: 'wiggle', on: 'all', o: [12, 23], deg: 4, hz: 2 },
+    allow: { keyline: '树冠直径 17，比纵向方框窄' }
   },
   'tree-pine': {
     anchor: 'base',
@@ -130,14 +161,14 @@ const set = {
     plan: '主体：三层的树冠（一个闭合形，每层向外伸出）；辅助：树干',
     weights: { [P]: 0.86, [S]: 0.14 },
     draw(g) {
-      const { h } = g, top = 1.2 + h, y1 = 8, y2 = 13, yb = 18, xl = 3.3 + h, xr = 20.7 - h;
+      const { h } = g, top = 0.55 + h, y1 = 7.5, y2 = 12.75, yb = 18, xl = 1.9 + h, xr = 22.1 - h;
       return [
-        shell(g.polygon([[12, top], [16.7, y1], [14.7, y1], [18.6, y2], [16.4, y2], [xr, yb], [xl, yb], [7.6, y2], [5.4, y2], [9.3, y1], [7.3, y1]],
+        shell(g.polygon([[12, top], [17.3, y1], [15.1, y1], [19.4, y2], [16.9, y2], [xr, yb], [xl, yb], [7.1, y2], [4.6, y2], [8.9, y1], [6.7, y1]],
           [1.2, 0.7, 0, 0.8, 0, 1, 1, 0, 0.8, 0, 0.7]), { n: 'crown', role: P }),
-        line(g.seg(12, yb, 12, 22 - h), { n: 'trunk', role: S })
+        line(g.seg(12, yb, 12, 23 - h), { n: 'trunk', role: S })
       ];
     },
-    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 4, hz: 2 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 23], deg: 4, hz: 2 }
   },
   flower: {
     label: '花', key: 'circle',
@@ -145,10 +176,10 @@ const set = {
     weights: { [P]: 0.82, [D]: 0.18 },
     draw(g) {
       // petals overlap at every weight: they move in toward the centre as the stroke grows
-      const d = 5.4 - (g.s - 2) * 0.3;
+      const d = 5.8 - (g.s - 2) * 0.3;
       return [
-        shell(petals(g, 12, 12, 5, d, 10 - d), { n: 'petals', role: P }),
-        shell(g.ring(12, 12, 2.9 - (g.s - 2) * 0.3), { n: 'centre', role: D, on: 'petals' })
+        shell(petals(g, 12, 12, 5, d, 10.75 - d), { n: 'petals', role: P }),
+        shell(g.ring(12, 12, 3.1 - (g.s - 2) * 0.3), { n: 'centre', role: D, on: 'petals' })
       ];
     },
     // 开花: the flower turns a fifth of a turn as it opens
@@ -161,11 +192,11 @@ const set = {
     plan: '主体：两座山峰（左高右低，一个闭合形，中间的山谷是凹角）',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, yb = 20 - h;
-      return [shell(g.polygon([[2.6, yb], [8.8, 3.3], [13, 11.2], [16.2, 7.3], [21.4, yb]], [0.8, 1.2, 0.5, 1.2, 0.8]), { n: 'peaks', role: P })];
+      const { h } = g;
+      return [shell(g.polygon(PEAKS(21 - h, h), [0.8, 1.2, 0.5, 1.2, 0.8]), { n: 'peaks', role: P })];
     },
     // 山: the range settles on the ground
-    fx: { t: 'bounce', on: 'all', o: [12, 20], amp: 0.8 }
+    fx: { t: 'bounce', on: 'all', o: [12, 21], amp: 0.8 }
   },
   flame: {
     label: '火焰', key: 'portrait', fit: 'y',
@@ -173,21 +204,22 @@ const set = {
     weights: { [P]: 0.74, [D]: 0.26 },
     draw(g) {
       return [
-        shell(flameShape(g, 12, 15, 7, 2 + g.h * 1.2), { n: 'outer', role: P }),
-        shell(flameShape(g, 12, 15.5 - (g.s - 2) * 0.6, 3 - (g.s - 2) * 0.4, 9 + g.h * 1.2), { n: 'inner', role: D, on: 'outer' })
+        shell(flameShape(g, 12, 15.5, 7.5, 1 + g.h * 1.2), { n: 'outer', role: P }),
+        shell(flameShape(g, 12, 16 - (g.s - 2) * 0.6, 3 - (g.s - 2) * 0.4, 10.5 + g.h * 1.2), { n: 'inner', role: D, on: 'outer' })
       ];
     },
     // 燃烧: the flame flickers upward
-    fx: [{ t: 'keys', on: ['outer', 'inner'], o: [12, 22], sy: [1.07, 0.96, 1.04], sx: [0.95, 1.03], ms: 520 }, { t: 'keys', on: ['inner'], o: [12, 18.5], sy: [1.2, 0.9, 1.1], ms: 520 }]
+    fx: [{ t: 'keys', on: ['outer', 'inner'], o: [12, 23], sy: [1.04, 0.96, 1.02], sx: [0.95, 1.03], ms: 520 }, { t: 'keys', on: ['inner'], o: [12, 19], sy: [1.2, 0.9, 1.1], ms: 520 }],
+    allow: { size: '火焰上尖下圆，上半截收窄，墨面积比外框小' }
   },
   waves: {
     label: '海浪', key: 'square',
     plan: '主体：三道波浪线（每道四段圆弧，上下交替）',
     weights: { [P]: 1 },
     draw(g) {
-      const a = 1.3, w = 4, rr = (w * w / 4 + a * a) / (2 * a), x0 = 4;
+      const a = 1.5, w = 4.5, rr = (w * w / 4 + a * a) / (2 * a), x0 = 3;
       const wave = (y) => { let d = `M${x0} ${n(y)}`; for (let i = 0; i < 4; i++) d += `A${n(rr)} ${n(rr)} 0 0 ${i % 2 ? 0 : 1} ${x0 + (i + 1) * w} ${n(y)}`; return d; };
-      return [5.3, 12, 18.7].map((y, i) => line(wave(y), { n: `w${i}`, role: P }));
+      return [4.75, 12, 19.25].map((y, i) => line(wave(y), { n: `w${i}`, role: P }));
     },
     // 海浪: the waves roll sideways, one after another
     fx: { t: 'keys', on: [['w0'], ['w1'], ['w2']], by: true, stagger: 90, x: [1, -0.8, 0.2] }
@@ -198,11 +230,11 @@ const set = {
     weights: { [P]: 0.52, [S]: 0.48 },
     draw(g, ctx) {
       // a flat ring, so the planet shows above and below where it crosses
-      const { h } = g, rx = 10.5 - h, ry = 3.5 - h * 0.5, rot = -18;
+      const { h } = g, rx = 11.4 - h, ry = 4 - h * 0.5, rot = -18;
       // A meridian, hidden at rest: drawn upright on the western limb and tilted with the ring's
       // axis; it comes round the sphere as the planet turns (globe-stand)
       const meridian = (g) => {
-        const r = 7.5 - g.h;
+        const r = 8.75 - g.h;
         return line(`M12 ${n(12 - r)}A${n(r)} ${n(r)} 0 0 0 12 ${n(12 + r)}`, { n: 'meridian', role: S, on: 'planet', ghost: true, tf: `rotate(${rot} 12 12)` });
       };
       if (ctx?.variant === 'fill') {
@@ -212,8 +244,8 @@ const set = {
         // Outside the planet the ring joins it with no clear band, so no stub of it is cut off; it
         // reaches half a stroke into the planet, over the corners where the cut leaves the edge.
         return [
-          shell(g.ring(12, 12, 7.5), { n: 'planet', role: P }),
-          ...ellipseOutside(12, 12, rx, ry, rot, 7.5 - h - 0.5 * g.s).map((d, i) => line(d, { n: i ? 'back' : 'ring-out', role: S, part: 'ring' })),
+          shell(g.ring(12, 12, 8.75), { n: 'planet', role: P }),
+          ...ellipseOutside(12, 12, rx, ry, rot, 8.75 - h - 0.5 * g.s).map((d, i) => line(d, { n: i ? 'back' : 'ring-out', role: S, part: 'ring' })),
           meridian(g),
           line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', on: 'planet' })
         ];
@@ -222,21 +254,21 @@ const set = {
       // stroke and a half would read as a hook on the ring's tip: the back then starts behind the
       // planet, and the front alone ends at the tip.
       const a = deg(rot), at = (t) => [12 + rx * Math.cos(deg(t)) * Math.cos(a) - ry * Math.sin(deg(t)) * Math.sin(a), 12 + rx * Math.cos(deg(t)) * Math.sin(a) + ry * Math.sin(deg(t)) * Math.cos(a)];
-      // (the planet's clear band reaches 7.5 + g from its centre; a line ending behind it stops a
+      // (the planet's clear band reaches 8.75 + g from its centre; a line ending behind it stops a
       // little further in, so its round end does not show)
       const r = (t) => Math.hypot(at(t)[0] - 12, at(t)[1] - 12);
       const end = (t0, dir) => {
         let k = 0, len = 0;
-        while (k < 90 && r(t0 + dir * k) > 7.5 + g.g) { len += Math.hypot(at(t0 + dir * (k + 1))[0] - at(t0 + dir * k)[0], at(t0 + dir * (k + 1))[1] - at(t0 + dir * k)[1]); k++; }
+        while (k < 90 && r(t0 + dir * k) > 8.75 + g.g) { len += Math.hypot(at(t0 + dir * (k + 1))[0] - at(t0 + dir * k)[0], at(t0 + dir * (k + 1))[1] - at(t0 + dir * k)[1]); k++; }
         if (len >= 1.5 * g.s) return 0;
-        while (k < 90 && r(t0 + dir * k) > 7.5 + g.g - g.h - 0.25) k++;
+        while (k < 90 && r(t0 + dir * k) > 8.75 + g.g - g.h - 0.25) k++;
         return k;
       };
       const t0 = 180 + end(180, 1), t1 = 360 - end(360, -1);
       const back = `M${p2(at(t0))}A${n(rx)} ${n(ry)} ${n(rot)} ${t1 - t0 > 180 ? 1 : 0} 1 ${p2(at(t1))}`;
       return [
         line(t0 === 180 && t1 === 360 ? halfEllipse(12, 12, rx, ry, rot, 180) : back, { n: 'back', role: S, part: 'ring' }),
-        shell(g.ring(12, 12, 7.5), { n: 'planet', role: P, occ: true }),
+        shell(g.ring(12, 12, 8.75), { n: 'planet', role: P, occ: true }),
         meridian(g),
         line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', gap: true })
       ];
@@ -253,10 +285,10 @@ const set = {
     plan: '主体：掌垫（圆角梯形的轮廓）；辅助：四个趾垫（实心，太小画不出线框，随字重略缩以保持间距）',
     weights: { [P]: 0.52, [S]: 0.48 },
     draw(g) {
-      const { h } = g, k = 1.3 - (g.s - 2) * 0.2;
+      const { h } = g, k = 1.4 - (g.s - 2) * 0.5;
       return [
-        shell(g.polygon([[12, 10.6 + h], [18.4 - h, 16.8], [18.4 - h, 22 - h], [5.6 + h, 22 - h], [5.6 + h, 16.8]], [4, 3.6, 3.2, 3.2, 3.6]), { n: 'pad', role: P }),
-        ...[[4.1, 9.4], [8.8, 4.3], [15.2, 4.3], [19.9, 9.4]].map(([x, y], i) => solid(g.dot(x, y, k), { n: `t${i}`, role: S }))
+        shell(g.polygon([[12, 10 + h], [19 - h, 16.5], [19 - h, 23 - h], [5 + h, 23 - h], [5 + h, 16.5]], [4.25, 3.8, 3.4, 3.4, 3.8]), { n: 'pad', role: P }),
+        ...[[3.3, 9.2], [8.6, 3.6], [15.4, 3.6], [20.7, 9.2]].map(([x, y], i) => solid(g.dot(x, y, k), { n: `t${i}`, role: S }))
       ];
     },
     light: ['t0', 't1', 't2', 't3'],
@@ -268,15 +300,15 @@ const set = {
     plan: '主体：猫头（尖耳朵和脸连成一个轮廓）；细节：两只眼睛（实心点）',
     weights: { [P]: 0.9, [D]: 0.1 },
     draw(g) {
-      const { h } = g, xl = 3 + h, xr = 21 - h, yb = 21 - h, top = 1.85, yt = 8 + h, k = 0.95 - (g.s - 2) * 0.3;
+      const { h } = g, xl = 2 + h, xr = 22 - h, yb = 22 - h, top = 1.2, yt = 7 + h, k = 0.95 - (g.s - 2) * 0.3;
       return [
-        shell(g.polygon([[xl, yb], [xl, top], [9.2, yt], [14.8, yt], [xr, top], [xr, yb]], [6 - h, 1.2, 1.2, 1.2, 1.2, 6 - h]), { n: 'head', role: P }),
-        solid(g.dot(8.75, 14.5, k), { n: 'e1', role: D, on: 'head' }),
-        solid(g.dot(15.25, 14.5, k), { n: 'e2', role: D, on: 'head' })
+        shell(g.polygon([[xl, yb], [xl, top], [9, yt], [15, yt], [xr, top], [xr, yb]], [6.5 - h, 1.2, 1.2, 1.2, 1.2, 6.5 - h]), { n: 'head', role: P }),
+        solid(g.dot(8.5, 15, k), { n: 'e1', role: D, on: 'head' }),
+        solid(g.dot(15.5, 15, k), { n: 'e2', role: D, on: 'head' })
       ];
     },
     // 猫: the cat tilts its head
-    fx: { t: 'wiggle', on: 'all', o: [12, 21], deg: 7, hz: 2.2 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 7, hz: 2.2 }
   },
   dog: {
     label: '狗', key: 'square',
@@ -291,20 +323,20 @@ const set = {
       // clear bands stays a real piece of it
       const t = ctx?.variant === 'fill' ? d : Math.max(0, (g.s - 1.5) * 0.8);
       return [
-        shell(g.box(5, 3, 14, 18, [5.5, 5.5, 6, 6]), { n: 'head', role: P }),
-        shell(drop(g, [5.3 - d, 12.6], 2.7, [8 - t, 4.4]), { n: 'ear1', role: P, occ: true }),
-        shell(drop(g, [18.7 + d, 12.6], 2.7, [16 + t, 4.4]), { n: 'ear2', role: P, occ: true }),
+        shell(g.box(5, 2, 14, 20, [6, 6, 6.5, 6.5]), { n: 'head', role: P }),
+        shell(drop(g, [5 - d, 12.5], 3, [8 - t, 3.4]), { n: 'ear1', role: P, occ: true }),
+        shell(drop(g, [19 + d, 12.5], 3, [16 + t, 3.4]), { n: 'ear2', role: P, occ: true }),
         // Filled, the face between the ears' clear bands is about 4.5 wide at eye height: eye holes
         // would run into the bands. The fill keeps the ears and the nose, which carry the dog.
         ...(ctx?.variant === 'fill' ? [] : [
-          solid(g.dot(10, 12, k), { n: 'e1', role: D, on: 'head' }),
-          solid(g.dot(14, 12, k), { n: 'e2', role: D, on: 'head' })
+          solid(g.dot(10.5, 12.25, k), { n: 'e1', role: D, on: 'head' }),
+          solid(g.dot(13.5, 12.25, k), { n: 'e2', role: D, on: 'head' })
         ]),
         solid(g.rr(10.5, 15, 3, 2, 1), { n: 'nose', role: D, on: 'head' })
       ];
     },
     // 狗: the ears flap
-    fx: [{ t: 'wiggle', on: ['ear1'], o: [8, 4.4], deg: 12, hz: 3 }, { t: 'wiggle', on: ['ear2'], o: [16, 4.4], deg: -12, hz: 3 }]
+    fx: [{ t: 'wiggle', on: ['ear1'], o: [8, 3.4], deg: 12, hz: 3 }, { t: 'wiggle', on: ['ear2'], o: [16, 3.4], deg: -12, hz: 3 }]
   },
   bird: {
     label: '鸟', key: 'square',
@@ -312,33 +344,34 @@ const set = {
     weights: { [P]: 0.76, [S]: 0.21, [D]: 0.03 },
     draw(g) {
       // front at x 17 (centre line): the belly is a quarter circle, the head a half circle on top
-      const { h } = g, yb = 17, fx = 17, br = 6.5, hr = 4.5 - h, hx = fx - hr, hy = 7.5;
-      const body = `M4 ${yb}H${n(fx - br)}A${br} ${br} 0 0 0 ${fx} ${n(yb - br)}V${hy}A${n(hr)} ${n(hr)} 0 0 0 ${n(hx - hr)} ${hy}Z`;
+      const { h } = g, yb = 17, fx = 18, br = 7.5, hr = 5 - h, hx = fx - hr, hy = 7;
+      const body = `M3 ${yb}H${n(fx - br)}A${br} ${br} 0 0 0 ${fx} ${n(yb - br)}V${hy}A${n(hr)} ${n(hr)} 0 0 0 ${n(hx - hr)} ${hy}Z`;
       return [
         shell(body, { n: 'body', role: P }),
-        solid(g.polygon([[fx, 5.9], [22.2, 7.5], [fx, 9.1]], [0.3, 0.4, 0.3]), { n: 'beak', role: S }),
-        line(g.seg(9, yb + h, 9, 21 - h) + g.seg(13, yb + h, 13, 21 - h), { n: 'legs', role: S }),
-        solid(g.dot(hx, hy, 0.62 - (g.s - 2) * 0.5), { n: 'eye', role: D, on: 'body' })
+        solid(g.polygon([[fx, 5.3], [22.75, 7], [fx, 8.7]], [0.3, 0.4, 0.3]), { n: 'beak', role: S }),
+        line(g.seg(9, yb + h, 9, 22 - h) + g.seg(13, yb + h, 13, 22 - h), { n: 'legs', role: S }),
+        solid(g.dot(hx, hy, 0.6 - (g.s - 2) * 0.6), { n: 'eye', role: D, on: 'body' })
       ];
     },
     light: ['eye'],
     // 鸟: the bird hops
-    fx: { t: 'bounce', on: ['body', 'beak', 'eye'], o: [12, 17], amp: 1.2 }
+    fx: { t: 'bounce', on: ['body', 'beak', 'eye'], o: [12, 17], amp: 1.2 },
+    allow: { size: '鸟侧身站着，尾巴收成尖，腿是两条细线，墨面积小' }
   },
   fish: {
     label: '鱼', key: 'landscape', fit: 'x',
     plan: '主体：鱼身（水滴形：前面是圆，后面收成尖）；辅助：尾鳍（三角形，尖与鱼身相接）；细节：眼睛（实心点）',
     weights: { [P]: 0.66, [S]: 0.26, [D]: 0.08 },
     draw(g) {
-      const { h } = g, J = [7.6, 12];
+      const { h } = g, J = [7.4, 12];
       return [
-        shell(drop(g, [15, 12], 7, J), { n: 'body', role: P }),
-        shell(g.polygon([J, [2 + h, 7.4], [2 + h, 16.6]], [0, 1, 1]), { n: 'tail', role: S }),
-        solid(g.dot(16.6, 11, 0.85 - (g.s - 2) * 0.3), { n: 'eye', role: D, on: 'body' })
+        shell(drop(g, [15.25, 12], 7.75, J), { n: 'body', role: P }),
+        shell(g.polygon([J, [1 + h, 7], [1 + h, 17]], [0, 1, 1]), { n: 'tail', role: S }),
+        solid(g.dot(17.25, 11, 0.85 - (g.s - 2) * 0.5), { n: 'eye', role: D, on: 'body' })
       ];
     },
     // 游: the tail beats and the fish darts forward
-    fx: [{ t: 'wiggle', on: ['tail'], o: [7.6, 12], deg: 16, hz: 4 }, { t: 'keys', on: ['body', 'eye'], x: [0.8, -0.2], ms: 380 }]
+    fx: [{ t: 'wiggle', on: ['tail'], o: [7.4, 12], deg: 16, hz: 4 }, { t: 'keys', on: ['body', 'eye'], x: [0.8, -0.2], ms: 380 }]
   },
   butterfly: {
     label: '蝴蝶', key: 'live',
@@ -346,12 +379,12 @@ const set = {
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       const { h } = g, wing = (sx) => [
-        shell(drop(g, [12 + sx * 5, 8.4], 5, [12 + sx * 0.8, 12]), { n: sx < 0 ? 'w1' : 'w2', role: P, part: 'wings' }),
-        shell(drop(g, [12 + sx * 4.6, 19.1], 2.9, [12 + sx * 0.8, 15]), { n: sx < 0 ? 'w3' : 'w4', role: P, part: 'wings' })
+        shell(drop(g, [12 + sx * 5.5, 8.2], 5.5, [12 + sx * 0.8, 12]), { n: sx < 0 ? 'w1' : 'w2', role: P, part: 'wings' }),
+        shell(drop(g, [12 + sx * 4.9, 19.7], 3.3, [12 + sx * 0.8, 15]), { n: sx < 0 ? 'w3' : 'w4', role: P, part: 'wings' })
       ];
       return [
         ...wing(-1), ...wing(1),
-        line(g.seg(12, 7, 12, 18) + g.pl([[10.2, 2 + h], [12, 6.4], [13.8, 2 + h]]), { n: 'body', role: S, part: 'wings' })
+        line(g.seg(12, 6.5, 12, 18.5) + g.pl([[10, 1 + h], [12, 5.9], [14, 1 + h]]), { n: 'body', role: S, part: 'wings' })
       ];
     },
     light: [],
@@ -365,17 +398,17 @@ const set = {
     plan: '主体：花苞（上沿三个尖瓣，下面是圆底）；辅助：茎和一片叶子',
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
-      const { h } = g, x0 = 6 + h, x1 = 18 - h, yb = 15 - h, c = 5.5 - h;
+      const { h } = g, x0 = 5 + h, x1 = 19 - h, yb = 15.5 - h, c = 6.5 - h;
       return [
-        line(g.seg(12, 15, 12, 22 - h), { n: 'stem', role: S }),
-        shell(lensBy([12, 20.5], [17.75, 16.25], 1.4), { n: 'leaf', role: S }),
-        shell(g.polygon([[x0, 3.5 + h], [9, 6.5], [12, 2 + h * 1.2], [15, 6.5], [x1, 3.5 + h], [x1, yb], [x0, yb]], [1, 0.4, 1, 0.4, 1, c, c]), { n: 'head', role: P })
+        line(g.seg(12, 15.5, 12, 23 - h), { n: 'stem', role: S }),
+        shell(lensBy([12, 21.5], [18, 17], 1.5), { n: 'leaf', role: S }),
+        shell(g.polygon([[x0, 2.75 + h], [8.75, 6], [12, 1 + h * 1.2], [15.25, 6], [x1, 2.75 + h], [x1, yb], [x0, yb]], [1, 0.4, 1, 0.4, 1, c, c]), { n: 'head', role: P })
       ];
     },
     light: ['stem', 'leaf'],
     // 郁金香: the flower sways on its stem
-    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 6, hz: 2.2 },
-    allow: { keyline: '花本身窄，宽 12' }
+    fx: { t: 'wiggle', on: 'all', o: [12, 23], deg: 6, hz: 2.2 },
+    allow: { keyline: '花本身窄，宽 14', size: '郁金香是一个花苞加细茎和一片叶，墨面积小' }
   },
   sunflower: {
     label: '向日葵', key: 'circle',
@@ -383,8 +416,8 @@ const set = {
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
       return [
-        shell(scallop(g, 12, 12, 10, 6.5, 3.5), { n: 'petals', role: P }),
-        shell(g.ring(12, 12, 4.25 - Math.max(0, g.s - 2) * 0.5), { n: 'disc', role: D, on: 'petals' })
+        shell(scallop(g, 12, 12, 10, 7, 3.75), { n: 'petals', role: P }),
+        shell(g.ring(12, 12, 4.6 - Math.max(0, g.s - 2) * 0.5), { n: 'disc', role: D, on: 'petals' })
       ];
     },
     // 向日葵: the head turns a tenth of a turn, landing on itself
@@ -396,17 +429,17 @@ const set = {
     plan: '主体：四片圆叶（上下左右四个圆连成一个轮廓）；辅助：茎（叶脉在右下的延长，伸出叶外）；细节：斜十字的叶脉（从中心伸向四个凹口）。叶脉有四条，约占三成',
     weights: { [P]: 0.6, [S]: 0.12, [D]: 0.28 },
     draw(g) {
-      const c = 11.5, d = 4, R = 4.5, r = R - g.h, q = Math.SQRT1_2, rho = d * q + Math.sqrt(r * r - (d * q) ** 2), e = rho * q;
+      const c = 11.5, d = 4.4, R = 5, r = R - g.h, q = Math.SQRT1_2, rho = d * q + Math.sqrt(r * r - (d * q) ** 2), e = rho * q;
       return [
         shell(scallop(g, c, c, 4, d, R, -90), { n: 'leaves', role: P }),
         line(g.seg(c - e, c - e, c + e, c + e), { n: 'vein1', role: D, on: 'leaves' }),
         line(g.seg(c + e, c - e, c - e, c + e), { n: 'vein2', role: D, on: 'leaves' }),
-        line(g.seg(c + e, c + e, 21 - g.h * q, 21 - g.h * q), { n: 'stem', role: S })
+        line(g.seg(c + e, c + e, 22 - g.h * q, 22 - g.h * q), { n: 'stem', role: S })
       ];
     },
     light: [],
     // 四叶草: the clover sways on its stem, swinging about the stem's end
-    fx: { t: 'wiggle', on: 'all', o: [20, 20], deg: 8, hz: 2.2 }
+    fx: { t: 'wiggle', on: 'all', o: [21, 21], deg: 8, hz: 2.2 }
   },
   cactus: {
     anchor: 'base',
@@ -414,18 +447,18 @@ const set = {
     plan: '主体：主干（圆顶，立在地面上）；辅助：左右两条弯起的枝（单线，左低右高）和地面线。两条枝和地面线合起来比主干长，主干约占四成半',
     weights: { [P]: 0.45, [S]: 0.55 },
     draw(g) {
-      const { h } = g, yb = 22 - h;
+      const { h } = g, yb = 23 - h;
       return [
-        line(`M10 ${n(yb)}V5A2 2 0 0 1 14 5V${n(yb)}`, { n: 'trunk', role: P, only: 'outline' }),
-        shell(g.rr(10, 3, 4, yb - 3, [2, 2, 0, 0]), { n: 'trunk', role: P, only: 'fill' }),
-        line('M10 14H8A3 3 0 0 1 5 11V8', { n: 'armL', role: S }),
-        line('M14 12H16A3 3 0 0 0 19 9V6', { n: 'armR', role: S }),
-        line(g.span(4, yb, 20, yb), { n: 'ground', role: S })
+        line(`M10 ${n(yb)}V${n(3 + h)}A2 2 0 0 1 14 ${n(3 + h)}V${n(yb)}`, { n: 'trunk', role: P, only: 'outline' }),
+        shell(g.rr(10, 1 + h, 4, yb - 1 - h, [2, 2, 0, 0]), { n: 'trunk', role: P, only: 'fill' }),
+        line('M10 15H7A3 3 0 0 1 4 12V8', { n: 'armL', role: S }),
+        line('M14 12H17A3 3 0 0 0 20 9V5', { n: 'armR', role: S }),
+        line(g.span(3, yb, 21, yb), { n: 'ground', role: S })
       ];
     },
     light: [],
     // 仙人掌: the arms rise a little, as if stretching
-    fx: [{ t: 'keys', on: ['armL'], o: [10, 14], r: [8, -2], ms: 360 }, { t: 'keys', on: ['armR'], o: [14, 12], r: [-8, 2], ms: 360 }]
+    fx: [{ t: 'keys', on: ['armL'], o: [10, 15], r: [8, -2], ms: 360 }, { t: 'keys', on: ['armR'], o: [14, 12], r: [-8, 2], ms: 360 }]
   },
   mushroom: {
     anchor: 'base',
@@ -435,14 +468,14 @@ const set = {
     draw(g) {
       const { h } = g, top = 13;
       return [
-        line(cup(9, top - h, 15, 21 - h, 3 - h), { n: 'stem', role: S, only: 'outline' }),
-        shell(g.rr(8 + h, top - h, 8 - g.s, 21 - top, [0, 0, 3 - h, 3 - h]), { n: 'stem', role: S, only: 'fill' }),
-        shell(g.box(3, 3, 18, top - 3, [8.5, 8.5, 2, 2]), { n: 'cap', role: P })
+        line(cup(9, top - h, 15, 22 - h, 3 - h), { n: 'stem', role: S, only: 'outline' }),
+        shell(g.rr(8 + h, top - h, 8 - g.s, 22 - top, [0, 0, 3 - h, 3 - h]), { n: 'stem', role: S, only: 'fill' }),
+        shell(g.box(2, 2, 20, top - 2, [9.5, 9.5, 2, 2]), { n: 'cap', role: P })
       ];
     },
     light: [],
     // 蘑菇: the mushroom pops up from the ground
-    fx: { t: 'keys', on: 'all', o: [12, 21], sy: [0.8, 1.06], ms: 380 }
+    fx: { t: 'keys', on: 'all', o: [12, 22], sy: [0.8, 1.04], ms: 380 }
   },
   'tree-palm': {
     anchor: 'base',
@@ -453,9 +486,9 @@ const set = {
       const { h } = g, T = [12, 7];
       const frond = (c, e) => `M${T[0]} ${T[1]}Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`;
       return [
-        line(`M12 7Q12 16 15 ${n(22 - h)}`, { n: 'trunk', role: S }),
-        line(frond([7, -1], [2 + h, 8]) + frond([17, -1], [22 - h, 8]), { n: 'top', role: P }),
-        line(frond([7, 7], [5, 12.5]) + frond([17, 7], [19, 12.5]), { n: 'low', role: P })
+        line(`M12 7Q12 16.5 15.5 ${n(23 - h)}`, { n: 'trunk', role: S }),
+        line(frond([6.5, -2.8], [1 + h, 8]) + frond([17.5, -2.8], [23 - h, 8]), { n: 'top', role: P }),
+        line(frond([6.5, 7], [4, 13.5]) + frond([17.5, 7], [20, 13.5]), { n: 'low', role: P })
       ];
     },
     // 棕榈树: the fronds sway in the sea breeze about the trunk's top, which stays where they meet
@@ -467,17 +500,17 @@ const set = {
     plan: '主体：两棵树的树冠（左边圆形的树冠在后，右边两层的松树在前，挡住一部分）；辅助：两根树干',
     weights: { [P]: 0.84, [S]: 0.16 },
     draw(g) {
-      const { h } = g, yb = 17;
+      const { h } = g, yb = 18;
       return [
-        shell(g.ring(7, 7, 5), { n: 'round', role: P }),
-        line(g.seg(7, 12 - h, 7, 22 - h), { n: 'trunkL', role: S }),
-        shell(g.polygon([[16, 2 + h * 1.2], [19.6, 9], [18.2, 9], [22 - h, yb], [10 + h, yb], [13.8, 9], [12.4, 9]], [1, 0.6, 0, 0.8, 0.8, 0, 0.6]), { n: 'pine', role: P, occ: true }),
-        line(g.seg(16, yb, 16, 22 - h), { n: 'trunkR', role: S })
+        shell(g.ring(7, 7, 6), { n: 'round', role: P }),
+        line(g.seg(7, 13 - h, 7, 23 - h), { n: 'trunkL', role: S }),
+        shell(g.polygon([[17, 1 + h * 1.2], [20.8, 8.5], [19.4, 8.5], [23 - h, yb], [11 + h, yb], [14.6, 8.5], [13.2, 8.5]], [1, 0.6, 0, 0.8, 0.8, 0, 0.6]), { n: 'pine', role: P, occ: true }),
+        line(g.seg(17, yb, 17, 23 - h), { n: 'trunkR', role: S })
       ];
     },
     light: [],
     // 树林: the two trees sway one after the other
-    fx: { t: 'keys', on: [['round', 'trunkL'], ['pine', 'trunkR']], by: true, stagger: 120, o: [12, 22], r: [3, -1.5, 0], ms: 520 }
+    fx: { t: 'keys', on: [['round', 'trunkL'], ['pine', 'trunkR']], by: true, stagger: 120, o: [12, 23], r: [3, -1.5, 0], ms: 520 }
   },
   'mountain-snow': {
     anchor: 'base',
@@ -486,28 +519,28 @@ const set = {
     plan: '主体：两座山峰（同山）；细节：高峰上的雪线（V 形折线，两端接到山坡，在面性中把雪顶分开）',
     weights: { [P]: 0.84, [D]: 0.16 },
     draw(g) {
-      const { h } = g, pk = PEAKS(20 - h), y = 9;
+      const { h } = g, pk = PEAKS(21 - h, h), y = 9;
       const L = [xAt(pk[0], pk[1], y), y], R = [xAt(pk[1], pk[2], y), y];
       return [
         shell(g.polygon(pk, [0.8, 1.2, 0.5, 1.2, 0.8]), { n: 'peaks', role: P }),
-        line(g.pl([L, [8.8, 10.6], R]), { n: 'snow', role: D, on: 'peaks' })
+        line(g.pl([L, [8.5, 10.6], R]), { n: 'snow', role: D, on: 'peaks' })
       ];
     },
     // 雪山: the snow line is drawn across the peak
-    fx: [{ t: 'bounce', on: ['peaks', 'snow'], o: [12, 20], amp: 0.6 }, { t: 'draw', on: ['snow'] }]
+    fx: [{ t: 'bounce', on: ['peaks', 'snow'], o: [12, 21], amp: 0.6 }, { t: 'draw', on: ['snow'] }]
   },
   volcano: {
     anchor: 'base',
     label: '火山', key: 'landscape',
     plan: '主体：山体（上窄下宽的梯形，顶上是火山口）；辅助：从火山口喷出的三道短线',
-    weights: { [P]: 0.74, [S]: 0.26 },
+    weights: { [P]: 0.82, [S]: 0.18 },
     draw(g) {
-      const { h } = g, yb = 20 - h, top = 10.5;
+      const { h } = g, yb = 21 - h, top = 10;
       return [
-        shell(g.polygon([[2.6, yb], [8.6, top], [10.6, top], [12, 11.8], [13.4, top], [15.4, top], [21.4, yb]], [0.8, 1, 0.5, 0.5, 0.5, 1, 0.8]), { n: 'mountain', role: P }),
-        line(g.span(12, 4, 12, 8), { n: 'e0', role: S }),
-        line(g.span(8.6, 8, 6.6, 5), { n: 'e1', role: S }),
-        line(g.span(15.4, 8, 17.4, 5), { n: 'e2', role: S })
+        shell(g.polygon([[1.6, yb], [8.3, top], [10.5, top], [12, 11.5], [13.5, top], [15.7, top], [22.4, yb]], [0.8, 1, 0.5, 0.5, 0.5, 1, 0.8]), { n: 'mountain', role: P }),
+        line(g.span(12, 3, 12, 7), { n: 'e0', role: S }),
+        line(g.span(8, 7, 5.75, 3.75), { n: 'e1', role: S }),
+        line(g.span(16, 7, 18.25, 3.75), { n: 'e2', role: S })
       ];
     },
     light: ['e0', 'e1', 'e2'],
@@ -520,16 +553,16 @@ const set = {
     plan: '主体：羽片（方形，右上是大圆角，左上和右下斜切）；辅助：羽根（伸出羽片的斜线）；细节：羽轴（羽根在羽片里的延长）和一道与羽轴垂直的羽枝',
     weights: { [P]: 0.66, [S]: 0.08, [D]: 0.26 },
     draw(g) {
-      const { h } = g, a = 5 + h, b = 20 - h, t = 2 + h, r = 22 - h, k = 5 + h * 0.7;
+      const { h } = g, a = 4 + h, b = 21 - h, t = 1 + h, r = 23 - h, k = 4 + h * 0.7;
       return [
         shell(g.polygon([[a, b], [a, 11], [14, t], [r, t], [r, 11], [14, b]], [1.2, 1.4, 1.4, 7 - h, 1.4, 1.4]), { n: 'vane', role: P }),
-        line(g.seg(2 + h * 0.7, 22 - h * 0.7, k, 22 - k), { n: 'quill', role: S }),
-        line(g.seg(k, 22 - k, 16, 8), { n: 'rachis', role: D, on: 'vane' }),
-        line(g.seg(11.4, 11.7, 13.9, 14.8), { n: 'barb', role: D, on: 'vane' })
+        line(g.seg(1 + h, 23 - h, k, 23 - k), { n: 'quill', role: S }),
+        line(g.seg(k, 23 - k, 16.5, 7.5), { n: 'rachis', role: D, on: 'vane' }),
+        line(g.seg(11.2, 12.35, 13.2 - Math.max(0, g.s - 2) * 0.8, 14.6 - Math.max(0, g.s - 2) * 0.9), { n: 'barb', role: D, on: 'vane' })
       ];
     },
     // 羽毛: the feather drifts down, rocking
-    fx: { t: 'keys', on: 'all', o: [12, 12], r: [-5, 4, -1.5], y: [0.5, 0.2, 0], ms: 640 }
+    fx: { t: 'keys', on: 'all', o: [12, 12], r: [-3, 2.5, -1], y: [0.3, 0.1, 0], ms: 640 }
   },
   snail: {
     anchor: 'base',
@@ -539,17 +572,17 @@ const set = {
     draw(g, ctx) {
       // the whorl: three quarters of a turn; filled, a round hole (a small arc would leave a
       // thin dot of ink inside it)
-      const r = 2 - Math.max(0, g.s - 2) * 1.2, cy = 15 - g.h;
+      const { h } = g, r = 2 - Math.max(0, g.s - 2) * 1.2, cy = 15.5 - h;
       return [
-        line('M3 20H16A3 3 0 0 0 19 17V11', { n: 'body', role: S }),
-        line(g.pl([[17, 6.5], [19, 11], [21, 6.5]]), { n: 'feelers', role: S }),
-        shell(g.ring(10, 14 - g.h + 1, 6.5), { n: 'shell', role: P }),
+        line(`M${n(1 + h)} 21H17A3 3 0 0 0 20 18V11.5`, { n: 'body', role: S }),
+        line(g.pl([[17 + h, 5.5], [20, 11.5], [23 - h, 5.5]]), { n: 'feelers', role: S }),
+        shell(g.ring(10, cy, 7), { n: 'shell', role: P }),
         ctx?.variant === 'fill' ? solid(g.circ(10, cy, r + g.h), { n: 'whorl', role: D, on: 'shell' }) : line(g.arc(10, cy, r, 90, 360), { n: 'whorl', role: D, on: 'shell' })
       ];
     },
     light: ['whorl'],
     // 蜗牛: the snail creeps forward and its feelers wave
-    fx: [{ t: 'keys', on: ['body', 'shell', 'whorl'], x: [0.7, 0], ms: 640 }, { t: 'keys', on: ['feelers'], x: [0.7, 0], r: [8, -4, 0], o: [19, 11], ms: 640 }]
+    fx: [{ t: 'keys', on: ['body', 'shell', 'whorl'], x: [0.4, 0], ms: 640 }, { t: 'keys', on: ['feelers'], x: [0.4, 0], r: [6, -3, 0], o: [20, 11.5], ms: 640 }]
   },
   turtle: {
     anchor: 'base',
@@ -559,32 +592,36 @@ const set = {
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(2, 5, 15, 11, [7, 7, 2, 2]), { n: 'shell', role: P }),
-        line(g.seg(5, 16 - h, 5, 20 - h) + g.seg(14, 16 - h, 14, 20 - h), { n: 'legs', role: S }),
-        shell(g.ring(19, 10, 3), { n: 'head', role: S, occ: true })
+        shell(g.box(1, 4, 16, 12, [7.5, 7.5, 2, 2]), { n: 'shell', role: P }),
+        line(g.seg(5, 16 - h, 5, 21 - h) + g.seg(13, 16 - h, 13, 21 - h), { n: 'legs', role: S }),
+        shell(g.ring(19.5, 9.5, 3.5), { n: 'head', role: S, occ: true })
       ];
     },
     light: [],
     // 乌龟: the head pokes out and the turtle steps along
-    fx: [{ t: 'keys', on: ['head'], x: [0.9, 0], ms: 420 }, { t: 'keys', on: ['legs'], o: [9.5, 16], r: [4, -4, 0], ms: 420 }]
+    fx: [{ t: 'keys', on: ['head'], x: [0.9, 0], ms: 420 }, { t: 'keys', on: ['legs'], o: [9, 16], r: [4, -4, 0], ms: 420 }]
   },
   rabbit: {
     label: '兔子', key: 'portrait', fit: 'y',
-    plan: '主体：头（圆环）和两只长耳朵（水滴形，尖端藏在头后面；耳朵最好认，和头同为主体）；细节：两只眼睛（实心点）',
-    weights: { [P]: 0.92, [D]: 0.08 },
+    plan: '主体：两只长耳朵（细长的椭圆，向两边微微分开，下端藏在头后面；露出的长度和头的高度相当，是认出兔子的关键）和头（横向略宽的椭圆）；细节：两只眼睛（实心点，分得开，随字重向里收）',
+    weights: { [P]: 0.94, [D]: 0.06 },
     draw(g) {
-      const k = 0.75 - (g.s - 2) * 0.3;
+      const { s } = g, c = [12, 16.25], A = 7.5 - s, B = 6.75 - s, k = 0.5 - (s - 2) * 0.25, r = g.dr * k;
+      // the eyes move out along a ray from the centre until they reach the head's inner clear space
+      const room = (x, y) => Math.min(...Array.from({ length: 90 }, (_, i) => { const t = (i / 90) * 2 * Math.PI; return Math.hypot(A * Math.cos(t) - x, B * Math.sin(t) - y); }));
+      let t = 0;
+      while (room((t + 0.05) * Math.cos(deg(28)), -(t + 0.05) * Math.sin(deg(28))) >= counterOf(s) + r) t += 0.05;
+      const ex = t * Math.cos(deg(28)), ey = c[1] - t * Math.sin(deg(28));
       return [
-        shell(drop(g, [8, 5.25], 3, [10.5, 12]), { n: 'ear1', role: P }),
-        shell(drop(g, [16, 5.25], 3, [13.5, 12]), { n: 'ear2', role: P }),
-        shell(g.ring(12, 15.5, 6.5), { n: 'head', role: P, occ: true }),
-        solid(g.dot(9.75, 15, k), { n: 'e1', role: D, on: 'head' }),
-        solid(g.dot(14.25, 15, k), { n: 'e2', role: D, on: 'head' })
+        shell(ellipse(g, [8.4, 7.1], 5.75, 12.2, -20), { n: 'ear1', role: P }),
+        shell(ellipse(g, [15.6, 7.1], 5.75, 12.2, 20), { n: 'ear2', role: P }),
+        shell(ellipse(g, c, 15, 13.5, 0), { n: 'head', role: P, occ: true }),
+        solid(g.dot(12 - ex, ey, k), { n: 'e1', role: D, on: 'head' }),
+        solid(g.dot(12 + ex, ey, k), { n: 'e2', role: D, on: 'head' })
       ];
     },
     // 兔子: the ears twitch
-    fx: [{ t: 'wiggle', on: ['ear1'], o: [10.5, 11], deg: -10, hz: 3 }, { t: 'wiggle', on: ['ear2'], o: [13.5, 11], deg: 10, hz: 3 }],
-    allow: { keyline: '兔头本身窄，宽 13' }
+    fx: [{ t: 'wiggle', on: ['ear1'], o: [9.6, 10.6], deg: -8, hz: 3 }, { t: 'wiggle', on: ['ear2'], o: [14.4, 10.6], deg: 8, hz: 3 }]
   },
   bee: {
     label: '蜜蜂', key: 'live', fit: 'x',
@@ -594,11 +631,11 @@ const set = {
     draw(g) {
       const { h } = g;
       return [
-        shell(drop(g, [8.5, 5.5], 3, [10, 11]), { n: 'wing1', role: S }),
-        shell(drop(g, [15.5, 5.5], 3, [14, 11]), { n: 'wing2', role: S }),
-        shell(g.box(2, 10, 20, 10, 5), { n: 'body', role: P, occ: true }),
-        line(g.seg(9, 10 + h, 9, 20 - h), { n: 'band1', role: D, on: 'body' }),
-        line(g.seg(15, 10 + h, 15, 20 - h), { n: 'band2', role: D, on: 'body' })
+        shell(drop(g, [8.25, 4.75], 3.5, [10, 11]), { n: 'wing1', role: S }),
+        shell(drop(g, [15.75, 4.75], 3.5, [14, 11]), { n: 'wing2', role: S }),
+        shell(g.box(1, 10, 22, 11, 5.5), { n: 'body', role: P, occ: true }),
+        line(g.seg(8, 10 + h, 8, 21 - h), { n: 'band1', role: D, on: 'body' }),
+        line(g.seg(16, 10 + h, 16, 21 - h), { n: 'band2', role: D, on: 'body' })
       ];
     },
     light: ['band1', 'band2'],
@@ -614,33 +651,37 @@ const set = {
       const { h } = g, k = 0.75 - (g.s - 2) * 0.5;
       // filled, the heavier weights leave no stroke of ink between the spots and the split, so
       // the fill keeps the split only
-      const spots = ctx?.variant === 'fill' && g.s > 2 ? [] : [[8.25, 13.5], [15.75, 13.5]];
+      const spots = ctx?.variant === 'fill' && g.s > 2 ? [] : [[8, 12.5], [16, 12.5]];
       return [
-        solid('M8.5 6A3.5 3.5 0 0 1 15.5 6Z', { n: 'head', role: S }),
-        shell(g.ring(12, 13.5, 8.5), { n: 'body', role: P }),
-        line(g.seg(12, 5 + h, 12, 22 - h), { n: 'split', role: D, on: 'body' }),
+        solid('M8.75 5A3.25 3.25 0 0 1 15.25 5Z', { n: 'head', role: S }),
+        shell(g.ring(12, 12.5, 9.5), { n: 'body', role: P }),
+        line(g.seg(12, 3 + h, 12, 22 - h), { n: 'split', role: D, on: 'body' }),
         ...spots.map(([x, y], i) => solid(g.dot(x, y, k), { n: `s${i}`, role: D, on: 'body' }))
       ];
     },
     // 瓢虫: the ladybug crawls, rocking side to side
-    fx: { t: 'wiggle', on: 'all', o: [12, 13.5], deg: 9, hz: 2.4 },
-    allow: { keyline: '瓢虫的身体是圆，宽 17' }
+    fx: { t: 'wiggle', on: 'all', o: [12, 12.5], deg: 9, hz: 2.4 },
+    allow: { keyline: '瓢虫的身体是圆，宽 19' }
   },
   owl: {
-    label: '猫头鹰', key: 'live', fit: 'x',
-    plan: '主体：身体（两只耳羽和圆底连成一个轮廓）；细节：两只大眼睛（圆环）和喙（实心小三角）',
-    weights: { [P]: 0.7, [D]: 0.3 },
+    label: '猫头鹰', key: 'live',
+    plan: '主体：身体（蛋形，顶上两角是向外斜的短耳羽，耳羽之间的眉线在正中向下凹成一个尖）；细节：两只大圆眼睛（圆环，并排相连，占满脸的上半部分）和喙（实心小三角，在两眼下方）',
+    weights: { [P]: 0.66, [D]: 0.34 },
     draw(g) {
-      const { h } = g, xl = 2 + h, xr = 22 - h, top = 2 + h, yb = 22 - h, R = 2.5 - Math.max(0, g.s - 2) * 0.5;
+      const { h } = g, E = 3.75 - Math.max(0, g.s - 2) * 0.4, ey = 11.25, ex = E - h;
+      // the right half by its centre line at stroke 2: brow dipping to a point over the beak, ear
+      // tuft, side swelling out round the eyes, round bottom
+      const half = [[12, 4.8], ['C', 12.9, 4.05, 14.3, 3.75, 16, 3.7], ['C', 17.7, 3.6, 19.2, 3.1, 20.6, 2.05], ['C', 20.8, 4.7, 22, 7.5, 22, 11.5], ['C', 22, 18.5, 18, 22, 12, 22]];
       return [
-        shell(g.polygon([[xl, yb], [xl, top], [8.5, 7], [15.5, 7], [xr, top], [xr, yb]], [7 - h, 1.2, 2, 2, 1.2, 7 - h]), { n: 'body', role: P }),
-        shell(g.ring(8.5, 12.5, R), { n: 'eye1', role: D, on: 'body' }),
-        shell(g.ring(15.5, 12.5, R), { n: 'eye2', role: D, on: 'body' }),
-        solid(g.polygon([[10.75, 16.5], [13.25, 16.5], [12, 18.5]], [0.3, 0.3, 0.4]), { n: 'beak', role: D, on: 'body' })
+        shell(flex(g, [1, 1, 23, 23], mirror(half)), { n: 'body', role: P }),
+        // the two eyes meet on their centre lines, one piece like a pair of goggles
+        shell(g.ring(12 - ex, ey, E), { n: 'eye1', role: D, on: 'body', part: 'eyes' }),
+        shell(g.ring(12 + ex, ey, E), { n: 'eye2', role: D, on: 'body', part: 'eyes' }),
+        solid(g.polygon([[10.75, 16.5], [13.25, 16.5], [12, 19]], [0.4, 0.4, 0.5]), { n: 'beak', role: D, on: 'body' })
       ];
     },
     // 猫头鹰: the owl blinks
-    fx: [{ t: 'keys', on: ['eye1'], o: [8.5, 12.5], sy: [0.15, 1], ms: 300 }, { t: 'keys', on: ['eye2'], o: [15.5, 12.5], sy: [0.15, 1], ms: 300 }]
+    fx: [{ t: 'keys', on: ['eye1'], o: [9.25, 11.25], sy: [0.15, 1], ms: 300 }, { t: 'keys', on: ['eye2'], o: [14.75, 11.25], sy: [0.15, 1], ms: 300 }]
   },
   'solar-panel': {
     anchor: 'base',
@@ -651,11 +692,11 @@ const set = {
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(2, 3, 20, 12, 2.5), { n: 'panel', role: P }),
-        line(g.seg(2 + h, 9, 22 - h, 9), { n: 'row', role: D, on: 'panel' }),
-        line(g.seg(9, 3 + h, 9, 15 - h), { n: 'col1', role: D, on: 'panel' }),
-        line(g.seg(15, 3 + h, 15, 15 - h), { n: 'col2', role: D, on: 'panel' }),
-        line(g.seg(12, 15, 12, 21 - h) + g.span(7, 21 - h, 17, 21 - h), { n: 'stand', role: S })
+        shell(g.box(1, 3, 22, 12, 3), { n: 'panel', role: P }),
+        line(g.seg(1 + h, 9, 23 - h, 9), { n: 'row', role: D, on: 'panel' }),
+        line(g.seg(8, 3 + h, 8, 15 - h), { n: 'col1', role: D, on: 'panel' }),
+        line(g.seg(16, 3 + h, 16, 15 - h), { n: 'col2', role: D, on: 'panel' }),
+        line(g.seg(12, 15, 12, 21 - h) + g.span(6, 21 - h, 18, 21 - h), { n: 'stand', role: S })
       ];
     },
     light: ['row', 'col1', 'col2'],

@@ -136,13 +136,13 @@ describe('kubai-icons/line', () => {
   it('rotates masked fill marks about their actual centre across strokes', () => {
     const cases = [
       ['clipboard-plus', 'outline', 2, '12 14'],
-      ['clipboard-plus', 'fill', 1.5, '12 15.238'],
-      ['clipboard-plus', 'fill', 2, '12 15.758'],
-      ['clipboard-plus', 'fill', 2.5, '12 15.278'],
+      ['clipboard-plus', 'fill', 1.5, '12 14.565'],
+      ['clipboard-plus', 'fill', 2, '12 15.04'],
+      ['clipboard-plus', 'fill', 2.5, '12 14.515'],
       ['clipboard-x', 'outline', 2, '12 14.5'],
-      ['clipboard-x', 'fill', 1.5, '12 14.584'],
-      ['clipboard-x', 'fill', 2, '12 15.194'],
-      ['clipboard-x', 'fill', 2.5, '12 14.804']
+      ['clipboard-x', 'fill', 1.5, '12 14.5'],
+      ['clipboard-x', 'fill', 2, '12 14.5'],
+      ['clipboard-x', 'fill', 2.5, '12 14.5']
     ];
     for (const [name, variant, s, origin] of cases) {
       const d = def(name);
