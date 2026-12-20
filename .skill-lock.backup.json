@@ -2628,6 +2628,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
       "updatedAt": "2026-12-19T12:14:14.366Z"
+    },
+    "agent-reach": {
+      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "installMode": "copy",
+      "installedAt": "2026-12-20T05:58:48.672Z",
+      "skillFolderHash": "f3f8bb1134b8d906128e6f60aa2f49b496d0d96b",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
+      "updatedAt": "2026-12-20T05:58:48.672Z"
     }
   },
   "version": 3
