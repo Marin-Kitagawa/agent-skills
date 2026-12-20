@@ -2639,6 +2639,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
       "updatedAt": "2026-12-20T05:58:48.672Z"
+    },
+    "icm-architect": {
+      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "installMode": "copy",
+      "installedAt": "2026-12-20T10:23:56.838Z",
+      "skillFolderHash": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "skillPath": "SKILL.md",
+      "source": "RinDig/icm-architect",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/RinDig/icm-architect.git",
+      "updatedAt": "2026-12-20T10:23:56.838Z"
     }
   },
   "version": 3
