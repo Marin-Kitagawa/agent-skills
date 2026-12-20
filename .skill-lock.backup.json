@@ -48,6 +48,17 @@
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
+    "agent-reach": {
+      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "installMode": "copy",
+      "installedAt": "2026-12-20T05:58:48.672Z",
+      "skillFolderHash": "f3f8bb1134b8d906128e6f60aa2f49b496d0d96b",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
+      "updatedAt": "2026-12-20T05:58:48.672Z"
+    },
     "algorithmic-art": {
       "installedAt": "2026-11-26T03:36:45.925Z",
       "skillFolderHash": "4aef6bcad51d058ec32b1acb9da436851863e56e",
@@ -693,6 +704,17 @@
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "updatedAt": "2026-12-12T01:51:13.316Z"
     },
+    "flawless-ui-ux": {
+      "commit": "51306a66a8e7419e9eab2cd2b42fef097b632b07",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T10:34:19.925Z",
+      "skillFolderHash": "d74c0329a380ab3d655e7fa7b84b61ad7c1238ce",
+      "skillPath": "skills/flawless-ui-ux/SKILL.md",
+      "source": "smokeeaasd/flawless-ui-ux",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/smokeeaasd/flawless-ui-ux.git",
+      "updatedAt": "2026-12-19T10:34:19.925Z"
+    },
     "flowio": {
       "installedAt": "2026-11-26T03:36:45.925Z",
       "skillFolderHash": "e64970cc483908c2db9e50fda48e7e87ecaa4145",
@@ -1071,6 +1093,27 @@
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
+    "icm-architect": {
+      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "installMode": "copy",
+      "installedAt": "2026-12-20T10:23:56.838Z",
+      "skillFolderHash": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "skillPath": "SKILL.md",
+      "source": "RinDig/icm-architect",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/RinDig/icm-architect.git",
+      "updatedAt": "2026-12-20T10:23:56.838Z"
+    },
+    "icon-design": {
+      "commit": "da41f91f2d72e467571eb4332a8c0d113279b795",
+      "installedAt": "2026-12-20T10:32:57.418Z",
+      "skillFolderHash": "4088f67e67f70da80e47ae9584f092c63db13e87",
+      "skillPath": "skills/icon-design/SKILL.md",
+      "source": "Jaksenc/icon-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jaksenc/icon-design.git",
+      "updatedAt": "2026-12-20T10:32:57.418Z"
+    },
     "imaging-data-commons": {
       "installedAt": "2026-11-26T03:36:45.925Z",
       "skillFolderHash": "ff55531fc91076780067d5e0f4b2acffa582bd53",
@@ -1184,6 +1227,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
+    },
+    "learn": {
+      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T12:14:14.366Z",
+      "skillFolderHash": "b2f79c3e37e6ca0548974b3d1e36a109a78857be",
+      "skillPath": "skills/learn/SKILL.md",
+      "source": "nykooi1/vibe-wise",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
+      "updatedAt": "2026-12-19T12:14:14.366Z"
     },
     "liteparse": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1980,6 +2034,17 @@
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
+    "reset": {
+      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
+      "installMode": "copy",
+      "installedAt": "2026-12-19T12:14:14.366Z",
+      "skillFolderHash": "1636f2af90609aef300d5ce46a5f9b3f7ca1a1b6",
+      "skillPath": "skills/reset/SKILL.md",
+      "source": "nykooi1/vibe-wise",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
+      "updatedAt": "2026-12-19T12:14:14.366Z"
+    },
     "reverse-any-video": {
       "commit": "776169f99232d9c57792893924b22929c406cd73",
       "installMode": "copy",
@@ -2595,61 +2660,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
-    },
-    "flawless-ui-ux": {
-      "commit": "51306a66a8e7419e9eab2cd2b42fef097b632b07",
-      "installMode": "copy",
-      "installedAt": "2026-12-19T10:34:19.925Z",
-      "skillFolderHash": "d74c0329a380ab3d655e7fa7b84b61ad7c1238ce",
-      "skillPath": "skills/flawless-ui-ux/SKILL.md",
-      "source": "smokeeaasd/flawless-ui-ux",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/smokeeaasd/flawless-ui-ux.git",
-      "updatedAt": "2026-12-19T10:34:19.925Z"
-    },
-    "learn": {
-      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
-      "installMode": "copy",
-      "installedAt": "2026-12-19T12:14:14.366Z",
-      "skillFolderHash": "b2f79c3e37e6ca0548974b3d1e36a109a78857be",
-      "skillPath": "skills/learn/SKILL.md",
-      "source": "nykooi1/vibe-wise",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
-      "updatedAt": "2026-12-19T12:14:14.366Z"
-    },
-    "reset": {
-      "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
-      "installMode": "copy",
-      "installedAt": "2026-12-19T12:14:14.366Z",
-      "skillFolderHash": "1636f2af90609aef300d5ce46a5f9b3f7ca1a1b6",
-      "skillPath": "skills/reset/SKILL.md",
-      "source": "nykooi1/vibe-wise",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nykooi1/vibe-wise.git",
-      "updatedAt": "2026-12-19T12:14:14.366Z"
-    },
-    "agent-reach": {
-      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
-      "installMode": "copy",
-      "installedAt": "2026-12-20T05:58:48.672Z",
-      "skillFolderHash": "f3f8bb1134b8d906128e6f60aa2f49b496d0d96b",
-      "skillPath": "agent_reach/skill/SKILL.md",
-      "source": "Panniantong/Agent-Reach",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
-      "updatedAt": "2026-12-20T05:58:48.672Z"
-    },
-    "icm-architect": {
-      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
-      "installMode": "copy",
-      "installedAt": "2026-12-20T10:23:56.838Z",
-      "skillFolderHash": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
-      "skillPath": "SKILL.md",
-      "source": "RinDig/icm-architect",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/RinDig/icm-architect.git",
-      "updatedAt": "2026-12-20T10:23:56.838Z"
     }
   },
   "version": 3
