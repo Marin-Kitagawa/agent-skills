@@ -1,5 +1,5 @@
 "use client";
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Folder, Mail, Calendar, Lock, Settings, Trash, Bell, Camera, Bookmark, AlarmClock, Notebook, Compass,
   Download, CloudUpload, Gift, Package, Heart, Star, Key, Smartphone,
@@ -98,7 +98,7 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
   return (
     <div
       ref={ref}
-      className={cn(tile(), "rise-in aspect-square", playing && "bg-surface-hover")}
+      className={cn(tile(), "@container rise-in aspect-square rounded-card lg:rounded-tile", playing && "bg-surface-hover")}
       // Tiles arrive along the diagonals, after the headline.
       style={{ "--i": 2 + (index % 5) + Math.floor(index / 5) } as CSSProperties}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
@@ -106,7 +106,7 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
       onClick={toggles ? () => setSaved((v) => !v) : undefined}
     >
       {/* A switch of style swaps each tile in turn, along the diagonals like their arrival. */}
-      <span key={style} className="swap-pop grid place-items-center" style={{ animationDelay: `${((index % 5) + Math.floor(index / 5)) * 40}ms` }}>
+      <span key={style} className="swap-pop grid place-items-center [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]" style={{ animationDelay: `${((index % 5) + Math.floor(index / 5)) * 40}ms` }}>
         {style === "duotone" ? <DuoIcon size={36} color={color} trigger="none" hover={hover} /> : style === "line" ? <LineIcon size={36} color={color} strokeWidth={LINE_SITE_STROKE} trigger="none" hover={hover} /> : <Icon size={36} color={color} trigger="none" hover={hover} active={toggles ? saved : undefined} />}
       </span>
     </div>
@@ -123,21 +123,44 @@ export function HeroWall() {
   const running = useWallLoop(ref);
   const beat = useHeroBeat(running);
   const [style, setStyle] = useIconStyle();
+  const [auto, setAuto] = useState(true);
+  const [hovered, setHovered] = useState(false);
   const tr = useTr();
 
+  useLayoutEffect(() => {
+    if (style !== "layered") setStyle("layered", false);
+    // Reset to layered whenever the homepage mounts (including SPA navigation back from /icons/).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!running || !auto || hovered) return;
+    const order = STYLE_OPTIONS.map((o) => o.value);
+    const timer = window.setTimeout(() => {
+      const next = order[(order.indexOf(style) + 1) % order.length];
+      setStyle(next, false);
+    }, BEAT * STORY.length);
+    return () => window.clearTimeout(timer);
+  }, [running, auto, hovered, style, setStyle]);
+
   return (
-    <div className="flex w-full flex-col gap-3">
+    <div
+      className="flex w-full flex-col gap-3"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false); }}
+    >
       {/* The style switch sits at the edge the wall lines up with: the start in one column, the end beside the text. */}
       <div className="rise-in flex items-center gap-2 lg:flex-row-reverse [--i:1]">
         <Segmented
+          fill
           value={style}
-          onChange={setStyle}
+          onChange={(next) => { setAuto(false); setStyle(next); }}
           label={tr("Style", "风格")}
           options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
         />
         <WallPause />
       </div>
-      <div ref={ref} className="grid w-full grid-cols-5 gap-tiles">
+      <div ref={ref} className="grid w-full grid-cols-4 gap-tiles min-[480px]:grid-cols-5 md:grid-cols-10 lg:grid-cols-5">
         {WALL.map((Icon, i) => {
           const line = STORY.findIndex((s) => s.Icon === Icon);
           return <WallTile key={i} Icon={Icon} DuoIcon={DUO_WALL[i]} LineIcon={LINE_WALL[i]} style={style} color={COLORS[i % COLORS.length]} offset={offsetOf(i)} running={running} index={i} told={line >= 0} playing={line >= 0 && line === beat} />;

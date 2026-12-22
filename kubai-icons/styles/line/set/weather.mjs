@@ -1,15 +1,15 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // weather: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: clouds cloud-sun cloud-moon cloud-rain cloud-drizzle cloud-snow cloud-lightning cloud-fog cloud-hail droplet thermometer zap snowflake umbrella wind rainbow sunrise sunset tornado
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
 
-// The cloud of the cloud icon (parts.mjs CLOUD, 22 × 15) is placed by its scale k, its middle cx
-// and its base (outer edges; the stroke stays). Its level top lies STEP × k above its base, so
-// the scales used here are whole numbers of units over STEP and that edge stays on the pixel grid.
-const STEP = CLOUD.base - (CLOUD.C[1][1] - CLOUD.C[1][2]), CL_W = 22;
+// The cloud of the cloud icon (parts.mjs CLOUD, 22 × 16.5) is placed by its scale k, its middle
+// cx and its base (outer edges; the stroke stays). The scales used here are whole numbers of units
+// over STEP, 0.7 of the cloud's height, so a scale of m / STEP gives a cloud m / 0.7 tall.
+const STEP = 0.7 * (CLOUD.base - CLOUD.top), CL_W = 22;
 // The cloud over rain, snow, hail and fog: x 2.6..21.4, its base at 14, so the marks below get
 // 16.5..23 and keep 2.5 from its base.
 const K = 9 / STEP, BASE = 14;
@@ -23,7 +23,7 @@ const SUN = [14.9, 9.1];
 // The moon behind that cloud (cloud-moon): its scale and the centre of its outer circle.
 const MOON = { k: 0.7, c: [15.65, 8.35] };
 
-// The sun's rays (icons.mjs sun): short strokes from 7.85 to 10.75 round a core of 5.1, at every 45°.
+// The sun's rays (icons.mjs sun): short strokes from 7.85 to 11 round a core of 5.1, at every 45°.
 const rays = (g, cx, cy, r0, r1, angles) => angles.map((a) => { const c = Math.cos((a * Math.PI) / 180), s0 = Math.sin((a * Math.PI) / 180); return g.span(cx + r0 * c, cy + r0 * s0, cx + r1 * c, cy + r1 * s0); }).join('');
 
 // The moon of the moon icon (icons.mjs), scaled by k about (12, 12) and moved by (dx, dy).
@@ -84,27 +84,22 @@ function dropAt(g, cx, cy, R, ty) {
   const Pt = (a) => `${n(cx + r * Math.cos(a))} ${n(cy + r * Math.sin(a))}`;
   return `M${n(cx)} ${n(t)}L${Pt(-Math.PI / 2 + b)}A${n(r)} ${n(r)} 0 1 1 ${Pt(-Math.PI / 2 - b)}Z`;
 }
-// The cloud that holds a mark (cloud-backup, as cloud-check): a little smaller with a larger
-// crown, still 22 wide, on the base at 20.
-const HOLD = { k: 20 / 21 };
-HOLD.crown = CL_W * (1 - HOLD.k); HOLD.cx = 12 + HOLD.crown / 2;
-// The two outer circles of that cloud at scale k, middle cx and base: [x, y, R] of the crown and
-// of the right end.
-const lobes = (k, cx, base) => CLOUD.C.map(([x, y, R]) => [cx + (x - 12) * k, base + (y - CLOUD.base) * k, R * k]);
+// The outer circles of the cloud at scale k, middle cx and base: [x, y, R], left to right.
+const lobes = (k, cx, base) => cloudPuffs(k, cx, base);
 const W = {
   clouds: {
     label: '阴天', key: 'landscape', fit: 'x',
-    plan: '主体：前面的云（同云图标，缩小到约 0.86，左下）；辅助：后面的云（缩小到约 0.67，右上，被前面的云挡住下半；线性里画成开口的线，两端离前面的云一个间隙）',
+    plan: '主体：前面的云（同云图标，缩小到约 0.78，左下）；辅助：后面的云（缩小到约 0.65，右上，被前面的云挡住下半；线性里画成开口的线，两端离前面的云一个间隙）',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
       // outlined, the back cloud is an open line: it ends in round caps a clear space from the
       // front cloud's crown on the left and from its right end on the right
-      const kb = 7 / STEP, xb = 23 - (CL_W / 2) * kb, xf = 1 + (CL_W / 2) * K, far = g.g + g.h + 0.1;
-      const [bc, be] = lobes(kb, xb, 12), [fc, fe] = lobes(K, xf, 21);
+      const kb = 7.5 / STEP, yb = 13.5, xb = 23 - (CL_W / 2) * kb, xf = 1 + (CL_W / 2) * K, far = g.g + g.h + 0.1;
+      const B = lobes(kb, xb, yb), F = lobes(K, xf, 21), [bc, be] = [B[0], B.at(-1)], [fc, fe] = [F[CLOUD.crown], F.at(-1)];
       const from = meet(bc, bc[2] - g.h, fc, fc[2] + far).sort((p, q) => p[0] - q[0])[0], to = meet(be, be[2] - g.h, fe, fe[2] + far).sort((p, q) => q[0] - p[0])[0];
       return [
-        line(cloudAt(g, kb, xb, 12, { open: [angleOf(bc, from), angleOf(be, to)] }), { n: 'back', role: S, only: 'outline' }),
-        shell(cloudAt(g, kb, xb, 12), { n: 'back', role: S, only: 'fill' }),
+        line(cloudAt(g, kb, xb, yb, { open: [angleOf(bc, from), angleOf(be, to)] }), { n: 'back', role: S, only: 'outline' }),
+        shell(cloudAt(g, kb, xb, yb), { n: 'back', role: S, only: 'fill' }),
         shell(cloudAt(g, K, xf, 21), { n: 'front', role: P, occ: true })
       ];
     },
@@ -114,7 +109,7 @@ const W = {
   'cloud-sun': {
     nudge: [0, -1],
     label: '天气', key: 'live',
-    plan: '主体：云（同云图标，缩小到约 0.76，在左下，大圆在左，挡住太阳）；辅助：太阳（右上，在云右端的矮肩后面；线性里日轮画成开口的圆弧，两端离云一个间隙，加四道露出来的光芒）。云在下方分量重，整体上移 1（保持整像素）',
+    plan: '主体：云（同云图标，缩小到约 0.69，在左下，挡住太阳）；辅助：太阳（右上，在云右肩后面；线性里日轮画成开口的圆弧，两端离云一个间隙，加四道露出来的光芒）。云在下方分量重，整体上移 1（保持整像素）',
     allow: { keyline: '云在左下分量重，整体上移 1；太阳的光芒已到画布上边，上边离参考线 1' },
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
@@ -147,7 +142,7 @@ const W = {
   'cloud-rain': {
     label: '下雨', key: 'portrait', fit: 'y',
     allow: { optical: '云是主体，在上方分量重；云下留出雨线的位置，按整体轮廓定位' },
-    plan: '主体：云（同云图标，缩小到约 0.86，在上方）；辅助：三道斜的雨线，在云宽的正中',
+    plan: '主体：云（同云图标，缩小到约 0.78，在上方）；辅助：三道斜的雨线，在云宽的正中',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
       return [
@@ -275,7 +270,7 @@ const W = {
     plan: '主体：三条交叉的直线（六个枝）；辅助：枝头的六个小 V 形分叉',
     weights: { [P]: 0.54, [S]: 0.46 },
     draw(g) {
-      const { h } = g, arms = [], tips = [], R = 10.75, at = 6.1, L = 2.5;
+      const { h } = g, arms = [], tips = [], R = 11, at = 6.1, L = 2.5;
       for (let i = 0; i < 3; i++) {
         const a = ((90 + i * 60) * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a);
         arms.push(g.span(12 - R * c, 12 - R * s0, 12 + R * c, 12 + R * s0));
@@ -345,7 +340,7 @@ const W = {
       return [
         line(g.span(1, 23 - h, 23, 23 - h), { n: 'horizon', role: S }),
         line(g.arc(12, cy, 5.1 - h, 180, 360), { n: 'sun', role: P }),
-        line(rays(g, 12, cy, 7.85, 10.75, [180, 225, 315, 360]), { n: 'rays', role: S }),
+        line(rays(g, 12, cy, 7.85, 11, [180, 225, 315, 360]), { n: 'rays', role: S }),
         line(g.seg(12, top, 12, end) + g.pl([[12 - L, top + L], [12, top], [12 + L, top + L]]), { n: 'arrow', role: P })
       ];
     },
@@ -363,7 +358,7 @@ const W = {
       return [
         line(g.span(1, 23 - h, 23, 23 - h), { n: 'horizon', role: S }),
         line(g.arc(12, cy, 5.1 - h, 180, 360), { n: 'sun', role: P }),
-        line(rays(g, 12, cy, 7.85, 10.75, [180, 225, 315, 360]), { n: 'rays', role: S }),
+        line(rays(g, 12, cy, 7.85, 11, [180, 225, 315, 360]), { n: 'rays', role: S }),
         line(g.seg(12, top, 12, end) + g.pl([[12 - L, end - L], [12, end], [12 + L, end - L]]), { n: 'arrow', role: P })
       ];
     },
@@ -388,7 +383,7 @@ const W = {
     plan: '主体：日轮（同晴）；辅助：八个圆点代替光芒（实心，太小画不出线框），落在圆的参考线上',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g) {
-      const r = g.dr * 0.85, R = 10.75 - r;
+      const r = g.dr * 0.85, R = 11 - r;
       return [
         shell(g.ring(12, 12, 5.1), { n: 'core', role: P }),
         ...Array.from({ length: 8 }, (_, i) => { const a = (i * 45 * Math.PI) / 180; return solid(g.circ(12 + R * Math.cos(a), 12 + R * Math.sin(a), r), { n: `d${i}`, role: S, vc: i }); })
@@ -405,7 +400,7 @@ const W = {
       const k = 0.5;
       return [
         shell(crescent(g, k, -0.45 * k, 0.45 * k), { n: 'moon', role: P }),
-        line(rays(g, 12, 12, 7.85, 10.75, [0, 45, 90, 135, 180, 225, 270, 315]), { n: 'rays', role: S })
+        line(rays(g, 12, 12, 7.85, 11, [0, 45, 90, 135, 180, 225, 270, 315]), { n: 'rays', role: S })
       ];
     },
     // 切换日夜: the rays turn while the moon rocks
@@ -413,6 +408,7 @@ const W = {
   },
   'moon-star': {
     label: '星月', key: 'circle',
+    allow: { keyline: '月亮和星星分开，右上让给星星' },
     plan: '主体：新月（同月亮图标，向左下移，让星星和月亮一起居中）；辅助：月亮缺口里的四角星（实心，同智能生成的小星）',
     weights: { [P]: 0.86, [S]: 0.14 },
     draw(g) {
@@ -430,10 +426,10 @@ const W = {
     plan: '主体：日轮（圆环）；细节：挡住日轮的月亮边缘（圆弧，从右上切进日轮，两端与圆环垂直相交）',
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g) {
-      const R = 10.75 - g.h, c = [20.9, 3.1], rho = 8.05, [p1, p2] = meet([12, 12], R, c, rho);
+      const R = 11 - g.h, c = [20.9, 3.1], rho = 8.05, [p1, p2] = meet([12, 12], R, c, rho);
       const a = [angleOf(c, p1), angleOf(c, p2)].map((v) => (v < 0 ? v + 360 : v)).sort((u, v) => u - v);
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'sun', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'sun', role: P }),
         line(g.arc(c[0], c[1], rho, a[0], a[1]), { n: 'moon', role: D, on: 'sun' })
       ];
     },
@@ -466,7 +462,7 @@ const W = {
       return [
         line(g.span(1, 21, 23, 21), { n: 'horizon', role: S }),
         line(g.arc(12, cy, 5.1 - h, 180, 360), { n: 'sun', role: P }),
-        line(rays(g, 12, cy, 7.85, 10.75, [180, 225, 270, 315, 360]), { n: 'rays', role: S })
+        line(rays(g, 12, cy, 7.85, 11, [180, 225, 270, 315, 360]), { n: 'rays', role: S })
       ];
     },
     area: (g) => [{ n: 'sun', d: `M${n(12 - 5.1 + g.h)} 17A${n(5.1 - g.h)} ${n(5.1 - g.h)} 0 0 1 ${n(12 + 5.1 - g.h)} 17Z` }],
@@ -476,8 +472,8 @@ const W = {
   },
   'cloud-sun-rain': {
     label: '阵雨', key: 'live',
-    allow: { optical: '云和雨在左侧，右上的太阳只露出一段圆弧和几道光芒，很轻；左右都已到画布边，按整体轮廓定位' },
-    plan: '主体：云（同云图标，缩小到约 0.67，在左侧）；辅助：太阳（右上，被云的右端挡住一部分；线性里日轮画成开口的圆弧，加五道光芒）和云下正中的三道短雨线',
+    allow: { sliver: '日轮露在云右肩上方的只是一段月牙，粗字重下两端各留面积 0.5 以内的一小块', optical: '云和雨在左侧，右上的太阳只露出一段圆弧和几道光芒，很轻；左右都已到画布边，按整体轮廓定位' },
+    plan: '主体：云（同云图标，缩小到约 0.61，在左侧）；辅助：太阳（右上，被云的右肩挡住一部分；线性里日轮画成开口的圆弧，加五道光芒）和云下正中的三道短雨线',
     weights: { [P]: 0.54, [S]: 0.46 },
     draw(g) {
       // outlined, the sun's disc is an open arc that ends in round caps a clear space from the
@@ -511,6 +507,7 @@ const W = {
     fx: [{ t: 'wiggle', on: ['moon'], o: [17, 7], deg: 12, hz: 2.2 }, fall(['r0', 'r1', 'r2'], 1.2)]
   },
   'cloud-rain-wind': {
+    allow: { optical: '同下雨：云是主体，在上方分量重，云下留出雨线的位置，按整体轮廓定位' },
     label: '风雨', key: 'portrait', fit: 'y',
     plan: '主体：云（同下雨）；辅助：三道斜得更厉害的雨线（被风吹斜）',
     weights: { [P]: 0.66, [S]: 0.34 },
@@ -673,33 +670,15 @@ const W = {
 };
 
 Object.assign(W, {
-  'cloud-backup': {
-    label: '云备份', key: 'landscape', fit: 'x',
-    plan: '主体：云（同已同步到云端的云：略缩小、左边的大圆加大，仍宽 22）；细节：大圆中间向上的箭头（收在云里，不穿出底边，与上传区分；面性里箭头头部是实心的，不留夹角）',
-    weights: { [P]: 0.8, [D]: 0.2 },
-    draw(g, ctx) {
-      // the arrow stands in the middle of the crown and shrinks with the weight about its middle,
-      // keeping clear of the cloud's outline
-      const k = 1 - 0.6 * Math.max(g.s - 2, 0), L = 2.5, x = 9, m = 11.875;
-      const Pt = ([px, py]) => [x + (px - x) * k, m + (py - m) * k], tip = Pt([x, 9.25]), a = Pt([x - L, 9.25 + L]), b = Pt([x + L, 9.25 + L]), foot = Pt([x, 14.5]);
-      return [
-        shell(cloudAt(g, HOLD.k, HOLD.cx, 20, { crown: HOLD.crown }), { n: 'cloud', role: P }),
-        line(g.seg(...foot, ...tip) + g.pl([a, tip, b]), { n: 'arrow', role: D, on: 'cloud', part: 'arrow' }),
-        ...(ctx?.variant === 'fill' ? [solid(g.polygon([[a[0], a[1] + g.h], tip, [b[0], b[1] + g.h]]), { n: 'tip', role: D, on: 'cloud', part: 'arrow' })] : [])
-      ];
-    },
-    // 备份: the arrow rises into the cloud and settles
-    fx: { t: 'keys', on: ['arrow', 'tip'], y: [-1.2, 0.3], ms: 300 }
-  },
   'sun-medium': {
     label: '中等日照', key: 'circle',
     plan: '主体：日轮（比晴大一点）；辅助：四道正向的光芒（同晴）和四个斜向的圆点（比低亮度小一点），亮度在晴和低亮度之间',
     weights: { [P]: 0.58, [S]: 0.42 },
     draw(g) {
-      const r = g.dr * 0.75, R = 10.75 - r, L = [];
+      const r = g.dr * 0.75, R = 11 - r, L = [];
       for (let i = 0; i < 8; i++) {
         const a = i * 45, c = Math.cos((a * Math.PI) / 180), s0 = Math.sin((a * Math.PI) / 180);
-        L.push(i % 2 ? solid(g.circ(12 + R * c, 12 + R * s0, r), { n: `d${i}`, role: S, vc: i }) : line(g.span(12 + 7.85 * c, 12 + 7.85 * s0, 12 + 10.75 * c, 12 + 10.75 * s0), { n: `d${i}`, role: S, vc: i }));
+        L.push(i % 2 ? solid(g.circ(12 + R * c, 12 + R * s0, r), { n: `d${i}`, role: S, vc: i }) : line(g.span(12 + 7.85 * c, 12 + 7.85 * s0, 12 + 11 * c, 12 + 11 * s0), { n: `d${i}`, role: S, vc: i }));
       }
       return [shell(g.ring(12, 12, 5.4), { n: 'core', role: P }), ...L];
     },

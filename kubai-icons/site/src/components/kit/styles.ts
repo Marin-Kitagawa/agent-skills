@@ -3,7 +3,7 @@
 import { cva } from "class-variance-authority";
 
 /** The soft square behind an icon: grid tiles, previews, the home page wall. */
-export const tile = cva("grid place-items-center rounded-tile bg-surface transition-[background-color,box-shadow,scale] duration-150", {
+export const tile = cva("grid place-items-center rounded-tile bg-surface transition-[background-color,box-shadow,scale] duration-150 focus-visible:outline-offset-0", {
   variants: {
     interactive: { true: "hover:bg-surface-hover active:scale-[.97] motion-reduce:active:scale-100", false: "" },
     active: { true: "bg-surface-hover ring-1 ring-foreground/20 in-[[data-glide]]:bg-transparent in-[[data-glide]]:ring-0", false: "" },

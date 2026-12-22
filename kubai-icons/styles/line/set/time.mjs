@@ -47,7 +47,7 @@ const CLOCK = {
   weights: { [P]: 0.82, [D]: 0.18 },
   draw(g) {
     return [
-      shell(g.ring(12, 12, 10.75), { n: 'face', role: P }),
+      shell(g.ring(12, 12, 11), { n: 'face', role: P }),
       line(g.seg(12, 12, 12, 1.25 + g.s + 2 + g.h), { n: 'min', role: D, on: 'face' }),
       line(g.seg(12, 12, 7.7, 14.5), { n: 'hour', role: D, on: 'face' })
     ];
@@ -65,7 +65,7 @@ function calendarBook(g) {
 }
 // The face of a clock whose bottom-right quarter is left open for an arrow, with its hands.
 const openClock = (g) => [
-  line(g.arc(12, 12, 10.75 - g.h, 95, 345), { n: 'face', role: P }),
+  line(g.arc(12, 12, 11 - g.h, 95, 345), { n: 'face', role: P }),
   line(g.seg(12, 12, 12, 1.25 + g.s + 2 + g.h), { n: 'min', role: D }),
   line(g.seg(12, 12, 7.7, 14.5), { n: 'hour', role: D })
 ];
@@ -111,6 +111,7 @@ const TIME = {
   },
   'alarm-clock': {
     label: '闹钟', key: 'circle',
+    allow: { keyline: '两个铃占了上方，表盘不能再大，否则粗字重出画布' },
     plan: '主体：表盘；辅助：两只铃（与表盘同心的短弧，隔开 1.5）和两只脚；细节：分针和时针（与时钟相同）',
     weights: { [P]: 0.55, [S]: 0.3, [D]: 0.15 },
     draw(g) {
@@ -225,14 +226,14 @@ const TIME = {
     plan: '主体：表盘（顶部留口的圆弧）；辅助：缺口里的起点刻度；细节：从中心指向左上的指针',
     weights: { [P]: 0.82, [S]: 0.07, [D]: 0.11 },
     draw(g) {
-      const { s, h } = g, L = 10.75 - 1.5 * s - counterOf(s), a = (-135 * Math.PI) / 180;
+      const { s, h } = g, L = 11 - 1.5 * s - counterOf(s), a = (-135 * Math.PI) / 180;
       return [
-        line(g.arc(12, 12, 10.75 - h, -65, 245), { n: 'dial', role: P }),
+        line(g.arc(12, 12, 11 - h, -65, 245), { n: 'dial', role: P }),
         line(g.span(12, 1.25, 12, 6.25), { n: 'tick', role: S }),
         line(g.seg(12, 12, 12 + L * Math.cos(a), 12 + L * Math.sin(a)), { n: 'hand', role: D })
       ];
     },
-    area: (g) => [{ n: 'dial', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'dial', d: g.circ(12, 12, 11 - g.h) }],
     // 拨到一个时间，指针再走回起点
     fx: { t: 'keys', on: ['hand'], o: [12, 12], r: [100], ms: 320 }
   },
@@ -317,7 +318,7 @@ const TIME = {
     weights: { [P]: 0.66, [D]: 0.34 },
     draw(g) {
       const { T, B, parts } = calendarBook(g), top = T + g.clear + g.h, tip = B - counterOf(g.s);
-      return [...parts, solid(heart({ h: 0 }, { w: 2.1 * (tip - top) * 0.5 + 2.5, top, tip, R: (tip - top) * 0.3 }), { n: 'heart', role: D, on: 'box' })];
+      return [...parts, solid(heart({ h: 0 }, { w: 1.1 * (tip - top), top, tip, round: 0.9 }), { n: 'heart', role: D, on: 'box' })];
     },
     fx: { t: 'beat', on: ['heart'], o: [12, 15] }
   },
@@ -361,7 +362,7 @@ const TIME = {
       const { h } = g;
       return [...openClock(g), line(g.seg(18, 13, 18, 22.75 - h) + g.pl([[14.75, 16.25], [18, 13], [21.25, 16.25]]), { n: 'arrow', role: S })];
     },
-    area: (g) => [{ n: 'face', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'face', d: g.circ(12, 12, 11 - g.h) }],
     fx: { t: 'keys', on: ['arrow'], y: [-1.4, 0.3], ms: 260 }
   },
   'clock-arrow-down': {
@@ -372,7 +373,7 @@ const TIME = {
       const { h } = g;
       return [...openClock(g), line(g.seg(18, 13, 18, 22.75 - h) + g.pl([[14.75, 22.75 - h - 3.25], [18, 22.75 - h], [21.25, 22.75 - h - 3.25]]), { n: 'arrow', role: S })];
     },
-    area: (g) => [{ n: 'face', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'face', d: g.circ(12, 12, 11 - g.h) }],
     fx: { t: 'keys', on: ['arrow'], y: [1.2, -0.3], ms: 260 }
   }
 };
@@ -433,7 +434,7 @@ export default tidied({
     plan: '主体：表盘（右半圈是实线，左半圈断成三段，像在逐渐淡去）；细节：分针和时针（与时钟相同，时针指向四点）',
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
-      const { s, h } = g, r = 10.75 - h, L = 10.75 - 1.5 * s - counterOf(s), H = 0.9 * L;
+      const { s, h } = g, r = 11 - h, L = 11 - 1.5 * s - counterOf(s), H = 0.9 * L;
       return [
         line(g.arc(12, 12, r, -90, 90), { n: 'face', role: P }),
         ...[116.25, 167.5, 218.75].map((a, i) => line(g.arc(12, 12, r, a, a + 25), { n: `f${i}`, role: P, vc: 2 - i })),
@@ -441,7 +442,7 @@ export default tidied({
         line(g.seg(12, 12, 12 + H * 0.866, 12 + H * 0.5), { n: 'hour', role: D })
       ];
     },
-    area: (g) => [{ n: 'face', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'face', d: g.circ(12, 12, 11 - g.h) }],
     // 等待: the minute hand goes round while the broken half of the face fades in and out, one
     // piece after another, as a spinner does
     fx: [{ t: 'rotate', on: ['min'], deg: 360, o: [12, 12] }, { t: 'variable', on: ['f2', 'f1', 'f0'], mode: 'iterative', step: 140 }]

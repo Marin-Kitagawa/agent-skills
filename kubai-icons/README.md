@@ -56,7 +56,7 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
 git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
 ```
 
-Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.3.0) and unzip it there:
+Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.7.0) and unzip it there:
 
 ```bash
 unzip kubai-icons-v*.zip -d ~/.claude/skills/
@@ -233,9 +233,9 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 <br />
 
-Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 814 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.3.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.7.0) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-duotone-v*.zip -d ~/.claude/skills/
@@ -258,9 +258,9 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,450 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,463 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.3.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.7.0) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-line-v*.zip -d ~/.claude/skills/
@@ -360,7 +360,8 @@ Thanks to everyone who has contributed code:
 Under the Kubai Icons License:
 
 - **Your icons are yours.** Icons you make with the skill belong to you, for any use including commercial, with no credit required.
-- **Ship the engine with them.** You may copy the engine, the gallery, the example icons and the self-check into your own icon set's project, change them, and ship that project, as long as the copyright notice at the top of each file stays.
+- **No competing icon libraries.** Don't publish or sell icons made with the skill as a general-purpose icon set, pack or library, paid or free. Icons inside your app or site, work for clients, and an icon set for your own product, brand or design system, published or not, are fine.
+- **Ship the engine with them.** You may copy the engine, the gallery, the example icons and the self-check into your own icon set's project, change them, and ship that project within the rule above, as long as the copyright notice at the top of each file stays.
 - **Use and share the skill freely.** You may run it for any work, change it for your own use, and share exact, unmodified copies for free.
 - **Don't republish it as something else.** Don't distribute a modified or translated version of the rules (`PROMPT.md`, `SKILL.md`), sell the skill, remove its notices, or present it under another name or as your own work.
 

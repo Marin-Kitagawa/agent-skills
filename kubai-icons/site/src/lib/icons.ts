@@ -307,18 +307,6 @@ export function search(list: Searchable[], query: string): Searchable[] {
   return scored.sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([ic]) => ic);
 }
 
-/** The keyword that brought an icon into the results, or null when its name explains it. */
-export function matchedKeyword(ic: Searchable, query: string) {
-  for (const term of termsOf(query)) {
-    if (forms(term).some((t) => nameScore(ic, t) > 0)) continue;
-    for (const t of forms(term)) {
-      const { text } = bestPhrase(ic, t);
-      if (text) return text;
-    }
-  }
-  return null;
-}
-
 export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 
 /** Words the Go packages write in capitals. Kept in step with packages/go/generate.mjs. */

@@ -1,5 +1,34 @@
 # kubai-icons-static
 
+## 0.31.1
+
+### Patch Changes
+
+- Redraw the line arrows `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right` and the four diagonal arrows, with their circle and square versions, with a larger head and a shorter shaft; they read as a spear before. Redraw `square-pen` with a box that opens at the top right and a larger pencil reaching out of it; the box used to have its corner cut away on the diagonal. ([#293](https://github.com/kubai087/kubai-icons/pull/293))
+
+## 0.31.0
+
+### Minor Changes
+
+- Add `brush`, `search-ai`, `compass-3`, `settings-hexagon` and `plus-small` in the line style. `plus` and `minus` sit in the square (20 across) instead of reaching the live area, and `plus-small` is 16 across, the pair of `x-small`. The three grip icons draw their dots 6 apart, gathered in the middle. `rotate-cw`, `rotate-ccw` and `sync` leave a wider gap between the arrowhead and the arc. Redraw `pipette` with a straight tube, a wider collar and a shorter bulb. ([#288](https://github.com/kubai087/kubai-icons/pull/288))
+
+## 0.30.0
+
+### Minor Changes
+
+- Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner. ([#282](https://github.com/kubai087/kubai-icons/pull/282))
+
+## 0.29.0
+
+### Minor Changes
+
+- Add the cloud-sync family in every style: cloud upload, download, check, x, alert, sync, backup, lock, cog and off, each mark the same size and set on the cloud's bottom edge. Add `adult-content`, an 18 on a disc, in every style, and a `backup` badge for the layered cloud. The line cloud is taller, and the line `sync`, `rotate-cw` and `rotate-ccw` leave a single clear gap before each arrowhead. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+
+### Patch Changes
+
+- Move the arrows of the two-tone `upload`, `download`, `inbox-arrow-down`, `screen-share`, `log-in` and `log-out` along their direction on hover. They used to grow from a flat line, which squashed the arrowhead. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+- Balance the line icons optically: circles grow to the same area as squares, open icons such as `type`, `maximize` and `x` reach the live area, details drawn on an outline no longer poke past its outer edge, and the heart, speaker cone, folded corners and diagonal arrows are redrawn. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+
 ## 0.28.2
 
 ### Patch Changes

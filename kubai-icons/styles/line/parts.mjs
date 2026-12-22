@@ -59,16 +59,27 @@ export const arch = (x0, x1, top, y) => { const r = (x1 - x0) / 2; return `M${n(
 export const lockMark = (g, x, y) => ({ body: g.box(x - 4, y - 2, 8, 6, 1.75), shackle: arch(x - 1 - g.h, x + 1 + g.h, y - 6 + g.h, y - 2 + g.h) });
 export const LOCK_REACH = 6;
 
-// Heart from two circles and the lines tangent to them, meeting at a rounded point.
-export function heart(g, { w = 22, top = 3.3, tip = 22.6, R = 6.15 } = {}) {
-  const r = R - g.h, d = w / 2 - R, cy = top + R, ty = tip - g.h * 1.2;
-  const tan = ([cx, cy0], side) => {
-    const Dd = Math.hypot(12 - cx, ty - cy0), phi = Math.atan2(ty - cy0, 12 - cx), b = Math.acos(r / Dd);
-    return [phi + b, phi - b].map((t) => [cx + r * Math.cos(t), cy0 + r * Math.sin(t)]).sort((p, q) => side * (p[0] - q[0]))[1];
-  };
-  const L = tan([12 - d, cy], -1), Rr = tan([12 + d, cy], 1), my = cy - Math.sqrt(Math.max(r * r - d * d, 0));
-  const p = (q) => `${n(q[0])} ${n(q[1])}`;
-  return `M12 ${n(ty)}L${p(L)}A${n(r)} ${n(r)} 0 1 1 12 ${n(my)}A${n(r)} ${n(r)} 0 1 1 ${p(Rr)}Z`;
+// Heart, by outer edge w wide from top to tip: two round lobes overlapping so their centres sit
+// 0.8 of a radius apart (the dip between them is shallow), each side running straight down off
+// its lobe, bending into a 45° line and meeting the other at the point. The sides bulge, so the
+// lower half stays full. round rounds the point of a solid heart (drawn with h 0), which has no
+// stroke to round it.
+export function heart(g, { w = 22, top = 3.3, tip = 22.6, round = 0 } = {}) {
+  const { h } = g, R = (w / 2 + 0.8 * h) / 1.8, r = R - h, d = w / 2 - R, cy = top + R, ty = tip - h;
+  const xl = 12 - d - r, my = cy - Math.sqrt(Math.max(r * r - d * d, 0));
+  // where the bend meets the 45° line to the point, and the bend's two handles
+  // (a short, wide heart moves the bend's end down the 45° line, so the bend keeps some length)
+  const qy = Math.max(ty - 0.7 * (12 - xl), cy + 0.35 * (ty - cy)), Q = [12 - (ty - qy), qy];
+  const k = Math.min(0.5 * (Q[0] - xl), 0.6 * (Q[1] - cy)), c1 = [xl, cy + 0.42 * (Q[1] - cy)], c2 = [Q[0] - k, Q[1] - k];
+  const m = (q) => [24 - q[0], q[1]], p = (q) => `${n(q[0])} ${n(q[1])}`;
+  const u = [(Q[0] - 12) / Math.hypot(Q[0] - 12, Q[1] - ty), (Q[1] - ty) / Math.hypot(Q[0] - 12, Q[1] - ty)];
+  // a fillet of radius round at the point: the sides meet at 90°, so it touches each a radius up it
+  const P1 = round > 0 ? [12 + u[0] * round, ty + u[1] * round] : [12, ty];
+  const left = `L${p(Q)}C${p(c2)} ${p(c1)} ${n(xl)} ${n(cy)}A${n(r)} ${n(r)} 0 0 1 12 ${n(my)}`;
+  const right = `A${n(r)} ${n(r)} 0 0 1 ${n(24 - xl)} ${n(cy)}C${p(m(c1))} ${p(m(c2))} ${p(m(Q))}`;
+  return round > 0
+    ? `M${p(P1)}${left}${right}L${p(m(P1))}A${n(round)} ${n(round)} 0 0 1 ${p(P1)}Z`
+    : `M12 ${n(ty)}${left}${right}Z`;
 }
 // Pin: a circle and the two lines tangent to it from the tip.
 export function pin(g, { cx = 12, cy = 10, R = 8.9, tip = 22.9 } = {}) {
@@ -95,10 +106,15 @@ export function cloud(g, circles, base) {
   return `M${p(stops[0])}` + C.map((c, i) => arc(c, stops[i], stops[i + 1])).join('') + 'Z';
 }
 
-// The cloud of every cloud icon, by outer circles, 22 × 15 (x 1..23, y 4..19): a large round crown
-// on the left and a smaller round end on the right, both standing on the flat base; the top runs
-// level from the crown onto the right end.
-export const CLOUD = { C: [[8.5, 11.5, 7.5], [17.75, 13.75, 5.25]], top: 4, base: 19 };
+/** The angle (degrees) an arc of radius r leaves open before its own or another arc's start, so a
+ *  head's tip there stays a clear gap from it: rotate-cw, rotate-ccw, sync. */
+export const gapAngle = (g, r) => (2 * Math.asin((g.g + g.s + HEAD_GAP) / (2 * r)) * 180) / Math.PI;
+// What that gap is wider by than the clear band of a cut: at a cut's width the tip reads as touching.
+const HEAD_GAP = 1.25;
+// The cloud of every cloud icon, by outer circles, 22 × 16.5 (x 1..23, y 2.5..19): a large round
+// crown on the left and a smaller round end on the right, both standing on the flat base; the top
+// runs level from the crown onto the right end. crown is the crown's index in C.
+export const CLOUD = { C: [[9.25, 10.75, 8.25], [17, 13, 6]], crown: 0, top: 2.5, base: 19 };
 // Puffs left to right joined by concave fillets (outer radius F), each arc clockwise round its
 // own circle. Closed on the base line (outer y), which the end circles stand on; or, with open =
 // [a0, a1], an open line from angle a0 on the first circle to angle a1 on the last (degrees,
@@ -129,18 +145,28 @@ export function puffs(g, circles, base, F = 1.5, open) {
   return d + arc(C[C.length - 1], from, last) + (open ? '' : 'Z');
 }
 // CLOUD scaled by k about its middle (12, 12) and moved so its middle is at cx and its base (outer)
-// at base; the stroke stays. With open = [a0, a1] it is an open line from angle a0 on the crown to
-// angle a1 on the right end (degrees, screen angles: 90 is straight down). crown grows the crown's
-// outer radius (its top rises by 2 × crown), for a cloud that holds a mark.
+// at base; the stroke stays. With open = [a0, a1] it is an open line from angle a0 on the first
+// puff to angle a1 on the last (degrees, screen angles: 90 is straight down). crown grows the
+// crown's outer radius (its top rises by 2 × crown), for a cloud that holds a mark.
 export function cloudAt(g, k = 1, cx = 12, base = CLOUD.base, { open, crown = 0 } = {}) {
-  const { h } = g, dy = base - (12 + (CLOUD.base - 12) * k);
-  const [[x1, y1, r1], [x2, y2, r2]] = CLOUD.C.map(([x, y, R], i) => [cx + (x - 12) * k, 12 + (y - 12) * k + dy - (i ? 0 : crown), R * k + (i ? 0 : crown) - h]);
+  const { h } = g, [[x1, y1, r1], [x2, y2, r2]] = cloudPuffs(k, cx, base, crown).map(([x, y, R]) => [x, y, R - h]);
   const at = (x, y, r, a) => `${n(x + r * Math.cos((a * Math.PI) / 180))} ${n(y + r * Math.sin((a * Math.PI) / 180))}`;
   // the crown's arc ends level with the top of the right end
   const yt = y2 - r2, xt = x1 + Math.sqrt(Math.max(r1 * r1 - (yt - y1) ** 2, 0));
   const a0 = open ? open[0] : 90, turn = (((Math.atan2(yt - y1, xt - x1) * 180) / Math.PI - a0) % 360 + 360) % 360;
   return `M${open ? at(x1, y1, r1, a0) : `${n(x2)} ${n(base - h)}H${n(x1)}`}A${n(r1)} ${n(r1)} 0 ${turn > 180 ? 1 : 0} 1 ${n(xt)} ${n(yt)}H${n(x2)}` +
     `A${n(r2)} ${n(r2)} 0 0 1 ${open ? at(x2, y2, r2, open[1]) : `${n(x2)} ${n(base - h)}Z`}`;
+}
+// The outer circles [x, y, R] of that cloud, left to right.
+export function cloudPuffs(k = 1, cx = 12, base = CLOUD.base, crown = 0) {
+  const dy = base - (12 + (CLOUD.base - 12) * k);
+  return CLOUD.C.map(([x, y, R], i) => {
+    const c = i === CLOUD.crown ? crown : 0;
+    if (i !== CLOUD.C.length - 1) return [cx + (x - 12) * k, 12 + (y - 12) * k + dy - c, R * k + c];
+    // the right end stands on the base and its top, where the level top runs, is on a whole pixel
+    const r = (base - Math.round(base - 2 * R * k)) / 2;
+    return [cx + (x - 12) * k, base - r, r];
+  });
 }
 // A hill in a frame: an arc from the bottom edge up into the right edge (centre lines).
 export function hill(g, { cx = 18, cy = 25.8, r = 12.8, bottom = 21, right = 23 } = {}) {
@@ -176,4 +202,6 @@ export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   return g.polygon(pts, rad);
 }
 // Speaker: a box and its cone, x 1..10.
-export const speaker = (g) => { const { h } = g; return g.polygon([[1 + h, 8], [4.7, 8], [10 - h, 3 + h], [10 - h, 21 - h], [4.7, 16], [1 + h, 16]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };
+// Speaker: a box and a cone, 9 wide. The cone's tips are sharp and rounded, so their corners are
+// drawn out past 3..21 by what the rounding takes back, and the ink reaches 3..21.
+export const speaker = (g) => { const { h } = g, e = 1.7 - h; return g.polygon([[1 + h, 7.5], [4.5, 7.5], [10 - h, 3 + h - e], [10 - h, 21 - h + e], [4.5, 16.5], [1 + h, 16.5]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };

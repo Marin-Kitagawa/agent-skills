@@ -25,7 +25,7 @@ const NAV = [
   { href: "/docs/", label: "Docs", zh: "文档" },
   { href: "/skill/", label: "Skill", zh: "Skill" },
   { href: "/icons/submit/", label: "Submit", zh: "提交", wide: "lg" as const },
-  { href: "/showcase/", label: "Projects", zh: "项目墙", wide: "lg" as const },
+  { href: "/showcase/", label: "Showcase", zh: "项目墙", wide: "lg" as const },
   { href: "/links/", label: "Partners", zh: "合作伙伴", wide: "lg" as const },
 ];
 

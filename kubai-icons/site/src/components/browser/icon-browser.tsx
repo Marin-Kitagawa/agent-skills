@@ -23,7 +23,7 @@ import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
 import { setLineSettings, useLineSettings } from "@/lib/line-settings";
 import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
@@ -188,7 +188,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
   const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
-  const hits = useMemo(() => (query.trim() ? new Map(results.map((r) => [r.name, matchedKeyword(r, query)])) : undefined), [results, query]);
 
   // A new category or query starts from the top of the grid, not somewhere in the middle
   // of a list that has just changed under the page. The page stops exactly where the
@@ -285,7 +284,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        <nav className="isolate sticky top-[calc(var(--header)+var(--stick))] -me-2 max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
+        <nav data-scrollbar className="isolate sticky top-[calc(var(--header)+var(--stick))] -me-2 max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
           {categoryList()}
         </nav>
       </aside>
@@ -455,7 +454,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             </div>
           ) : (
             <div ref={gridBox}>
-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} onOpen={openIcon} />
+              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
             </div>
           )}
         </div>

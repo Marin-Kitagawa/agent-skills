@@ -52,11 +52,11 @@ function MotionCard() {
   const tr = useTr();
   const { style, extra } = useLook();
   return (
-    <Card title={tr("Motion", "动效")} body={tr("Animates on interaction and respects reduced motion.", "随交互播放，并遵循系统的“减弱动态效果”设置")}>
+    <Card title={tr("On-demand motion", "交互动效")} body={tr("Plays on hover, focus, or trigger. Honors reduced motion.", "悬停或聚焦触发，支持减弱动效")}>
       <Row>
         {MOTION[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={MOTION_COLORS[i]} {...extra} />)}
       </Row>
-      <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Hover or tap to play", "悬停或点击播放")}</p>
+      <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
     </Card>
   );
 }
@@ -66,7 +66,7 @@ function ColorCard() {
   const [color, setColor] = useState(SWATCHES[0].value);
   const { style, extra } = useLook();
   return (
-    <Card title={tr("Colors", "配色")} body={tr("All tones are derived from a single accent color.", "所有色调均由同一主色派生")}>
+    <Card title={tr("One accent color", "单色配色")} body={tr("Set one color — shadows, highlights, and dark mode follow.", "设一个主色，明暗层次自动生成")}>
       <Row>
         {COLOR[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={color} {...extra} />)}
       </Row>
@@ -81,13 +81,13 @@ function BadgesCard() {
   const badgeColor = tone === "semantic" ? "semantic" : undefined;
   const { style, extra } = useLook();
   return (
-    <Card title={tr("Badges", "角标")} body={tr("Common states are provided as badged variants.", "常用状态均提供对应角标")}>
+    <Card title={tr("Built-in badges", "状态角标")} body={tr("Add, check, and lock states in mono or semantic color.", "内置常用状态，支持单色与彩色")}>
       <Row>
         {BADGES[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color="#5393FF" badgeColor={style === "duotone" ? undefined : badgeColor} {...extra} />)}
       </Row>
       {/* Layered and line badges take their own colour; two-tone draws the mark in the icon's colours. */}
       {style !== "duotone" ? (
-        <Segmented value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
+        <Segmented fill value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
       ) : (
         <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
       )}
@@ -107,7 +107,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
   const size = (total / 1000).toFixed(1);
   const summary = known ? tr("{count} imported, {size} KB gzipped", "已引入 {count} 个，gzip 后 {size} KB", { count: picked.length, size }) : tr("{count} imported", "已引入 {count} 个", { count: picked.length });
   return (
-    <Card title={tr("Modules", "模块")} body={tr("Icons are separate ES modules, bundled on import.", "每个图标均为独立的 ES 模块，仅在导入时打包")}>
+    <Card title={tr("Per-icon modules", "按需引入")} body={tr("One ES module per icon. Unused icons never ship.", "独立 ES 模块，未引入的不打包")}>
       <div className="flex items-center gap-1.5">
         {MODULES[style].map((Icon, i) => {
           const on = picked.includes(i);

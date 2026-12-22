@@ -7,6 +7,7 @@ import { off, notched } from '../variants.mjs';
 import { lineFix } from './devices.mjs';
 import { tidy } from '../tidy.mjs';
 import { flatten } from '../ends.mjs';
+import { hit } from './commerce.mjs';
 
 // Where a vertical line at x crosses a path lowest (a strut meeting a rounded bottom edge).
 function lowAt(d, x) {
@@ -112,28 +113,42 @@ function carFront(g, ctx, t0 = 2) {
   ];
 }
 
-// The truck (truck, fire-truck): a box and a cab sharing an edge. bt is the box's top edge.
+// The windscreen in the fill variant (van, camper-van, ambulance, truck, fire-truck): a hole one
+// stroke inside the roof (t, by centre line), the slant from (16, t) to the front and the front,
+// from a little left of the pillar down past the belt. It is the same shape and size in every
+// vehicle at a weight, only moved with the roof: its height is what the lowest of them leaves a
+// stroke above the wheel arch.
+export function windscreen(g, t) {
+  const { h, s } = g, xp = 16, xr = 23 - h, run = (xr - xp) / 6, off = (h * Math.hypot(xr - xp, 6)) / 6;
+  const xAt = (y) => xp - off + (y - t) * run, yAt = (x) => t + (x - xp + off) / run;
+  const xl = 14, xf = 23 - s, yT = t + h, yB = yT + Math.min(7 - h, 11.5 - g.clear - 2 * s);
+  return yAt(xf) < yB
+    ? g.polygon([[xl, yT], [xAt(yT), yT], [xf, yAt(xf)], [xf, yB], [xl, yB]], [0.75, 0.75, Math.max(0.5, 1.2 - h), 0.75, 0.75])
+    : g.polygon([[xl, yT], [xAt(yT), yT], [xAt(yB), yB], [xl, yB]], 0.75);
+}
+
+// The truck (truck, fire-truck): a box and a cab sharing an edge. bt is the box's top edge. The
+// cab's front is the van's (vanBody): its roof at t, the slant from (16, t) down 6 to the front.
 function truckParts(g, ctx, bt) {
-  const { h, s } = g, top = 6, belt = 10, xc = 13, xr = 23 - h, F = [17, top], Q = [xr, top + 6 - h];
+  const { h } = g, top = 4 + h, belt = top + 6, xc = 13, xr = 23 - h, F = [16, top], Q = [xr, belt];
   if (ctx?.variant === 'fill') {
-    // Box and cab, one piece over the arches (see wheels); the cab's window a hole where the
-    // outline's pane is, reaching down toward the arch while that leaves a stroke under it.
-    const { end, sill } = bottomFill(g), yT = top + h, yB = Math.min(belt, WY - FR - g.clear - s);
+    // Box and cab, one piece over the arches (see wheels)
+    const { end, sill } = bottomFill(g);
     const box = bodyFill(g, [[1 + h, end - h, 0.5], [1 + h, bt + h, 3.25 - h], [xc, bt + h, 0], [xc, sill - h, 0], ...archFill(g, 0)]);
     const cab = bodyFill(g, [[xc, top, 0], [F[0], top, 1.5], [...Q, 1.2], [xr, end - h, 0.5], ...archFill(g, 1), [xc, sill - h, 0]]);
-    const pane = g.polygon([[xc + h, yT], [edgeX(F, Q, yT, -h), yT], [edgeX(F, Q, yB, -h), yB], [xc + h, yB]], [0.5, Math.max(0.5, 1.5 - h), 0.5, 0.5]);
     return [
       shell(box, { n: 'box', role: P, part: 'truck' }),
       shell(cab, { n: 'cab', role: P, part: 'truck' }),
-      solid(pane, { n: 'window', role: D, on: 'cab' }),
+      solid(windscreen(g, top), { n: 'window', role: D, on: 'cab' }),
       ...wheels(g)
     ];
   }
-  // the windscreen slants at 45°, so the belt line meets it (belt - top) right of its top corner
+  // the belt runs from the box to where the slant ends, on the cab's centre line
+  const cab = g.polygon([[xc, top], F, Q, [xr, WY], [xc, WY]], [0, 1.5, 1.2, 1.5, 0]);
   return [
     shell(g.box(1, bt, xc + h - 1, WY + h - bt, [3.25, 0, 0, 1.5]), { n: 'box', role: P, part: 'truck' }),
-    shell(g.polygon([[xc, top], F, Q, [xr, WY], [xc, WY]], [0, 1.5, 1.2, 1.5, 0]), { n: 'cab', role: P, part: 'truck' }),
-    line(g.seg(xc, belt, F[0] + belt - top, belt), { n: 'window', role: D, on: 'cab' }),
+    shell(cab, { n: 'cab', role: P, part: 'truck' }),
+    line(g.seg(xc, belt, hit(cab, [xc + 1, belt], [24, belt])[0], belt), { n: 'window', role: D, on: 'cab' }),
     ...wheels(g)
   ];
 }
@@ -434,19 +449,18 @@ const blocks = (g, y) => [
 // The van's body (van, camper-van): a box with the front cut back to the windscreen, by centre
 // line; in the fill variant one piece arching over the wheels, as the car's (bottomFill).
 function vanBody(g, ctx, t) {
-  const { h, s } = g, x0 = 1 + h, xr = 23 - h, belt = 10, xp = 16;
-  if (ctx?.variant !== 'fill') return {
-    body: g.polygon([[x0, WY], [x0, t], [xp, t], [xr, t + 6], [xr, WY]], [1.5, 3.25 - h, 1.5, 1.2, 1.5]),
-    window: g.seg(xp, t, xp, belt) + g.seg(xp, belt, xr, belt)
-  };
+  // the belt sits where the slant ends, so the windscreen keeps its shape when the roof is lifted
+  const { h, s } = g, x0 = 1 + h, xr = 23 - h, belt = t + 6, xp = 16;
+  if (ctx?.variant !== 'fill') {
+    // the pillar and the belt end on the body's centre line where they meet it: under the rounded
+    // corner at the top and on the slant when a tall roof (camper-van) lifts the slant past the belt
+    const body = g.polygon([[x0, WY], [x0, t], [xp, t], [xr, t + 6], [xr, WY]], [1.5, 3.25 - h, 1.5, 1.2, 1.5]);
+    const top = hit(body, [xp, belt], [xp, 0]), end = hit(body, [xp, belt], [24, belt]);
+    return { body, window: g.seg(xp, top[1], xp, belt) + g.seg(xp, belt, end[0], belt) };
+  }
   const { end } = bottomFill(g);
   const body = bodyFill(g, [[x0, end - h, 0.5], [x0, t, 3.25 - h], [xp, t, 1.5], [xr, t + 6, 1.2], [xr, end - h, 0.5], ...archFill(g, 1), ...archFill(g, 0)]);
-  // the front window: a hole right of the pillar, under the slant's inner edge, over the belt
-  const run = (xr - xp) / 6, off = (h * Math.hypot(xr - xp, 6)) / 6, yAt = (x) => t + (x - xp + off) / run, yB = belt - h;
-  const pane = yAt(23 - s) < yB
-    ? g.polygon([[xp + h, yAt(xp + h)], [23 - s, yAt(23 - s)], [23 - s, yB], [xp + h, yB]], [0.5, Math.max(0.5, 1.2 - h), 0.5, 0.5])
-    : g.polygon([[xp + h, yAt(xp + h)], [xp + (yB - t) * run - off, yB], [xp + h, yB]], 0.5);
-  return { body, pane };
+  return { body, pane: windscreen(g, t) };
 }
 
 Object.assign(set, {
@@ -564,10 +578,10 @@ Object.assign(set, {
     plan: '主体：轮圈；辅助：中间的圆形轮毂和三根辐条（左、右、下）',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g, ctx) {
-      const { h } = g, a = 3.25 - h, b = 10.75 - h, spoke = (d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); };
+      const { h } = g, a = 3.25 - h, b = 11 - h, spoke = (d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); };
       // the rim is a ring: the fill variant draws it as in the outline
       return [
-        (ctx?.variant === 'fill' ? line : shell)(g.ring(12, 12, 10.75), { n: 'rim', role: P }),
+        (ctx?.variant === 'fill' ? line : shell)(g.ring(12, 12, 11), { n: 'rim', role: P }),
         shell(g.ring(12, 12, 3.25), { n: 'hub', role: S }),
         line(spoke(90) + spoke(190) + spoke(350), { n: 'spokes', role: S })
       ];
@@ -581,7 +595,7 @@ Object.assign(set, {
     plan: '主体：舵轮圈；辅助：八根手柄（伸出轮圈）、两条穿过中心的辐条和中心的实心轮毂。手柄和辐条有十段，墨量超过轮圈',
     weights: { [P]: 0.29, [S]: 0.71 },
     draw(g, ctx) {
-      const { h } = g, R = 7.5, r = R - h, e = 10.75 - h, at = (d, q) => [12 + q * Math.cos((d * Math.PI) / 180), 12 + q * Math.sin((d * Math.PI) / 180)];
+      const { h } = g, R = 7.5, r = R - h, e = 11 - h, at = (d, q) => [12 + q * Math.cos((d * Math.PI) / 180), 12 + q * Math.sin((d * Math.PI) / 180)];
       const handles = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => g.seg(...at(d, r), ...at(d, e))).join('');
       return [
         (ctx?.variant === 'fill' ? line : shell)(g.ring(12, 12, R), { n: 'rim', role: P }),

@@ -286,7 +286,7 @@ const H = {
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
       const { h } = g, at = (r, a) => [12 + r * Math.cos((a * Math.PI) / 180), 12 + r * Math.sin((a * Math.PI) / 180)];
-      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(10.75 - h - 0.2, i * 90 - 90), 2)).join('');
+      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(11 - h - 0.2, i * 90 - 90), 2)).join('');
       return [shell(blades, { n: 'blades', role: P }), shell(g.ring(12, 12, 3.65), { n: 'hub', role: S })];
     },
     // 转起来：转过四分之一圈正好回到原样
@@ -301,7 +301,7 @@ const H = {
       // the bulb rises a little at heavy strokes to keep the counter clear of the case
       const { s, h } = g, top = 1.25 + s + counterOf(s) + h, by = 15 - Math.max(0, s - 2) * 0.5, R = 3.75;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'case', role: S }),
+        shell(g.ring(12, 12, 11), { n: 'case', role: S }),
         line(g.seg(12, top, 12, by - R + h), { n: 'stem', role: P, on: 'case' }),
         shell(g.ring(12, by, R), { n: 'bulb', role: P, on: 'case' })
       ];
@@ -799,7 +799,7 @@ const H = {
     weights: { [P]: 0.74, [D]: 0.26 },
     draw(g) {
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'body', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'body', role: P }),
         shell(g.ring(12, 8.5, 3.25 - Math.max(0, g.s - 2) * 0.5), { n: 'lidar', role: D, on: 'body' }),
         solid(g.circ(12, 15.5, winR(g)), { n: 'button', role: D, on: 'body' })
       ];

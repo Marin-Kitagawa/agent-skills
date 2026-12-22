@@ -71,6 +71,9 @@ names.forEach((name, i) => {
   if (set !== line && (i + Math.floor(i / COLS)) % 2) { const c = animate(el, icon); c.hover(true, true); c.destroy(); }
   wall.appendChild(cell);
 });
+// The headline's o: the alarm clock, upright where its ring comes to rest.
+const o = document.querySelector('h1 .o');
+o.innerHTML = toSvg(layered.AlarmClock, { color: '#F97316', size: 84, id: 'o' });
 document.documentElement.dataset.ready = '1';
 `;
 
@@ -90,11 +93,18 @@ const css = `
   .blur { position: absolute; left: 580px; top: 0; bottom: 0; width: 460px; }
   .blur > div { position: absolute; inset: 0; }
   /* Raised a little above centre, where the block reads as centred. */
-  .copy { position: absolute; left: 88px; top: -14px; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; }
-  .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
-  .brand svg { width: 50px; height: 50px; display: block; }
-  h1 { font-size: 68px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; margin: 40px 0 28px; white-space: nowrap; }
-  .sub { font-size: 30px; line-height: 1.42; font-weight: 400; color: #3D4049; }
+  .copy { position: absolute; left: 84px; top: -10px; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .brand svg { width: 42px; height: 42px; display: block; }
+  h1 { font-size: 100px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; margin: 38px 0 30px; white-space: nowrap; }
+  /* The alarm clock stands in for the o of "come". At 100px Geist SemiBold the o's ink is about
+     53 wide and 56 tall, centred 27 above the baseline; the clock's face (radius about 10.3 in its
+     31-unit box, centred 15.5 across and 16.4 down) is drawn at 84px to match. The box sits on the
+     baseline, a little wider than the o so the bells clear the letters beside it. */
+  h1 .o { display: inline-block; position: relative; width: 68px; height: 56px; margin: 0 2px 0 4px; }
+  h1 .o svg { position: absolute; left: -8px; top: -16px; display: block; overflow: visible; }
+  .sub { font-size: 26px; line-height: 1.45; font-weight: 400; color: #3D4049; }
+  .sub b { color: #15161A; font-weight: 600; }
 `;
 const page = (bundle) => `<!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block">
@@ -103,8 +113,8 @@ const page = (bundle) => `<!doctype html><meta charset="utf-8">
 <div class="blur">${blur}</div>
 <div class="copy">
   <div class="brand">${logo}<span>Kubai Icons</span></div>
-  <h1>Every icon<br>knows its move</h1>
-  <p class="sub">${count} animated icons in 3 styles,<br>for React, Vue, Svelte, Solid, SwiftUI<br>and plain JavaScript.</p>
+  <h1>Icons that<br>c<span class="o"></span>me alive</h1>
+  <p class="sub"><b>${count}</b> open-source animated SVG icons<br>in layered, two-tone, and line styles.</p>
 </div>
 <script>${bundle.replace(/<\/script/g, '<\\/script')}</script>`;
 

@@ -128,8 +128,24 @@ const set = {
     draw(g) {
       const L = Math.min(7, 11.15 - 1.5 * g.s - counterOf(g.s)), a = L / Math.SQRT2, b = (L * 2.8 / 6.3) / Math.SQRT2;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'face', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'face', role: P }),
         shell(g.polygon([[12 + a, 12 - a], [12 + b, 12 + b], [12 - a, 12 + a], [12 - b, 12 - b]], [0.9, 0.8, 0.9, 0.8]), { n: 'needle', role: S, on: 'face' })
+      ];
+    },
+    // 找方向: the needle swings and settles
+    fx: { t: 'wiggle', on: ['needle'], o: [12, 12], deg: 28, hz: 2 }
+  },
+  'compass-3': {
+    label: '探索', key: 'circle',
+    plan: '主体：表盘圆；辅助：菱形指针（斜放指向右上，比指南针的宽，实心：中间要留出轴孔，画成线框放不下）',
+    weights: { [P]: 0.76, [S]: 0.24 },
+    draw(g) {
+      // the needle keeps the counter clear of the face; its hub is a hole one dot wide
+      const L = Math.min(7.5, 10 - g.h - counterOf(g.s) + 0.75), a = L / Math.SQRT2, b = a * 0.4, r = 1.1 + (g.s - 2) * 0.2;
+      const hole = `M${n(12 - r)} 12A${n(r)} ${n(r)} 0 1 0 ${n(12 + r)} 12A${n(r)} ${n(r)} 0 1 0 ${n(12 - r)} 12Z`;
+      return [
+        shell(g.ring(12, 12, 11), { n: 'face', role: P }),
+        solid(g.polygon([[12 + a, 12 - a], [12 + b, 12 + b], [12 - a, 12 + a], [12 - b, 12 - b]], [0.9, 0.7, 0.9, 0.7]) + hole, { n: 'needle', role: S, on: 'face' })
       ];
     },
     // 找方向: the needle swings and settles
@@ -566,10 +582,10 @@ Object.assign(set, {
     plan: '主体：外圈；辅助：内圈和四道斜向的色带（连接内外圈；面性中切开外圈，分成四块）',
     weights: { [P]: 0.56, [S]: 0.44 },
     draw(g) {
-      const { h } = g, a = 5.5 - h, b = 10.75 - h;
+      const { h } = g, a = 5.5 - h, b = 11 - h;
       const band = [45, 135, 225, 315].map((d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); });
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
         shell(g.ring(12, 12, 5.5), { n: 'inner', role: S, on: 'outer' }),
         ...band.map((d, i) => line(d, { n: i ? `band${i}` : 'band', role: S, on: 'outer' }))
       ];

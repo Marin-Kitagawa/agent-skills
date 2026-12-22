@@ -3,7 +3,7 @@ name: kubai-icons
 description: 生成一套风格统一的功能图标，有三种风格可选。分层动态（默认）：沿用 Lumno 书签文件夹图标的构造，后片、内容、前片分层，外描边，所有颜色从一个主色推导，悬停时形变，也可以导出静态 SVG。双色面性：16 网格的实心双色图标，浅色主体加主色点缀，悬停时有表现含义的动效，也可以导出静态 SVG，适合界面里的小尺寸图标。线性：24 网格的圆角线条，线宽随文字字重调整（0.5–3），一份绘制得到线性、线性双色、面性、面性填充四种变体，悬停时有表现含义的动效，也可以导出静态 SVG。用户要做图标、功能图标、动态图标、静态 SVG 图标、面性或双色图标、duotone 图标、线性或描边图标、outline 图标、icon set、带 hover 动效的图标，或要往这套图标里加新图标时使用。
 license: Kubai Icons License (source-available). Complete terms in LICENSE.
 metadata:
-  version: "3.3.0"
+  version: "3.7.0"
   display_name: "Kubai 动态图标"
   display_name_en: "Kubai Icons"
   description_zh: "按同一种风格稳定地画出功能图标。三种风格可选：文件夹式的前后分层、外描边、悬停时做物体本身会做的动作的动态图标；16 网格、浅色主体加主色点缀的双色面性图标；或者 24 网格、线宽可调、带四种变体的线性图标。"
@@ -44,7 +44,7 @@ metadata:
    - 静态：独立的 `.svg` 文件，没有动效，任何地方都能用：设计工具、原生 App、文档、`<img>`。用户提到"切图""SVG 文件""放进 Figma""App 里用"等，就是要静态。
    - 两者都要：按动态做，最后再导出一份静态。
 3. 确定在哪里做：
-   - 新做一套：把本 skill 的 `index.html`、`src/`、`scripts/` 复制到目标位置（一个新目录或新仓库），在那份副本里工作。保留每个文件开头的版权声明；`PROMPT.md` 和 `SKILL.md` 只留在 skill 里，不要复制进去（见 `LICENSE` 第 3 条）。
+   - 新做一套：把本 skill 的 `index.html`、`src/`、`scripts/` 复制到目标位置（一个新目录或新仓库），在那份副本里工作。保留每个文件开头的版权声明；`PROMPT.md` 和 `SKILL.md` 只留在 skill 里，不要复制进去（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
    - 往已有的一套里加：直接在那份 `src/icons.js` 里追加。
    - 往 kubai-icons 仓库的开源图标库里加：每个图标在 `icons/` 下单独一个文件，格式、命名、角标、关键词和各语言名字见 `docs/authoring.md`，自检用 `node tools/check.mjs --only 名字 --with folder,mail,download`。规则仍以 `PROMPT.md` 为准。
    - 只要静态：同样复制一份到工作目录里画，最后只把导出的 SVG 交给用户。

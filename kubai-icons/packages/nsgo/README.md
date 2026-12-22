@@ -15,7 +15,7 @@ It shares its generator and the core of its runtime with [Kubai Icons for MyGo](
 go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest
 ```
 
-Requires Go 1.27.5 and NSGo v0.6.0 or later. The module's versions are those of the npm packages (tags `packages/nsgo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release.
+Requires Go 1.27.5 and NSGo v0.7.0 or later. The module's versions are those of the npm packages (tags `packages/nsgo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release.
 
 ## Use
 

@@ -9,7 +9,7 @@ type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLanguage(params);
-  return pageMeta({ title: translated(locale, "Projects"), path: localize("/showcase/", locale), description: translated(locale, SHOWCASE_DESCRIPTION) });
+  return pageMeta({ title: translated(locale, "Showcase"), path: localize("/showcase/", locale), description: translated(locale, SHOWCASE_DESCRIPTION) });
 }
 
 export default async function Page({ params }: Props) {

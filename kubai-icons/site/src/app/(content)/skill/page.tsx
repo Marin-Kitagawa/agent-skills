@@ -4,7 +4,7 @@ import { Prose, Title, Code } from "@/components/docs/prose";
 import type { Locale } from "@/lib/i18n";
 import { installSkillPrompt, REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Agent skill for drawing icons", path: "/skill/", description: "An agent skill that draws new icons in the styles of the Kubai Icons library, layered and animated, solid two-tone or line, in Claude Code, Codex and other coding agents." });
+export const metadata = pageMeta({ title: "Agent skill for drawing icons", path: "/skill/", description: "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles." });
 
 export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
   return (
@@ -24,13 +24,13 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
         </div>
       <Code code={installSkillPrompt(locale)} />
       <div className="my-5 space-y-5">
-          <p>This installs all three styles. For the two-tone or the line style on its own, download <code>kubai-duotone</code> or <code>kubai-line</code> from the <a href={`${REPO}/releases/tag/v3.3.0`}>latest release</a> and unzip it into the same skills folder.</p>
+          <p>This installs all three styles. For the two-tone or the line style on its own, download <code>kubai-duotone</code> or <code>kubai-line</code> from the <a href={`${REPO}/releases/tag/v3.7.0`}>latest release</a> and unzip it into the same skills folder.</p>
           <h2>Use</h2>
           <p>Once the skill is installed, ask your agent to draw icons for your project, for example: &quot;Use the Kubai Icons skill to draw icons for the features in this repository.&quot; An agent without skill support can read <code>SKILL.md</code> from the cloned folder and follow it.</p>
           <h2>Share your icons</h2>
           <p>Icons you draw can join the library. <Link href="/icons/submit/">Submit an icon</Link> and it will be reviewed against the design rules; accepted icons are published under the MIT License, credited to you.</p>
           <h2>License</h2>
-          <p>The skill is source-available under the <Link href="/license/">Kubai Icons License</Link>. Icons drawn with it belong to their author.</p>
+          <p>The skill is source-available under the <Link href="/license/">Kubai Icons License</Link>. Icons drawn with it belong to their author. They may not be published as a general-purpose icon library.</p>
         </div>
     </Prose>
   );

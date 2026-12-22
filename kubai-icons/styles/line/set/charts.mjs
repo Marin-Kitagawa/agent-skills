@@ -14,7 +14,7 @@ const axis = (g) => line(g.span(2, 22 - g.h, 22, 22 - g.h), { n: 'axis', role: S
 // degrees (clockwise, 0 pointing right), by its outer edge R. The cut edges stand back gap / 2
 // from the cut line, so neighbouring sectors keep gap clear. Outer corners are rounded with f
 // (centre line); the corner at the middle of a disc sector with fc when it is convex.
-function sector(g, { cx = 12, cy = 12, R = 10.75, r = 0, a0, a1, gap = 2, f = 1, fc = 0.75 }) {
+function sector(g, { cx = 12, cy = 12, R = 11, r = 0, a0, a1, gap = 2, f = 1, fc = 0.75 }) {
   const { h } = g, o = gap / 2 + h, ro = R - h, ri = r > 0 ? r + h : 0;
   const rad = (a) => (a * Math.PI) / 180, A0 = rad(a0), A1 = rad(a1);
   const d0 = [Math.cos(A0), Math.sin(A0)], d1 = [Math.cos(A1), Math.sin(A1)];
@@ -573,14 +573,14 @@ const CHARTS = {
       if (ctx?.variant === 'fill') {
         // fill: the shaft runs on until its clear band is past the disc, so the band's end leaves no scraps
         return [
-          shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
+          shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
           shell(g.ring(12, 12, 6.25), { n: 'mid', role: S, on: 'outer' }),
           line(g.seg(12, 12, 21.75, 2.25), { n: 'shaft', role: S, occ: true, part: 'arrow' })
         ];
       }
       // the rings open at the top right, where the arrow comes in
       return [
-        line(g.arc(12, 12, 10.75 - g.h, -10, 280), { n: 'outer', role: P }),
+        line(g.arc(12, 12, 11 - g.h, -10, 280), { n: 'outer', role: P }),
         line(g.arc(12, 12, 6.25 - g.h, 14 * Math.max(0, g.s - 2), 270 - 14 * Math.max(0, g.s - 2)), { n: 'mid', role: S }),
         line(g.seg(12, 12, 18, 6), { n: 'shaft', role: S, part: 'arrow' }),
         line(g.pl([[18, 2.5], [18, 6], [21.5, 6]]), { n: 'tail', role: S, part: 'arrow' })
@@ -598,12 +598,12 @@ const CHARTS = {
     draw(g) {
       const { h } = g, a = (-45 * Math.PI) / 180, L = 10.65 - h;
       return [
-        line(g.arc(12, 12, 10.75 - h, -20, 290), { n: 'dial', role: P }),
+        line(g.arc(12, 12, 11 - h, -20, 290), { n: 'dial', role: P }),
         line(g.seg(12, 12, 12 + L * Math.cos(a), 12 + L * Math.sin(a)), { n: 'needle', role: S, part: 'needle' }),
         solid(g.dot(12, 12, 1.25), { n: 'hub', role: S, part: 'needle' })
       ];
     },
-    area: (g) => [{ n: 'dial', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'dial', d: g.circ(12, 12, 11 - g.h) }],
     // 读数：指针摆向低处再回到满格
     fx: { t: 'keys', on: ['needle', 'hub'], o: [12, 12], r: [-80, 10], ms: 600 }
   }

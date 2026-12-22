@@ -135,8 +135,9 @@ const corners4 = (g) => {
 };
 // Dots of a drag handle, centres given; a little larger than list dots so the grid reads.
 const dots = (g, xs, ys) => xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `d${i}`, role: P }));
-function gripOf(xs, ys, label, plan, fx, fit) {
-  return { label, key: 'square', ...(fit ? { fit } : {}), plan, weights: { [P]: 1 }, draw(g) { return dots(g, xs, ys); }, fx };
+function gripOf(xs, ys, label, plan, fx) {
+  const why = '手柄是一小组圆点，收在中间才读作一个整体，不撑满方框';
+  return { label, key: 'square', plan, weights: { [P]: 1 }, draw(g) { return xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], k) => solid(g.dot(x, y, 1.15), { n: `d${k}`, role: P })); }, fx, allow: { keyline: why, size: why } };
 }
 // Half a square split in two: a bracket open toward the split, its ends 4 from the centre line.
 const halfBox = (g, T, right) => {
@@ -544,9 +545,9 @@ export default tidied({
     // the dock rises into view
     fx: { t: 'keys', on: ['dock'], y: [-1.2, 0.2] }
   },
-  grip: gripOf([4, 12, 20], [4, 12, 20], '拖动手柄', '主体：九个实心圆点排成三行三列（间距 8），比列表圆点大一些', { t: 'orbit', on: 'all', R: 0.8 }),
-  'grip-vertical': gripOf([7, 17], [4, 12, 20], '竖向拖动手柄', '主体：六个实心圆点排成三行两列，竖向拖动的手柄', { t: 'keys', on: 'all', y: [-0.9, 0.8, 0] }, 'y'),
-  'grip-horizontal': gripOf([4, 12, 20], [7, 17], '横向拖动手柄', '主体：六个实心圆点排成两行三列，横向拖动的手柄', { t: 'keys', on: 'all', x: [-0.9, 0.8, 0] }, 'x'),
+  grip: gripOf([6, 12, 18], [6, 12, 18], '拖动手柄', '主体：九个实心圆点排成三行三列（间距 6，收在中间），比列表圆点大一些', { t: 'orbit', on: 'all', R: 0.8 }),
+  'grip-vertical': gripOf([9, 15], [6, 12, 18], '竖向拖动手柄', '主体：六个实心圆点排成三行两列（间距 6，收在中间），竖向拖动的手柄', { t: 'keys', on: 'all', y: [-0.9, 0.8, 0] }),
+  'grip-horizontal': gripOf([6, 12, 18], [9, 15], '横向拖动手柄', '主体：六个实心圆点排成两行三列（间距 6，收在中间），横向拖动的手柄', { t: 'keys', on: 'all', x: [-0.9, 0.8, 0] }),
   'gallery-horizontal': {
     label: '横向轮播', key: 'live', fit: 'x',
     plan: '主体：中间的卡片（14×20）；辅助：两侧的竖线（左右两张卡片的边，露出一点）',

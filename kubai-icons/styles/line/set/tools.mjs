@@ -55,6 +55,9 @@ function inward(pts, h) {
 }
 // A tool lying at 45° drawn by its outer edge in the u, v frame of diag(), moved in to its centre line.
 const diagShape = (g, pts, sh = [0, 0]) => inward(pts.map(diag(0, sh)), g.h);
+// brush: a wide head and a short handle on the diagonal, by outer edges in (u, v) from the origin o:
+// the head u0..u1 and W either side, the handle on to u2 and wh either side, the band at ub.
+const BRUSH = { o: [0, 24], W: 7.5, u0: 7.5, u1: 23, u2: 30.5, wh: 3.25, ub: 18.5 };
 // How far each leg of compass-drawing turns open in its motion (degrees).
 const OPEN = 6;
 
@@ -193,12 +196,30 @@ const SET = {
     // 刷: the brush sweeps about the end of its handle, back and forth
     fx: { t: 'keys', on: 'all', o: [21.5, 2.5], r: [-5, 4], ms: 440 }
   },
+  brush: {
+    label: '刷子', key: 'live', ends: 'out',
+    light: ['band'],
+    plan: '主体：宽的方形刷头和一段短柄（一个轮廓，斜放 45°，刷头朝左下）；细节：刷头靠柄一侧的一道线，分开刷毛和刷座。清理用的宽刷子',
+    weights: { [P]: 0.84, [D]: 0.16 },
+    draw(g) {
+      // u runs from the head's free end up the handle, v across; every edge is placed by its outer side
+      const { h } = g, k = Math.SQRT1_2, T = ([u, v]) => [BRUSH.o[0] + (u + v) * k, BRUSH.o[1] + (v - u) * k];
+      const { W, u0, u1, u2, wh, ub } = BRUSH, c = 2.4 - h, ch = 2.1 - h;
+      const body = [[u0 + h, -W + h], [u1 - h, -W + h], [u1 - h, -wh + h], [u2 - h, -wh + h], [u2 - h, wh - h], [u1 - h, wh - h], [u1 - h, W - h], [u0 + h, W - h]].map(T);
+      return [
+        shell(g.polygon(body, [c, c, 0, ch, ch, 0, c, c]), { n: 'body', role: P }),
+        line(g.pl([[ub, -W + h], [ub, W - h]].map(T)), { n: 'band', role: D, on: 'body' })
+      ];
+    },
+    // 刷: the brush sweeps to and fro about the end of its handle
+    fx: { t: 'keys', on: 'all', o: [20.5, 3.5], x: [0.9, 0.9, 0.4, 0], y: [-0.9, -0.9, -0.4, 0], r: [3.5, -3.5, 1.5, 0], ms: 560 }
+  },
   palette: {
     label: '调色板', key: 'circle',
     plan: '主体：调色板（圆形，右下缺一口拇指孔）；细节：三个颜料点（实心）',
     weights: { [P]: 0.86, [D]: 0.14 },
     draw(g) {
-      const { h, s } = g, r = 10.75 - h, a0 = 14, a1 = 76, rad = (a) => (a * Math.PI) / 180;
+      const { h, s } = g, r = 11 - h, a0 = 14, a1 = 76, rad = (a) => (a * Math.PI) / 180;
       const p0 = [12 + r * Math.cos(rad(a0)), 12 + r * Math.sin(rad(a0))], p1 = [12 + r * Math.cos(rad(a1)), 12 + r * Math.sin(rad(a1))];
       const nc = [19.1, 19.1], nr = Math.hypot(p0[0] - nc[0], p0[1] - nc[1]);
       const d = `M${g.pt(...p1)}A${n(r)} ${n(r)} 0 1 1 ${g.pt(...p0)}A${n(nr)} ${n(nr)} 0 0 0 ${g.pt(...p1)}Z`;
@@ -341,21 +362,21 @@ const SET = {
   pipette: {
     label: '取色器', key: 'live',
     allow: { size: '斜放的细长工具，凸包面积小' },
-    plan: '主体：吸管（尖头朝左下，渐宽）和胶头；辅助：中间的卡圈（一条横线，比管身宽）',
+    plan: '主体：吸管（直管，朝左下的一端收成尖头）和胶头（短而圆）；辅助：中间的卡圈（一条横线，明显比管身和胶头宽）',
     weights: { [P]: 0.82, [S]: 0.18 },
     light: [],
     draw(g) {
-      const { h } = g, T = diag(h), c = 14.75, tw = 3.3, bw = 4.2, end = 28.35;
-      const tube = [[1.1, -1], [c, -tw + h], [c, tw - h], [1.1, 1]].map(T);
+      const { h } = g, T = diag(h), c = 16.5, tw = 3, bw = 4.4, end = 28.35, sh = 6;
+      const tube = [[1.1, -0.9], [sh, -tw + h], [c, -tw + h], [c, tw - h], [sh, tw - h], [1.1, 0.9]].map(T);
       const bulb = [[c, -bw + h], [end - h * 1.4, -bw + h], [end - h * 1.4, bw - h], [c, bw - h]].map(T);
       return [
-        shell(g.polygon(tube, [0.8, 0, 0, 0.8]), { n: 'tube', role: P }),
+        shell(g.polygon(tube, [0.8, 1.5, 0, 0, 1.5, 0.8]), { n: 'tube', role: P }),
         shell(g.polygon(bulb, [0, bw - h, bw - h, 0]), { n: 'bulb', role: P }),
-        line(g.pl([[c, -6.15 + h], [c, 6.15 - h]].map(T)), { n: 'collar', role: S })
+        line(g.pl([[c, -6.9 + h], [c, 6.9 - h]].map(T)), { n: 'collar', role: S })
       ];
     },
     // 取色: the bulb is squeezed and lets go
-    fx: { t: 'keys', on: ['bulb'], o: diag(1)([14.75, 0]), s: [0.84, 1.04], ms: 380 }
+    fx: { t: 'keys', on: ['bulb'], o: diag(1)([16.5, 0]), s: [0.84, 1.04], ms: 380 }
   },
   'nut-bolt': {
     label: '螺栓螺母', key: 'circle',
@@ -584,7 +605,7 @@ const SET = {
       const tick = (deg) => { const a = (deg * Math.PI) / 180; return g.seg(12 + R * Math.cos(a), cy + R * Math.sin(a), 12 + (R - 2.2) * Math.cos(a), cy + (R - 2.2) * Math.sin(a)); };
       return [
         shell(`M${n(1 + h)} ${n(cy + 1 - h)}V${cy}A${n(R)} ${n(R)} 0 0 1 ${n(23 - h)} ${cy}V${n(cy + 1 - h)}Z`, { n: 'body', role: P }),
-        line(g.arc(12, cy + 1, r + h, 180, 360), { n: 'hole', role: D, on: 'body', only: 'outline' }),
+        line(g.arc(12, cy + 1 - h, r + h, 180, 360), { n: 'hole', role: D, on: 'body', only: 'outline' }), // its ends on the flat edge's centre line
         // filled, the hole is cut out whole, through the flat edge
         shell(`M${n(12 - r)} ${n(cy + 1 + g.s)}V${cy + 1}A${r} ${r} 0 0 1 ${n(12 + r)} ${cy + 1}V${n(cy + 1 + g.s)}Z`, { n: 'hole', role: D, on: 'body', only: 'fill' }),
         line(tick(-145) + tick(-90) + tick(-35), { n: 'ticks', role: D, on: 'body', only: 'outline' })

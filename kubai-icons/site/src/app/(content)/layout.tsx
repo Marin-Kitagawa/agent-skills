@@ -9,7 +9,7 @@ import { PageFade } from "@/components/kit/page-fade";
 export default function ContentLayout({ children }: { children: React.ReactNode }) {
   return (
     <Container className="min-h-[calc(100dvh-var(--header))] pt-8 md:grid md:grid-cols-[200px_1fr] md:content-start md:gap-10 md:pt-10">
-      <aside className="sticky top-[calc(var(--header)+2.5rem)] min-w-0 self-start max-md:hidden md:max-h-[calc(100dvh-var(--header)-3.5rem)] md:overflow-y-auto">
+      <aside data-scrollbar className="sticky top-[calc(var(--header)+2.5rem)] min-w-0 self-start max-md:hidden md:max-h-[calc(100dvh-var(--header)-3.5rem)] md:overflow-y-auto">
         <DocsNav />
       </aside>
       <div id="docs-content" className="min-w-0"><PageFade>{children}<DocsFooter /></PageFade></div>

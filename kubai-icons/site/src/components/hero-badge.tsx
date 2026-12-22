@@ -20,15 +20,15 @@ export function HeroBadge({ count }: { count: number }) {
       <span className="tabular-nums">{tr("{count} icons", "{count} 个图标", { count: count.toLocaleString("en") })}</span>
       <span aria-hidden className="h-3 w-px bg-border" />
       <span className="text-muted-foreground transition-colors group-hover:text-foreground">
-        <span className="max-[399px]:hidden">{tr("Now with an agent skill", "现已提供 Agent Skill")}</span>
-        <span className="min-[400px]:hidden">{tr("Agent skill", "Agent Skill")}</span>
+        <span className="max-[399px]:hidden">{tr("AI icon skill", "用 Skill 画新图标")}</span>
+        <span className="min-[400px]:hidden">{tr("AI skill", "Skill")}</span>
       </span>
       <ChevronRightIcon className="rtl:rotate-180 -ms-1 size-4 text-muted-foreground transition-[translate] duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none" />
     </Link>
   );
 }
 
-/** The licence beside the size badge: MIT and free, with what that means on hover. */
+/** The licence beside the size badge: MIT, with what that means on hover. */
 export function LicenseBadge({ className }: { className?: string }) {
   const tr = useTr();
   const loc = useLocalize();
@@ -39,13 +39,11 @@ export function LicenseBadge({ className }: { className?: string }) {
         render={
           <Link href={loc("/license/")} className={cn(pill, "px-3", className)}>
             <span>MIT</span>
-            <span aria-hidden className="h-3 w-px bg-border" />
-            <span className="text-muted-foreground transition-colors group-hover:text-foreground">{tr("Free", "免费")}</span>
           </Link>
         }
       />
       <TooltipContent className="max-w-64 text-pretty">
-        {tr("The icons and packages are MIT licensed: free to use in personal and commercial projects. Credit is welcome but not required.", "图标和软件包采用 MIT 许可证，个人和商业项目都可以免费使用，非强制署名")}
+        {tr("MIT licensed: free for personal and commercial use.", "MIT 开源协议，个人与商用均免费，无需署名")}
       </TooltipContent>
     </Tooltip>
   );
@@ -58,9 +56,9 @@ export function LicenseNote({ className }: { className?: string }) {
   return (
     <p className={cn("flex flex-wrap gap-x-3 text-muted-foreground", className)}>
       <Link href={loc("/license/")} className="tap relative whitespace-nowrap font-medium text-foreground underline-offset-4 hover:underline">
-        {tr("MIT license", "MIT 许可证")}
+        {tr("MIT license", "MIT 协议")}
       </Link>
-      <span>{tr("Free for personal and commercial use", "个人和商业用途均可免费使用")}</span>
+      <span>{tr("Free for personal & commercial use", "个人与商用均免费")}</span>
     </p>
   );
 }

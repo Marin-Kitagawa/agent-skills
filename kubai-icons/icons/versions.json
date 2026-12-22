@@ -1033,5 +1033,8 @@
     "circle-phone",
     "circle-send",
     "circle-video"
+  ],
+  "0.29.0": [
+    "adult-content"
   ]
 }

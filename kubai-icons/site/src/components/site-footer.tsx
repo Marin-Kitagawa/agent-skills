@@ -44,7 +44,7 @@ export function SiteFooter() {
             <Logo size={24} />
             Kubai Icons
           </Link>
-          <p className="max-w-64 text-control text-pretty text-muted-foreground">{tr("Open-source icons, each with a motion of its own.", "开源图标库，每个图标都有专属动效。")}</p>
+          <p className="max-w-64 text-control text-pretty text-muted-foreground">{tr("Open-source animated SVG icons, each with its own motion.", "开源动态 SVG 图标，各有专属动效")}</p>
           <p className="pt-1 text-caption text-muted-foreground">
             © {new Date().getFullYear()}{" "}
             <AuthorLink place="footer" className="tap relative font-medium text-foreground underline-offset-4 hover:underline">{authorName(locale)}</AuthorLink>
@@ -62,7 +62,7 @@ export function SiteFooter() {
             <a href={REPO} target="_blank" rel="noreferrer" className={link}>GitHub</a>
             <a href={`${REPO}/releases`} target="_blank" rel="noreferrer" className={link}>{tr("Releases", "更新日志")}</a>
             <FeedbackLink className={link}>{tr("Feedback", "反馈")}</FeedbackLink>
-            <Link href={loc("/showcase/")} className={link}>{tr("Projects", "项目墙")}</Link>
+            <Link href={loc("/showcase/")} className={link}>{tr("Showcase", "项目墙")}</Link>
             <Link href={loc("/links/")} className={link}>{tr("Partners", "合作伙伴")}</Link>
           </Column>
           <Column title={tr("Legal", "法律信息")}>

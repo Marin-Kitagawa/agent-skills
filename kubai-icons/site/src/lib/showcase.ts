@@ -29,8 +29,8 @@ export const SHOWCASE_USERS = SHOWCASE_PROJECTS.filter((p) => p.category !== "ec
 export const showcaseLogo = (p: ShowcaseProject, monochrome = false) =>
   p.logo ? asset(`/showcase/${monochrome && p.featured ? "mono/" : ""}${p.logo}`) : null;
 
-export const SHOWCASE_DESCRIPTION = msg("Well-known apps, open-source tools and design systems using Kubai Icons.");
-export const SHOWCASE_DESCRIPTION_ZH = "收录使用 Kubai Icons 的知名商业应用、开源项目与设计系统。";
+export const SHOWCASE_DESCRIPTION = msg("Production apps, open-source tools, and design systems shipping with Kubai Icons.");
+export const SHOWCASE_DESCRIPTION_ZH = "使用 Kubai Icons 的商业应用、开源项目与设计系统。";
 
 
 /** Pre-filled GitHub issue link so projects can submit their logo and link. */

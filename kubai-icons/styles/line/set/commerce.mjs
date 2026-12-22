@@ -384,9 +384,9 @@ const COMMERCE = {
     label: '硬币', key: 'circle',
     plan: '主体：硬币外圈；细节：一半大小的内圈',
     weights: { [P]: 0.68, [D]: 0.32 },
-    draw(g) { return coin(g, 12, 12, 10.75, 'coin'); },
+    draw(g) { return coin(g, 12, 12, 11, 'coin'); },
     // 抛硬币：硬币跳起再落下（线性图标不做三维翻转，GUIDE.md §5）
-    fx: { t: 'bounce', on: 'all', o: [12, 23], amp: 0.8 }
+    fx: { t: 'bounce', on: 'all', o: [12, 23], amp: 0.5 }
   },
   'piggy-bank': {
     anchor: 'base',

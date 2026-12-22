@@ -5,6 +5,7 @@ import { CheckIcon, LanguagesIcon } from "@/components/kit/ui-icons";
 import { startNavigation } from "@/components/nav-progress";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { languageOf, LANGUAGES, localeOf, localize } from "@/lib/i18n";
+import { rememberLanguage } from "@/lib/language-choice";
 import { asset } from "@/lib/site";
 import { useResetAcrossLg } from "@/lib/use-reset-across-lg";
 import { useTr } from "@/lib/use-locale";
@@ -28,6 +29,7 @@ export function useLanguages() {
       // Moves within the app, so the header stays in place. The search and the open icon
       // travel with the address, and the reader keeps their place on the page.
       onClick: (e) => {
+        rememberLanguage(code);
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         startNavigation();
@@ -70,7 +72,7 @@ export function LanguageSwitch({ className, iconOnly }: { className?: string; ic
       <DropdownMenuTrigger aria-label={label} title={label} className={className}>
         {iconOnly ? <LanguagesIcon className="size-4" /> : current}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="max-h-[min(26rem,70svh)] w-44 overflow-y-auto p-1.5">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-44 p-1.5 [--scrollbar-inset:6px]">
         <LanguageItems links={links} />
       </DropdownMenuContent>
     </DropdownMenu>

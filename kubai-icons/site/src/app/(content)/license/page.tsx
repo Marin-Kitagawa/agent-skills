@@ -14,7 +14,7 @@ export default function Page() {
           <h2>Website</h2>
           <p>The website, including its code, text, design and layout, is <a href={`${REPO}/blob/master/licenses/LICENSE-SITE`}>all rights reserved</a>. Its source may be read and run locally to prepare a contribution. Copying, hosting or redistributing it requires written permission. The icons on the website remain under the MIT License.</p>
           <h2>Skill</h2>
-          <p>The skill is source-available under the <a href={`${REPO}/blob/master/LICENSE`}>Kubai Icons License</a>. It may be installed and run, including for commercial work. Icons drawn with it belong to their author.</p>
+          <p>The skill is source-available under the <a href={`${REPO}/blob/master/LICENSE`}>Kubai Icons License</a>. It may be installed and run, including for commercial work. Icons drawn with it belong to their author. They may not be published or sold as a general-purpose icon set, pack or library; an icon set for one product, brand or organization, including its design system, may be published.</p>
           <p>The license that applies to each file is listed in <a href={`${REPO}/blob/master/LICENSING.md`}>LICENSING.md</a>.</p>
           <h2>Credit</h2>
           <p>Credit is welcome but never required. If Kubai Icons is part of your product, or your own icon set took ideas from it, a link to <a href="https://icons.kubai.design/">icons.kubai.design</a> is appreciated. A line like “Icons by Kubai Icons” is enough.</p>

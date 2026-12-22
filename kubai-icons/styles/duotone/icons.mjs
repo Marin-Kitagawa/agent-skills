@@ -185,6 +185,18 @@ const CONE = polygon([[6.75, 1], [9.25, 1], [12.75, 12], [3.25, 12]], [1, 1, S, 
 // An hourglass's glass: two bulbs that taper to a waist.
 const GLASS = polygon([[3.5, 3.5], [12.5, 3.5], [9.25, 8], [12.5, 12.5], [3.5, 12.5], [6.75, 8]], [1, 1, 1.5, 1, 1, 1.5]);
 
+// The cloud of cloud-upload and its family: a large round crown on the left and a smaller round
+// end on the right, both on a flat base (x 1..15, y 2.5..12.5), the top running from the crown
+// onto the end. Each mark is drawn about MARK_C, on the middle of the base, about 5.5 tall, half in
+// the cloud and half below it, and cuts a gap of W round itself.
+const CLOUD2 = circ(6, 7.5, 5) + rr(2.5, 5.5, 12.5, 7, 3.5), MARK_C = [8, 11.75];
+// The middle of a ring mark (cloud-sync, cloud-backup), inside the ring's clear band, cut out of
+// the cloud so no light dot is left in the ring.
+const RING_HOLE = C(circ(8, 11.75, 1));
+const CLOUD_ALLOW = {
+  keyline: '云下伸出符号：云底在 12.5，符号压在云底中间，一半伸到云下，与线性的云同步一组同一构图',
+  inset: '符号压在云底中间，下半伸出云外，所以下方的空白小于上方；一组符号同一位置、同一尺寸'
+};
 export const ICONS = {
   folder: {
     label: '文件夹',
@@ -1407,11 +1419,12 @@ export const ICONS = {
   'cloud-upload': {
     label: '上传到云端',
     key: 'wide',
+    allow: CLOUD_ALLOW,
     layers: [
-      // A light cloud of a long pill and one round top, with a smaller upload arrow standing on
-      // it, cutting a gap of W round itself.
-      L(pill(1, 7, 14, 6.5) + circ(8.5, 7, 4.5), Bt),
-      L(polygon([[8, 4.59], [10.5, 7.5], [8.75, 7.5], [8.75, 11.5], [7.25, 11.5], [7.25, 7.5], [5.5, 7.5]], [1, 0.5, 0, 0.75, 0.75, 0, 0.5]), { gap: W })
+      // The light cloud of the cloud-sync family, and an upload arrow (file-up's) standing on the
+      // middle of its base, half in the cloud and half below it, cutting a gap of W round itself.
+      L(CLOUD2, Bt),
+      L('M8 13.75V9.75M5.75 12L8 9.75L10.25 12', { sw: K, gap: W, part: 'mark' })
     ]
   },
   'text-cursor': {
@@ -5170,6 +5183,18 @@ Object.assign(ICONS, {
       L(polygon([[9, 2], [14, 2], [14, 7]], [0.5, 1, 0.5]), { gap: W, part: 'arrow' })
     ]
   },
+  'adult-content': {
+    label: '成人内容',
+    key: 'circle',
+    layers: [
+      // A light disc with a blue 18 inside the central circle: a 1 with a short 45° flag (the
+      // digit is not read without it) and an 8 of two stacked circles, the lower one larger, a
+      // gap of 1 from the 1. No slash: it would cut the 18 apart.
+      L(circ(8, 8, 7), Bt),
+      L('M4.5 6.25L5.75 5V11', { sw: K, part: 'num' }),
+      L(circ(10.25, 6.4, 1.4) + circ(10.25, 9.4, 1.6), { sw: K, part: 'num' })
+    ]
+  },
   ban: {
     label: '禁止',
     key: 'circle',
@@ -6407,8 +6432,21 @@ const lens2 = (cx, cy, rad = 2.25) => {
 // (K stroke, legs 2 x rs apart, standing leg above the body) and a blue body w x h with a keyhole.
 const lockShackle = (cx, y, rs, leg) => `M${cx - rs} ${y}V${y - leg}A${rs} ${rs} 0 0 1 ${cx + rs} ${y - leg}V${y}`;
 const lockBody = (cx, y, w, h) => L(rr(cx - w / 2, y, w, h, r), { cut: [C(pill(cx - 0.5, y + (h - 1.75) / 2, 1, 1.75))], part: 'lock' });
-// cloud-upload's cloud: a long pill and one round top.
-const CLOUD2 = pill(1, 7, 14, 6.5) + circ(8.5, 7, 4.5);
+// Arrows round (cx, cy) on the cloud's face: for each [a0, a1] (degrees, screen angles) a blue arc
+// of radius r, clockwise (dir 1) or anticlockwise (dir -1) from a0 to a1, and a blue head at a1
+// pointing on along the arc, its base across the arc's end; each cuts a gap of W round itself.
+function cloudArrows(cx, cy, r, spans, dir, hl = 1.75, hw = 1.75) {
+  const f = (v) => +v.toFixed(3);
+  return spans.flatMap(([a0, a1]) => {
+    const P = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+    const e = (a1 * Math.PI) / 180, p = P(a1), u = [-Math.sin(e) * dir, Math.cos(e) * dir], nr = [Math.cos(e), Math.sin(e)];
+    const big = (((a1 - a0) * dir) % 360 + 360) % 360 > 180 ? 1 : 0;
+    return [
+      L(`M${f(P(a0)[0])} ${f(P(a0)[1])}A${r} ${r} 0 ${big} ${dir > 0 ? 1 : 0} ${f(p[0])} ${f(p[1])}`, { sw: K, gap: W, part: 'arrows' }),
+      L(polygon([[f(p[0] + nr[0] * hw), f(p[1] + nr[1] * hw)], [f(p[0] + u[0] * hl * 1.6), f(p[1] + u[1] * hl * 1.6)], [f(p[0] - nr[0] * hw), f(p[1] - nr[1] * hw)]], 0.4), { gap: W, part: 'arrows' })
+    ];
+  });
+}
 // A pen along a line through (cx, cy) at deg: a barrel w wide from tb back to tn, tapering from
 // there to a point at t0 (the allowed slope of a pen laid at an angle).
 const penAt = (cx, cy, deg, t0, tn, tb, w) => {
@@ -6512,14 +6550,81 @@ Object.assign(ICONS, {
   'cloud-download': {
     label: '从云端下载',
     key: 'wide',
-    allow: { inset: '云由胶囊和圆两块拼成，检查只量到上面的圆；按整朵云量，箭头上下各留约 2，与上传到云端一致' },
+    allow: CLOUD_ALLOW,
     layers: [
-      // cloud-upload with its arrow turned to point down, standing in the cloud the same way.
+      // cloud-upload with its arrow turned to point down (file-down's), in the same place.
       L(CLOUD2, Bt),
-      L(polygon([[7.25, 4.75], [8.75, 4.75], [8.75, 9], [10.5, 9], [8, 11.91], [5.5, 9], [7.25, 9]], [0.75, 0.75, 0, 0.5, 1, 0.5, 0]), { gap: W })
+      L('M8 9.75V13.75M5.75 11.5L8 13.75L10.25 11.5', { sw: K, gap: W, part: 'mark' })
     ]
   },
-  'cloud-check': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'check', { at: [8, 9.25], label: '已同步到云端' }),
+  'cloud-check': {
+    label: '已同步到云端',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    layers: [
+      // the badge's check, at the family's size, on the middle of the cloud's base
+      L(CLOUD2, Bt),
+      L('M5.75 12L7.25 13.5L10.5 10.25', { sw: K, gap: W, part: 'mark' })
+    ]
+  },
+  'cloud-x': {
+    label: '同步失败',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    layers: [
+      // the badge's x, at the family's size, in the check's place
+      L(CLOUD2, Bt),
+      L('M6.25 10L9.75 13.5M9.75 10L6.25 13.5', { sw: K, gap: W, part: 'mark' })
+    ]
+  },
+  'cloud-off': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'off', { label: '云同步关闭' }),
+  'cloud-alert': {
+    label: '同步异常',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    layers: [
+      // circle-alert's stem over a dot, a gap of 1 apart, on the middle of the cloud's base
+      L(CLOUD2, Bt),
+      L('M8 8.75V10.25', { sw: K, gap: W, part: 'mark' }),
+      L(circ(8, 13.125, 1.125), { gap: W, part: 'mark' })
+    ]
+  },
+  'cloud-sync': {
+    label: '云同步',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    // sync's two arrows round the family's centre, heads at the left and right
+    layers: [L(CLOUD2, { ...Bt, cut: [RING_HOLE] }), ...cloudArrows(MARK_C[0], MARK_C[1], 2.5, [[235, 340], [55, 160]], 1, 1.5, 1.6)]
+  },
+  'cloud-backup': {
+    label: '云备份',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    // rotate-ccw's arrow round the family's centre: open on the left, the head at the upper end
+    layers: [L(CLOUD2, { ...Bt, cut: [RING_HOLE] }), ...cloudArrows(MARK_C[0], MARK_C[1], 2.5, [[145, 225]], -1, 1.5, 1.6)]
+  },
+  'cloud-lock': {
+    label: '云端加密',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    layers: [
+      // folder-lock's padlock, at the family's size, on the middle of the cloud's base
+      L(CLOUD2, Bt),
+      L(lockShackle(8, 11.25, 1.25, 0.25), { sw: K, gap: W, part: 'lock' }),
+      { ...lockBody(8, 11.25, 5, 3), gap: W }
+    ]
+  },
+  'cloud-cog': {
+    label: '云端设置',
+    key: 'wide',
+    allow: CLOUD_ALLOW,
+    layers: [
+      // settings' gear, at the family's size, on the middle of the cloud's base, with a light hub
+      L(CLOUD2, Bt),
+      L(circ(8, 11.75, 2.05) + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => rot(8 + 2.15 * Math.cos((a * Math.PI) / 180), 11.75 + 2.15 * Math.sin((a * Math.PI) / 180), 1.1, 1, a, 0.35)).join(''), { gap: W, part: 'gear' }),
+      L(circ(8, 11.75, 0.85), { ...Bt, gap: W, part: 'gear' })
+    ]
+  },
   files: {
     label: '多个文件',
     key: 'portrait',

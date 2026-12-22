@@ -166,4 +166,4 @@ The repository holds three parts under three licences; see [LICENSING.md](LICENS
 
 - Contributions to the icons and packages (`icons/`, `badges/`, `packages/`) are accepted under the [MIT License](licenses/LICENSE-ICONS).
 - Contributions to the website (`site/`, `tools/`, `tests/`, `docs/`) are accepted under the terms in [LICENSE-SITE](licenses/LICENSE-SITE).
-- Contributions to the skill are accepted under the [Kubai Icons License](LICENSE): by submitting one, you grant Kubai087 the rights described in its section 7, and a merged gallery icon becomes one of the skill's examples. The grant isn't exclusive: an icon you designed is still yours to use anywhere else.
+- Contributions to the skill are accepted under the [Kubai Icons License](LICENSE): by submitting one, you grant Kubai087 the rights described in its section 8, and a merged gallery icon becomes one of the skill's examples. The grant isn't exclusive: an icon you designed is still yours to use anywhere else.

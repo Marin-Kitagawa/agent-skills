@@ -303,13 +303,23 @@
   html {
     @apply font-sans;
   }
-  /* No visible scrollbars anywhere: scrolling works as usual and the layout never shifts
-     for a bar appearing. */
-  * {
-    scrollbar-width: none;
+  /* No native scroll bars, so none takes room from the layout or shifts it by appearing:
+     lib/scrollbars.ts draws thin ones over the content instead. Windows high contrast keeps
+     the native ones, and the probe that reads the system's setting keeps its own. */
+  @media not (forced-colors: active) {
+    *:not([data-scrollbar-probe]) {
+      scrollbar-width: none;
+    }
+    *:not([data-scrollbar-probe])::-webkit-scrollbar {
+      display: none;
+    }
   }
-  *::-webkit-scrollbar {
-    display: none;
+  /* Where bars stay shown, a menu's bar runs in a lane of its own beside the rows (below);
+     the inset is the popup's own padding, in px, so the thumb sits as far from the edge as
+     the rows do. */
+  [data-scrollbar~="menu"] {
+    --scrollbar-inset: 4px;
+    --scrollbar-ends: 8px;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
@@ -438,4 +448,132 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
   .prose-table table:has(th:nth-child(3):last-child) th:first-child:empty { display: none; }
   .prose-table table:has(th:nth-child(3):last-child) td:first-child { padding-bottom: 0.25rem; }
   .prose-table table:has(th:nth-child(3):last-child) td:not(:first-child) { border-top: 0; padding-top: 0; }
+}
+
+/* ---------- Scroll bars (lib/scrollbars.ts) ----------
+   Each bar is a hit zone 16px deep along its box's edge, holding a track (shown while the
+   pointer is on it) and a thumb: 4px thick at rest, 8px while pointed at or dragged. With the
+   system set to show bars always they stay; set to show them when scrolling, they show while
+   the box scrolls and fade out after. */
+.sb-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.sb-clip {
+  position: absolute;
+  overflow: hidden;
+}
+.sb-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  transition: opacity 200ms ease;
+}
+.sb-bar[hidden] {
+  display: none;
+}
+.sb-bar::before,
+.sb-thumb {
+  position: absolute;
+  border-radius: 999px;
+}
+.sb-bar::before {
+  content: "";
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.sb-thumb {
+  top: 0;
+  left: 0;
+  background: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+.sb-bar[data-axis="y"]::before {
+  inset-block: var(--ends);
+  right: var(--inset);
+  width: 8px;
+}
+.sb-bar[data-axis="y"] .sb-thumb {
+  left: auto;
+  right: var(--inset);
+  width: 4px;
+  transition: width 150ms ease, background-color 150ms ease;
+}
+/* Right to left, the down bar runs along the left edge, as the browser's would. */
+.sb-bar[data-axis="y"][data-start]::before,
+.sb-bar[data-axis="y"][data-start] .sb-thumb {
+  right: auto;
+  left: var(--inset);
+}
+.sb-bar[data-axis="x"]::before {
+  inset-inline: var(--ends);
+  bottom: var(--inset);
+  height: 8px;
+}
+.sb-bar[data-axis="x"] .sb-thumb {
+  top: auto;
+  bottom: var(--inset);
+  height: 4px;
+  transition: height 150ms ease, background-color 150ms ease;
+}
+.sb-bar:is(:hover, [data-hover], [data-drag])::before {
+  opacity: 1;
+}
+.sb-bar:is(:hover, [data-hover], [data-drag]) .sb-thumb {
+  background: color-mix(in oklab, var(--foreground) 50%, transparent);
+}
+.sb-bar[data-axis="y"]:is(:hover, [data-hover], [data-drag]) .sb-thumb {
+  width: 8px;
+}
+.sb-bar[data-axis="x"]:is(:hover, [data-hover], [data-drag]) .sb-thumb {
+  height: 8px;
+}
+.sb-bar[data-drag] .sb-thumb {
+  background: color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+/* "When scrolling": hidden at rest, still taking the pointer, a little lighter while shown. */
+:root[data-scrollbars="scrolling"] .sb-bar:not([data-shown]) {
+  opacity: 0;
+}
+:root[data-scrollbars="scrolling"] .sb-bar:not(:hover, [data-hover], [data-drag]) .sb-thumb {
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+/* Touch screens have no pointer to rest on the bar: it only shows where the box is while it
+   scrolls, and the finger scrolls the box itself. */
+@media (pointer: coarse) {
+  .sb-bar {
+    pointer-events: none;
+  }
+}
+/* Where bars stay shown, a scrolling menu keeps a 10px lane beside its rows for the bar.
+   Where they show only while scrolling (phones, tablets, macOS "When scrolling"), a lane
+   would open the moment a menu grows tall enough to scroll, such as when the header menu's
+   language list unfolds, and push every row aside. There the bar passes over the menu's own
+   padding instead, 2px from the edge, as the browser's overlay bars do.
+   A menu that grows while open (data-scrollbar="menu stable", the header menu) keeps its
+   lane from the start, so it never opens under the pointer. */
+:root[data-scrollbars="always"] [data-scrollbar~="menu"]:is([data-scrollable~="y"], [data-scrollbar~="stable"]) {
+  padding-inline-end: calc(var(--scrollbar-inset) + 10px);
+}
+:root:not([data-scrollbars="always"]) [data-scrollbar~="menu"] {
+  --scrollbar-inset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-bar,
+  .sb-bar::before,
+  .sb-thumb {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .sb-layer {
+    display: none;
+  }
+}
+@media print {
+  .sb-layer {
+    display: none;
+  }
 }

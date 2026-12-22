@@ -1,12 +1,12 @@
 "use client";
 import { XBrandIcon } from "@/components/kit/ui-icons";
 import { quietLink } from "@/components/kit/styles";
-import { asset, SPONSOR, SPONSOR_POST } from "@/lib/site";
+import { asset, SPONSOR, SPONSOR_POST, withSource } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
-/** Languages whose sponsor line reads better broken at spaces and punctuation. */
-const KEEP_PHRASES = new Set(["zh", "zh-hant", "ko"]);
+/** Languages where standard character/word wrapping reads cleaner than CSS `text-pretty` balancing. */
+const CJK_LOCALES = new Set(["zh", "zh-hant", "ja", "ko"]);
 
 /** The paid sponsor as icon, name and one line, or a link to the post about it while the slot is open. */
 export function SponsorSlot({ className }: { className?: string }) {
@@ -15,11 +15,10 @@ export function SponsorSlot({ className }: { className?: string }) {
   if (SPONSOR) {
     return (
       // The name and line run as one paragraph, so a second line wraps under the name and the
-      // logo stays level with the first line. Chinese and Korean lines break at spaces and
-      // punctuation first, and inside a phrase only when a part cannot fit.
-      <a href={SPONSOR.site} target="_blank" rel="sponsored noopener" className={cn("flex w-fit max-w-full items-start gap-2 py-1 pointer-coarse:py-2", quietLink, className)}>
+      // logo stays level with the first line.
+      <a href={withSource(SPONSOR.site)} target="_blank" rel="sponsored noopener" className={cn("flex w-fit max-w-full items-start gap-2 py-1 pointer-coarse:py-2", quietLink, className)}>
         <img src={asset(SPONSOR.icon)} alt="" width={14} height={14} className="mt-[3px] size-3.5 shrink-0" />
-        <span className={cn("text-pretty", KEEP_PHRASES.has(locale) && "break-keep [overflow-wrap:anywhere]")}>
+        <span className={cn(!CJK_LOCALES.has(locale) && "text-pretty")}>
           <span className="me-1.5 font-medium text-foreground">{SPONSOR.name}</span>
           {tr(SPONSOR.line.en, SPONSOR.line.zh)}
         </span>

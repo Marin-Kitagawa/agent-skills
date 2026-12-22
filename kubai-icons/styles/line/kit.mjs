@@ -60,7 +60,7 @@ export const cornerOf = (side) => n(Math.round(side * 0.24 * 4) / 4);
 // for objects that are long in life (a battery, an eye, a link).
 export const KEYLINES = {
   live: [1, 1, 22, 22],
-  circle: [12, 12, 10.75],
+  circle: [12, 12, 11],
   square: [2, 2, 20, 20],
   portrait: [3, 1, 18, 22],
   landscape: [1, 3, 22, 18]
@@ -727,7 +727,7 @@ export function keylineSvg({ size = 240, key, strong = '#2F5BFF', round = '#FF3B
 <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="${strong}" stroke-width="${n(w * 2 * hl('square'))}"/>
 <rect x="3" y="1" width="18" height="22" rx="4.25" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('portrait'))}" opacity="0.5"/>
 <rect x="1" y="3" width="22" height="18" rx="4.25" fill="none" stroke="${strong}" stroke-width="${n(w * 1.2 * hl('landscape'))}" opacity="0.5"/>
-<circle cx="12" cy="12" r="10.75" fill="none" stroke="${round}" stroke-width="${n(w * 2 * hl('circle'))}"/></svg>`;
+<circle cx="12" cy="12" r="11" fill="none" stroke="${round}" stroke-width="${n(w * 2 * hl('circle'))}"/></svg>`;
 }
 
 // --- Variants made by rule ----------------------------------------------------------------------
@@ -784,7 +784,7 @@ export function enclose(icon, shape = 'circle', { label, k = 0.56 } = {}) {
     ...icon, key: shape === 'circle' ? 'circle' : 'square', label: label ?? icon.label, base: icon.name, kind: shape, weights: null, fit: null, nudge: null,
     draw(g, ctx) {
       const tf = `translate(12 12) scale(${k}) translate(-12 -12)`;
-      const outer = shape === 'circle' ? g.ring(12, 12, 10.75) : g.box(2, 2, 20, 20, 5);
+      const outer = shape === 'circle' ? g.ring(12, 12, 11) : g.box(2, 2, 20, 20, 5);
       const inner = icon.draw(geo(g.s / k), ctx).map((l) => ({ ...l, tf: l.tf ? `${tf} ${l.tf}` : tf, sc: k * (l.sc ?? 1), on: l.on ?? 'encl', role: 'primary' }));
       return [shell(outer, { n: 'encl', role: 'secondary' }), ...inner];
     }

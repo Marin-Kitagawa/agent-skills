@@ -216,7 +216,7 @@ const SET = {
     plan: '主体：中间的星体（圆环）；辅助：外圈的轨道（两段圆弧，在两颗行星处断开）和轨道上的两颗行星（小圆环）',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g) {
-      const { h } = g, R = 10.75 - h, r = 2.25, d = ((r + g.clear + h) / R) * (180 / Math.PI), p = (a) => [12 + R * Math.cos((a * Math.PI) / 180), 12 + R * Math.sin((a * Math.PI) / 180)];
+      const { h } = g, R = 11 - h, r = 2.25, d = ((r + g.clear + h) / R) * (180 / Math.PI), p = (a) => [12 + R * Math.cos((a * Math.PI) / 180), 12 + R * Math.sin((a * Math.PI) / 180)];
       return [
         line(g.arc(12, 12, R, -45 + d, 135 - d) + g.arc(12, 12, R, 135 + d, 315 - d), { n: 'path', role: S, part: 'orbit' }),
         shell(g.ring(...p(-45), r), { n: 'p1', role: S, part: 'orbit' }),
@@ -234,8 +234,8 @@ const SET = {
     draw(g) {
       const { s } = g, k = 1 - Math.max(0, s - 2) * 0.3;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'dish', role: P }),
-        line(g.arc(12, 12, 10.75 - s - g.h - counterOf(s), 200, 250), { n: 'shine', role: D, on: 'dish' }),
+        shell(g.ring(12, 12, 11), { n: 'dish', role: P }),
+        line(g.arc(12, 12, 11 - s - g.h - counterOf(s), 200, 250), { n: 'shine', role: D, on: 'dish' }),
         solid(g.dot(14.75, 9.8, 1.2 * k), { n: 'c0', role: D, on: 'dish', vc: 0 }),
         solid(g.dot(9.25, 15.3, 1 * k), { n: 'c1', role: D, on: 'dish', vc: 1 }),
         solid(g.dot(15.3, 15.85, 0.8 * k), { n: 'c2', role: D, on: 'dish', vc: 2 })
@@ -340,7 +340,7 @@ const SET = {
     plan: '主体：三片扇叶（圆环的三段，相隔 120°，各 60°）；辅助：中心的圆点（实心）',
     weights: { [P]: 0.9, [S]: 0.1 },
     draw(g) {
-      const { h } = g, ro = 10.75 - h, ri = 4.25 + h;
+      const { h } = g, ro = 11 - h, ri = 4.25 + h;
       const blade = (a) => shell(g.polygon([...arcPts(12, 12, ro, a - 30, a + 30, 12), ...arcPts(12, 12, ri, a + 30, a - 30, 6)], [1.2, ...Array(11).fill(0), 1.2, 0.8, ...Array(5).fill(0), 0.8]), { n: `b${a}`, role: P });
       return [blade(-150), blade(-30), blade(90), solid(g.dot(12, 12, 1.1), { n: 'core', role: S })];
     },

@@ -9,7 +9,7 @@ import { browserSets } from "@/learn/style-sets";
 export const metadata: Metadata = pageMeta({
   title: "搜索动态 SVG 图标",
   path: "/zh/icons/",
-  description: "按名称、形状或含义搜索全部 Kubai 图标，调整颜色和样式，复制 React、Vue、Svelte、Solid、SwiftUI、Go 或 HTML 代码，或下载为 SVG 和 PNG。",
+  description: "按名称或中文含义搜索动态 SVG 图标，实时改色、切换风格与线宽，支持一键复制代码或导出 SVG、PNG。",
 });
 
 export default function IconsPage() {

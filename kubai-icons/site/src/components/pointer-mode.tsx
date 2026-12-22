@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
-/** Keys that say nothing about using the keyboard to move around: modifiers alone, and keys the browser can't name. */
-const NOT_KEYBOARD_USE = new Set(["", "Unidentified", "Shift", "Meta", "Control", "Alt", "AltGraph", "CapsLock", "Fn", "Hyper", "Super"]);
+/** Keys that say nothing about using the keyboard to move around: modifiers alone, Escape, and keys the browser can't name. */
+const NOT_KEYBOARD_USE = new Set(["", "Unidentified", "Escape", "Shift", "Meta", "Control", "Alt", "AltGraph", "CapsLock", "Fn", "Hyper", "Super"]);
 
 /**
  * Browsers show the focus ring on a clicked control as soon as any key is pressed, Shift or ⌘

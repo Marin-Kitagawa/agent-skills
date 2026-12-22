@@ -3,7 +3,7 @@ name: kubai-duotone
 description: 生成风格统一的双色面性功能图标：16 网格的实心图标，浅色主体加主色点缀，所有颜色由一个主色推导，悬停时播放表现图标含义的动效，也可导出静态 SVG。新建、完成、删除、AI、关闭等变体用统一的角标生成。用户要求面性、实心、填充、双色、duotone 或 bulk 图标，界面中 16–48px 的功能图标，或向这套双色图标添加新图标时使用。
 license: Kubai Icons License (source-available). Complete terms in LICENSE.
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   display_name: "Kubai 双色图标"
   display_name_en: "Kubai Duotone Icons"
   description_zh: "按统一风格绘制双色面性功能图标：16 网格，浅色主体加主色点缀，悬停时播放表现图标含义的动效，可导出静态 SVG。"
@@ -33,7 +33,7 @@ metadata:
    - 静态：独立的 `.svg` 文件，可用于任何场合。用户提到"切图""SVG 文件""放进 Figma""在 App 中使用"等，即为静态。
    - 带悬停动效：SVG 加 `motion.mjs`，在网页中运行。
 3. 确定工作位置：
-   - 新建一套：将 `kit.mjs`、`icons.mjs`、`motion.mjs`、`motions.mjs`、`check.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 3 条）。
+   - 新建一套：将 `kit.mjs`、`icons.mjs`、`motion.mjs`、`motions.mjs`、`check.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
    - 向已有的一套添加：直接在其 `icons.mjs` 和 `motions.mjs` 中追加。
 4. 按 `GUIDE.md` 绘制：为每个功能确定物体（第 1 节），选定关键形状（第 2 节），先阅读结构最接近的范例（第 8 节）。同一物体的新建、完成、删除、AI、关闭等变体用角标表示（第 12 节），不另画物体。
 5. 运行自检（第 9 节），清空 Findings，再按清单检查截图。有动效的图标，在 22px 下确认停留姿态清晰可辨（第 11 节）。

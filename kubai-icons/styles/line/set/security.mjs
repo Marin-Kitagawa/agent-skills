@@ -233,7 +233,7 @@ const SET = {
       // the sweep meets the groove the ink would end in a sharp wedge: an arc stroke round the
       // centre of a fillet (radius h, tangent to the sweep and the groove) clears the corner
       // outside the fillet, so the ink ends round.
-      const ri = fill ? Math.max(6.5, g.dr * k + 2 * s) : 6.5, r = fill ? ri - h : 10.75 - h;
+      const ri = fill ? Math.max(6.5, g.dr * k + 2 * s) : 6.5, r = fill ? ri - h : 11 - h;
       const u = [R2, -R2], v = [R2, R2], at = ([a, b]) => [12 + a * u[0] + b * v[0], 12 + a * u[1] + b * v[1]];
       let sweep = g.seg(12, 12, 12 + r * R2, 12 - r * R2);
       if (fill) {
@@ -241,7 +241,7 @@ const SET = {
         for (const side of [-1, 1]) sweep += `M${pt(at([a, 0]))}A${n(s)} ${n(s)} 0 0 ${side > 0 ? 1 : 0} ${pt(at([a * q, side * s * q]))}`;
       }
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ring', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'ring', role: P }),
         line(g.ring(12, 12, ri), { n: 'inner', role: S, on: 'ring' }),
         line(sweep, { n: 'sweep', role: D, on: 'ring' }),
         solid(g.dot(12, 12, k), { n: 'dot', role: D, on: 'ring' })

@@ -5,7 +5,7 @@ export default defineIcon({
   zh: '云',
   category: 'weather',
   tags: ['cloudy', 'storage', 'online', 'sync', 'icloud', '云端'],
-  variants: ['up', 'down', 'check', 'x', 'lock', 'sync', 'alert', 'search', 'cog', 'bolt', 'plus', 'minus'],
+  variants: ['up', 'down', 'check', 'x', 'lock', 'sync', 'backup', 'alert', 'search', 'cog', 'bolt', 'plus', 'minus'],
   off: true,
   // A cloud with a lighter lower front; on hover it puffs up and drifts a little.
   svg: (u) => `

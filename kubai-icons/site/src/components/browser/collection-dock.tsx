@@ -123,7 +123,7 @@ export function CollectionDock() {
                   options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
                 />
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-panel pb-4">
+              <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto px-panel pb-4">
                 <div className="grid grid-cols-5 gap-2">
                   {items.map((item) => {
                     const meta = known?.get(item.name);

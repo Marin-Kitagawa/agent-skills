@@ -63,10 +63,10 @@ function hexPts(g, a, flat) {
 // third meridian waits behind the western rim and comes round when the globe turns (GUIDE.md §5.1).
 const DEG = Math.PI / 180, GLOBE_LON = +(Math.asin(4.95 / 9.75) / DEG).toFixed(2);
 function globeParts(g, ctx) {
-  const { h, s } = g, R = ctx?.variant === 'fill' ? 10.75 - 1.5 * s : 10.75 - h, W = 4.95 * Math.sqrt(R / (10.75 - h));
+  const { h, s } = g, R = ctx?.variant === 'fill' ? 11 - 1.5 * s : 11 - h, W = 4.95 * Math.sqrt(R / (11 - h));
   const half = (lon) => `M12 ${n(12 - R)}A${n(Math.abs(W * Math.sin(lon * DEG) / Math.sin(GLOBE_LON * DEG)))} ${n(R)} 0 0 ${lon > 0 ? 1 : 0} 12 ${n(12 + R)}`;
   return [
-    shell(g.ring(12, 12, 10.75), { n: 'ring', role: P }),
+    shell(g.ring(12, 12, 11), { n: 'ring', role: P }),
     line(half(-GLOBE_LON), { n: 'west', role: S, on: 'ring', part: 'meridian' }),
     line(half(GLOBE_LON), { n: 'east', role: S, on: 'ring', part: 'meridian' }),
     line(g.seg(1.25 + h, 12, 22.75 - h, 12), { n: 'equator', role: D, on: 'ring', ends: 'in' }),

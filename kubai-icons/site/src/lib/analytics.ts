@@ -1,5 +1,6 @@
 // Product analytics, off unless configured at build time. Supports Umami
-// (NEXT_PUBLIC_UMAMI_WEBSITE_ID, NEXT_PUBLIC_UMAMI_SRC) and Plausible
+// (NEXT_PUBLIC_UMAMI_WEBSITE_ID, NEXT_PUBLIC_UMAMI_SRC; a self-hosted Umami also gets its
+// replay and heatmap recorder, which the server turns on and samples) and Plausible
 // (NEXT_PUBLIC_PLAUSIBLE_DOMAIN, NEXT_PUBLIC_PLAUSIBLE_SRC). Both are cookieless. Events
 // carry icon names, formats and search terms, never anything about the visitor. Browsers
 // that send Do Not Track or Global Privacy Control are never tracked.
@@ -11,9 +12,16 @@ type W = Window & {
   doNotTrack?: string;
 };
 
+const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_SRC;
+
 export const analytics = {
   umami: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
-    ? { id: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID, src: process.env.NEXT_PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js" }
+    ? {
+        id: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
+        src: umamiSrc || "https://cloud.umami.is/script.js",
+        // The recorder sits next to the tracker and sends nothing until the tracker has a session.
+        recorder: umamiSrc && /\/script\.js$/.test(umamiSrc) ? umamiSrc.replace(/script\.js$/, "recorder.js") : null,
+      }
     : null,
   plausible: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
     ? { domain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN, src: process.env.NEXT_PUBLIC_PLAUSIBLE_SRC || "https://plausible.io/js/script.js" }

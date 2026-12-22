@@ -178,7 +178,7 @@ const set = {
       // petals overlap at every weight: they move in toward the centre as the stroke grows
       const d = 5.8 - (g.s - 2) * 0.3;
       return [
-        shell(petals(g, 12, 12, 5, d, 10.75 - d), { n: 'petals', role: P }),
+        shell(petals(g, 12, 12, 5, d, 11 - d), { n: 'petals', role: P }),
         shell(g.ring(12, 12, 3.1 - (g.s - 2) * 0.3), { n: 'centre', role: D, on: 'petals' })
       ];
     },
@@ -412,6 +412,7 @@ const set = {
   },
   sunflower: {
     label: '向日葵', key: 'circle',
+    allow: { keyline: '花瓣是尖的，左右两瓣落在水平方向之外，外接框比圆小' },
     plan: '主体：十片花瓣（十个圆连成的波浪形外轮廓，比花的五瓣细密）；细节：大的花盘（圆环）',
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
@@ -549,6 +550,7 @@ const set = {
   },
   feather: {
     label: '羽毛', key: 'live',
+    allow: { stray: '羽轴穿出羽片下角，接成伸出去的羽根，是一笔' },
     ends: 'in',
     plan: '主体：羽片（方形，右上是大圆角，左上和右下斜切）；辅助：羽根（伸出羽片的斜线）；细节：羽轴（羽根在羽片里的延长）和一道与羽轴垂直的羽枝',
     weights: { [P]: 0.66, [S]: 0.08, [D]: 0.26 },

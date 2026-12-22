@@ -6,6 +6,20 @@ import { slash } from '../kit.mjs';
 import { tidied } from '../tidy.mjs';
 import { off } from '../variants.mjs';
 
+// The spade's body, as a heart drawn point down (the spade turns it over): two round lobes of
+// outer radius R and the two lines tangent to them from the point, so the sides run straight
+// from the lobes to the point.
+function spadeBody(g, { w, top, tip, R }) {
+  const r = R - g.h, d = w / 2 - R, cy = top + R, ty = tip - g.h * 1.2;
+  const tan = ([cx, cy0], side) => {
+    const Dd = Math.hypot(12 - cx, ty - cy0), phi = Math.atan2(ty - cy0, 12 - cx), b = Math.acos(r / Dd);
+    return [phi + b, phi - b].map((t) => [cx + r * Math.cos(t), cy0 + r * Math.sin(t)]).sort((p, q) => side * (p[0] - q[0]))[1];
+  };
+  const L = tan([12 - d, cy], -1), Rr = tan([12 + d, cy], 1), my = cy - Math.sqrt(Math.max(r * r - d * d, 0));
+  const p = (q) => `${n(q[0])} ${n(q[1])}`;
+  return `M12 ${n(ty)}L${p(L)}A${n(r)} ${n(r)} 0 1 1 12 ${n(my)}A${n(r)} ${n(r)} 0 1 1 ${p(Rr)}Z`;
+}
+
 /**
  * Regular polygon placed by its OUTER edge, so it keeps its size at every weight: k sides,
  * circumradius Ro (outer), centre (cx, cy), first vertex at angle a0 (degrees), outer corner
@@ -66,7 +80,7 @@ const SET = {
     label: '圆形', key: 'circle',
     plan: '主体：圆，直径 21.5',
     weights: { [P]: 1 },
-    draw(g) { return [shell(g.ring(12, 12, 10.75), { n: 'shape', role: P })]; },
+    draw(g) { return [shell(g.ring(12, 12, 11), { n: 'shape', role: P })]; },
     fx: { t: 'keys', on: 'all', o: [12, 12], s: [0.86, 1.04] }
   },
   square: {
@@ -185,10 +199,10 @@ const SET = {
     plan: '主体：虚线圆（八段弧，与圆形同大），段间空隙为一个线宽加 1.5',
     weights: { [P]: 1 },
     draw(g) {
-      const r = 10.75 - g.h, gap = ((g.s + g.clear) / r) * (180 / Math.PI);
+      const r = 11 - g.h, gap = ((g.s + g.clear) / r) * (180 / Math.PI);
       return [line(Array.from({ length: 8 }, (_, i) => g.arc(12, 12, r, i * 45 - 22.5 + gap / 2, i * 45 + 22.5 - gap / 2)).join(''), { n: 'dash', role: P })];
     },
-    area: (g) => [{ n: 'dash', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'dash', d: g.circ(12, 12, 11 - g.h) }],
     // 转八分之一圈，正好转回原样
     fx: { t: 'rotate', on: 'all', deg: 45 }
   },
@@ -292,13 +306,13 @@ const SET = {
   },
   spade: {
     label: '黑桃', key: 'live',
-    plan: '主体：倒过来的心形（与喜欢的心形同法画成）；辅助：从下方凹口垂下的花柄（一条线）',
+    plan: '主体：倒过来的心形（两个圆和从尖端引到两圆的切线）；辅助：从下方凹口垂下的花柄（一条线）',
     weights: { [P]: 0.82, [S]: 0.18 },
     draw(g) {
       // the heart drawn upside down: its point at the top, the two lobes below
       const top = 5.4, R = 6.8, d = 11 - R, r = R - g.h, my = top + R - Math.sqrt(Math.max(r * r - d * d, 0));
       return [
-        shell(heart(g, { w: 22, top, tip: 22.9, R }), { n: 'spade', role: P, tf: 'matrix(1 0 0 -1 0 24)' }),
+        shell(spadeBody(g, { w: 22, top, tip: 22.9, R }), { n: 'spade', role: P, tf: 'matrix(1 0 0 -1 0 24)' }),
         line(g.seg(12, 24 - my, 12, 23 - g.h), { n: 'stem', role: S })
       ];
     },

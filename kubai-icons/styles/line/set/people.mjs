@@ -26,7 +26,7 @@ function shoulders(g, cx, cy, r, fr) {
 // Faces (smile, frown, meh, baby): the circle key shape, two dot eyes and a mouth.
 const FACE = { ex: 8.5, ey: 8.75, mw: 4.4 };
 // The outer radius of the circle key shape.
-const RING = 10.75;
+const RING = 11;
 const faceRing = (g) => shell(g.ring(12, 12, RING), { n: 'face', role: P });
 const eyeK = (g) => 1.1 - (g.s - 2) * 0.5;
 const eyes = (g, { x = FACE.ex, y = FACE.ey } = {}) => {

@@ -1,14 +1,14 @@
-# 1450 个图标清单
+# 1463 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
 | 分类 | 数量 | 已画 |
 | --- | --- | --- |
-| 界面 | 110 | 110 |
+| 界面 | 115 | 115 |
 | 箭头 | 99 | 99 |
 | 布局 | 77 | 77 |
 | 文字与编辑 | 78 | 78 |
-| 文件 | 83 | 83 |
+| 文件 | 90 | 90 |
 | 沟通 | 79 | 79 |
 | 人物 | 51 | 51 |
 | 安全 | 50 | 50 |
@@ -17,31 +17,35 @@
 | 图表 | 47 | 47 |
 | 商业与金融 | 61 | 61 |
 | 时间 | 35 | 35 |
-| 天气 | 45 | 45 |
+| 天气 | 44 | 44 |
 | 自然 | 32 | 32 |
 | 家居 | 61 | 61 |
 | 饮食 | 29 | 29 |
-| 出行与地图 | 48 | 48 |
+| 出行与地图 | 49 | 49 |
 | 交通 | 48 | 48 |
-| 工具 | 45 | 45 |
+| 工具 | 46 | 46 |
 | 开发 | 60 | 60 |
 | 科学 | 21 | 21 |
 | 教育 | 21 | 21 |
 | 健康 | 37 | 37 |
 | 运动与游戏 | 23 | 23 |
 | 形状 | 28 | 28 |
-| **合计** | **1450** | **1450** |
+| **合计** | **1463** | **1463** |
 
-## 界面（110）
+## 界面（115）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
 | check | 对勾 | `checkmark` | ✓ |
 | x | 叉号 | `xmark` | ✓ |
+| x-small | 小叉号 | `xmark` | ✓ |
 | plus | 加号 | `plus` | ✓ |
+| plus-small | 小加号 | `plus` | ✓ |
 | minus | 减号 | `minus` | ✓ |
 | search | 搜索 | `magnifyingglass` | ✓ |
+| search-ai | 智能搜索 | `sparkle.magnifyingglass` | ✓ |
 | settings | 设置 | `gearshape` | ✓ |
+| settings-hexagon | 设置（六边形） | — | ✓ |
 | sliders | 调节 | `slider.horizontal.3` | ✓ |
 | filter | 筛选 | `line.3.horizontal.decrease` | ✓ |
 | sort | 排序 | `arrow.up.arrow.down` | ✓ |
@@ -119,6 +123,7 @@
 | appearance | 外观 | `circle.lefthalf.filled` | ✓ |
 | delete | 删除键 | `delete.left` | ✓ |
 | circle-slash | 无 | `circle.slash` | ✓ |
+| adult-content | 成人内容 | — | ✓ |
 | circle-dot-dashed | 进行中 | `circle.dotted` | ✓ |
 | square-slash | 无（方形） | `square.slash` | ✓ |
 | diamond-plus | 添加（菱形） | — | ✓ |
@@ -416,7 +421,7 @@
 | letters | 字母 | `character` | ✓ |
 | message-square-quote | 引用回复 | `quote.bubble` | ✓ |
 
-## 文件（83）
+## 文件（90）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -473,6 +478,13 @@
 | archive-x | 删除归档 | `xmark.bin` | ✓ |
 | cloud-download | 从云端下载 | `icloud.and.arrow.down` | ✓ |
 | cloud-check | 已同步到云端 | `checkmark.icloud` | ✓ |
+| cloud-x | 同步失败 | `xmark.icloud` | ✓ |
+| cloud-alert | 同步异常 | `exclamationmark.icloud` | ✓ |
+| cloud-sync | 云同步 | `arrow.triangle.2.circlepath.icloud` | ✓ |
+| cloud-lock | 云端加密 | `lock.icloud` | ✓ |
+| cloud-cog | 云端设置 | — | ✓ |
+| cloud-off | 云同步关闭 | `icloud.slash` | ✓ |
+| cloud-backup | 云备份 | `arrow.counterclockwise.icloud` | ✓ |
 | folder-plus | 新建文件夹 | `folder.badge.plus` | ✓ |
 | file-x | 删除文档 | `doc.badge.xmark` | ✓ |
 | notebook-pen | 记笔记 | `square.and.pencil` | ✓ |
@@ -1049,7 +1061,7 @@
 | clock-fading | 等待中 | `clock.badge.questionmark` | ✓ |
 | timer-reset | 计时重置 | — | ✓ |
 
-## 天气（45）
+## 天气（44）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1096,7 +1108,6 @@
 | umbrella-off | 无需雨伞 | — | ✓ |
 | zap-off | 断电 | `bolt.slash` | ✓ |
 | snowman | 雪人 | — | ✓ |
-| cloud-backup | 云备份 | `icloud.and.arrow.up` | ✓ |
 | sun-medium | 中等日照 | `sun.min` | ✓ |
 
 ## 自然（32）
@@ -1236,7 +1247,7 @@
 | soup | 汤 | — | ✓ |
 | burger | 汉堡 | — | ✓ |
 
-## 出行与地图（48）
+## 出行与地图（49）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1246,6 +1257,7 @@
 | globe | 地球 | `globe` | ✓ |
 | navigation | 导航 | `location` | ✓ |
 | compass | 指南针 | `safari` | ✓ |
+| compass-3 | 探索 | `safari` | ✓ |
 | route | 路线 | `point.topleft.down.to.point.bottomright.curvepath` | ✓ |
 | signpost | 路标 | `signpost.right` | ✓ |
 | luggage | 行李箱 | `suitcase` | ✓ |
@@ -1342,7 +1354,7 @@
 | traffic-cone | 路障 | — | ✓ |
 | construction | 施工路栏 | — | ✓ |
 
-## 工具（45）
+## 工具（46）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1353,6 +1365,7 @@
 | scissors | 剪刀 | `scissors` | ✓ |
 | ruler | 直尺 | `ruler` | ✓ |
 | paintbrush | 画笔 | `paintbrush` | ✓ |
+| brush | 刷子 | — | ✓ |
 | palette | 调色板 | `paintpalette` | ✓ |
 | paint-bucket | 油漆桶 | `drop.halffull` | ✓ |
 | pen-tool | 钢笔工具 | `pencil.and.outline` | ✓ |

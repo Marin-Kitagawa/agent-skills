@@ -17,7 +17,12 @@ export function AnalyticsScript() {
   }, []);
   if (!allowed) return null;
   if (analytics.umami) {
-    return <Script src={analytics.umami.src} data-website-id={analytics.umami.id} data-domains={HOSTNAME} data-before-send={UMAMI_BEFORE_SEND} data-do-not-track="true" data-exclude-hash="true" strategy="afterInteractive" />;
+    return (
+      <>
+        <Script src={analytics.umami.src} data-website-id={analytics.umami.id} data-domains={HOSTNAME} data-before-send={UMAMI_BEFORE_SEND} data-do-not-track="true" data-exclude-hash="true" strategy="afterInteractive" />
+        {analytics.umami.recorder && <Script src={analytics.umami.recorder} data-website-id={analytics.umami.id} strategy="lazyOnload" />}
+      </>
+    );
   }
   if (analytics.plausible) {
     return <Script src={analytics.plausible.src} data-domain={analytics.plausible.domain} strategy="afterInteractive" />;

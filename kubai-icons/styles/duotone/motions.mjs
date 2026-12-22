@@ -97,8 +97,8 @@ export const MOTION = {
   settings: { say: '齿轮转半圈', moves: { 0: { r: 180 } } },
   tv: { say: '开机，画面从一条线展开', moves: { 1: { sy: [0.05, 1.08, 1], a: [0.3, 1, 1], o: [8, 6.75] } } },
   bookmark: { say: '丝带被往下拉', moves: { 1: { sy: [1.5, 1.35], o: [8.5, 1] } } },
-  download: { say: '箭头从上往下长进盒子', moves: { 1: { sy: [0, 1], o: [8, 2] } } },
-  upload: { say: '箭头从盒子里往上长出来', moves: { 1: { sy: [0, 1], o: [8, 11.5] } } },
+  download: { say: '箭头往下一送进盒子，再回到原位', moves: { 1: { y: [1.25, -0.25, 0] } } },
+  upload: { say: '箭头从盒子里往上一送，再落回原位', moves: { 1: { y: [-1.25, 0.25, 0] } } },
   share: {
     say: '箭杆从盒子里画出来，画到头箭头弹出',
     moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [11, 4.15] } }
@@ -150,7 +150,7 @@ export const MOTION = {
   globe: { say: '地球自转一圈', moves: { 1: { sx: [-1, 1] } } },
   calculator: { say: '按下按键，屏幕刷新', moves: { 2: { y: [0.5, 0] }, 1: { a: [0.3, 1, 0.3, 1] } } },
   history: { say: '箭头往回一拨，分针倒退一圈，时针倒退一格', moves: { ...same([0, 1], { r: [-20, 0] }), 2: { r: -360 }, 3: { r: -30 } } },
-  'log-out': { say: '箭头从门里往外长出来', moves: { 1: { sx: [0, 1], o: [5, 8] } } },
+  'log-out': { say: '箭头从门里往右一送，再回到原位', moves: { 1: { x: [1, -0.25, 0] } } },
   database: { say: '顶层弹开，又合上', moves: { 1: { y: [-0.9, 0] } } },
   server: { say: '硬盘读写，指示灯闪烁', moves: { 2: { x: [1, 0] }, 3: { a: [0.1, 1, 0.1, 1] } } },
   wifi: {
@@ -234,7 +234,7 @@ export const MOTION = {
     say: '圆弧逆时针画一圈，画到头箭头弹出',
     moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.757, 3.757] } }
   },
-  'log-in': { say: '箭头从外面伸进门里', moves: { 1: { sx: [0, 1], o: [2, 8] } } },
+  'log-in': { say: '箭头往右一送进门里，再回到原位', moves: { 1: { x: [1.25, -0.25, 0] } } },
   sidebar: { say: '侧栏向左收进窗口边缘，页面跟着变宽，再拉出来', add: [WINDOW], moves: { 1: { x: [-3, 0, 0] } } },
   undo: {
     say: '箭杆从尾部画出，转回来后箭头弹出',
@@ -307,7 +307,7 @@ export const MOTION = {
       a2: { ...hidden, a: [1, 1, 0], sx: [0.35, 0.35, 1], o: [3.5, 8] }
     }
   },
-  'cloud-upload': { say: '箭头从云里往上长出来', moves: { 1: { sy: [0, 1], o: [8, 11.5] } } },
+  'cloud-upload': { say: '箭头往上一送，再落回原位', moves: { 1: { y: [-1.25, 0.25, 0] } } },
   'text-cursor': { say: '输入文字，光标随之右移', moves: { 1: { sx: 10 / 7, o: [3.25, 8] }, 2: { x: 1.5 } } },
   'text-size': { say: '小的 T 在底线上放大一号，再回到原样', moves: { 2: { s: [1.25, 1], o: [10.5, 11.25] } } },
   'panel-bottom': { say: '底部面板降到窗口底边下面，再升起来', add: [WINDOW], moves: { 1: { y: [2.5, 0, 0] } } },
@@ -462,6 +462,8 @@ export const MOTION = {
 const mark = (name) => { const ls = ICONS[name].layers; return { i: ls.length - 1, o: ls.at(-1).at }; };
 const spin = (name) => { const { i, o } = mark(name); return { [i]: { r: 90, o } }; };
 const draw = (name) => ({ [mark(name).i]: { w: [0, 1] } });
+// The centre of the mark set on a cloud's bottom edge (icons.mjs, MARK_C).
+const MARK_C = [8, 11.75];
 const twinkle = (name) => { const { i, o } = mark(name); return { [i]: { s: [0.5, 1.15, 1], r: [0, 90, 90], o } }; };
 Object.assign(MOTION, {
   'folder-plus': { say: '加号转一圈，新建一个', moves: spin('folder-plus') },
@@ -1119,7 +1121,7 @@ Object.assign(MOTION, {
   'mail-plus': { say: '加号转一圈，写一封新邮件', moves: spin('mail-plus') },
   'mail-check': { say: '对勾重新打上，邮件已送达', moves: draw('mail-check') },
   mailbox: { say: '小旗降下，再升起来：有信了', moves: { 2: { y: [2, 0] } } },
-  'inbox-arrow-down': { say: '箭头从上往下长进托盘', moves: { 2: { sy: [0, 1], o: [8, 3.25] } } },
+  'inbox-arrow-down': { say: '箭头往下一送进托盘，再回到原位', moves: { 2: { y: [1, -0.25, 0] } } },
   'phone-off': { say: '斜线重新划过', moves: draw('phone-off') },
   'message-square-plus': { say: '加号转一圈，新建一条消息', moves: spin('message-square-plus') },
   'message-circle-heart': { say: '气泡里的心跳动', moves: { 1: { s: [1.18, 0.92, 1.1, 1.05], o: [8, 8] } } },
@@ -1189,8 +1191,16 @@ Object.assign(MOTION, {
   'folder-x': { say: '叉号转一圈，删除', moves: spin('folder-x') },
   'folder-search': { say: '放大镜在文件夹上四处查看', moves: { 1: { x: [-0.75, 0.75, -0.4, 0], y: [0.5, -0.5, 0.3, 0] } } },
   'folder-lock': { say: '锁梁抬起，再扣下锁好', moves: { 1: { y: [-1, 0] } } },
-  'cloud-download': { say: '箭头从云里往下长出来', moves: { 1: { sy: [0, 1], o: [8, 4.5] } } },
+  'cloud-download': { say: '箭头往下一送，再回到原位', moves: { 1: { y: [1.25, -0.25, 0] } } },
   'cloud-check': { say: '对勾重新打上', moves: draw('cloud-check') },
+  'cloud-x': { say: '叉号转一下', moves: { 1: { r: 90, o: MARK_C } } },
+  'cloud-alert': { say: '感叹号左右摇晃示警', ms: 800, moves: same([1, 2], { r: [-18, 14, -9, 5, 0], o: [8, 14.25] }) },
+  'cloud-sync': { say: '两个箭头绕圈转半圈', moves: same([1, 2, 3, 4], { r: 180, o: MARK_C }) },
+  'cloud-backup': { say: '箭头倒转一圈', moves: same([1, 2], { r: -360, o: MARK_C }) },
+  'cloud-lock': { say: '锁梁弹起，绕右脚转开', moves: { 1: { y: [-0.5, -0.5], r: [10, 10], o: [9.25, 11.25] } } },
+  'cloud-cog': { say: '齿轮转一格', moves: same([1, 2], { r: 90, o: MARK_C }) },
+  'cloud-off': { say: '斜线重新划过', moves: draw('cloud-off') },
+  'adult-content': { say: '先写 1，再写 8', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
   files: { say: '后面一页像扑克牌一样展开', moves: { 0: { r: 8, o: [7, 11] } } },
   contract: { say: '在合同上签下名字', moves: { 3: { w: [0, 1] } } },
   certificate: { say: '印章下的两条丝带摆动', moves: { 3: { r: [10, -8, 4, 0], o: [11, 9.75] } } },
@@ -1362,7 +1372,7 @@ Object.assign(MOTION, {
     moves: Object.fromEntries([1, 2, 3, 4, 5].map((i) => [i, { sy: [1, 1, 1, 1, 1].map((v, k) => (k === i - 1 ? 0.5 : 1)), o: [8, 8] }]))
   },
   airplay: { say: '三角向上推进屏幕，开始投放', moves: { 1: { y: [-0.75, 0] } } },
-  'screen-share': { say: '箭头从屏幕底部向上长出，共享出去', moves: { 2: { sy: [0, 1], o: [8, 8.5] } } },
+  'screen-share': { say: '箭头往上一送，共享出去，再落回原位', moves: { 2: { y: [-1, 0.25, 0] } } },
   'square-play': { say: '按下播放，三角向前一推', moves: { all: { s: [0.88, 1.04, 1] }, 1: { x: [1.25, 0] } } },
   'video-off': { say: '斜线重新划过，关闭摄像', moves: draw('video-off') },
   'image-off': { say: '斜线重新划过，没有图片', moves: draw('image-off') },

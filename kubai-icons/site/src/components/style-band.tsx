@@ -70,12 +70,12 @@ const BandTile = memo(function BandTile({ Icon, style, variant, stroke, offset, 
     <div
       ref={ref}
       aria-hidden
-      className={cn(tile(), "aspect-square")}
+      className={cn(tile(), "@container aspect-square rounded-control min-[480px]:rounded-card lg:rounded-tile")}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
     >
       {/* Keyed by style and line variant, so a switch fades the new drawing in. */}
-      <span key={style === "line" ? `line-${variant}` : style} className="swap-pop grid">
+      <span key={style === "line" ? `line-${variant}` : style} className="swap-pop grid [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]">
         <Icon size={36} color={COLOR} trigger="none" hover={turn || held} {...(style === "line" ? { strokeWidth: stroke, variant } : {})} />
       </span>
     </div>
@@ -93,46 +93,61 @@ export function StyleBand({ className }: { className?: string }) {
   // The loop runs only while the icons are on screen, unless paused or with reduced motion.
   const running = useWallLoop(ref);
 
+  const styleSwitch = (
+    <Segmented
+      fill
+      value={style}
+      onChange={setBandStyle}
+      label={tr("Style", "风格")}
+      options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
+    />
+  );
+
   return (
-    <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-14 lg:p-10", className)}>
+    <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-10", className)}>
       <div className="space-y-6">
         <div className="space-y-3">
           <span className="inline-flex h-6 items-center rounded-pill bg-[#5A76F2]/10 px-2.5 text-caption font-medium text-[#4B66E0] dark:bg-[#5A76F2]/20 dark:text-[#AEBCF8]">
-            {tr("New", "新增")}
+            {tr("3 styles", "3 种风格")}
           </span>
-          <h2 id="style-band" className="font-heading text-title font-semibold text-balance">{tr("Now in line style", "现已提供线性风格")}</h2>
+          <h2 id="style-band" className="font-heading text-title font-semibold text-balance">{tr("One name. Three styles.", "一套图标，三种风格")}</h2>
           <p className="max-w-md text-body text-muted-foreground text-pretty">
             {tr(
-              "The same icons, also drawn in rounded lines on a 24 grid: any stroke width from 0.25 to 3, in line, line two-tone, solid and solid tint. Each one still moves on hover.",
-              "同一套图标新增线性画法：24 网格，粗细可在 0.25 到 3 之间调整，提供线性、线性双色、面性和面性填充四种变体，悬停时同样播放动效。"
+              "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.",
+              "支持分层、16px 双色与 24px 线性（0.25–3px 线宽，四种变体），图标名和参数全通用，换风格只需改一行 import"
             )}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Segmented
-            value={style}
-            onChange={setBandStyle}
-            label={tr("Style", "风格")}
-            options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
-          />
-          {style === "line" && (
-            // The four line variants as small samples of themselves; their names show on hover.
-            <Segmented
-              value={line.variant}
-              onChange={(variant) => setLineSettings({ variant })}
-              label={tr("Variant", "变体")}
-              dense
-              options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-            />
+        <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch">
+          {style === "line" ? (
+            <>
+              {styleSwitch}
+              <div className="flex items-center gap-2">
+                {/* The four line variants as small samples of themselves; their names show on hover. */}
+                <Segmented
+                  fill
+                  value={line.variant}
+                  onChange={(variant) => setLineSettings({ variant })}
+                  label={tr("Variant", "变体")}
+                  dense
+                  options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
+                />
+                <WallPause />
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-2">
+              {styleSwitch}
+              <WallPause />
+            </div>
           )}
-          <WallPause />
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" nativeButton={false} render={<Link href={loc(`/icons/?style=${style === "layered" ? "line" : style}`)} />}>
-            {style === "duotone" ? tr("Browse two-tone icons", "浏览双色图标") : tr("Browse line icons", "浏览线性图标")}
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+          <Button size="lg" nativeButton={false} className="w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto" render={<Link href={loc(style === "layered" ? "/icons/" : `/icons/?style=${style}`)} />}>
+            {style === "layered" ? tr("Browse layered icons", "浏览分层图标") : style === "duotone" ? tr("Browse two-tone icons", "浏览双色图标") : tr("Browse line icons", "浏览线性图标")}
             <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
           </Button>
-          <Button size="lg" variant="ghost" nativeButton={false} className="text-muted-foreground max-sm:px-0" render={<Link href={loc(style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/")} />}>
+          <Button size="lg" variant="ghost" nativeButton={false} className="w-full text-muted-foreground max-sm:h-11 sm:w-auto" render={<Link href={loc(style === "layered" ? "/docs/design/" : style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/")} />}>
             {tr("Read the guide", "查看指南")}
           </Button>
         </div>

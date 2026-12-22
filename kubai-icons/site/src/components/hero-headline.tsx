@@ -12,7 +12,7 @@ import { HERO_TITLE_ZH } from "@/components/hero-title-zh";
  * The headline as each language would say it: the words before and after the playing icon.
  */
 const SLOGANS: Record<Locale, readonly [string, string]> = {
-  en: ["Every icon", "knows its move"],
+  en: ["Icons that", "come alive"],
   zh: ["让图标", "动起来"],
   "zh-hant": ["讓圖示", "動起來"],
   ja: ["アイコンに", "命を"],

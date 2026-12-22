@@ -394,7 +394,7 @@ const F = {
     plan: '主体：圆饼干（右上咬掉一口）；细节：四粒巧克力（实心点）',
     weights: { [P]: 0.84, [D]: 0.16 },
     draw(g) {
-      const { h } = g, R = 10.75 - h, B = [20.8, 3.2], rb = 5.5 + h, [p1, p2] = meetCircles([12, 12], R, B, rb);
+      const { h } = g, R = 11 - h, B = [20.8, 3.2], rb = 5.5 + h, [p1, p2] = meetCircles([12, 12], R, B, rb);
       const k = 0.85 - Math.max(0, g.s - 2) * 0.4;
       return [
         shell(`M${n(p1[0])} ${n(p1[1])}A${n(R)} ${n(R)} 0 1 0 ${n(p2[0])} ${n(p2[1])}A${n(rb)} ${n(rb)} 0 0 1 ${n(p1[0])} ${n(p1[1])}Z`, { n: 'cookie', role: P }),
@@ -414,7 +414,7 @@ const F = {
       const at = (a, r) => [12 + r * Math.cos((a * Math.PI) / 180), 12 + r * Math.sin((a * Math.PI) / 180)];
       const dash = (a) => { const p = at(a - 7, rm), q = at(a + 7, rm); return g.seg(p[0], p[1], q[0], q[1]); };
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'donut', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'donut', role: P }),
         shell(g.ring(12, 12, hole), { n: 'hole', role: D, on: 'donut' }),
         // filled, the heavier weights leave no room for the sprinkles between the hole and the rim
         ...(ctx?.variant === 'fill' && s > 2 ? [] : [line(dash(-45) + dash(75) + dash(195), { n: 'sprinkles', role: D, on: 'donut' })])

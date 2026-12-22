@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // devices: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge, keyBox, circ, gapOf, counterOf } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
 import { tidy } from '../tidy.mjs';
@@ -1054,9 +1054,9 @@ const icons = {
     plan: '主体：盘面（圆环）；细节：中心孔（小圆环）和一道反光弧。面性中反光弧没有位置留出一个线宽的边，只画中心孔',
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g, ctx) {
-      const { s, h } = g, R0 = 2.75 - (s - 2) * 0.5, R = ctx?.variant === 'fill' ? Math.max(R0, 1.5 * s) : R0, r = (R0 + 10.75 - s) / 2;
+      const { s, h } = g, R0 = 2.75 - (s - 2) * 0.5, R = ctx?.variant === 'fill' ? Math.max(R0, 1.5 * s) : R0, r = (R0 + 11 - s) / 2;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'disc', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'disc', role: P }),
         line(g.ring(12, 12, R), { n: 'hole', role: D, on: 'disc' }),
         line(g.arc(12, 12, r, 200, 250), { n: 'shine', role: D, only: 'outline' })
       ];
@@ -1347,12 +1347,11 @@ const icons = {
     anchor: 'base',
     label: '云桌面', key: 'landscape', fit: 'x',
     plan: '同显示器；细节：屏幕里的一朵云（同云图标缩小，随字重收拢，离屏幕内沿至少 2）',
-    allow: { pixel: '云缩小后平顶和底边的间距不是整数，底边在整像素上，平顶落不到' },
     weights: { [P]: 0.6, [S]: 0.2, [D]: 0.2 },
     draw(g) {
       // the cloud keeps a counter space inside the screen (y 2..17) above and below, so it gets
       // a little smaller at heavy strokes
-      const { s } = g, c = s + counterOf(s), base = 17 - c, k = Math.min(0.46, (base - 2 - c) / 15);
+      const { s } = g, c = s + counterOf(s), base = 17 - c, k = Math.min(0.42, (base - 2 - c) / (CLOUD.base - CLOUD.top));
       return [...monitorParts(g), shell(cloudAt(g, k, 12, base), { n: 'cloud', role: D, on: 'screen' })];
     },
     // The desktop syncs from the cloud: the cloud drifts up and settles back.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchedKeyword, prepare, searchObjects } from '../site/src/lib/icons.ts';
+import { prepare, searchObjects } from '../site/src/lib/icons.ts';
 
 const icons = [
   { name: 'cart', category: 'commerce', tags: ['shop'] },
@@ -9,6 +9,7 @@ const icons = [
   { name: 'lock', category: 'security', tags: ['private'] },
 ];
 const keywords = {
+  cart: { shape: [], object: [], meaning: [], action: [], local: ['购物车', '收纳盒'] },
   folder: { shape: ['rectangle'], object: ['directory'], meaning: ['storage'], action: ['organize'], local: ['文件夹'] },
   lock: { shape: ['rounded'], object: ['padlock'], meaning: ['security'], action: ['sign in'], local: ['锁'] },
 };
@@ -41,10 +42,5 @@ describe('icon search', () => {
   it('requires every word and resolves badged versions to the base', () => {
     expect(names('directory lock')).toEqual(['folder']);
     expect(names('storage cart')).toEqual([]);
-  });
-  it('reports the keyword behind a match, not the name', () => {
-    const folder = list.find((i) => i.name === 'folder');
-    expect(matchedKeyword(folder, 'storage')).toBe('storage');
-    expect(matchedKeyword(folder, 'folder')).toBeNull();
   });
 });

@@ -52,7 +52,7 @@ const set = {
     draw(g) {
       const { s } = g;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
         shell(g.ring(12, 12, 6.5), { n: 'mid', role: S, on: 'outer' }),
         solid(g.dot(12, 12, 1.4 - (s - 2) * 0.5), { n: 'eye', role: D, on: 'mid' })
       ];
@@ -88,20 +88,21 @@ const set = {
     fx: [{ t: 'rotate', on: 'all', deg: 90, dip: 0.1 }, { t: 'keys', on: 'all', y: [-1.2, 0], ms: 300 }]
   },
   'soccer-ball': {
+    allow: { sliver: '缝线与圆边夹角很小，个别字重的面性在交点留下面积 0.4 以内的小块' },
     label: '足球', key: 'circle',
     plan: '主体：球（圆）；辅助：中间的五边形和连到球边的五条缝线',
     weights: { [P]: 0.5, [S]: 0.5 },
     // the seams divide the ball: in the fill variant they cut through its edge
     ends: 'out',
     draw(g, ctx) {
-      const { h } = g, rp = 4.75, cyp = 16 - rp * Math.cos(Math.PI / 5), rc = 10.75 - h, pts = [], seams = [];
+      const { h } = g, rp = 4.75, cyp = 16 - rp * Math.cos(Math.PI / 5), rc = 11 - h, pts = [], seams = [];
       for (let i = 0; i < 5; i++) {
         const a = ((-90 + i * 72) * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
         pts.push([12 + rp * c, cyp + rp * sn]);
         seams.push(g.seg(12 + rp * c, cyp + rp * sn, 12 + rc * c, 12 + rc * sn));
       }
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ball', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'ball', role: P }),
         // filled, each seam is its own line, so its outer end can be carried out
         ...(ctx?.variant === 'fill' ? seams.map((d, i) => line(d, { n: i ? `seams${i}` : 'seams', role: S, on: 'ball' })) : [line(seams.join(''), { n: 'seams', role: S, on: 'ball' })]),
         shell(g.polygon(pts, 0.6), { n: 'patch', role: S, on: 'ball' })
@@ -111,13 +112,14 @@ const set = {
     fx: { t: 'rotate', on: 'all', deg: 72, o: [12, 12] }
   },
   basketball: {
+    allow: { sliver: '缝线与圆边夹角很小，个别字重的面性在交点留下面积 0.4 以内的小块' },
     label: '篮球', key: 'circle',
     plan: '主体：球（圆）；辅助：横竖两条缝线和左右两条弧形缝线（弧顶离竖线 2）。缝线有四条，墨量比外圈多，层级仍在外圈之后',
     weights: { [P]: 0.4, [S]: 0.6 },
     // the seams divide the ball: in the fill variant they cut through its edge
     ends: 'out',
     draw(g, ctx) {
-      const { h } = g, fill = ctx?.variant === 'fill', heavy = fill && g.s > 2, rc = 10.75 - h;
+      const { h } = g, fill = ctx?.variant === 'fill', heavy = fill && g.s > 2, rc = 11 - h;
       // a side seam: an arc through (8, 12) meeting the ball's centre line at ±130°. Filled, it
       // meets the ball at ±135° (136° at heavy weights), so it cuts the edge near square and
       // the ink beside it keeps no thin tip. At heavy weights it moves out by d (its ends along
@@ -133,13 +135,13 @@ const set = {
       // side seams
       const hx = heavy ? ap : 1.25 + h;
       const seams = [g.seg(12, 1.25 + h, 12, 22.75 - h), g.seg(hx, 12, 24 - hx, 12), side(-1), side(1)];
-      const ball = shell(g.ring(12, 12, 10.75), { n: 'ball', role: P });
+      const ball = shell(g.ring(12, 12, 11), { n: 'ball', role: P });
       if (!fill) return [ball, line(seams.join(''), { n: 'seams', role: S, on: 'ball' })];
       // filled, each seam is its own line, so both its ends can be carried out
       return [ball, ...seams.map((d, i) => line(d, { n: i ? `seams${i}` : 'seams', role: S, on: 'ball', ...(i === 1 && heavy ? { ends: 'keep' } : {}) }))];
     },
     // 运球: the ball is pushed down and springs back up
-    fx: { t: 'bounce', on: 'all', o: [12, 22.75], amp: 1.2, dir: 'down' }
+    fx: { t: 'bounce', on: 'all', o: [12, 23], amp: 0.9, dir: 'down' }
   },
   whistle: {
     label: '口哨', key: 'landscape', fit: 'x',
@@ -162,9 +164,9 @@ const set = {
 // --- Balls, gear and fitness ------------------------------------------------------------------
 
 // A seam across a ball: an arc of radius R about (cx, 12) between the points where it meets the
-// ball's centre line (radius 10.75 outer); sg -1 for the left one, +1 for its mirror.
+// ball's centre line (radius 11 outer); sg -1 for the left one, +1 for its mirror.
 function sideSeam(g, cx, R, sg) {
-  const r = 10.75 - g.h, x = (R * R - r * r - cx * cx + 144) / (2 * (12 - cx)), dy = Math.sqrt(r * r - (x - 12) ** 2);
+  const r = 11 - g.h, x = (R * R - r * r - cx * cx + 144) / (2 * (12 - cx)), dy = Math.sqrt(r * r - (x - 12) ** 2);
   const X = (v) => n(sg < 0 ? v : 24 - v);
   return `M${X(x)} ${n(12 - dy)}A${n(R)} ${n(R)} 0 0 ${sg < 0 ? 1 : 0} ${X(x)} ${n(12 + dy)}`;
 }
@@ -175,17 +177,19 @@ const ballSeams = (g, ctx, seams, role = S) => (ctx?.variant === 'fill'
 
 Object.assign(set, {
   'tennis-ball': {
+    allow: { sliver: '缝线与圆边夹角很小，个别字重的面性在交点留下面积 0.4 以内的小块' },
     label: '网球', key: 'circle',
     ends: 'out',
     plan: '主体：球（圆）；辅助：左右两条弧形缝线（面性中切开球面）',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g, ctx) {
-      return [shell(g.ring(12, 12, 10.75), { n: 'ball', role: P }), ...ballSeams(g, ctx, [sideSeam(g, -2, 10.25, -1), sideSeam(g, -2, 10.25, 1)])];
+      return [shell(g.ring(12, 12, 11), { n: 'ball', role: P }), ...ballSeams(g, ctx, [sideSeam(g, -2, 10.25, -1), sideSeam(g, -2, 10.25, 1)])];
     },
     // 击球: the ball is hit, squashes and springs back
-    fx: { t: 'bounce', on: 'all', o: [12, 22.75], amp: 0.8 }
+    fx: { t: 'bounce', on: 'all', o: [12, 23], amp: 0.5 }
   },
   baseball: {
+    allow: { sliver: '缝线与圆边夹角很小，个别字重的面性在交点留下面积 0.4 以内的小块' },
     label: '棒球', key: 'circle',
     ends: 'out',
     plan: '主体：球（圆）；辅助：左右两条弧形缝线；细节：缝线上的针脚（短线；面性中不画，镂空放不下）',
@@ -196,7 +200,7 @@ Object.assign(set, {
       const e = Math.max(1.25, g.h + 0.15);
       const stitch = (sg) => [-3, 0, 3].map((dy) => { const y = 12 + dy, x = -4 + Math.sqrt(13.5 ** 2 - dy * dy), X = (v) => (sg < 0 ? v : 24 - v); return g.seg(X(x - e), y, X(x + e), y); }).join('');
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ball', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'ball', role: P }),
         ...ballSeams(g, ctx, [sideSeam(g, -4, 13.5, -1), sideSeam(g, -4, 13.5, 1)]),
         line(stitch(-1) + stitch(1), { n: 'stitches', role: D, on: 'ball', only: 'outline' })
       ];
@@ -211,8 +215,8 @@ Object.assign(set, {
     plan: '主体：球（圆）；辅助：从中心旋出的三条弧形缝线（面性中把球面分成三块）',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g, ctx) {
-      const r = 10.75 - g.h, q = 13, seam = (d) => { const a = (d * Math.PI) / 180; return `M12 12A${q} ${q} 0 0 1 ${n(12 + r * Math.cos(a))} ${n(12 + r * Math.sin(a))}`; };
-      return [shell(g.ring(12, 12, 10.75), { n: 'ball', role: P }), ...ballSeams(g, ctx, [seam(-90), seam(30), seam(150)])];
+      const r = 11 - g.h, q = 13, seam = (d) => { const a = (d * Math.PI) / 180; return `M12 12A${q} ${q} 0 0 1 ${n(12 + r * Math.cos(a))} ${n(12 + r * Math.sin(a))}`; };
+      return [shell(g.ring(12, 12, 11), { n: 'ball', role: P }), ...ballSeams(g, ctx, [seam(-90), seam(30), seam(150)])];
     },
     // 垫球: the ball turns a third of a turn, landing on its own pattern
     fx: { t: 'rotate', on: 'all', o: [12, 12], deg: 120 }
@@ -270,7 +274,7 @@ Object.assign(set, {
     draw(g) {
       const k = 0.75 - Math.max(0, g.s - 2) * 0.4;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ball', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'ball', role: P }),
         solid(g.dot(11.5, 7.75, k) + g.dot(15.75, 8.75, k) + g.dot(13, 12, k), { n: 'holes', role: D, on: 'ball' })
       ];
     },

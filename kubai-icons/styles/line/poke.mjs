@@ -7,7 +7,7 @@
 // that comes to another stroke from outside and ends in it, how far its round cap reaches past
 // that stroke's far edge.
 import { layersOf } from './kit.mjs';
-import { flatten, distance } from './ends.mjs';
+import { flatten, distance, inside } from './ends.mjs';
 
 /** A cap reaching further than this past a stroke's far edge pokes through. */
 export const POKE = 0.12;
@@ -60,6 +60,41 @@ export function pokes(icon, s, variant = 'outline') {
       }
     });
   });
+  return out;
+}
+
+/** A detail's centre line may stray this far outside the outline it sits on. */
+export const STRAY = 0.12;
+
+/**
+ * Details that leave the outline they sit on (on: the outline's name): a point of the detail's
+ * centre line outside the outline's own centre line puts the detail's ink past the outline's
+ * outer edge, as a line run on past a slanted side or ended on a corner the rounding cut off.
+ * Returns the furthest point of each such detail.
+ */
+export function strays(icon, s, variant = 'outline') {
+  const out = [];
+  const L = layersOf(icon, s, variant).filter((l) => !l.tf && !l.ghost);
+  for (const l of L) {
+    if (l.k !== 'line' || !l.on) continue;
+    const host = L.find((m) => m.n === l.on && m.k === 'shell');
+    // an outline cut open (by a slash) has no inside, and an elliptical arc is not flattened
+    // exactly (ends.mjs), so neither can be measured
+    if (!host || /A\s*([\d.]+)[\s,]+(?!\1\b)[\d.]+/.test(host.d)) continue;
+    const H = flatten(host.d);
+    if (H.some((P) => Math.hypot(...sub(P[0], P.at(-1))) > 1e-3)) continue;
+    let worst = null;
+    for (const P of flatten(l.d)) for (let k = 1; k < P.length; k++) {
+      const a = P[k - 1], d = sub(P[k], a), steps = Math.max(1, Math.ceil(Math.hypot(...d) / 0.1));
+      for (let i = 0; i <= steps; i++) {
+        const p = [a[0] + (d[0] * i) / steps, a[1] + (d[1] * i) / steps];
+        if (inside(p, H)) continue;
+        const over = distance(p, H);
+        if (over > STRAY && (!worst || over > worst.over)) worst = { a: l.n, b: host.n, over: +over.toFixed(2), at: p.map((v) => +v.toFixed(1)) };
+      }
+    }
+    if (worst) out.push(worst);
+  }
   return out;
 }
 

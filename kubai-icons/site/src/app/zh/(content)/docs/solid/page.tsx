@@ -19,7 +19,7 @@ export default function Page() {
 <Folder size={28} color="#6366F1" />`} />
 
       <h2>风格与导入路径</h2>
-      <div className="overflow-x-auto">
+      <div data-scrollbar className="overflow-x-auto">
         <table>
           <thead><tr><th>风格</th><th>导入路径</th></tr></thead>
           <tbody>

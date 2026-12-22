@@ -41,14 +41,14 @@ export function HomePage({ locale }: { locale: Locale }) {
         ]}
       />
       <div className="lg:flex lg:min-h-[calc(100svh-var(--header))] lg:flex-col lg:justify-between">
-        <section className="grid gap-12 py-section lg:my-auto lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-8">
+        <section className="grid gap-12 py-section lg:my-auto lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-5">
           {/* min-w-0: a long install line (the Swift package URL) truncates instead of widening the column. */}
           <div className="min-w-0 space-y-7">
             <div className="space-y-4">
               <div className="rise-in flex flex-wrap gap-2"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /><LicenseBadge className="max-sm:hidden" /></div>
               <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
               <p className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]">
-                {pick(locale, "Open-source icons, each with a motion of its own. Hover or tap any icon to see it move.", "开源图标库，每个图标都有专属动效。悬停或点按任意图标即可查看。")}
+                {pick(locale, "Open-source animated SVG icons in layered, two-tone, and line styles.", "开源动态 SVG 图标，三种风格，每个图标都有专属动效")}
               </p>
               <p className="rise-in flex items-center gap-1.5 text-control text-muted-foreground [--i:2]">
                 {pick(locale, "Designed by", "设计师")}
@@ -58,12 +58,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               </p>
             </div>
             <div className="rise-in flex flex-wrap gap-3 [--i:3]">
-              <Link href={localize("/icons/", locale)} className={buttonVariants({ size: "xl" })}>
+              <Link href={localize("/icons/", locale)} className={buttonVariants({ size: "xl", className: "max-sm:flex-1" })}>
                 {pick(locale, "Browse icons", "浏览图标")}
                 <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
               </Link>
-              <AgentGuide />
-              <Link href={localize("/docs/", locale)} className={buttonVariants({ size: "xl", variant: "ghost", className: "px-3 text-muted-foreground max-sm:hidden" })}>{pick(locale, "Documentation", "查看文档")}</Link>
+              <AgentGuide className="max-sm:flex-1" />
+              <Link href={localize("/docs/", locale)} className={buttonVariants({ size: "xl", variant: "ghost", className: "px-3 text-muted-foreground max-sm:hidden" })}>{pick(locale, "Docs", "文档")}</Link>
             </div>
             <div className="rise-in space-y-2.5 [--i:4]">
               <InstallTabs />
@@ -72,16 +72,16 @@ export function HomePage({ locale }: { locale: Locale }) {
               <LicenseNote className="text-control sm:hidden" />
             </div>
             <div className="rise-in flex flex-col gap-1 text-control [--i:5]">
-              <span className="text-caption font-medium text-muted-foreground">{pick(locale, "Sponsors", "赞助")}</span>
+              <span className="text-caption font-medium text-muted-foreground">{pick(locale, "Sponsor", "赞助")}</span>
               <SponsorSlot />
             </div>
           </div>
           <HeroWall />
         </section>
 
-        <FeaturedShowcase className="pb-6 lg:pb-8" />
+        <FeaturedShowcase className="pb-8 lg:pb-6" />
       </div>
-      <StyleBand className="reveal mt-6 lg:mt-8" />
+      <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
       <SkillPrompt className="reveal mt-6 rounded-panel px-panel py-5" />
     </Container>

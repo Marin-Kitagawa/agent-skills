@@ -46,26 +46,21 @@ export const STYLE_OPTIONS = [
   { value: "line", en: "Line", zh: "线性" },
 ] as const;
 
-// The icon style, shared live by every part of a page that shows it (the home page wall, its
-// headline) and remembered with the other preferences, so the icon browser opens in it too.
+// The icon style, shared live by the home page wall and its headline. Always opens on layered;
+// manual picks still write to preferences so the icon browser opens in the chosen style.
 const styleListeners = new Set<() => void>();
-let styleNow: IconStyle | null = null;
-const readStyle = (): IconStyle => {
-  if (styleNow) return styleNow;
-  let next: IconStyle = "layered";
-  try { const s = JSON.parse(localStorage.getItem(KEY) || "null")?.style; if (s === "duotone" || s === "line") next = s; } catch { /* storage may be blocked */ }
-  styleNow = next;
-  return next;
-};
+let styleNow: IconStyle = "layered";
 const onStyle = (listener: () => void) => { styleListeners.add(listener); return () => { styleListeners.delete(listener); }; };
-/** The chosen icon style and a setter; on the server, and before hydration, the layered style. */
-export function useIconStyle() {
-  const style = useSyncExternalStore(onStyle, readStyle, () => "layered" as IconStyle);
-  const set = (next: IconStyle) => {
-    styleNow = next;
+const setIconStyle = (next: IconStyle, persist = true) => {
+  styleNow = next;
+  if (persist) {
     try { localStorage.setItem(KEY, JSON.stringify({ ...JSON.parse(localStorage.getItem(KEY) || "{}"), style: next })); } catch { /* the page still follows it */ }
-    styleListeners.forEach((l) => l());
-  };
-  return [style, set] as const;
+  }
+  styleListeners.forEach((l) => l());
+};
+/** The chosen icon style and a setter; always defaults to layered. */
+export function useIconStyle() {
+  const style = useSyncExternalStore(onStyle, () => styleNow, () => "layered" as IconStyle);
+  return [style, setIconStyle] as const;
 }
 

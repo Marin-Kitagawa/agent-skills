@@ -6,6 +6,8 @@ import { enclose, slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { fitEnds, flatten } from '../ends.mjs';
 import { tidied } from '../tidy.mjs';
+import { hit } from './commerce.mjs';
+import { windscreen } from './transport.mjs';
 
 const R2 = Math.SQRT1_2;
 const pt = (q) => `${n(q[0])} ${n(q[1])}`;
@@ -83,13 +85,8 @@ function ambulanceFill(g) {
   };
   const pts = [[x0, end - h, 0.5], [x0, t, 3.25 - h], [16, t, 1.5], [xr, t + 6, 1.2], [xr, end - h, 0.5], ...arch(WX[1], end, sill), ...arch(WX[0], sill, end)];
   const body = g.polygon(pts.map(([px, py]) => [px, py]), pts.map((p) => p[2]));
-  // the front window: right of the pillar, under the slant's inner edge, over the belt (lowered
-  // toward the arch while a stroke is left over it)
-  const run = (xr - 16) / 6, off = (h * Math.hypot(xr - 16, 6)) / 6, yB = Math.min(11, WY - FR - g.clear - s);
-  const yAt = (x) => t + (x - 16 + off) / run, y1 = yAt(16 + h), y2 = yAt(23 - s);
-  const pane = y2 < yB
-    ? g.polygon([[16 + h, y1], [23 - s, y2], [23 - s, yB], [16 + h, yB]], [0.5, Math.max(0.5, 1.2 - h), 0.5, 0.5])
-    : g.polygon([[16 + h, y1], [16 + (yB - t) * run - off, yB], [16 + h, yB]], 0.5);
+  // the front window, as every van's (transport.mjs windscreen)
+  const pane = windscreen(g, t);
   // the cross at x 8: as large as fits (up to its outline size) a stroke clear of the roof and of
   // the arch, halfway between the two
   const far = (half, cy) => {
@@ -321,6 +318,7 @@ const set = {
   },
   brain: {
     label: '大脑', key: 'circle',
+    allow: { keyline: '下方的脑干收窄，底边离圆 0.5' },
     plan: '主体：大脑轮廓（六个圆围成，上下各一个凹口）；细节：中间的分界线和两侧各一道沟回',
     weights: { [P]: 0.73, [D]: 0.27 },
     draw(g, ctx) {
@@ -367,10 +365,13 @@ const set = {
         line(g.circ(x, WY, AMB.FR + g.h), { n: `wr${i}`, role: S, on: `w${i}`, only: 'fill' })
       ]);
       if (ctx?.variant === 'fill') return [...ambulanceFill(g), ...wheels];
+      const body = g.polygon([[x0, WY], [x0, t], [16, t], [xr, t + 6], [xr, WY]], [1.5, 3.25 - h, 1.5, 1.2, 1.5]);
       return [
-        shell(g.polygon([[x0, WY], [x0, t], [16, t], [xr, t + 6], [xr, WY]], [1.5, 3.25 - h, 1.5, 1.2, 1.5]), { n: 'body', role: P }),
+        shell(body, { n: 'body', role: P }),
         line(plus(g, 8, 10, 2 - Math.max(0, d)), { n: 'cross', role: D, on: 'body' }),
-        line(g.seg(16, t, 16, belt) + g.seg(16, belt, xr, belt), { n: 'window', role: D, on: 'body' }),
+        // the pillar and the belt end on the body's centre line, under the rounded corner at the top
+        // and on the slant
+        line(g.seg(16, hit(body, [16, belt], [16, 0])[1], 16, belt) + g.seg(16, belt, hit(body, [16, belt], [24, belt])[0], belt), { n: 'window', role: D, on: 'body' }),
         ...wheels
       ];
     },

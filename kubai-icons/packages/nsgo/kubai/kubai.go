@@ -314,11 +314,6 @@ func (ic *Icon) View(o Options) core.Node {
 		})
 
 		box := side * unit
-		// The first pose is parsed before the view mounts: NSGo 0.6 mounts an icon with an SVGFunc as an empty view when no SVG has been parsed in the process yet.
-		core.Untracked(cx, func() *core.SVG {
-			s := pose.Get()
-			return ic.frame(ic.paint(o), s.v, s.a, s.out)
-		})
 		// The icon is drawn as a stack of its layers, each in a view of its own, so that the canvas casts each shadowed layer's shadow over the layers below it, as upstream casts the shadow of each part it marks.
 		place := core.Style{Position: core.Absolute, Left: core.Pt(-pad * unit), Top: core.Pt(-pad * unit),
 			Width: core.Pt(box), Height: core.Pt(box), PointerEvents: core.PointerEventsNone}

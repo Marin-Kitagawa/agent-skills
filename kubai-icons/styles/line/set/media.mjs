@@ -279,7 +279,7 @@ const icons = {
     plan: '主体：中间的圆（录制点，画成圆环）；辅助：外圈',
     weights: { [P]: 0.35, [S]: 0.65 },
     draw(g) {
-      return [shell(g.ring(12, 12, 10.75), { n: 'ring', role: S }), line(g.ring(12, 12, 6), { n: 'dot', role: P, on: 'ring' })];
+      return [shell(g.ring(12, 12, 11), { n: 'ring', role: S }), line(g.ring(12, 12, 6), { n: 'dot', role: P, on: 'ring' })];
     },
     // 录制中: the dot blinks
     fx: { t: 'keys', on: ['dot'], a: [0.15, 1, 0.15], ms: 900 },
@@ -491,7 +491,7 @@ const icons = {
       // the hexagon's sides are 4 from the centre, so in the outline the level blades sit on whole
       // pixels; in the fill they are a little further out, so no blade between two cuts ends in a
       // thin point at the heaviest weight
-      const fill = ctx?.variant === 'fill', { h } = g, RO = 10.75, r = RO - h, a = fill ? 4.65 : 4, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
+      const fill = ctx?.variant === 'fill', { h } = g, RO = 11, r = RO - h, a = fill ? 4.65 : 4, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
       for (let k = 0; k < 6; k++) {
         const t = (k * 60 * Math.PI) / 180, c = Math.cos(t), si = Math.sin(t);
         const P0 = [-v / 2, -a], P1 = [x1, -a];
@@ -717,7 +717,7 @@ const icons = {
     weights: { [P]: 0.22, [S]: 0.56, [D]: 0.22 },
     draw(g) {
       // the dots' outer edge stays on the circle key shape at every weight
-      const R = 10.75 - g.dr * 0.55, dots = Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return g.dot(12 + R * Math.cos(a), 12 + R * Math.sin(a), 0.55); }).join('');
+      const R = 11 - g.dr * 0.55, dots = Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return g.dot(12 + R * Math.cos(a), 12 + R * Math.sin(a), 0.55); }).join('');
       return [line(g.ring(12, 12, 3.25 - (g.s - 2) * 0.5), { n: 'core', role: P }), line(g.ring(12, 12, 7), { n: 'ring', role: S }), solid(dots, { n: 'dots', role: D })];
     },
     // 实况: the ring of dots turns one step, landing on itself

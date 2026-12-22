@@ -23,8 +23,8 @@ const snap = (px: number) => {
 };
 
 /** A windowed grid: only the rows near the viewport are in the DOM. */
-export function IconGrid({ icons, tile, size, color, variant, selecting, hits, onOpen }: {
-  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; hits?: Map<string, string | null>;
+export function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
+  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
   onOpen: (m: IconMeta, color: string) => void;
 }) {
   const rtl = languageOf(useLocale()).dir === "rtl";
@@ -96,7 +96,7 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, hits, o
                 transform: `translate(${snap((rtl ? cols - 1 - i : i) * step)}px, ${snap(row.index * step)}px)`,
               }}
             >
-              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} hit={hits?.get(m.name)} onOpen={onOpen} />
+              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
             </div>
           )),
         )}

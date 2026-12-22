@@ -19,7 +19,7 @@ export default function Page() {
 <Folder size={28} color="#6366F1" />`} />
 
       <h2>Styles and import paths</h2>
-      <div className="overflow-x-auto">
+      <div data-scrollbar className="overflow-x-auto">
         <table>
           <thead><tr><th>Style</th><th>Import path</th></tr></thead>
           <tbody>

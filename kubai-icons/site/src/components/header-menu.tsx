@@ -50,8 +50,9 @@ function HeaderMenuPanel({ className }: { className?: string }) {
         <MenuPrimitive.Positioner anchor={header} side="bottom" align="end" sideOffset={6} collisionPadding={0} className="isolate z-50 outline-none">
           <MenuPrimitive.Popup
             data-slot="dropdown-menu-content"
+            data-scrollbar="menu stable"
             className={cn(
-              "mx-2 max-h-[calc(var(--available-height)-0.5rem)] w-[calc(var(--anchor-width)-1rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl bg-popover p-2 text-popover-foreground shadow-xl ring-1 ring-foreground/10 outline-none sm:w-80",
+              "mx-2 max-h-[calc(var(--available-height)-0.5rem)] w-[calc(var(--anchor-width)-1rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl bg-popover p-2 text-popover-foreground [--scrollbar-ends:14px] [--scrollbar-inset:8px] shadow-xl ring-1 ring-foreground/10 outline-none sm:w-80",
               // Drops in from just under the header and leaves the same way.
               "transition-[opacity,translate,scale] duration-200 ease-out data-ending-style:-translate-y-2 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:-translate-y-2 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
             )}
@@ -84,7 +85,7 @@ function HeaderMenuPanel({ className }: { className?: string }) {
             </Collapsible.Root>
             <DropdownMenuSeparator className="mx-1 my-1.5" />
             <DropdownMenuItem className={ITEM} render={<Link href={loc("/showcase/")} />}>
-              <LayoutGridIcon />{tr("Projects", "项目墙")}
+              <LayoutGridIcon />{tr("Showcase", "项目墙")}
             </DropdownMenuItem>
             <DropdownMenuItem className={ITEM} render={<Link href={loc("/links/")} />}>
               <Link2Icon />{tr("Partners", "合作伙伴")}

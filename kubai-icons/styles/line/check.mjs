@@ -25,6 +25,8 @@
 //              'base') only across. Variants follow their base icon and are not measured.
 //     stub     in the line variants, a cut leaves a scrap of a line or outline on its own
 //     poke     in the line variants, a line's round cap pokes through the stroke it ends on
+//     stray    in the line variants, a detail runs out past the outline it sits on (its centre
+//              line leaves the outline's centre line by more than STRAY)
 //     arrow    the head of a curved arrow is turned away from the curve's direction at its tip
 //     sliver   in the fill variant, a knock-out leaves a rim or scrap of ink thinner than three
 //              quarters of a stroke (at any checked stroke): it should stay inside with a rim of
@@ -43,7 +45,7 @@ import { audit } from './pixel.mjs';
 import { measure } from './optical.mjs';
 import { slivers } from './sliver.mjs';
 import { stubs } from './stub.mjs';
-import { pokes } from './poke.mjs';
+import { pokes, strays } from './poke.mjs';
 import { heads, TURN } from './arrow.mjs';
 import { screenshot, evaluate } from './chrome.mjs';
 import { changed, record } from './passed.mjs';
@@ -195,7 +197,8 @@ jobs.forEach((j, i) => {
       if (!plan.primary || r.share.primary < 0.15) add('primary', `主体只占 ${Math.round(r.share.primary * 100)}%`);
     }
   }
-  if (r.box[0] < 1 || r.box[1] < 1 || r.box[2] > 23 || r.box[3] > 23) add('canvas', `范围 ${r.box.join(', ')}`);
+  // a few hundredths are the anti-aliasing of a curve drawn right on the edge
+  if (r.box[0] < 0.97 || r.box[1] < 0.97 || r.box[2] > 23.03 || r.box[3] > 23.03) add('canvas', `范围 ${r.box.join(', ')}`);
   if (r.worst && r.worst.clear < clearOf(j.s) - 0.05) add('clear', `${r.worst.a} 与 ${r.worst.b} 只隔 ${r.worst.clear}`);
   if (j.v === 'outline' && r.inner && r.inner.clear < counterOf(j.s) - 0.05) add('counter', `${r.inner.a} 离 ${r.inner.b} 内缘只有 ${r.inner.clear}`);
   const odd = r.widths.filter((w) => Math.abs(w - j.s) > 0.02);
@@ -227,6 +230,14 @@ for (const n of names) {
   for (const s of STROKES) {
     const f = pokes(ALL[n], s);
     if (f.length) { const w = f.reduce((a, b) => (b.over > a.over ? b : a)); find.push(`- \`${n}\` s${s}/outline **poke**: ${w.a} 的端点穿出 ${w.b} ${w.over}，位置 ${w.at.join(', ')}`); }
+  }
+}
+// details that run out past the outline they sit on (GUIDE.md §3.1)
+for (const n of names) {
+  if ((ALL[n].allow || {}).stray) continue;
+  for (const s of STROKES) {
+    const f = strays(ALL[n], s);
+    if (f.length) { const w = f.reduce((a, b) => (b.over > a.over ? b : a)); find.push(`- \`${n}\` s${s}/outline **stray**: ${w.a} 跑出 ${w.b} ${w.over}，位置 ${w.at.join(', ')}`); break; }
   }
 }
 // heads of curved arrows turned away from the curve (GUIDE.md §3.2)

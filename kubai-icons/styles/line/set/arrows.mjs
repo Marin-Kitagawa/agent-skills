@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // arrows: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: arrow-up arrow-down arrow-left arrow-right arrow-up-right arrow-up-left arrow-down-right arrow-down-left arrow-up-down arrow-left-right chevron-up chevron-down chevron-left chevron-right chevrons-up chevrons-down corner-down-right corner-up-left expand shrink external-link log-in log-out redo undo rotate-ccw sync merge split move import export
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, gapAngle } from '../parts.mjs';
 import { enclose } from '../kit.mjs';
 
 // --- Arrow family -------------------------------------------------------------------------------
@@ -10,8 +10,11 @@ import { enclose } from '../kit.mjs';
 // box take L2 so they keep clear of each other; four heads round a centre, or two heads side by
 // side, take L4.
 const L1 = 5.5, L2 = 4.5, L4 = 3.5;
+// A bare arrow with nothing else in the box (arrow-up, arrow-up-right ...) has room for a larger
+// head, and a shorter shaft: with L1 on a 20-long shaft it reads as a spear.
+const LS = 7.5;
 // The chevron: one shape for every chevron, legs 7 along and 7 across, 90° opening.
-const CV = 7;
+const CV = 8;
 // The arrowhead on a curve (rotate-cw in icons.mjs): legs 3.85 long, turned back along the chord.
 const LC = 3.85, R_ARC = 9.25;
 
@@ -22,7 +25,7 @@ const headPts = ([x, y], [ux, uy], L) => { const vx = -uy, vy = ux; return [[x -
 const arrow = (g, tail, tip, L) => { const u = unit(tip[0] - tail[0], tip[1] - tail[1]); return g.seg(tail[0], tail[1], tip[0], tip[1]) + g.pl(headPts(tip, u, L)); };
 /** The head at angle a (degrees) of an arc round (cx, cy), radius r, moving clockwise or not:
  *  as rotate-cw, it is turned back along the chord by half the angle its length covers. */
-function curveHead(cx, cy, r, a, cw, L = LC) {
+export function curveHead(cx, cy, r, a, cw, L = LC) {
   const k = Math.SQRT1_2, rad = (a * Math.PI) / 180, E = [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
   const turn = (L * k) / (2 * r), dir = cw ? rad + Math.PI / 2 - turn : rad - Math.PI / 2 + turn;
   const t = [Math.cos(dir), Math.sin(dir)], nr = [-t[1], t[0]];
@@ -30,7 +33,7 @@ function curveHead(cx, cy, r, a, cw, L = LC) {
 }
 const mirror = (pts) => pts.map(([x, y]) => [24 - x, y]);
 
-// One straight arrow along an axis: 20 long by its ink (2..22), pushed back along the shaft by
+// One straight arrow along an axis: 18 long by its ink (3..21), pushed back along the shaft by
 // OPT so the head, where the weight is, sits on the optical centre.
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPT = 0.7; // the straight arrow's optical shift toward its tail
@@ -38,20 +41,20 @@ function straight(dir, label) {
   const u = DIRS[dir];
   return {
     label, key: 'square', fit: u[0] ? 'x' : 'y', nudge: [-u[0] * OPT, -u[1] * OPT],
-    plan: '主体：箭头（杆和头一笔画成），头部两条腿各沿杆和横向 5.5，与下载相同；整体向尾部挪 0.7，让头部的分量落在中心',
+    plan: '主体：箭头（杆和头一笔画成），杆长 18，头部两条腿各沿杆和横向 7.5（框里只有它一支，头可以大，杆短一些不像矛）；整体向尾部挪 0.7，让头部的分量落在中心',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, k = 10 - h, at = (m) => [12 + u[0] * (m - OPT), 12 + u[1] * (m - OPT)];
-      return [line(arrow(g, at(-k), at(k), L1), { n: 'arrow', role: P })];
+      const { h } = g, k = 9 - h, at = (m) => [12 + u[0] * (m - OPT), 12 + u[1] * (m - OPT)];
+      return [line(arrow(g, at(-k), at(k), LS), { n: 'arrow', role: P })];
     },
     // 指向: the arrow darts the way it points and springs back
     fx: { t: 'keys', on: 'all', x: [u[0] * 1.2, -u[0] * 0.3], y: [u[1] * 1.2, -u[1] * 0.3] },
-    allow: { size: '直箭头是一根杆加一个头，凸包是细长的风筝形，撑满方框也到不了 16' }
+    allow: { size: '直箭头是一根杆加一个头，凸包是细长的风筝形，撑满方框也到不了 16', keyline: '杆长 18，两端各离方框参考线 1，头才显得和杆相称' }
   };
 }
 
 // A diagonal arrow is the straight one turned 45°: the same head (its legs now lie along the
-// axes, 5.5√2 long); its tip sits on whole pixels, so the legs do.
+// axes, 7.5√2 long); its tip sits on whole pixels, so the legs do.
 const DIAG = { 'up-right': [1, -1], 'up-left': [-1, -1], 'down-right': [1, 1], 'down-left': [-1, 1] };
 function diagonal(dir, label) {
   const [sx, sy] = DIAG[dir], u = unit(sx, sy);
@@ -60,11 +63,11 @@ function diagonal(dir, label) {
     plan: '主体：斜向箭头，即直箭头转 45°（头部相同，两条腿落在横竖方向）；尖端在整像素上，整体向尾部挪，让头部落在光学中心',
     weights: { [P]: 1 },
     draw(g) {
-      const tip = [12 + sx * 6, 12 + sy * 6], tail = [12 - sx * 7, 12 - sy * 7];
-      return [line(arrow(g, tail, tip, L1), { n: 'arrow', role: P })];
+      const tip = [12 + sx * 7, 12 + sy * 7], tail = [12 - sx * 8, 12 - sy * 8];
+      return [line(arrow(g, tail, tip, LS), { n: 'arrow', role: P })];
     },
     fx: { t: 'keys', on: 'all', x: [sx * 1.2, -sx * 0.25], y: [sy * 1.2, -sy * 0.25] },
-    allow: { keyline: '斜放的箭头按光学中心摆放，外框约 15', size: '斜向箭头是一根杆加一个头，凸包是细长的风筝形' }
+    allow: { keyline: '斜放的箭头按光学中心摆放，外框约 17', size: '斜向箭头是一根杆加一个头，凸包是细长的风筝形' }
   };
 }
 
@@ -73,14 +76,14 @@ function chevron(dir, label) {
   const u = DIRS[dir], v = [-u[1], u[0]];
   return {
     label, key: 'square',
-    plan: '主体：折角，两条腿各沿方向和横向 7，开口 90°（所有折角同一个形状）',
+    plan: '主体：折角，两条腿各沿方向和横向 8，开口 90°（所有折角同一个形状）',
     weights: { [P]: 1 },
     draw() {
       const c = 4, V = [12 + u[0] * c, 12 + u[1] * c], B = [V[0] - u[0] * CV, V[1] - u[1] * CV];
       return [line(`M${n(B[0] + v[0] * CV)} ${n(B[1] + v[1] * CV)}L${n(V[0])} ${n(V[1])}L${n(B[0] - v[0] * CV)} ${n(B[1] - v[1] * CV)}`, { n: 'chev', role: P })];
     },
     fx: { t: 'keys', on: 'all', x: [u[0] * 1.6, -u[0] * 0.3], y: [u[1] * 1.6, -u[1] * 0.3] },
-    allow: { keyline: '折角本身小，宽 16，所有折角同一个形状', size: '折角是一笔折线，凸包是扁的三角形' }
+    allow: { keyline: '折角本身小，宽 18，所有折角同一个形状', size: '折角是一笔折线，凸包是扁的三角形' }
   };
 }
 // Two chevrons 6 apart: their legs keep 1.5 clear at every weight.
@@ -93,7 +96,7 @@ function chevrons(dir, label) {
     weights: { [P]: 1 },
     draw() { return [line(one(7 - gap), { n: 'c1', role: P }), line(one(7), { n: 'c2', role: P })]; },
     fx: { t: 'keys', on: [['c1'], ['c2']], by: true, stagger: 80, x: [u[0] * 1.5, -u[0] * 0.3], y: [u[1] * 1.5, -u[1] * 0.3] },
-    allow: { keyline: '与单个折角同宽 16', size: '两笔折线前后排开，凸包是三角形' }
+    allow: { keyline: '与单个折角同宽 18', size: '两笔折线前后排开，凸包是三角形' }
   };
 }
 
@@ -518,11 +521,11 @@ export default {
   undo: hump(true, '撤销'),
   'rotate-ccw': {
     label: '逆时针旋转', key: 'square', light: [],
-    plan: '刷新的镜像：主体：300° 的圆弧，缺口在左上；辅助：箭头头部（在弧端，沿弦回转）',
+    plan: '刷新的镜像：主体：几乎一整圈的圆弧，缺口在左上，箭头尖和弧的起点之间只留一个间隙；辅助：箭头头部（在弧端，沿弦回转）',
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       const { h } = g, a1 = 235, cx = 12.25, cy = 12.75, r = R_ARC - h;
-      return [line(g.arc(cx, cy, r, a1 + 300, a1), { n: 'arc', role: P }), line(g.pl(curveHead(cx, cy, r, a1, false)), { n: 'head', role: S })];
+      return [line(g.arc(cx, cy, r, a1 + 360 - gapAngle(g, r), a1), { n: 'arc', role: P }), line(g.pl(curveHead(cx, cy, r, a1, false)), { n: 'head', role: S })];
     },
     area: (g) => [{ n: 'arc', d: g.circ(12.25, 12.75, R_ARC - g.h) }],
     fx: { t: 'rotate', on: 'all', deg: -360, dip: 0.07 },
@@ -530,15 +533,17 @@ export default {
   },
   sync: {
     label: '同步', key: 'square', light: [],
-    plan: '主体：两段 120° 的圆弧，首尾相随；辅助：两个箭头头部，与刷新同一做法（两个头，比刷新多占一些）',
+    plan: '主体：两段近半圈的圆弧，首尾相随，箭头尖和下一段弧的起点之间只留一个间隙；辅助：两个箭头头部，与刷新同一做法',
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
-      const { h } = g, r = R_ARC - h;
+      // each arc runs from the left or the right over to its head, whose tip stops just a clear
+      // gap short of where the other arc starts
+      const { h } = g, r = R_ARC - h, a1 = -gapAngle(g, r);
       return [
-        line(g.arc(12, 12, r, -165, -45), { n: 'arc1', role: P }),
-        line(g.pl(curveHead(12, 12, r, -45, true)), { n: 'head1', role: S }),
-        line(g.arc(12, 12, r, 15, 135), { n: 'arc2', role: P }),
-        line(g.pl(curveHead(12, 12, r, 135, true)), { n: 'head2', role: S })
+        line(g.arc(12, 12, r, -180, a1), { n: 'arc1', role: P }),
+        line(g.pl(curveHead(12, 12, r, a1, true)), { n: 'head1', role: S }),
+        line(g.arc(12, 12, r, 0, a1 + 180), { n: 'arc2', role: P }),
+        line(g.pl(curveHead(12, 12, r, a1 + 180, true)), { n: 'head2', role: S })
       ];
     },
     area: (g) => [{ n: 'arc1', d: g.circ(12, 12, R_ARC - g.h) }],
@@ -674,7 +679,7 @@ export default {
   'circle-arrow-down': encl(solidHead(straight('down', '向下箭头')), 'arrow-down', 'circle', '圆形向下箭头', 0.5, DIRS.down, ['arrow', 'head']),
   'circle-arrow-left': encl(solidHead(straight('left', '向左箭头')), 'arrow-left', 'circle', '圆形向左箭头', 0.5, DIRS.left, ['arrow', 'head']),
   'circle-arrow-right': encl(solidHead(straight('right', '向右箭头')), 'arrow-right', 'circle', '圆形向右箭头', 0.5, DIRS.right, ['arrow', 'head']),
-  'circle-arrow-up-right': encl(solidHead(diagonal('up-right', '向右上箭头')), 'arrow-up-right', 'circle', '圆形右上箭头', 0.5, [0.75, -0.75], ['arrow', 'head']),
+  'circle-arrow-up-right': encl(solidHead(diagonal('up-right', '向右上箭头')), 'arrow-up-right', 'circle', '圆形右上箭头', 0.48, [0.4, -0.4], ['arrow', 'head']),
   'square-arrow-up': encl(solidHead(straight('up', '向上箭头')), 'arrow-up', 'square', '方形向上箭头', 0.5, DIRS.up, ['arrow', 'head']),
   'square-arrow-down': encl(solidHead(straight('down', '向下箭头')), 'arrow-down', 'square', '方形向下箭头', 0.5, DIRS.down, ['arrow', 'head']),
   'square-arrow-left': encl(solidHead(straight('left', '向左箭头')), 'arrow-left', 'square', '方形向左箭头', 0.5, DIRS.left, ['arrow', 'head']),
@@ -709,7 +714,7 @@ export default {
     fit: 'x',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, rx = 10.75 - h, ry = 6.5 - h, T = 60;
+      const { h } = g, rx = 11 - h, ry = 6.5 - h, T = 60;
       const at = (t) => [12 + rx * Math.cos((t * Math.PI) / 180), 10.8 + ry * Math.sin((t * Math.PI) / 180)], p = (q) => `${n(q[0])} ${n(q[1])}`;
       // the ring runs counter-clockwise (its front to the right) from 10° over the top and round
       // the front to T, where the head points along it

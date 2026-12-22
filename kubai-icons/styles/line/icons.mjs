@@ -8,7 +8,7 @@
 //   weights  the share of ink each role is meant to take; check.mjs measures it
 // fx is the motion it plays on hover (motion.mjs); swap is the icon it turns into on click.
 import { geo, shell, line, solid, slash, badge, enclose, counterOf } from './kit.mjs';
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker } from './parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, CLOUD } from './parts.mjs';
 import { CATALOG } from './catalog.mjs';
 import { SETS } from './set/index.mjs';
 import { off, offFill, notched } from './variants.mjs';
@@ -81,12 +81,13 @@ const CORE = {
   },
   search: {
     label: '搜索', key: 'square',
+    allow: { keyline: '镜片伸出方块参考线 0.5，圆形镜片才和方块、圆一样重' },
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
     plan: '主体：镜片圆环；辅助：手柄（45°）',
     weights: { [P]: 0.84, [S]: 0.16 },
     draw(g) {
       // lens centre on (11, 11), so marks drawn in it (zoom-in, zoom-out) sit on whole pixels
-      const R = 9, c = 2 + R, k = (R - g.h) / Math.SQRT2;
+      const R = 9.5, c = 11, k = (R - g.h) / Math.SQRT2;
       return [shell(g.ring(c, c, R), { n: 'lens', role: P }), line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S })];
     },
     fx: { t: 'orbit', on: 'all', R: 0.9 }
@@ -123,13 +124,14 @@ const CORE = {
     swap: { icon: 'heart', variant: 'fill', act: true }
   },
   star: {
+    allow: { keyline: '星角是尖的，上方的角已到画布边，外接框比圆小' },
     nudge: [0, -0.6],
     label: '收藏', key: 'circle',
     plan: '主体：五角星，一个闭合形',
     weights: { [P]: 1 },
     draw(g) { return [shell(star(g), { n: 'star', role: P })]; },
     // 收藏: the star gathers, then turns a fifth of a turn (landing on itself) as it pops
-    fx: [{ t: 'rotate', on: 'all', deg: 72, o: [12, 12.3] }, { t: 'keys', on: 'all', o: [12, 12.3], s: [0.84, 1.06] }],
+    fx: [{ t: 'rotate', on: 'all', deg: 72, o: [12, 12.3] }, { t: 'keys', on: 'all', o: [12, 12.3], s: [0.84, 1.04] }],
     enter: { t: 'from', on: 'all', o: [12, 12.3], s: 0.55, r: -72, hz: 1.9, z: 0.5 },
     swap: { icon: 'star', variant: 'fill', act: true }
   },
@@ -328,7 +330,7 @@ const CORE = {
     weights: { [P]: 0.82, [D]: 0.18 },
     draw(g) {
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'face', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'face', role: P }),
         line(g.seg(12, 12, 12, 1.25 + g.s + 2 + g.h), { n: 'min', role: D, on: 'face' }),
         line(g.seg(12, 12, 16.3, 14.5), { n: 'hour', role: D, on: 'face' })
       ];
@@ -445,10 +447,9 @@ const CORE = {
   },
   cloud: {
     label: '云', key: 'landscape', fit: 'x',
-    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
-    plan: '主体：云（左边一个大圆、右端一个小圆，站在一条平底上，顶边从大圆平着接到右端的圆），一个闭合形',
+    plan: '主体：云（左边一个大圆做顶，右边一个小圆做尾，都站在一条平底上；顶部从大圆平着接到小圆上），一个闭合形，整体下移 1，让偏重在左上的大圆落到画布中心',
     weights: { [P]: 1 },
-    draw(g) { return [shell(cloudAt(g), { n: 'cloud', role: P })]; },
+    draw(g) { return [shell(cloudAt(g, 1, 12, CLOUD.base + 1), { n: 'cloud', role: P })]; },
     fx: { t: 'keys', on: 'all', x: [0.9, -0.6] }
   },
   sun: {
@@ -457,18 +458,19 @@ const CORE = {
     weights: { [P]: 0.57, [S]: 0.43 },
     draw(g) {
       const rays = [];
-      for (let i = 0; i < 8; i++) { const a = (i * 45 * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); rays.push(g.span(12 + 7.85 * c, 12 + 7.85 * s0, 12 + 10.75 * c, 12 + 10.75 * s0)); }
+      for (let i = 0; i < 8; i++) { const a = (i * 45 * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); rays.push(g.span(12 + 7.85 * c, 12 + 7.85 * s0, 12 + 11 * c, 12 + 11 * s0)); }
       return [shell(g.ring(12, 12, 5.1), { n: 'core', role: P }), line(rays.join(''), { n: 'rays', role: S })];
     },
     fx: [{ t: 'rotate', on: ['rays'], deg: 45 }, { t: 'keys', on: ['core'], o: [12, 12], s: [0.86, 1] }]
   },
   moon: {
+    allow: { keyline: '新月的缺口在右上，外接框比圆小，再大会出画布' },
     nudge: [0.45, -0.4],
     label: '夜间', key: 'circle',
     plan: '主体：新月（两段圆弧，两端倒圆）',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, R = 10.5 - h, c = [12.45, 11.55], b = [19.19, 4.81], rb = 8.36;
+      const { h } = g, R = 10.6 - h, c = [12.45, 11.55], b = [19.19, 4.81], rb = 8.36;
       const dx = b[0] - c[0], dy = b[1] - c[1], Dd = Math.hypot(dx, dy), a = (R * R - rb * rb + Dd * Dd) / (2 * Dd), hh = Math.sqrt(R * R - a * a);
       const mx = c[0] + (a * dx) / Dd, my = c[1] + (a * dy) / Dd, p1 = [mx + (hh * dy) / Dd, my - (hh * dx) / Dd], p2 = [mx - (hh * dy) / Dd, my + (hh * dx) / Dd];
       const p = (q) => `${n(q[0])} ${n(q[1])}`;
@@ -586,7 +588,7 @@ const CORE = {
     weights: { [P]: 0.22, [S]: 0.78 },
     draw(g) {
       const k = 1 - 0.2 * (g.s - 2), Pt = ([x, y]) => [12 + (x - 12) * k, 12.2 + (y - 12.2) * k];
-      return [shell(g.ring(12, 12, 10.75), { n: 'ring', role: S }), line(g.pl([[7.2, 12.4], [10.57, 15.77], [16.79, 8.94]].map(Pt)), { n: 'check', role: P, on: 'ring' })];
+      return [shell(g.ring(12, 12, 11), { n: 'ring', role: S }), line(g.pl([[7.2, 12.4], [10.57, 15.77], [16.79, 8.94]].map(Pt)), { n: 'check', role: P, on: 'ring' })];
     },
     fx: { t: 'draw', on: ['check'] }
   },
@@ -594,14 +596,14 @@ const CORE = {
     label: '添加', key: 'circle',
     plan: '主体：加号；辅助：外圈',
     weights: { [P]: 0.27, [S]: 0.73 },
-    draw(g) { const k = 5.5 - 0.8 * (g.s - 2); return [shell(g.ring(12, 12, 10.75), { n: 'ring', role: S }), line(g.seg(12, 12 - k, 12, 12 + k) + g.seg(12 - k, 12, 12 + k, 12), { n: 'plus', role: P, on: 'ring' })]; },
+    draw(g) { const k = 5.5 - 0.8 * (g.s - 2); return [shell(g.ring(12, 12, 11), { n: 'ring', role: S }), line(g.seg(12, 12 - k, 12, 12 + k) + g.seg(12 - k, 12, 12 + k, 12), { n: 'plus', role: P, on: 'ring' })]; },
     fx: { t: 'rotate', on: ['plus'], deg: 90, o: [12, 12] }
   },
   'circle-x': {
     label: '关闭', key: 'circle',
     plan: '主体：叉号；辅助：外圈',
     weights: { [P]: 0.28, [S]: 0.72 },
-    draw(g) { const k = 4 - 0.6 * (g.s - 2); return [shell(g.ring(12, 12, 10.75), { n: 'ring', role: S }), line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P, on: 'ring' })]; },
+    draw(g) { const k = 4 - 0.6 * (g.s - 2); return [shell(g.ring(12, 12, 11), { n: 'ring', role: S }), line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P, on: 'ring' })]; },
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] }
   },
   info: {
@@ -614,7 +616,7 @@ const CORE = {
       const d = g.s - 2, k = 1 - d * 0.27, r = g.dr * k, top = 11.25 + d * 1.5 - g.h;
       const cy = ctx?.variant === 'fill' ? Math.min(7 + d * 1.5, top - g.s - r) : 7 + d * 1.5;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ring', role: S }),
+        shell(g.ring(12, 12, 11), { n: 'ring', role: S }),
         solid(g.dot(12, cy, k), { n: 'dot', role: P, on: 'ring' }),
         line(g.seg(12, 11.25 + d * 1.5, 12, 17.75 - d), { n: 'stem', role: P, on: 'ring' })
       ];
@@ -624,7 +626,7 @@ const CORE = {
   'rotate-cw': {
     label: '刷新', key: 'square',
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
-    plan: '主体：300° 的圆弧，缺口在右上；辅助：箭头头部（在圆弧顶端，指向缺口）',
+    plan: '主体：几乎一整圈的圆弧，缺口在右上，箭头尖和弧的起点之间只留一个间隙；辅助：箭头头部（在圆弧顶端，指向缺口）',
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       // The head sits on the arc's top end and points into the gap. On a curve a head aligned with
@@ -634,7 +636,7 @@ const CORE = {
       const turn = (L * k) / (2 * r), dir = rad + Math.PI / 2 - turn;
       const t = [Math.cos(dir), Math.sin(dir)], nrm = [-t[1], t[0]];
       const A1 = [E[0] - L * k * (t[0] + nrm[0]), E[1] - L * k * (t[1] + nrm[1])], A2 = [E[0] - L * k * (t[0] - nrm[0]), E[1] - L * k * (t[1] - nrm[1])];
-      return [line(g.arc(cx, cy, r, a1 - 300, a1), { n: 'arc', role: P }), line(g.pl([A1, E, A2]), { n: 'head', role: S })];
+      return [line(g.arc(cx, cy, r, a1 - 360 + gapAngle(g, r), a1), { n: 'arc', role: P }), line(g.pl([A1, E, A2]), { n: 'head', role: S })];
     },
     area: (g) => [{ n: 'arc', d: g.circ(11.75, 12.75, 9.25 - g.h) }],
     fx: { t: 'rotate', on: 'all', deg: 360, dip: 0.07 },
@@ -745,13 +747,13 @@ const CORE = {
       // proportion, so the ink inside them keeps round ends.
       // The two meridians are half ellipses at longitudes ∓GLOBE_LON, their width W; a third waits
       // behind the western rim (hidden at rest) and comes round when the globe turns (§5).
-      const { h, s } = g, R = ctx?.variant === 'fill' ? 10.75 - 1.5 * s : 10.75 - h, W = 4.95 * Math.sqrt(R / (10.75 - h));
+      const { h, s } = g, R = ctx?.variant === 'fill' ? 11 - 1.5 * s : 11 - h, W = 4.95 * Math.sqrt(R / (11 - h));
       const half = (lon) => {
         const w = n(Math.abs(W * Math.sin(lon * DEG) / Math.sin(GLOBE_LON * DEG)));
         return `M12 ${n(12 - R)}A${w} ${n(R)} 0 0 ${lon > 0 ? 1 : 0} 12 ${n(12 + R)}`;
       };
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'ring', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'ring', role: P }),
         line(half(-GLOBE_LON), { n: 'west', role: S, on: 'ring', part: 'meridian' }),
         line(half(GLOBE_LON), { n: 'east', role: S, on: 'ring', part: 'meridian' }),
         line(g.seg(1.25 + h, 12, 22.75 - h, 12), { n: 'equator', role: D, on: 'ring', ends: 'in' }),
@@ -820,8 +822,8 @@ const CORE = {
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
     plan: '主体：开口的圆环；辅助：竖线',
     weights: { [P]: 0.83, [S]: 0.17 },
-    draw(g) { const { h } = g; return [line(g.arc(12, 12, 10.75 - h, -55, 235), { n: 'ring', role: P }), line(g.span(12, 1.25, 12, 11.35), { n: 'stem', role: S })]; },
-    area: (g) => [{ n: 'ring', d: g.circ(12, 12, 10.75 - g.h) }],
+    draw(g) { const { h } = g; return [line(g.arc(12, 12, 11 - h, -55, 235), { n: 'ring', role: P }), line(g.span(12, 1.25, 12, 11.35), { n: 'stem', role: S })]; },
+    area: (g) => [{ n: 'ring', d: g.circ(12, 12, 11 - g.h) }],
     fx: { t: 'draw', on: ['ring', 'stem'] }
   },
   inbox: {

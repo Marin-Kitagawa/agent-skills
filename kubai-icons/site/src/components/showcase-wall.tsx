@@ -59,13 +59,13 @@ export function FeaturedShowcase({ className }: { className?: string }) {
   const running = useWallLoop(sectionRef);
   return (
     <section ref={sectionRef} aria-label={tr("Projects using Kubai Icons", "使用 Kubai Icons 的项目")} className={cn("flex flex-col gap-3.5 py-2", className)}>
-      <p className={cn("flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1", chinese && "font-zh")}>
-        <span className="text-body font-medium text-foreground">{tr("Trusted by projects", "深受这些项目信赖")}</span>
-        <Link href={loc("/showcase/")} className="group/link inline-flex items-center gap-0.5 text-caption font-medium text-muted-foreground tabular-nums transition-colors hover:text-foreground">
-          {tr("All projects ({count})", "全部项目 ({count})", { count: SHOWCASE_USERS.length })}
-          <ChevronRightIcon className="size-3 rtl:rotate-180 transition-transform duration-200 group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5 motion-reduce:transition-none" />
+      <div className={cn("flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1", chinese && "font-zh")}>
+        <h2 className="font-heading text-heading font-semibold text-foreground">{tr("Used in production", "这些项目正在使用")}</h2>
+        <Link href={loc("/showcase/")} className="tap relative group/link inline-flex items-center gap-1 py-1 text-control font-medium text-muted-foreground transition-colors hover:text-foreground">
+          {tr("View showcase", "查看全部")}
+          <ChevronRightIcon className="size-3.5 rtl:rotate-180 transition-transform duration-200 group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5 motion-reduce:transition-none" />
         </Link>
-      </p>
+      </div>
       {/* Left to right in every language: the names are Latin; static edge gradients replace CSS mask-image. */}
       <div dir="ltr" className="relative flex flex-col gap-2 overflow-hidden [contain:layout_style] motion-reduce:overflow-x-auto">
         <div aria-hidden className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-r from-background to-transparent motion-reduce:hidden" />

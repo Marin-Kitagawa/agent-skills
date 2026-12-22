@@ -49,6 +49,7 @@ export function BottomNav({ label, title, progress, trailing, raised = false, cl
                 if (box && item) box.scrollTop = item.offsetTop - (box.clientHeight - item.offsetHeight) / 2;
               }}
               onClick={(e) => { if ((e.target as Element).closest("a, button:not([aria-expanded])")) setOpen(false); }}
+              data-scrollbar
               className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-[calc(var(--panel)-0.625rem)] pb-5"
             >
               {children}

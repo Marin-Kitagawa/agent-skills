@@ -40,7 +40,9 @@ export function corner(icon, mark, { label, at, drop = [] } = {}) {
   return {
     ...icon, label: label ?? icon.label, kind: 'badge', weights: null,
     draw(g, ctx) {
-      const [, , x1, y1] = keyBox(icon.key), [x, y] = at ?? m.at ?? [Math.floor(x1 - M), Math.floor(y1 - M)];
+      // a ring leaves its box's corner empty, so the mark is measured from a quarter inside it and
+      // stays on the canvas
+      const e = icon.key === 'circle' ? 0.25 : 0, [, , x1, y1] = keyBox(icon.key), [x, y] = at ?? m.at ?? [Math.floor(x1 - e - M), Math.floor(y1 - e - M)];
       const own = icon.draw(g, ctx).filter((l) => !drop.includes(l.n));
       const [first, ...rest] = m.draw(g, x, y);
       return [
@@ -409,7 +411,7 @@ const SET = {
     weights: { [P]: 1 },
     draw(g) {
       // The inner ring leaves the curl of the tail about as wide as itself is open.
-      const { h } = g, ro = 5, ri = ro - h, xs = 12 + ri, R = 10.75 - h, xr = 12 + R, rs = (xr - xs) / 2, cy = 12, a = (60 * Math.PI) / 180;
+      const { h } = g, ro = 5, ri = ro - h, xs = 12 + ri, R = 11 - h, xr = 12 + R, rs = (xr - xs) / 2, cy = 12, a = (60 * Math.PI) / 180;
       return [
         line(g.ring(12, 12, ro), { n: 'ring', role: P }), // a glyph: no part of it fills
         line(`M${n(xs)} ${n(12 - ri)}V${cy}A${n(rs)} ${n(rs)} 0 0 0 ${n(xr)} ${cy}A${n(R)} ${n(R)} 0 1 0 ${n(12 + R * Math.cos(a))} ${n(12 + R * Math.sin(a))}`, { n: 'tail', role: P })
@@ -631,7 +633,7 @@ const SET = {
     label: '暖心消息', key: 'circle',
     plan: '主体：心形（说明是什么样的消息）；辅助：圆形对话框（与消息相同）',
     weights: { [P]: 0.3, [S]: 0.7 },
-    draw(g) { return [shell(roundBubble(g, 12, 12, RING), { n: 'bubble', role: S }), shell(heart(g, { w: 12, top: 6.5, tip: 18, R: 3.6 }), { n: 'heart', role: P, on: 'bubble' })]; },
+    draw(g) { return [shell(roundBubble(g, 12, 12, RING), { n: 'bubble', role: S }), shell(heart(g, { w: 12, top: 6.5, tip: 18 }), { n: 'heart', role: P, on: 'bubble' })]; },
     fx: { t: 'beat', on: ['heart'], o: [12, 12.4] }
   },
   'message-circle-reply': {
@@ -821,7 +823,7 @@ const SET = {
     label: '暖心留言', key: 'landscape',
     plan: '主体：心形；辅助：对话框（与留言相同）',
     weights: { [P]: 0.3, [S]: 0.7 },
-    draw(g) { return [{ ...bubble(g), role: S }, shell(heart(g, { w: 11 - (g.s - 2), top: 7 + (g.s - 2) * 0.5, tip: 17 - (g.s - 2) * 0.5, R: 3.25 - (g.s - 2) * 0.3 }), { n: 'heart', role: P, on: 'bubble' })]; },
+    draw(g) { return [{ ...bubble(g), role: S }, shell(heart(g, { w: 11 - (g.s - 2), top: 7 + (g.s - 2) * 0.5, tip: 17 - (g.s - 2) * 0.5 }), { n: 'heart', role: P, on: 'bubble' })]; },
     fx: { t: 'beat', on: ['heart'], o: [12, 12] }
   },
   'message-circle-x': {

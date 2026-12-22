@@ -22,8 +22,8 @@ export function NpmDownloads({ className }: { className?: string }) {
   return (
     // Each phrase keeps to one line, so a narrow screen wraps between them, never inside one.
     <p className={cn("flex flex-wrap gap-x-3 text-muted-foreground tabular-nums", chinese && "font-zh", className)}>
-      <Count text={tr("{count} downloads", "累计下载 {count} 次")} count={format(COUNTS.total)} />
-      <Count text={tr("{count} in the last 7 days", "近 7 天 {count} 次")} count={format(COUNTS.week)} />
+      <Count text={tr("{count} npm downloads", "npm 累计下载 {count} 次")} count={format(COUNTS.total)} />
+      <Count text={tr("{count} past 7 days", "近 7 天 {count} 次")} count={format(COUNTS.week)} />
     </p>
   );
 }

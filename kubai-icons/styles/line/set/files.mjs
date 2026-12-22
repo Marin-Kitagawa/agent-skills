@@ -1,16 +1,27 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // files: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: file folder-open folders files archive clipboard clipboard-check file-image file-audio file-video file-code file-spreadsheet file-archive file-chart notebook newspaper sticky-note cloud-upload certificate scroll
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, lockMark, LOCK_REACH } from '../parts.mjs';
-import { badge, keyBox, counterOf } from '../kit.mjs';
-import { notched } from '../variants.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, gapAngle, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, lockMark, LOCK_REACH } from '../parts.mjs';
+import { badge, keyBox, counterOf, slash } from '../kit.mjs';
+import { notched, off } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
+import { flatten, distance } from '../ends.mjs';
+import { hit } from './commerce.mjs';
+import { xform } from './communication.mjs';
+import { curveHead } from './arrows.mjs';
 
 // The page every file-* icon starts from: the outline of file-text (icons.mjs), 3..21 x 1..23.
 // dx moves the page across (file-input and file-output leave room for their arrow on the left).
 const page = (g, dx = 0) => shell(g.box(3 + dx, 1, 18, 22, 4.25), { n: 'page', role: P });
 // A folder with its tab, as folder in icons.mjs, in the box x0..x1, y0..y1 (outer edges). max
 // caps the outer radius of the top-left, top-right and bottom-right corners (backCorner).
+// The fold of a page's cut corner (sticky-note, calendar-fold): up from the bottom edge at e, round
+// a corner of radius 2 and out to the right edge at e. Its ends sit on the page's centre line where
+// they meet it, so they stay inside the page where the cut's corners are rounded.
+function foldLine(g, page, e) {
+  const [x0, y0] = hit(page, [e, e + 2], [e, 24]), [x1, y1] = hit(page, [e + 2, e], [24, e]);
+  return `M${n(x0)} ${n(y0)}V${n(e + 2)}A2 2 0 0 1 ${n(e + 2)} ${n(e)}H${n(x1)}`;
+}
 function folderShape(g, x0, y0, x1, y1, max = Infinity) {
   const { h } = g, t = y0 + h, b = y0 + 3 + h, w = x1 - x0, k = w / 20, cap = (r) => Math.min(r, max - h);
   return g.polygon([[x0 + h, t], [x0 + 7.2 * k, t], [x0 + 9.4 * k, b], [x1 - h, b], [x1 - h, y1 - h], [x0 + h, y1 - h]],
@@ -27,24 +38,89 @@ const backCorner = (g, off, c = 3.25) => Math.min(c, 0.7 * (off - g.g));
 // shows as its left and top edges only (corner r), each ending in a round cap a clear space from
 // the sheet in front, so no cut leaves a stub of a corner.
 const backEdges = (g, x, w, r) => { const { h } = g; return `M${n(x + h)} ${n(x + w - h)}V${n(x + r)}A${n(r - h)} ${n(r - h)} 0 0 1 ${n(x + r)} ${n(x + h)}H${n(x + w - h)}`; };
-// The cloud of cloud (icons.mjs) one unit higher, y 3..18, so an arrow can run out below it to
-// 21. Outlined it is open at the bottom, from low on its crown to low on its right end; filled it
-// stays closed. The arrow stands in the middle of that opening, under the cloud's level top.
-// Past the regular weight the opening widens and the arrow starts lower, so its clear band stays
-// off the cloud's line.
-const CLOUD_BASE = 18, CLOUD_ARROW = 13;
-const cloudOpen = (g) => { const d = Math.max(0, g.s - 2); return [120 + 20 * d, 44 - 32 * d]; };
-const cloudArrowTop = (g) => 12 + 2 * Math.max(0, g.s - 2);
-const cloudOver = (g) => [
-  line(cloudAt(g, 1, 12, CLOUD_BASE, { open: cloudOpen(g) }), { n: 'cloud', role: S, only: 'outline' }),
-  shell(cloudAt(g, 1, 12, CLOUD_BASE), { n: 'cloud', role: S, only: 'fill' })
-];
-// The cloud that holds a mark (cloud-check): a little smaller with a larger crown, still 22 wide
-// on the base at 20, so the mark has a round counter to sit in. HOLD.c is the crown's centre.
-const HOLD = { k: 20 / 21 };
-HOLD.crown = 22 * (1 - HOLD.k); HOLD.cx = 12 + HOLD.crown / 2;
-HOLD.c = [HOLD.cx - 3.5 * HOLD.k, 20 - 7.5 * HOLD.k - HOLD.crown];
-const holdCloud = (g) => cloudAt(g, HOLD.k, HOLD.cx, 20, { crown: HOLD.crown });
+// The cloud-sync family (cloud-upload, cloud-check, cloud-sync…): the cloud icon's cloud at 0.9,
+// its base at CLOUD_BASE, open along the bottom; one mark, drawn about (12, 16) on the span 11..21
+// and set at MARK_K about MARK_AT, so it sits on that opening, half in the cloud and half below it.
+// Outlined, the cloud's own line stops short of the mark: it opens at the bottoms of the two
+// shoulders, or higher up them where the mark comes nearer than a clear gap, and keeps its round
+// ends. Filled, that same line is closed between its ends along the top of the mark's clear band
+// (fillBase), and the mark cuts that band round its strokes.
+const CLOUD_K = 0.9, CLOUD_BASE = 18.25, MARK_K = 0.8, MARK_AT = [12, 17];
+const placeMark = (d) => xform(d, MARK_K, MARK_AT[0], MARK_AT[1] - 4 * MARK_K);
+function cloudOpenFor(g, markD) {
+  const { h } = g, M = flatten(markD), C = cloudPuffs(CLOUD_K, 12, CLOUD_BASE).map(([x, y, R]) => [x, y, R - h]);
+  // a point of the cloud's line is clear when its ink stays a gap from the mark's
+  const clear = ([cx, cy, r], a) => distance([cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)], M) >= g.g + 2 * h - 1e-3;
+  // from the bottom of each shoulder up its outer side, the first angle from which the rest is clear
+  const from = (c, dir) => { for (let a = 90; Math.abs(a - 90) <= 110; a += dir * 0.5) { let ok = true; for (let b = a; Math.abs(b - 90) <= 110; b += dir * 0.5) if (!clear(c, b)) { ok = false; break; } if (ok) return a; } return 90 + dir * 110; };
+  return [from(C[0], 1), from(C.at(-1), -1)];
+}
+// The filled cloud: the open cloud line d closed along its bottom, from its last point back to its
+// first, that bottom running no lower than the top of the marks' clear band, so the band leaves no
+// scrap of cloud below it (and none inside a ring). The shell's own stroke follows that edge too,
+// so the edge lies half a stroke above the band.
+function fillBase(g, d, marks) {
+  const num = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number), [sx, sy] = num.slice(0, 2), [ex, ey] = num.slice(-2);
+  const pts = [];
+  for (const l of marks) {
+    const reach = (l.k === 'solid' ? 0 : g.h) + g.g + g.h + 0.05;
+    for (const P of flatten(l.d)) for (let i = 1; i < P.length; i++) {
+      const [ax, ay] = P[i - 1], [bx, by] = P[i], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.1));
+      for (let j = 0; j <= m; j++) pts.push([ax + ((bx - ax) * j) / m, ay + ((by - ay) * j) / m, reach]);
+    }
+  }
+  const out = [];
+  for (let x = ex; x >= sx - 1e-6; x -= 0.1) {
+    let y = ey + ((sy - ey) * (x - ex)) / (sx - ex);
+    for (const [px, py, r] of pts) if (Math.abs(px - x) < r) y = Math.min(y, py - Math.sqrt(r * r - (px - x) ** 2));
+    out.push(`${n(x)} ${n(y)}`);
+  }
+  return `${d}L${out.join('L')}Z`;
+}
+const cloudMark = (label, mark, weight, draw, fx, extra = {}) => ({
+  label, key: 'landscape', fit: 'x',
+  plan: `主体：${mark}，缩小后压在云底的开口上，一半在云里，一半伸到云下；辅助：云（云图标的云缩小到 0.9，底部开口，云的线条在离符号一个间隙处断开，保留圆头）`,
+  weights: { [P]: weight, [S]: 1 - weight },
+  draw(g, ctx) {
+    const marks = draw(geo(g.s / MARK_K), ctx).map((l) => ({ ...l, d: placeMark(l.d) }));
+    const d = cloudAt(g, CLOUD_K, 12, CLOUD_BASE, { open: cloudOpenFor(g, marks.map((l) => l.d).join('')) });
+    if (ctx?.variant === 'fill') return [shell(fillBase(g, d, marks), { n: 'cloud', role: S }), ...marks.map((l) => ({ ...l, gap: true }))];
+    return [line(d, { n: 'cloud', role: S }), ...marks];
+  },
+  light: ['mark'], fx, ...extra,
+  allow: { keyline: '云缩小到 0.9，给伸到云下的符号留出位置；一组云图标的云和符号同一尺寸，左右离参考线相同', size: '云缩小到 0.9，符号较矮的几个（上传、下载、已同步、设置）视觉尺寸略低于下限；一组的云同一大小，不单独放大', ...extra.allow }
+});
+// Arcs round (cx, cy) at radius r, each [a0, a1] with a head at a1 turning clockwise (cw) or not,
+// as on sync and rotate-ccw, the heads' legs HEAD_L long.
+// A gear drawn at the size of a cloud's mark, solid by its ink edge with a round hub hole, so the
+// ring round the hole is one stroke wide and the teeth stay square: six broad teeth, since the
+// settings gear's eight would close up once scaled down. R is the outer edge of the tooth tops,
+// root the outer edge of the gaps between them; at the mark's 0.8 the upright tooth tops land on
+// whole pixels.
+function smallGear(g, cx, cy, { teeth = 6, R = 6.25, root = 4.75, top = 1.2, base = 1.9 } = {}) {
+  const pts = [], rad = [], hole = root - g.s;
+  for (let i = 0; i < teeth; i++) {
+    const c = ((i * 360) / teeth - 90) * Math.PI / 180, ab = base / root, u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
+    pts.push([cx + root * Math.cos(c - ab), cy + root * Math.sin(c - ab)]); rad.push(0.4);
+    for (const k of [-1, 1]) { pts.push([cx + R * u[0] + k * top * v[0], cy + R * u[1] + k * top * v[1]]); rad.push(0.5); }
+    pts.push([cx + root * Math.cos(c + ab), cy + root * Math.sin(c + ab)]); rad.push(0.4);
+  }
+  // the hole runs the other way round, so it stays empty
+  return g.polygon(pts, rad) + `M${n(cx + hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx - hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx + hole)} ${n(cy)}Z`;
+}
+const HEAD_L = 3.5;
+// The radius of the ring marks (cloud-sync, cloud-backup) as drawn, before MARK_K.
+const RING = 6;
+// The gap (degrees) ahead of a head on a small ring of radius r, drawn for the cloud marks: the
+// clear gap of sync and rotate-cw (radius 9.25), scaled with the ring, so a small ring leaves a
+// wider angle open than a large one but keeps the same proportion.
+function ringGap(g, r) {
+  const s = g.s * MARK_K, real = MARK_K * r, full = 9.25 - s / 2;
+  return gapAngle({ g: (geo(s).g * real) / full / MARK_K, s: g.s }, r);
+}
+const ringArrows = (g, cx, cy, r, spans, cw) => spans.map(([a0, a1]) => g.arc(cx, cy, r, a0, a1) + g.pl(curveHead(cx, cy, r, a1, cw, HEAD_L))).join('');
+// The cloud icon's cloud, as the base of its badged and slashed variants.
+const cloudIcon = { name: 'cloud', label: '云', key: 'landscape', fit: 'x', weights: { [P]: 1 }, draw: (g) => [shell(cloudAt(g, 1, 12, CLOUD.base + 1), { n: 'cloud', role: P })] };
 const set = {
   file: {
     label: '文档', key: 'portrait',
@@ -303,7 +379,7 @@ const set = {
     weights: { [P]: 0.64, [S]: 0.16, [D]: 0.2 },
     draw(g, ctx) {
       const { h, s } = g, c = 7, a = 2 + s + 2 + h, b = 22 - s - 2 - h, e = 22 - c;
-      const note = shell(g.polygon([[2 + h, 2 + h], [22 - h, 2 + h], [22 - h, e], [e, 22 - h], [2 + h, 22 - h]], [4.5 - h, 4.5 - h, 1, 1, 4.5 - h]), { n: 'note', role: P });
+      const note = shell(g.polygon([[2 + h, 2 + h], [22 - h, 2 + h], [22 - h, e], [e, 22 - h], [2 + h, 22 - h]], [4.5 - h, 4.5 - h, 1.75, 1.75, 4.5 - h]), { n: 'note', role: P });
       if (ctx?.variant === 'fill') {
         // fill: the fold cuts the corner off as its own piece. Cut along the fold line, the
         // piece would end in two sharp points at the slanted edge, so the whole corner is cut
@@ -322,7 +398,7 @@ const set = {
       }
       return [
         note,
-        line(`M${n(e)} ${n(22 - h)}V${n(e + 2)}A2 2 0 0 1 ${n(e + 2)} ${n(e)}H${n(22 - h)}`, { n: 'fold', role: S, on: 'note' }),
+        line(foldLine(g, note.d, e), { n: 'fold', role: S, on: 'note' }),
         line(g.seg(a, 8, b, 8), { n: 'l1', role: D, on: 'note' }),
         line(g.seg(a, 12, a + (b - a) * 0.55, 12), { n: 'l2', role: D, on: 'note' })
       ];
@@ -330,23 +406,11 @@ const set = {
     // 便签: it sways from the sticky top edge
     fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 5, hz: 2.4 }
   },
-  'cloud-upload': {
-    label: '上传', key: 'landscape', fit: 'x',
-    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
-    plan: '主体：向上的箭头（说明动作，箭头头部在云的平顶下方，杆从云的开口伸出到 21）；辅助：云（同云图标，上移 1，底部从大圆下方到右端圆下方开口）',
-    weights: { [P]: 0.35, [S]: 0.65 },
-    draw(g, ctx) {
-      // fill: the head sits lower, so the clear band round it runs out through the cloud's base
-      const { h } = g, fill = ctx?.variant === 'fill';
-      const L = fill ? 3 : 4, tip = fill ? 14.75 : cloudArrowTop(g);
-      return [
-        ...cloudOver(g),
-        line(g.seg(CLOUD_ARROW, 21 - h, CLOUD_ARROW, tip) + g.pl([[CLOUD_ARROW - L, tip + L], [CLOUD_ARROW, tip], [CLOUD_ARROW + L, tip + L]]), { n: 'arrow', role: P, gap: true })
-      ];
-    },
-    light: ['arrow'],
-    fx: { t: 'keys', on: ['arrow'], y: [-1.2, 0.3] }
-  },
+  'cloud-upload': cloudMark('上传', '向上的箭头', 0.35, (g) => {
+    const { h } = g, L = 4, tip = 11 + h;
+    return [line(g.seg(12, 21 - h, 12, tip) + g.pl([[12 - L, tip + L], [12, tip], [12 + L, tip + L]]), { n: 'mark', role: P })];
+  }, { t: 'keys', on: ['mark'], y: [-1.2, 0.3] }),
+
   certificate: {
     label: '证书', key: 'landscape', fit: 'x',
     plan: '主体：证书纸面；辅助：印章（圆环，压在右下角，下面两条飘带）；细节：两行字',
@@ -500,7 +564,7 @@ const more = {
     line(g.seg(12, 7, 12, 17), { n: 'stem', role: D, on: 'page' })
   ], 0.2, { t: 'draw', on: ['bar', 'stem'], stagger: 170 }),
   'file-heart': fileWith('收藏的文件', '心形（挖空）', (g) => [
-    shell(heart(g, { w: 9.5, top: 7.5, tip: 17, R: 2.75 }), { n: 'heart', role: D, on: 'page' })
+    shell(heart(g, { w: 9.5, top: 7.5, tip: 17 }), { n: 'heart', role: D, on: 'page' })
   ], 0.22, { t: 'beat', on: ['heart'], o: [12, 12.5] }),
   'file-warning': fileWith('文件异常', '感叹号（竖和点；面性里两者至少隔一个线宽）', (g, ctx) => {
     const yd = 15.5, gap = ctx?.variant === 'fill' ? Math.max(1.5, g.s) : 1.5, y1 = yd - g.dr - gap - g.h;
@@ -611,38 +675,24 @@ function markBadge(icon, label, mark, reach = 4) {
   });
 }
 Object.assign(more, {
-  'cloud-check': {
-    label: '已同步到云端', key: 'landscape', fit: 'x',
-    plan: '主体：云（同云图标，略缩小、左边的大圆加大，仍宽 22，给对勾留出空间），一个闭合形；细节：对勾，放在大圆的中间',
-    weights: { [P]: 0.8, [D]: 0.2 },
-    draw(g) {
-      // the check sits in the middle of the crown; it shrinks a little with the weight
-      const { s } = g, k = 0.56 - 0.24 * (s - 2), vx = HOLD.c[0] - 1.34 * k + 0.15, vy = HOLD.c[1] + 4.91 * k;
-      const Pt = ([x, y]) => [vx + (x - 10.57) * k, vy + (y - 15.77) * k];
-      return [
-        shell(holdCloud(g), { n: 'cloud', role: P }),
-        line(g.pl([[7.2, 12.4], [10.57, 15.77], [16.79, 8.94]].map(Pt)), { n: 'check', role: D, on: 'cloud' })
-      ];
-    },
-    fx: { t: 'draw', on: ['check'] }
-  },
-  'cloud-download': {
-    label: '从云端下载', key: 'landscape', fit: 'x',
-    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
-    plan: '主体：向下的箭头（说明动作，与上传的箭头同长，杆从云的平顶下方向下，箭头从云的开口伸出，尖到 21）；辅助：云（与上传的云相同）',
-    weights: { [P]: 0.35, [S]: 0.65 },
-    draw(g, ctx) {
-      // fill: a smaller head, so the clear band round its ends meets the cloud's base squarely
-      const { h } = g, fill = ctx?.variant === 'fill';
-      const L = fill ? 2.5 : 4, tip = 21 - h;
-      return [
-        ...cloudOver(g),
-        line(g.seg(CLOUD_ARROW, fill ? 12 : cloudArrowTop(g), CLOUD_ARROW, tip) + g.pl([[CLOUD_ARROW - L, tip - L], [CLOUD_ARROW, tip], [CLOUD_ARROW + L, tip - L]]), { n: 'arrow', role: P, gap: true })
-      ];
-    },
-    light: ['arrow'],
-    fx: { t: 'keys', on: ['arrow'], y: [0.9, -0.3] }
-  }
+  'cloud-check': cloudMark('已同步到云端', '对勾', 0.25, (g) => [line(g.pl([[7.75, 17], [10.75, 20], [16.25, 14.5]]), { n: 'mark', role: P })], { t: 'draw', on: ['mark'] }),
+  'cloud-x': cloudMark('同步失败', '叉号', 0.3, (g) => [line(g.seg(8.5, 13, 15.5, 20) + g.seg(15.5, 13, 8.5, 20), { n: 'mark', role: P })], { t: 'rotate', on: ['mark'], deg: 90, o: MARK_AT }),
+  'cloud-alert': cloudMark('同步异常', '感叹号（竖和点）', 0.2, (g) => {
+    const d = Math.max(0, g.s - 2);
+    return [line(g.seg(12, 11 + d, 12, 14.75 - d), { n: 'mark', role: P }), solid(g.dot(12, 19.5, 1.1 - d * 0.27), { n: 'dot', role: P })];
+  }, { t: 'shake', on: ['mark', 'dot'], x: 0.8 }, { light: ['mark', 'dot'] }),
+  'cloud-sync': cloudMark('云同步', '两段顺时针的圆弧箭头，与同步同形，头在左右两侧，缺口按圈的大小同比例放大', 0.4, (g) => { const r = RING - g.h, a = ringGap(g, r); return [line(ringArrows(g, 12, 16, r, [[165 + a, 345], [a - 15, 165]], true), { n: 'mark', role: P })]; }, { t: 'rotate', on: ['mark'], deg: 180, o: MARK_AT }),
+  'cloud-backup': cloudMark('云备份', '逆时针圆弧箭头，与逆时针旋转同形，缺口在左边，头在缺口上端，缺口按圈的大小同比例放大', 0.4, (g) => { const r = RING - g.h; return [line(ringArrows(g, 12, 16, r, [[570 - ringGap(g, r), 210]], false), { n: 'mark', role: P })]; }, { t: 'rotate', on: ['mark'], deg: -360, o: MARK_AT }, { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' } }),
+  'cloud-lock': cloudMark('云端加密', '小锁（锁梁和锁体，与锁定同形）', 0.35, (g) => {
+    const L = lockMark(g, 12, 16.75);
+    return [line(L.shackle + L.body, { n: 'mark', role: P })];
+  }, { t: 'keys', on: ['mark'], y: [-0.8, 0.2], ms: 260 }, { allow: { pixel: '锁和这一组的其他符号一样按 0.8 缩小，锁体的边落在小数位上；缩小后仍与锁定同形' } }),
+  'cloud-cog': cloudMark('云端设置', '小齿轮（实心，六个方齿，中间一个圆孔）', 0.44, (g) => [solid(smallGear(g, 12, 16), { n: 'mark', role: P })], { t: 'rotate', on: ['mark'], deg: 60, o: MARK_AT }),
+  'cloud-off': off({ ...slash(cloudIcon, { label: '云同步关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cloud', { t: 'keys', on: ['cloud'], x: [0.6, 0], a: [0.4, 1], ms: 260 }),
+  'cloud-download': cloudMark('从云端下载', '向下的箭头（与上传的箭头同长）', 0.35, (g) => {
+    const { h } = g, L = 4, tip = 21 - h;
+    return [line(g.seg(12, 11 + h, 12, tip) + g.pl([[12 - L, tip - L], [12, tip], [12 + L, tip - L]]), { n: 'mark', role: P })];
+  }, { t: 'keys', on: ['mark'], y: [0.9, -0.3] })
 });
 
 // The notebook of notebook: its cover and the three rings across its left edge.
@@ -954,7 +1004,7 @@ Object.assign(more, {
     draw(g, ctx) {
       const { s, h } = g, c = 7, e = 22 - c, band = 8 - (s - 2) * 0.3, r = Math.min(g.dr * 0.7, 1.15), T = band + h, B = 22 - s, gap = (B - T - 4 * r) / 3, y1 = T + gap + r, y2 = B - gap - r;
       const dots = [[7.5, y1], [12, y1], [7.5, y2]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `d${i}`, role: D, on: 'cal', vc: i }));
-      const cal = shell(g.polygon([[2 + h, 2 + h], [22 - h, 2 + h], [22 - h, e], [e, 22 - h], [2 + h, 22 - h]], [5 - h, 5 - h, 1, 1, 5 - h]), { n: 'cal', role: P });
+      const cal = shell(g.polygon([[2 + h, 2 + h], [22 - h, 2 + h], [22 - h, e], [e, 22 - h], [2 + h, 22 - h]], [5 - h, 5 - h, 1.75, 1.75, 5 - h]), { n: 'cal', role: P });
       if (ctx?.variant === 'fill') {
         // fill: the fold is cut out whole and drawn again inside it with its points rounded, as
         // in sticky-note
@@ -968,7 +1018,7 @@ Object.assign(more, {
       }
       return [
         cal,
-        line(`M${n(e)} ${n(22 - h)}V${n(e + 2)}A2 2 0 0 1 ${n(e + 2)} ${n(e)}H${n(22 - h)}`, { n: 'fold', role: P, on: 'cal' }),
+        line(foldLine(g, cal.d, e), { n: 'fold', role: P, on: 'cal' }),
         line(g.seg(2 + s, band, 22 - s, band), { n: 'band', role: D, only: 'outline' }),
         ...dots
       ];

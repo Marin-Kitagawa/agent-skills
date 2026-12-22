@@ -3,7 +3,7 @@ name: kubai-line
 description: 生成风格统一的线性功能图标：24 网格，参考 SF Symbols 的圆润线条，线宽随旁边文字的字重变化（0.5–3，常规 2），常规线宽下直线边缘落在整像素上，按光学中心摆放。一份绘制得到线性、线性双色、面性、面性填充四种变体，悬停时播放表现图标含义的动效，也可导出静态 SVG。用户要求线性、线条、描边、outline、line、SF Symbols 风格的图标，可调线宽的图标，或向这套线性图标添加新图标时使用。
 license: Kubai Icons License (source-available). Complete terms in LICENSE.
 metadata:
-  version: "3.0.0"
+  version: "4.3.0"
   display_name: "Kubai 线性图标"
   display_name_en: "Kubai Line Icons"
   description_zh: "按统一风格绘制线性功能图标：24 网格、圆润线条、线宽随字重变化，一份绘制得到四种变体，悬停时播放表现图标含义的动效，可导出静态 SVG。"
@@ -12,7 +12,7 @@ metadata:
 
 # Kubai 线性图标
 
-本 skill 包含线性风格的完整实现：规则、几何工具、1450 个范例、四种变体、悬停动效、自检和导出。你的任务是按规则编写新图标，不要改写几何、渲染或动效代码。
+本 skill 包含线性风格的完整实现：规则、几何工具、1463 个范例、四种变体、悬停动效、自检和导出。你的任务是按规则编写新图标，不要改写几何、渲染或动效代码。
 
 ## 文件
 
@@ -40,7 +40,7 @@ metadata:
    - 静态：独立的 `.svg` 文件，选定线宽和变体。用户提到"切图""SVG 文件""放进 Figma""在 App 中使用"等，即为静态。
    - 带悬停动效：SVG 加 `motion.mjs`，在网页中运行。
 3. 确定工作位置：
-   - 新建一套：将 `kit.mjs`、`smooth.mjs`、`parts.mjs`、`variants.mjs`、`icons.mjs`、`set/`、`catalog.mjs`、`motion.mjs`、`check.mjs`、`sheet.mjs`、`frames.*`、`pixel.mjs`、`optical.mjs`、`sliver.mjs`、`stub.mjs`、`poke.mjs`、`arrow.mjs`、`passed.mjs`、`tidy.mjs`、`ends.mjs`、`preview.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 3 条）。
+   - 新建一套：将 `kit.mjs`、`smooth.mjs`、`parts.mjs`、`variants.mjs`、`icons.mjs`、`set/`、`catalog.mjs`、`motion.mjs`、`check.mjs`、`sheet.mjs`、`frames.*`、`pixel.mjs`、`optical.mjs`、`sliver.mjs`、`stub.mjs`、`poke.mjs`、`arrow.mjs`、`passed.mjs`、`tidy.mjs`、`ends.mjs`、`preview.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
    - 向已有的一套添加：在对应分类的 `set/<分类>.mjs` 中追加，新分类要在 `set/index.mjs` 登记。
 4. 按 `GUIDE.md` 绘制：先写各部分的角色和墨量（第 3 节），选定关键形状（第 1 节），先阅读结构最接近的范例，能复用 `parts.mjs` 的部件就复用。动效表现物体在现实中的动作，有开关状态的写 `swap` 和 `enter`（第 5 节）；物体会转动、翻开或被扫描的，先按第 5.1 节判断是否用立体动作，参考地球、打开的书、笔记本电脑、扫码几个范例。同一物体的关闭、新建、完成等用规则生成的变体，不另画物体（第 4.4 节）。画的时候注意这几条，它们是最常见的返工原因：
    - 只画通用的界面功能图标；具体的衣物、食物、家具、动物、场所不画。部件越少越好，复杂度不超过同类范例（第 3 节、第 7 节）。

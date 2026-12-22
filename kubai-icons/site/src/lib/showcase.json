@@ -485,6 +485,66 @@
     }
   },
   {
+    "slug": "inferyard",
+    "name": "InferYard",
+    "logo": "inferyard.svg",
+    "site": "https://github.com/evolocal/inferyard",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 55,
+    "icons": [
+      "cpu",
+      "server",
+      "gauge",
+      "activity",
+      "hard-drive",
+      "monitor",
+      "layers",
+      "sliders",
+      "history",
+      "search",
+      "download",
+      "settings"
+    ],
+    "summary": {
+      "en": "Open-source desktop app and CLI, built with MyGo, for running and benchmarking local LLMs on your own hardware.",
+      "zh": "基于 MyGo 的开源桌面应用与命令行工具，在本机硬件上运行、测试本地大模型，找出最合适的配置。"
+    }
+  },
+  {
+    "slug": "puzzleblocktorture",
+    "name": "Puzzle Block Torture",
+    "logo": "puzzleblocktorture.webp",
+    "site": "https://puzzleblocktorture.net/",
+    "category": "commercial",
+    "featured": false,
+    "badge": "Game",
+    "via": "kubai-icons",
+    "style": "duotone",
+    "iconCount": 30,
+    "icons": [
+      "scissors",
+      "trash",
+      "layers",
+      "trophy",
+      "store",
+      "sparkles",
+      "calendar",
+      "heart",
+      "share",
+      "book-open",
+      "lightbulb",
+      "globe"
+    ],
+    "summary": {
+      "en": "Free browser block puzzle where you fill a wooden frame, cut blocks and bin the leftovers, with Kubai duotone icons across its interface.",
+      "zh": "免费的网页方块拼图游戏：填满木框、切割方块、丢弃多余的部分，界面使用 Kubai 双色图标。"
+    }
+  },
+  {
     "slug": "iconify",
     "name": "Iconify",
     "site": "https://icon-sets.iconify.design/kubai-line/",

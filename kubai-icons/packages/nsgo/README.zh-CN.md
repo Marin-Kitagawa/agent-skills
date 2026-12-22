@@ -15,7 +15,7 @@
 go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest
 ```
 
-需要 Go 1.27.5 和 NSGo v0.6.0 或更高版本。模块的版本号与 npm 包一致（标签为 `packages/nsgo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标。
+需要 Go 1.27.5 和 NSGo v0.7.0 或更高版本。模块的版本号与 npm 包一致（标签为 `packages/nsgo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标。
 
 ## 用法
 
