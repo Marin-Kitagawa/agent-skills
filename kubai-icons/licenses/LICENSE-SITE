@@ -18,6 +18,8 @@ This notice does not cover:
   kubai-icons-svelte, kubai-icons-solid, kubai-icons-static and the Swift package
   KubaiIcons, which are under the MIT License in LICENSE-ICONS, including where
   they appear on the Website;
+- the style engine, which is under the Kubai Style Engine License in LICENSE-ENGINE,
+  including where it runs on the Website;
 - third-party dependencies, which remain under their own licences.
 
 By submitting a contribution to the Website, you grant Kubai087 a perpetual,

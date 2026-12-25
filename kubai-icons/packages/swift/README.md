@@ -12,7 +12,7 @@ Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/kubai087/kubai-icons-swift", from: "0.20.0"),
+    .package(url: "https://github.com/kubai087/kubai-icons-swift", from: "0.31.1"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -25,7 +25,7 @@ Then `import KubaiIcons` where you use an icon. Versions follow the npm packages
 
 ## Layered
 
-The default style: 3105 icons, badged (`.folderPlus`) and slashed (`.wifiOff`) ones included.
+The default style: 3,168 icons, badged (`.folderPlus`) and slashed (`.wifiOff`) ones included.
 
 ```swift
 import KubaiIcons
