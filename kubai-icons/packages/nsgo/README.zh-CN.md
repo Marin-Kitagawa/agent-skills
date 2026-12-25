@@ -5,7 +5,7 @@
 
 [English](README.md) · 简体中文
 
-[Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,100 多个分层图标、1,450 个线性图标和 814 个双色图标），用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
+[Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,168 个分层图标、1,463 个线性图标和 822 个双色图标），用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
 
 生成器和运行时的核心部分与 [Kubai Icons for MyGo](../mygo) 共用，后者由 [@houko](https://github.com/houko) 开发。线性和双色两个包由 [@Peek-A-Booo](https://github.com/Peek-A-Booo)（Ethan）开发，他把本库的动效代码移植到了 Go（[#243](https://github.com/kubai087/kubai-icons/pull/243)）。
 
@@ -58,7 +58,7 @@ func sidebarRow(cx *core.Scope) core.Node {
 
 ## 线性和双色图标
 
-`line` 和 `duotone` 两个包分别提供 1,450 个线性图标和 814 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
+`line` 和 `duotone` 两个包分别提供 1,463 个线性图标和 822 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
 
 ```go
 import (

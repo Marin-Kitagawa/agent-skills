@@ -5,7 +5,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,100+ layered, 1,450 line and 814 two-tone, for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
+The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,168 layered, 1,463 line and 822 two-tone, for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
 
 It shares its generator and the core of its runtime with [Kubai Icons for MyGo](../mygo), written by [@houko](https://github.com/houko). The line and two-tone packages were written by [@Peek-A-Booo](https://github.com/Peek-A-Booo) (Ethan), who ported the library's motion code to Go ([#243](https://github.com/kubai087/kubai-icons/pull/243)).
 
@@ -58,7 +58,7 @@ Unused icons are left out of the executable. A base icon and its composites shar
 
 ## Line and two-tone icons
 
-The `line` and `duotone` packages hold the 1,450 line icons and 814 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
+The `line` and `duotone` packages hold the 1,463 line icons and 822 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
 
 ```go
 import (

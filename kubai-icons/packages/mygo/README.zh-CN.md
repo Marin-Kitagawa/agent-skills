@@ -7,7 +7,7 @@
 
 [English](README.md) · 简体中文
 
-把 [Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,100 多个分层图标、1,450 个线性图标和 814 个双色图标）带到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
+把 [Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,168 个分层图标、1,463 个线性图标和 822 个双色图标）带到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
 
 ![MyGo 绘制的图标在播放悬停动画](assets/motion.gif)
 
@@ -65,7 +65,7 @@ func sidebar(c *ui.Context) {
 
 ## 线性和双色图标
 
-`line` 和 `duotone` 两个包分别提供 1,450 个线性图标和 814 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
+`line` 和 `duotone` 两个包分别提供 1,463 个线性图标和 822 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
 
 ```go
 import (
@@ -154,7 +154,7 @@ Kubai Icons for MyGo 由 [@houko](https://github.com/houko)（小莫，[@suzukaz
 
 ## 友情链接
 
-- [Kubai Icons](https://icons.kubai.design/)：原版图标，支持 React、Vue 和 SVG。
+- [Kubai Icons](https://icons.kubai.design/)：原版图标，支持 React、Vue、Svelte、Solid、SwiftUI 和 SVG。
 - [MyGo](https://mygo.run/)：用 Go 写桌面应用，可以用原生 UI，也可以用网页前端。
 - [Awesome MyGo](https://awesomemygo.dev/)：收录用 MyGo 开发的应用、UI 组件、插件和文档。
 - [AI Logo](https://ailogo.yldm.ai/)：AI 和各类服务的品牌图标，支持 React、Go 和 CDN。
