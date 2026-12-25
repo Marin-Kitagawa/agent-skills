@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
-import { DuotoneWall } from "@/learn/style-wall";
+import { DuotoneWall } from "@/learn/style-walls";
 import { learnMeta, learnPage } from "@/learn/pages";
 
 const HREF = "/docs/guides/duotone/";
@@ -38,7 +38,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
           <tr><td>Static SVG</td><td><code>svg/folder.svg</code></td><td><code>svg-duotone/folder.svg</code></td><td><code>svg-line/folder.svg</code></td></tr>
         </tbody>
       </table>
-      <p>The static files are in <code>kubai-icons-static</code>. The two-tone and line sets are smaller than the layered one. Most of their icons have a layered icon of the same name; a few exist only in one style. The full lists are in <code>kubai-icons/duotone/icons.json</code> and <code>kubai-icons/line/icons.json</code>, where those few carry <code>only: true</code>. Line icons also take a stroke width and four variants: see the <Link href="/docs/guides/line/">line style</Link>.</p>
+      <p>The static files are in <code>kubai-icons-static</code>. The two-tone and line sets have fewer total icons than the layered set with its badged variants; most of their icons share a name with a layered icon, and a few exist only in one style. The full lists are in <code>kubai-icons/duotone/icons.json</code> and <code>kubai-icons/line/icons.json</code>, where those few carry <code>only: true</code>. Line icons also take a stroke width, four variants and a <Link href="/docs/guides/style-engine/">style engine</Link> from round to sharp: see the <Link href="/docs/guides/line/">line style</Link>.</p>
       <p>In SwiftUI, the <Link href="/docs/swift/">Swift package</Link> draws the two-tone icons natively. Names are the same in camel case, such as <code>KubaiDuotoneIcon(.folderPlus)</code>.</p>
       <p>In Go, the <code>duotone</code> package of the <Link href="/docs/mygo/">MyGo</Link> and <Link href="/docs/nsgo/">NSGo</Link> modules draws them natively, with names in MixedCaps: <code>duotone.FolderPlus()</code>.</p>
       <h2>Colors</h2>

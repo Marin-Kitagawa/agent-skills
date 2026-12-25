@@ -24,7 +24,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
           {trail.map((c, i) => (
             <li key={c.path} className={cn("flex items-center gap-1", i < trail.length - 1 ? "shrink-0" : "min-w-0")}>
               {i > 0 && <ChevronRightIcon aria-hidden className="size-4 shrink-0 rtl:rotate-180" />}
-              {i < trail.length - 1 ? <Link href={c.path} className="tap relative transition-colors hover:text-foreground">{c.name}</Link> : <span aria-current="page" title={c.name} className="truncate text-foreground">{c.name}</span>}
+              {i < trail.length - 1 ? <Link href={c.path} className="tap relative transition-colors hover:text-foreground">{c.name}</Link> : <span aria-current="page" data-tip={c.name} className="truncate text-foreground">{c.name}</span>}
             </li>
           ))}
         </ol>

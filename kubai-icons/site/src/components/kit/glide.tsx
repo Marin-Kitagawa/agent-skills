@@ -2,11 +2,12 @@
 import { useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/** Centres an item that lies outside its scrolling parent, leaving the page where it is. */
+/** Centres an item that lies outside its scrolling parent, or under its scroll padding, leaving the page where it is. */
 function reveal(box: HTMLElement, item: HTMLElement, smooth: boolean) {
-  const centred = (at: number, size: number, scroll: number, view: number) =>
-    at < scroll || at + size > scroll + view ? at - (view - size) / 2 : scroll;
-  const left = centred(item.offsetLeft, item.offsetWidth, box.scrollLeft, box.clientWidth);
+  const pad = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0;
+  const centred = (at: number, size: number, scroll: number, view: number, edge = 0) =>
+    at < scroll + edge || at + size > scroll + view - edge ? at - (view - size) / 2 : scroll;
+  const left = centred(item.offsetLeft, item.offsetWidth, box.scrollLeft, box.clientWidth, pad);
   const top = centred(item.offsetTop, item.offsetHeight, box.scrollTop, box.clientHeight);
   if (left === box.scrollLeft && top === box.scrollTop) return;
   box.scrollTo({ left, top, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
@@ -29,6 +30,10 @@ export function Glide({ selector, line, still, className }: { selector: string; 
     const el = ref.current!;
     const box = el.parentElement!;
     let placed = false;
+    // A saved choice is often restored just after the row appears. Until the row has been on
+    // screen for a frame, a change of item is that, not a switch by the visitor.
+    let settled = false;
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => { settled = true; }); });
     let shown: HTMLElement | null = null;
     const place = () => {
       const item = box.querySelector<HTMLElement>(selector);
@@ -40,8 +45,8 @@ export function Glide({ selector, line, still, className }: { selector: string; 
       }
       const first = !placed;
       const moved = item !== shown;
-      // The first placement, and a return from having no match, must not travel.
-      const jump = !placed || still;
+      // The first placement, a restored choice, and a return from having no match must not travel.
+      const jump = !placed || !settled || still;
       if (jump) el.style.transition = "none";
       el.style.opacity = "";
       el.style.width = `${item.offsetWidth}px`;
@@ -51,22 +56,24 @@ export function Glide({ selector, line, still, className }: { selector: string; 
         el.getBoundingClientRect();
         el.style.transition = "";
       }
-      if (still && moved && !first && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (still && moved && !first && settled && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.animate({ opacity: [0, 1] }, { duration: 120, easing: "ease-out" });
       }
       placed = true;
       box.setAttribute("data-glide", "");
       if (item !== shown) {
         shown = item;
-        reveal(box, item, !first);
+        reveal(box, item, !first && settled);
       }
     };
     place();
     const onChange = new MutationObserver(place);
     onChange.observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-current", "aria-checked", "aria-pressed", "aria-selected"] });
     const onResize = new ResizeObserver(place);
-    onResize.observe(box);
+    // The padding counts too: it moves the items without changing the room they have.
+    onResize.observe(box, { box: "border-box" });
     return () => {
+      cancelAnimationFrame(frame);
       onChange.disconnect();
       onResize.disconnect();
       box.removeAttribute("data-glide");

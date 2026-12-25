@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
-import { DuotoneWall } from "@/learn/style-wall";
+import { DuotoneWall } from "@/learn/style-walls";
 import { learnMeta, learnPage } from "@/learn/pages";
 
 const HREF = "/docs/guides/duotone/";
@@ -38,7 +38,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
           <tr><td>静态 SVG</td><td><code>svg/folder.svg</code></td><td><code>svg-duotone/folder.svg</code></td><td><code>svg-line/folder.svg</code></td></tr>
         </tbody>
       </table>
-      <p>静态文件在 <code>kubai-icons-static</code> 中。双色和线性图标的数量少于分层图标，大部分有同名的分层图标，少数只有其中一种风格。完整列表见 <code>kubai-icons/duotone/icons.json</code> 和 <code>kubai-icons/line/icons.json</code>，只有一种风格的图标标有 <code>only: true</code>。线性图标还可以调整粗细，有四种变体，见<Link href="/zh/docs/guides/line/">线性风格</Link>。</p>
+      <p>静态文件位于 <code>kubai-icons-static</code> 中。双色与线性图标的总数少于含角标变体的分层图标，其中大部分与分层图标同名，少数只存在于单一风格。完整列表见 <code>kubai-icons/duotone/icons.json</code> 和 <code>kubai-icons/line/icons.json</code>，仅在单一风格中提供的图标标有 <code>only: true</code>。线性图标还支持粗细调节、四种变体，以及从圆润到锐利的<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>，详见<Link href="/zh/docs/guides/line/">线性风格</Link>。</p>
       <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制双色图标。名称相同，改为驼峰写法，例如 <code>KubaiDuotoneIcon(.folderPlus)</code>。</p>
       <p>在 Go 中，<Link href="/zh/docs/mygo/">MyGo</Link> 和 <Link href="/zh/docs/nsgo/">NSGo</Link> 模块的 <code>duotone</code> 包会原生绘制双色图标，名称改为 MixedCaps 写法，例如 <code>duotone.FolderPlus()</code>。</p>
       <h2>颜色</h2>

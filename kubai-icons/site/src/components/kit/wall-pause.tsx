@@ -18,7 +18,7 @@ export function WallPause({ className }: { className?: string }) {
       size="icon-sm"
       aria-pressed={paused}
       aria-label={label}
-      title={label}
+      data-tip={label}
       onClick={() => { setWallsPaused(!paused); sound(paused ? "switch-on" : "switch-off"); }}
       className={cn("text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground motion-reduce:hidden pointer-coarse:size-9", className)}
     >

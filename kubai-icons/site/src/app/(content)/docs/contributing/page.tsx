@@ -40,7 +40,8 @@ npm test`} />
           <ul>
             <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>)</li>
             <li><a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>: the two-tone and line icons for MyGo and NSGo, with the library&apos;s motion code ported to Go (<a href="https://github.com/kubai087/kubai-icons/pull/243">#243</a>)</li>
-            <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte package (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>)</li>
+            <li><a href="https://github.com/Innei">@Innei</a>: <code>trigger=&quot;auto&quot;</code>, which plays an icon from the button or link around it (<a href="https://github.com/kubai087/kubai-icons/pull/211">#211</a>)</li>
+            <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte and Solid packages, <code>kubai-icons-svelte</code> and <code>kubai-icons-solid</code> (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>, <a href="https://github.com/kubai087/kubai-icons/pull/170">#170</a>)</li>
             <li><a href="https://github.com/douxc">@douxc</a>: the rotation center of two line icons (<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>)</li>
             <li><a href="https://github.com/GptsApp">@GptsApp</a>: finding Chrome on Windows in the skill scripts (<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>)</li>
           </ul>

@@ -1,0 +1,65 @@
+"use client";
+// The hover hint of every control and tile that names itself with `data-tip`, in place of the browser's own
+// `title` box. There is one tooltip for the whole page, so a grid of icons costs nothing more than its attributes.
+import { useEffect, useState } from "react";
+import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
+
+/** How long the pointer rests on something before its hint shows. With one already open, the next follows at once. */
+const REST = 350;
+
+export function Hints() {
+  const [open, setOpen] = useState(false);
+  // Kept while the hint closes, so it fades where it was.
+  const [at, setAt] = useState<{ el: Element; text: string } | null>(null);
+  useEffect(() => {
+    let over: Element | null = null, shown = false, timer = 0;
+    const hide = () => { window.clearTimeout(timer); if (shown) { shown = false; setOpen(false); } };
+    const show = () => {
+      const text = over instanceof HTMLElement ? over.dataset.tip : undefined;
+      // The panel a control has open says more than its hint.
+      if (!over || !text || !over.isConnected || over.getAttribute("aria-expanded") === "true") return hide();
+      // A label that can be read in full needs no hint that repeats it.
+      const label = over.querySelector("[data-name]") ?? over;
+      if (label.textContent?.trim() === text && label.scrollWidth <= label.clientWidth) return hide();
+      shown = true;
+      setAt({ el: over, text });
+      setOpen(true);
+    };
+    const enter = (el: Element | null, wait: number) => {
+      if (el === over) return;
+      over = el;
+      window.clearTimeout(timer);
+      if (!el) hide();
+      else if (shown) show();
+      else timer = window.setTimeout(show, wait);
+    };
+    const find = (t: EventTarget | null) => (t instanceof Element ? t.closest("[data-tip]") : null);
+    const move = (e: PointerEvent) => { if (e.pointerType !== "touch") enter(find(e.target), REST); };
+    const focus = (e: FocusEvent) => { if (e.target instanceof Element && e.target.matches(":focus-visible")) enter(e.target.matches("[data-tip]") ? e.target : null, REST); };
+    const leave = () => enter(null, 0);
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") hide(); };
+    document.addEventListener("pointerover", move);
+    document.documentElement.addEventListener("pointerleave", leave);
+    document.addEventListener("focusin", focus);
+    document.addEventListener("focusout", leave);
+    // A press acts on the control: its hint goes and stays away until the pointer comes back.
+    document.addEventListener("pointerdown", hide, true);
+    document.addEventListener("keydown", key);
+    window.addEventListener("scroll", hide, { passive: true, capture: true });
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("pointerover", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      document.removeEventListener("focusin", focus);
+      document.removeEventListener("focusout", leave);
+      document.removeEventListener("pointerdown", hide, true);
+      document.removeEventListener("keydown", key);
+      window.removeEventListener("scroll", hide, { capture: true });
+    };
+  }, []);
+  return (
+    <Tooltip open={open}>
+      {at && <TooltipContent anchor={at.el} className="pointer-events-none">{at.text}</TooltipContent>}
+    </Tooltip>
+  );
+}

@@ -40,6 +40,8 @@ export function Example() {
             </tbody>
           </table>
           <p>Other SVG props, such as <code>className</code>, <code>style</code>, event handlers and <code>ref</code>, pass through to the <code>&lt;svg&gt;</code>.</p>
+          <h2>Styles</h2>
+          <p>Import layered icons from <code>kubai-icons-react</code>, <Link href="/docs/guides/duotone/">two-tone icons</Link> from <code>kubai-icons-react/duotone</code>, and <Link href="/docs/guides/line/">line icons</Link> from <code>kubai-icons-react/line</code>. Line icons also accept <code>strokeWidth</code> and four variants, and can be reshaped anywhere from round to sharp with the <Link href="/docs/guides/style-engine/">style engine</Link>.</p>
           <h2>Trigger from a parent</h2>
           <p>To play the motion when a whole button is hovered or receives keyboard focus, add <code>data-kubai-trigger</code> to the button and <code>trigger=&quot;parent&quot;</code> to the icon:</p>
         </div>

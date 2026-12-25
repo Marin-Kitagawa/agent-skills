@@ -18,6 +18,8 @@ export type IconMeta = {
   new?: boolean;
   /** The two-tone style (kubai-icons/duotone) or the line style (kubai-icons/line); absent for the layered icons. */
   style?: "duotone" | "line";
+  /** The Chinese name of a two-tone or line icon that has no search keywords to take it from. */
+  zh?: string;
   /** A two-tone or line icon the layered style doesn't have. */
   only?: boolean;
 };
@@ -174,6 +176,22 @@ const BADGE_ZH: Record<string, string[]> = {
   bolt: ["闪电", "快速", "充电"],
   sparkle: ["智能", "星光"],
   off: ["关闭", "禁用", "停用"],
+  circle: ["圆形", "圆圈"],
+  square: ["方形", "方框"],
+  dot: ["圆点", "未读", "提醒"],
+  pen: ["编辑", "修改", "笔"],
+  shield: ["盾牌", "防护", "安全"],
+  backup: ["备份", "恢复"],
+  fire: ["火焰", "火"],
+  play: ["播放", "运行"],
+  zap: ["闪电", "快速", "通电"],
+  input: ["导入", "移入"],
+  output: ["导出", "移出"],
+  symlink: ["快捷方式", "符号链接"],
+  code: ["代码", "编程"],
+  sparkles: ["智能", "星光"],
+  share: ["分享", "转发"],
+  crash: ["故障", "崩溃"],
 };
 
 /** What each badge shows, as it reads in an icon's name. */
@@ -202,6 +220,17 @@ const BADGE_NAME: Record<string, string> = {
   dot: msg("Dot"),
   pen: msg("Edit"),
   shield: msg("Shield"),
+  backup: msg("Backup"),
+  fire: msg("Fire"),
+  play: msg("Play"),
+  zap: msg("Bolt"),
+  input: msg("Import"),
+  output: msg("Export"),
+  symlink: msg("Shortcut"),
+  code: msg("Code"),
+  sparkles: msg("Sparkle"),
+  share: msg("Share"),
+  crash: msg("Crash"),
 };
 
 const BADGE_NAME_ZH: Record<string, string> = {
@@ -229,13 +258,32 @@ const BADGE_NAME_ZH: Record<string, string> = {
   dot: "圆点",
   pen: "编辑",
   shield: "盾牌",
+  backup: "备份",
+  fire: "火焰",
+  play: "播放",
+  zap: "闪电",
+  input: "导入",
+  output: "导出",
+  symlink: "快捷方式",
+  code: "代码",
+  sparkles: "星光",
+  share: "分享",
+  crash: "故障",
 };
 
-export const localBadgeName = (meta: IconMeta, locale: Locale) => pick(locale, BADGE_NAME[meta.badge ?? "off"], BADGE_NAME_ZH[meta.badge ?? "off"]);
+/** Whether a badge has its name and its Chinese search words. The tests check every badge in the index. */
+export const hasBadgeName = (badge: string) => badge in BADGE_NAME && badge in BADGE_NAME_ZH && badge in BADGE_ZH;
+
+/** What an icon's badge shows, in the page's language. A badge missing from the tables goes by its id. */
+export function localBadgeName({ badge = "off" }: IconMeta, locale: Locale) {
+  const name = BADGE_NAME[badge] ?? badge;
+  return pick(locale, name, BADGE_NAME_ZH[badge] ?? name);
+}
 
 /** An icon's name in the page's language: the first local word of its base icon, then what its badge shows. */
 export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale) {
   const name = keywords[meta.base ?? meta.name]?.local[0];
+  if (!name && locale === "zh") return meta.zh;
   return name && meta.base ? `${name} · ${localBadgeName(meta, locale)}` : name;
 }
 
@@ -246,7 +294,7 @@ export const prepare = (icons: IconMeta[], keywords: KeywordIndex = {}, locale: 
     return {
       ...ic,
       nameWords: ic.name.split("-"),
-      fields: [field(kw?.object, 30), field(kw?.local.slice(0, 1), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(kw?.meaning, 18), field(kw?.action, 14), field(kw?.shape, 12)],
+      fields: [field(kw?.object, 30), field(kw?.local.slice(0, 1) ?? (ic.zh && hasIconPages(locale) ? [ic.zh] : undefined), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(kw?.meaning, 18), field(kw?.action, 14), field(kw?.shape, 12)],
     };
   });
 

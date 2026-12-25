@@ -10,7 +10,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="每个图标都有渐变、轮廓和内部图形，但只需要设置一个主色，其余色调都在 CSS 中由它计算得出。所以换色、主题和深色模式，归结起来就是设置这一个颜色，需要时再选择一种样式。">
+      <Title lead="每个图标都有渐变、轮廓和内部图形，但只需要设置一个主色，其余色调都在 CSS 中由它计算得出。">
         {page.zhTitle}
       </Title>
       <h2>主色</h2>

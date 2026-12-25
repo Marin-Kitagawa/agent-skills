@@ -39,7 +39,8 @@ npm test`} />
           <ul>
             <li><a href="https://github.com/houko">@houko</a>：Kubai Icons for MyGo，面向 MyGo 原生界面的 Go 移植，NSGo 包也由它的生成器生成（<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>）</li>
             <li><a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>：MyGo 和 NSGo 的双色与线性图标，把本库的动效代码移植到了 Go（<a href="https://github.com/kubai087/kubai-icons/pull/243">#243</a>）</li>
-            <li><a href="https://github.com/smile-alive">@smile-alive</a>：Svelte 软件包（<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>）</li>
+            <li><a href="https://github.com/Innei">@Innei</a>：<code>trigger=&quot;auto&quot;</code>，让图标自动由外层的按钮或链接触发动效（<a href="https://github.com/kubai087/kubai-icons/pull/211">#211</a>）</li>
+            <li><a href="https://github.com/smile-alive">@smile-alive</a>：Svelte 与 Solid 软件包 <code>kubai-icons-svelte</code>、<code>kubai-icons-solid</code>（<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>、<a href="https://github.com/kubai087/kubai-icons/pull/170">#170</a>）</li>
             <li><a href="https://github.com/douxc">@douxc</a>：两个线性图标的旋转中心（<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>）</li>
             <li><a href="https://github.com/GptsApp">@GptsApp</a>：Skill 脚本在 Windows 上查找 Chrome（<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>）</li>
           </ul>

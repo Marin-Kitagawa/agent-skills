@@ -12,7 +12,7 @@ const FACTS: [string, string, string][] = [
   ["Grid", "Line: 24 grid, rounded strokes. Two-tone: 16 grid, solid", "24 grid at the default size, with optical sizes from 20 to 48"],
   ["Adjusting", "Line: any stroke width above 0 and four variants, set with props", "Variable font axes: fill, weight (100 to 700), grade and optical size"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; changes between axis values can be animated with CSS"],
-  ["Icons", "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)", "More than 3,000, each in all three styles"],
+  ["Icons", "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 3,000, each in all three styles"],
   ["Delivery", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI and Go", "A variable icon font from Google Fonts and SVG files; community packages wrap them for frameworks"],
   ["License", "MIT", "Apache 2.0"],
 ];
@@ -88,14 +88,13 @@ import { Bell, Heart } from "kubai-icons-react/line";
           <tr><td><code>wght</code></td><td><code>strokeWidth</code>. Choose by eye: about 2 for the default weight of 400, less for lighter weights and more for bolder ones</td></tr>
           <tr><td><code>GRAD</code></td><td>No equivalent; a slightly smaller <code>strokeWidth</code> does the same job on dark backgrounds</td></tr>
           <tr><td><code>opsz</code></td><td>No equivalent; use 2.5 at 16 pixels and 1.5 at 32 pixels and above</td></tr>
-          <tr><td>Outlined, Rounded, Sharp</td><td>The line style has rounded strokes, closest to Rounded</td></tr>
+          <tr><td>Outlined, Rounded, Sharp</td><td>The line style defaults to rounded strokes (closest to Rounded); the <Link href="/docs/guides/style-engine/">style engine</Link> redraws it as <code>crisp</code> (Outlined) or <code>sharp</code> (Sharp)</td></tr>
         </tbody>
       </table>
       <p>For an accessible name, pass <code>title</code>; without it the icon is hidden from screen readers, as a decorative font icon usually is. If you use Material icons through a component library, the same mapping applies: a size prop such as MUI&apos;s <code>fontSize</code> becomes <code>size</code> in pixels, and a theme color becomes a CSS color. In plain HTML, the web component replaces the span: <code>&lt;kubai-icon name=&quot;bell&quot; icon-style=&quot;line&quot;&gt;</code>; see <Link href="/docs/guides/no-build/">No build step</Link>.</p>
       <h2>What has no direct equivalent</h2>
       <ul>
         <li><strong>Grade and optical size.</strong> Kubai line icons change only their stroke width; pick it for the size and background.</li>
-        <li><strong>The sharp style.</strong> Line icons have rounded ends and corners only.</li>
         <li><strong>Names typed as text.</strong> A Material name inside a span becomes an import. For icons chosen at run time, use <Link href="/docs/react/"><code>DynamicIcon</code></Link> from <code>kubai-icons-react/line/dynamic</code>, or the web component; both take the name as a string.</li>
         <li><strong>Objects outside the line set.</strong> Material Symbols covers more objects, especially system and device symbols. Search the <Link href="/icons/?style=line">line icons</Link>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <Link href="/skill/">kubai-line skill</Link>.</li>
       </ul>

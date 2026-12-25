@@ -12,7 +12,7 @@ export default function Page() {
       <p>它的生成器和运行时的核心部分与 <Link href="/zh/docs/mygo/">MyGo 软件包</Link>共用，后者由 <a href="https://github.com/houko">@houko</a>（小莫）开发。双色和线性包由 <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>（Ethan） 开发。</p>
       <h2>安装</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
-      <p>需要 Go 1.27.5 和 NSGo v0.6.0 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
+      <p>需要 Go 1.27.5 和 NSGo v0.7.0 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
       <p>模块包含全部三种风格，各在一个包里：<code>kubai</code> 是<Link href="/zh/docs/customize/">分层图标</Link>的彩色和柔和两种变体，<code>duotone</code> 是<Link href="/zh/docs/guides/duotone/">双色图标</Link>，<code>line</code> 是<Link href="/zh/docs/guides/line/">线性图标</Link>。一次 <code>go get</code> 即可添加整个模块。</p>
       <h2>用法</h2>
       <p>每个图标是一个函数，返回 <code>*kubai.Icon</code>。<code>View</code> 返回一个节点，显示图标，指针悬停时播放动效：</p>

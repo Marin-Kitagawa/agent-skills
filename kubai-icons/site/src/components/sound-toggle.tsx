@@ -27,7 +27,7 @@ export function SoundToggle({ className }: { className?: string }) {
       variant="ghost"
       size="icon"
       aria-label={label}
-      title={label}
+      data-tip={label}
       onClick={() => setSoundEnabled(!on)}
       className={cn("text-muted-foreground hover:text-foreground", className)}
     >

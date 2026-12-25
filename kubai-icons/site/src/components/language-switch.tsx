@@ -69,10 +69,10 @@ export function LanguageSwitch({ className, iconOnly }: { className?: string; ic
   const reset = useResetAcrossLg();
   return (
     <DropdownMenu key={reset}>
-      <DropdownMenuTrigger aria-label={label} title={label} className={className}>
+      <DropdownMenuTrigger aria-label={label} data-tip={label} className={className}>
         {iconOnly ? <LanguagesIcon className="size-4" /> : current}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-44 p-1.5 [--scrollbar-inset:6px]">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-44 p-1.5 [--radius-in-4:calc(var(--radius)-6px*var(--nest))] [--scrollbar-inset:6px]">
         <LanguageItems links={links} />
       </DropdownMenuContent>
     </DropdownMenu>

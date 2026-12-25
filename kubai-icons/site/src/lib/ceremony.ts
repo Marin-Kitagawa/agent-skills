@@ -1,22 +1,13 @@
-// The small moment after a copy or a download: the button that was pressed gives a little,
-// and a spray of sparks in the icon's colour blooms out from it.
+// The small moment after a copy: a spray of sparks in the icon's colour blooms out from the
+// button that was pressed.
 
 const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Blooms out from the middle of `button` and gives it a small press. Does nothing when the visitor prefers less motion. */
+/** Blooms out from the middle of `button`. Does nothing when the visitor prefers less motion. */
 export function burst(button: Element, color: string) {
   if (reduced()) return;
   const b = button.getBoundingClientRect();
   bloom(b.left + b.width / 2, b.top + b.height / 2, color);
-  button.animate(
-    [
-      { transform: "scale(1)" },
-      { offset: 0.35, transform: "scale(0.94)" },
-      { offset: 0.7, transform: "scale(1.035)" },
-      { transform: "scale(1)" },
-    ],
-    { duration: 380, easing: "ease-out" },
-  );
 }
 
 /** A four-point spark, drawn in a 10 × 10 box. */

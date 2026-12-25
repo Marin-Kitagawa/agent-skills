@@ -10,7 +10,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="shadcn/ui 组件可以放入任意 SVG 图标，Kubai Icons 可以直接替换默认图标的位置。需要注意一点：shadcn/ui 的样式会关闭按钮和菜单项内图标的指针事件，所以要由控件本身来触发动效。">
+      <Title lead="shadcn/ui 组件可以放入任意 SVG 图标，Kubai Icons 可以直接替换默认图标的位置。shadcn/ui 的样式会关闭按钮和菜单项内图标的指针事件，所以要由控件本身来触发动效。">
         {page.zhTitle}
       </Title>
       <h2>安装</h2>

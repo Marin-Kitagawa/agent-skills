@@ -36,7 +36,7 @@ function MarqueeRow({ items, paused, reverse = false }: { items: ShowcaseProject
                   className="group/item flex items-center gap-2 rounded-control px-1.5 py-1 text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
                 >
                   <ShowcaseLogo project={p} monochrome eager />
-                  <span className="whitespace-nowrap text-control font-semibold tabular-nums">{p.name}</span>
+                  <span className="whitespace-nowrap text-control font-medium tabular-nums">{p.name}</span>
                 </a>
               </li>
             ))}

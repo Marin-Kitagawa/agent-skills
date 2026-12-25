@@ -12,7 +12,7 @@ export default function Page() {
       <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">@houko</a> (小莫). The two-tone and line packages were written by <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a> (Ethan).</p>
       <h2>Install</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
-      <p>It requires Go 1.27.5 and NSGo v0.6.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>
+      <p>It requires Go 1.27.5 and NSGo v0.7.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>
       <p>The module holds all three styles, each in its own package: the <Link href="/docs/customize/">layered icons</Link> in <code>kubai</code>, in the color and soft variants; the <Link href="/docs/guides/duotone/">two-tone icons</Link> in <code>duotone</code>; and the <Link href="/docs/guides/line/">line icons</Link> in <code>line</code>. One <code>go get</code> adds the whole module.</p>
       <h2>Use</h2>
       <p>Each icon is a function that returns a <code>*kubai.Icon</code>. <code>View</code> returns a node that shows the icon and plays its motion while the pointer is over it:</p>

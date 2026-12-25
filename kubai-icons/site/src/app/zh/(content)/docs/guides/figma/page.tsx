@@ -46,7 +46,7 @@ export default function Page() {
       <h2>获取全部图标文件</h2>
       <p>如果需要完整的本地副本，例如搭建素材库或把图标打包进原生应用，可以安装静态软件包：</p>
       <Code lang="bash" code="npm install kubai-icons-static" />
-      <p><code>svg/</code> 包含默认蓝色（<code>#5393FF</code>）的全部图标，<code>svg-soft/</code> 包含 soft 样式的全部图标，<code>icons.json</code> 列出每个图标的分类和标签。每个文件都为投影留出了边距，所以要与 24px 的动态图标大小一致，应以 28px 放置文件。</p>
+      <p><code>svg/</code> 包含默认蓝色（<code>#5393FF</code>）的全部分层图标，<code>svg-soft/</code> 为 soft 样式，<code>svg-duotone/</code>、<code>svg-duotone-mono/</code> 与 <code>svg-line/</code> 分别存放双色和线性风格；<code>icons.json</code>、<code>duotone.json</code> 与 <code>line.json</code> 列出各图标的分类和标签。分层图标文件为投影留出了边距，要与 24px 的动态分层图标大小一致，应以 28px 放置文件。</p>
       <p>Xcode 在放大显示其中许多文件时会显得模糊。开发 iOS 和 macOS 应用时，建议使用 <Link href="/zh/docs/swift/">Swift 软件包</Link>，它原生绘制全部三种风格的图标。</p>
       <Faq
         heading="常见问题"

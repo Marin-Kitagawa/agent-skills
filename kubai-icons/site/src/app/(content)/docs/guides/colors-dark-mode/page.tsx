@@ -10,7 +10,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Each icon has gradients, outlines and marks, but you set only one accent color. Every other tone is calculated from it in CSS, so recoloring, theming and dark mode come down to setting that one color and, if you like, a variant.">
+      <Title lead="Each icon has gradients, outlines and marks, but you set only one accent color. Every other tone is calculated from it in CSS.">
         {page.title}
       </Title>
       <h2>The accent color</h2>

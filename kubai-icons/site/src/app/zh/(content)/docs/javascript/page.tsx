@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "JavaScript 图标与 Web Component", path: "/zh/docs/javascript/", description: "无需框架，通过原生 JavaScript 或 kubai-icon Web Component 创建 SVG 动态图标，导入方式支持摇树优化。" });
@@ -22,6 +23,8 @@ document.querySelector("#toolbar").append(
       <p>
         <code>trigger: &quot;parent&quot;</code> 和 <code>trigger: &quot;auto&quot;</code> 只有在创建图标后同步添加到页面时才生效，如本例所示。如果要稍后添加图标，请参见<a href="#server-rendering">在服务端渲染</a>，并自行绑定。
       </p>
+      <h2>风格与导入路径</h2>
+      <p>从 <code>kubai-icons</code> 导入分层图标，从 <code>kubai-icons/duotone</code> 导入<Link href="/zh/docs/guides/duotone/">双色图标</Link>，从 <code>kubai-icons/line</code> 导入<Link href="/zh/docs/guides/line/">线性图标</Link>（额外支持 <code>strokeWidth</code> 与四种线性变体）。原生 JavaScript 项目中的线性图标同样可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>在圆润与锐利之间重绘。</p>
       <h2>替换占位元素</h2>
       <p>在需要显示图标的位置添加带有 <code>data-kubai</code> 的元素，然后调用 <code>replaceIcons</code>，将每个元素替换为对应的 SVG。所有用到的图标都要列在 <code>icons</code> 选项中。本例假定项目使用打包工具：</p>
       <Code lang="html" code={`<i data-kubai="folder" data-size="32"></i>
@@ -42,7 +45,7 @@ document.querySelector("#toolbar").append(
       <p>
         在中国大陆访问 jsDelivr 可能不稳定。生产环境建议用 npm 安装后随项目打包。如果需要使用 CDN，可以改用南方科技大学的镜像，这个地址必须写确切的版本号：
       </p>
-      <Code lang="html" code={`<script type="module" src="https://mirrors.sustech.edu.cn/unpkg/kubai-icons@0.16.0/dist/cdn/element.js"></script>`} />
+      <Code lang="html" code={`<script type="module" src="https://mirrors.sustech.edu.cn/unpkg/kubai-icons@0.31.1/dist/cdn/element.js"></script>`} />
       <h2 id="server-rendering">在服务端渲染</h2>
       <p><code>toSvg</code> 以 HTML 字符串的形式返回图标，不带动效：</p>
       <Code lang="js" code={`import { toSvg, Folder } from "kubai-icons";

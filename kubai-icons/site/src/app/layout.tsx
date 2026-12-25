@@ -9,6 +9,7 @@ import { PointerMode } from "@/components/pointer-mode";
 import { LanguageHint } from "@/components/language-hint";
 import { Scrollbars } from "@/components/ui/scroll-area";
 import { Toaster } from "@/components/ui/sonner";
+import { Hints } from "@/components/hints";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HOME_DESCRIPTION } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SiteFooter />
             {/* Clear of the collection bar, which sits at the same place. */}
             <Toaster position="bottom-center" offset={{ bottom: 84 }} mobileOffset={{ bottom: 84 }} />
+            <Hints />
           </TooltipProvider>
         </ThemeProvider>
         <PointerMode />

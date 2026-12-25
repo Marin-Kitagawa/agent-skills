@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { CopyIcon } from "@/components/kit/ui-icons";
 import { copyText } from "@/components/copy-button";
+import { DocLink } from "@/components/doc-link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { submitPrompt } from "@/lib/site";
@@ -18,7 +19,7 @@ export function AgentSubmit() {
     <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <p className="text-body">
         {tr("Hand it to an AI agent", "交给 AI / Agent")}
-        <Link href={`${loc("/docs/contributing/")}#submit-an-icon`} target="_blank" rel="noreferrer" className="tap relative ms-3 text-control text-muted-foreground underline underline-offset-4 hover:text-foreground">{tr("Guide", "说明")}</Link>
+        <DocLink href="/docs/contributing/#submit-an-icon" about={tr("Hand it to an AI agent", "交给 AI / Agent")} className="ms-3" />
       </p>
       <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
         <Link href={loc("/skill/")} className={buttonVariants({ variant: "outline", className: MOBILE_XL_BUTTON })}>{tr("Install the skill", "安装 Skill")}</Link>

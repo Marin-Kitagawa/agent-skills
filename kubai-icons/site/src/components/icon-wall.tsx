@@ -6,7 +6,7 @@ import {
   PlayingCards, Kite, Pinwheel, RollerSkate, Trophy, FerrisWheel, HotAirBalloon, Lighthouse, Windmill, Castle, Campfire,
   Magnet, Wand, Bomb, PiggyBank, Gift, Cake, Donut, IceCream, Popcorn, Sushi, Watermelon, Cat, Dog, Bee, Butterfly, Whale,
 } from "kubai-icons-react";
-import { XBrandIcon } from "@/components/kit/ui-icons";
+import { PlusIcon } from "@/components/kit/ui-icons";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import { cn } from "@/lib/utils";
@@ -157,26 +157,31 @@ export function IconWall({ cards }: { cards: WallCard[] }) {
   );
 }
 
-/** A card for a place on the wall that is still open, linking to a message on X. */
-function OpenCard({ title, action, href, style }: { title: string; action: string; href: string; style: CSSProperties }) {
+/** A card for a place on the wall that is still open: a dashed box with a plus, linking to a message on X. */
+function OpenCard({ title, note, action, href, style }: Open & { style: CSSProperties }) {
   return (
     <a
+      data-kubai-trigger
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group rise-in col-span-4 flex flex-col justify-center rounded-tile border border-dashed border-[#5393FF]/50 bg-[#5393FF]/5 px-4 leading-snug transition-colors hover:bg-[#5393FF]/10 sm:col-span-2"
+      data-tip={action}
+      className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
       style={style}
     >
-      <span className="truncate text-control font-semibold">{title}</span>
-      <span className="flex items-center gap-1 truncate text-caption font-medium text-[#5393FF]">
-        <XBrandIcon aria-hidden className="size-3 shrink-0" />
-        {action}
+      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover:border-foreground/60 group-hover:text-foreground">
+        <PlusIcon className="size-4" />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-control font-medium">{title}</span>
+        <span className="block truncate text-control text-muted-foreground">{note}</span>
       </span>
     </a>
   );
 }
 
-type Open = { title: string; action: string; href: string };
+/** The open place's words: its title, the line under it, and what following the link does. */
+type Open = { title: string; note: string; action: string; href: string };
 
 /** Partners' sites, each share image taking two tiles, with the open place in the middle. */
 export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Open }) {
@@ -202,7 +207,7 @@ export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Ope
   const cards = [...sites];
   cards.splice(Math.round(sites.length / 2), 0, {
     key: "open",
-    render: (style) => <OpenCard title={open.title} action={open.action} href={open.href} style={style} />,
+    render: (style) => <OpenCard {...open} style={style} />,
   });
   return <IconWall cards={cards} />;
 }

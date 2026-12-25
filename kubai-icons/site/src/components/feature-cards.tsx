@@ -34,12 +34,13 @@ const ICON = 36;
 
 function Card({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-5 bg-background p-panel">
-      <div className="flex min-h-22 flex-col justify-between gap-3">{children}</div>
-      <div className="space-y-1.5">
-        <h2 className="font-medium">{title}</h2>
+    <div className="flex flex-col gap-6 bg-background p-panel">
+      <div className="space-y-1">
+        <h2 className="text-body font-medium">{title}</h2>
         <p className="text-body text-muted-foreground">{body}</p>
       </div>
+      {/* Pinned to the bottom, so the examples line up across cards whose text wraps differently. */}
+      <div className="mt-auto flex min-h-22 flex-col justify-between gap-3">{children}</div>
     </div>
   );
 }
@@ -56,7 +57,7 @@ function MotionCard() {
       <Row>
         {MOTION[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={MOTION_COLORS[i]} {...extra} />)}
       </Row>
-      <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
+      <p className="flex h-8 items-center text-body text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
     </Card>
   );
 }
@@ -89,7 +90,7 @@ function BadgesCard() {
       {style !== "duotone" ? (
         <Segmented fill value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
       ) : (
-        <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
+        <p className="flex h-8 items-center text-body text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
       )}
     </Card>
   );
@@ -118,7 +119,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
           );
         })}
       </div>
-      <p key={summary} className="flex h-8 items-center text-caption text-muted-foreground tabular-nums">{summary}</p>
+      <p key={summary} className="flex h-8 items-center text-body text-muted-foreground tabular-nums">{summary}</p>
     </Card>
   );
 }

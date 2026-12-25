@@ -12,7 +12,7 @@ const FACTS: [string, string, string][] = [
   ["网格", "线性：24 网格，圆角描边。双色：16 网格，实心", "默认尺寸下为 24 网格，光学尺寸可在 20 到 48 之间调整"],
   ["调整方式", "线性：粗细可取大于 0 的任意值，有四种变体，都通过 props 设置", "可变字体的轴：填充、字重（100 到 700）、等级和光学尺寸"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效；轴数值之间的变化可以用 CSS 过渡实现"],
-  ["图标数量", "线性约 1,440 个，双色 802 个，分层 979 个（加上带角标和带斜线的版本共 3,105 个）", "3,000 个以上，每个都有三种风格"],
+  ["图标数量", "线性 1,463 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "3,000 个以上，每个都有三种风格"],
   ["提供方式", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "Google Fonts 提供的可变图标字体和 SVG 文件；各框架的封装由社区软件包提供"],
   ["许可证", "MIT", "Apache 2.0"],
 ];
@@ -88,14 +88,13 @@ import { Bell, Heart } from "kubai-icons-react/line";
           <tr><td><code>wght</code></td><td><code>strokeWidth</code>。按视觉效果选择：默认字重 400 约对应 2，字重更细时取小一些，更粗时取大一些</td></tr>
           <tr><td><code>GRAD</code></td><td>没有对应项；在深色背景上把 <code>strokeWidth</code> 略微调小，效果相近</td></tr>
           <tr><td><code>opsz</code></td><td>没有对应项；16 像素时用 2.5，32 像素及以上用 1.5</td></tr>
-          <tr><td>Outlined、Rounded、Sharp</td><td>线性风格是圆角描边，最接近 Rounded</td></tr>
+          <tr><td>Outlined、Rounded、Sharp</td><td>线性风格默认为圆角描边（接近 Rounded），可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>重绘为 <code>crisp</code>（Outlined）或 <code>sharp</code>（Sharp）</td></tr>
         </tbody>
       </table>
       <p>需要无障碍名称时传入 <code>title</code>；不传时图标对屏幕阅读器隐藏，和作为装饰的字体图标通常的处理一样。如果通过组件库使用 Material 图标，对应方式相同：MUI 的 <code>fontSize</code> 这类尺寸参数改为以像素为单位的 <code>size</code>，主题色改为 CSS 颜色。在纯 HTML 中用 Web Component 替换 span：<code>&lt;kubai-icon name=&quot;bell&quot; icon-style=&quot;line&quot;&gt;</code>，详见<Link href="/zh/docs/guides/no-build/">无需构建工具</Link>。</p>
       <h2>没有直接对应的部分</h2>
       <ul>
         <li><strong>等级和光学尺寸。</strong>Kubai 线性图标只调整描边粗细，按尺寸和背景选择合适的值即可。</li>
-        <li><strong>Sharp 风格。</strong>线性图标的端点和转角都是圆角。</li>
         <li><strong>以文本形式写的名称。</strong>写在 span 里的 Material 名称要改成 import。运行时才确定的图标，可以使用 <code>kubai-icons-react/line/dynamic</code> 中的 <Link href="/zh/docs/react/"><code>DynamicIcon</code></Link> 或 Web Component，两者都接受字符串形式的名称。</li>
         <li><strong>线性风格里没有的物件。</strong>Material Symbols 覆盖的物件更多，尤其是系统和设备类符号。先在<Link href="/zh/icons/?style=line">线性图标</Link>中搜索；没有的话，可以使用同名的分层或双色图标，或用 <Link href="/zh/skill/">kubai-line Skill</Link> 绘制。</li>
       </ul>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IconBrowser } from "@/components/browser/icon-browser";
 import { Container } from "@/components/kit/layout";
-import { allCategories } from "@/lib/catalog";
+import { allCategories, freshStyles } from "@/lib/catalog";
 import { localize, translated } from "@/lib/i18n";
 import { pageLanguage } from "@/lib/page-language";
 import { pageMeta } from "@/lib/seo";
@@ -22,7 +22,7 @@ export default async function IconsPage({ params }: Props) {
   return (
     <Container className="pt-8 lg:pt-stick">
       <h1 className="sr-only">{translated(locale, "Search animated SVG icons")}</h1>
-      <IconBrowser categories={allCategories()} />
+      <IconBrowser categories={allCategories()} fresh={freshStyles()} />
     </Container>
   );
 }

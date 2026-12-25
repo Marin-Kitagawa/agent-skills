@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { ArrowSvg, arrowPlace } from "@/components/ui/arrow"
 import { cn } from "@/lib/utils"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
@@ -17,7 +18,8 @@ function PopoverContent({
   align = "center",
   alignOffset = 0,
   side = "bottom",
-  sideOffset = 4,
+  sideOffset = 10,
+  children,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
@@ -40,7 +42,12 @@ function PopoverContent({
             className
           )}
           {...props}
-        />
+        >
+          {children}
+          <PopoverPrimitive.Arrow className={arrowPlace}>
+            <ArrowSvg />
+          </PopoverPrimitive.Arrow>
+        </PopoverPrimitive.Popup>
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
   )

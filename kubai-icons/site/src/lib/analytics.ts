@@ -45,10 +45,12 @@ export type EventName =
   | "filter_category"
   | "switch_style"
   | "install_copy"
+  | "shape_copy"
   | "request_icon"
   | "icon_submit"
   | "feedback_open"
-  | "author_x_open";
+  | "author_x_open"
+  | "sponsor_open";
 
 /** The global name of the Umami before-send hook (see sendableUrl). */
 export const UMAMI_BEFORE_SEND = "kubaiUmamiBeforeSend";

@@ -25,6 +25,8 @@ import { Folder, BellOff } from "kubai-icons-vue";
       <div className="my-5 space-y-5">
           <h2>Props</h2>
           <p>The props are <code>size</code>, <code>color</code>, <code>variant</code>, <code>badgeColor</code>, <code>trigger</code>, <code>hover</code>, <code>active</code>, <code>defaultActive</code> and <code>title</code>. They work as described in the <Link href="/docs/react/#props">React props table</Link>. Use <code>v-model:active</code> to bind the on/off state of a toggle icon.</p>
+          <h2>Styles</h2>
+          <p>Import layered icons from <code>kubai-icons-vue</code>, <Link href="/docs/guides/duotone/">two-tone icons</Link> from <code>kubai-icons-vue/duotone</code>, and <Link href="/docs/guides/line/">line icons</Link> from <code>kubai-icons-vue/line</code>. Line icons also accept <code>:stroke-width</code> and four variants, and can be reshaped from round to sharp with the <Link href="/docs/guides/style-engine/">style engine</Link>.</p>
           <h2>Trigger from a parent</h2>
           <p>To play the motion when a whole button is hovered or receives keyboard focus, add <code>data-kubai-trigger</code> to the button and <code>trigger=&quot;parent&quot;</code> to the icon:</p>
         </div>

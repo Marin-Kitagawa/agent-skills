@@ -27,9 +27,11 @@ export default function Page() {
         <thead><tr><th>属性</th><th>默认值</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>name</code></td><td>无</td><td>图标的 kebab-case 名称，例如 <code>folder-plus</code>。名称不存在时不显示任何内容。</td></tr>
+          <tr><td><code>icon-style</code></td><td>layered</td><td>设为 <code>duotone</code> 使用<Link href="/zh/docs/guides/duotone/">双色风格</Link>，设为 <code>line</code> 使用<Link href="/zh/docs/guides/line/">线性风格</Link>；不设置时为默认的分层风格。</td></tr>
           <tr><td><code>size</code></td><td>24</td><td>宽度和高度，单位为像素。</td></tr>
           <tr><td><code>color</code></td><td>currentColor</td><td>主色，所有色调都由它计算得出。</td></tr>
-          <tr><td><code>variant</code></td><td>color</td><td><code>soft</code> 使用更浅的填充色和更深的轮廓。</td></tr>
+          <tr><td><code>variant</code></td><td>color / outline</td><td>分层图标为 <code>color</code> 或 <code>soft</code>；线性图标为 <code>outline</code>、<code>line-duo</code>、<code>fill</code> 或 <code>solid-tint</code>。</td></tr>
+          <tr><td><code>stroke-width</code></td><td>2</td><td><code>icon-style=&quot;line&quot;</code> 时的线条粗细（大于 0 的任意数值）。</td></tr>
           <tr><td><code>badge-color</code></td><td>深灰色</td><td>角标圆底的颜色，也可以设为 <code>semantic</code>。</td></tr>
           <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>、<code>parent</code>、<code>auto</code> 或 <code>none</code>，见下文。</td></tr>
           <tr><td><code>label</code></td><td>无</td><td>无障碍名称。不设置时，屏幕阅读器会跳过这个图标。</td></tr>
@@ -78,9 +80,11 @@ declare module "solid-js" {
     interface IntrinsicElements {
       "kubai-icon": JSX.HTMLAttributes<HTMLElement> & {
         name?: string;
+        "icon-style"?: "layered" | "duotone" | "line";
         size?: number | string;
         color?: string;
-        variant?: "color" | "soft";
+        variant?: "color" | "soft" | "outline" | "line-duo" | "fill" | "solid-tint";
+        "stroke-width"?: number | string;
         "badge-color"?: string;
         trigger?: "hover" | "parent" | "auto" | "none";
         label?: string;
@@ -129,7 +133,7 @@ export class ToolbarComponent {
       <Faq
         heading="常见问题"
         items={[
-          { q: "CDN 脚本加载的是哪个版本？", a: "带 `@0` 的地址会加载最新的 0.x 版本，页面不用修改就能用上新图标。CDN 切换到新版本可能需要一段时间。如果希望页面保持不变，可以固定一个具体版本，例如 `kubai-icons@0.16.0`。" },
+          { q: "CDN 脚本加载的是哪个版本？", a: "带 `@0` 的地址会加载最新的 0.x 版本，页面不用修改就能用上新图标。CDN 切换到新版本可能需要一段时间。如果希望页面保持不变，可以固定一个具体版本，例如 `kubai-icons@0.31.1`。" },
           { q: "Web Component 可以在 React、Vue、Svelte 或 Solid 中使用吗？", a: "可以，但在这些框架中更适合使用 `kubai-icons-react`、`kubai-icons-vue`、`kubai-icons-svelte` 和 `kubai-icons-solid`：它们支持服务端渲染，并通过 props 设置。" },
           { q: "怎样查到图标的名称？", a: "打开图标库，按词语或含义搜索即可。每个图标的面板上都会显示它的 kebab-case 名称，例如 `calendar-check`。" },
           { q: "动效对无障碍友好吗？", a: "键盘焦点会像悬停一样播放动效，触屏设备上点按会播放，设置了 `prefers-reduced-motion` 时不播放动画。" },

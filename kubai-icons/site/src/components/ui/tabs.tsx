@@ -1,10 +1,10 @@
 "use client"
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
-import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Glide } from "@/components/kit/glide"
-import { raised } from "@/components/kit/styles"
+import { scrollRow, useScrollRow } from "@/components/kit/scroll-row"
+import { raised, well } from "@/components/kit/styles"
 
 function Tabs({
   className,
@@ -24,37 +24,23 @@ function Tabs({
   )
 }
 
-const tabsListVariants = cva(
-  "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 pointer-coarse:group-data-horizontal/tabs:h-10 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
-  {
-    variants: {
-      variant: {
-        default: "bg-(--control-well) shadow-(--control-well-shadow)",
-        line: "gap-1 bg-transparent",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
-
-function TabsList({
-  className,
-  variant = "default",
-  children,
-  ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+/** A row of tabs. When it doesn't fit, it scrolls sideways, with an arrow at each edge that has more past it. */
+function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
+  const { ref, style, arrows } = useScrollRow<HTMLDivElement>()
   return (
-    <TabsPrimitive.List
-      data-slot="tabs-list"
-      data-variant={variant}
-      className={cn("relative isolate", tabsListVariants({ variant }), className)}
-      {...props}
-    >
-      {children}
-      {variant === "default" && <Glide selector="[aria-selected=true]" className={cn("rounded-md", raised)} />}
-    </TabsPrimitive.List>
+    <div className={cn("relative w-fit max-w-full min-w-0 rounded-lg", well)}>
+      {arrows}
+      <TabsPrimitive.List
+        ref={ref}
+        data-slot="tabs-list"
+        style={style}
+        className={cn("relative isolate flex h-8 items-center rounded-lg p-[3px] text-muted-foreground pointer-coarse:h-10", scrollRow, className)}
+        {...props}
+      >
+        {children}
+        <Glide selector="[aria-selected=true]" className={cn("rounded-md", raised)} />
+      </TabsPrimitive.List>
+    </div>
   )
 }
 
@@ -63,11 +49,9 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-control font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
-        "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
-        "group-data-[variant=default]/tabs-list:in-[[data-glide]]:data-active:bg-transparent! group-data-[variant=default]/tabs-list:in-[[data-glide]]:data-active:shadow-none! dark:in-[[data-glide]]:data-active:border-transparent!",
-        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        "relative inline-flex h-full flex-[1_0_auto] items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-control font-medium whitespace-nowrap text-foreground/60 transition-all hover:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-active:bg-background data-active:text-foreground data-active:shadow-sm dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+        "in-[[data-glide]]:data-active:bg-transparent! in-[[data-glide]]:data-active:shadow-none! dark:in-[[data-glide]]:data-active:border-transparent!",
         className
       )}
       {...props}
@@ -85,4 +69,4 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+export { Tabs, TabsList, TabsTrigger, TabsContent }

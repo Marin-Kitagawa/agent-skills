@@ -25,6 +25,8 @@ import { Folder, BellOff } from "kubai-icons-vue";
       <div className="my-5 space-y-5">
           <h2>Props</h2>
           <p>可用的 props 有 <code>size</code>、<code>color</code>、<code>variant</code>、<code>badgeColor</code>、<code>trigger</code>、<code>hover</code>、<code>active</code>、<code>defaultActive</code> 和 <code>title</code>，用法与 <Link href="/zh/docs/react/#props">React props 表格</Link>中的说明相同。使用 <code>v-model:active</code> 绑定切换型图标的状态。</p>
+          <h2>风格与导入路径</h2>
+          <p>从 <code>kubai-icons-vue</code> 导入分层图标，从 <code>kubai-icons-vue/duotone</code> 导入<Link href="/zh/docs/guides/duotone/">双色图标</Link>，从 <code>kubai-icons-vue/line</code> 导入<Link href="/zh/docs/guides/line/">线性图标</Link>。线性图标额外支持 <code>:stroke-width</code> 与四种变体，并可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>在圆润与锐利之间重绘造型。</p>
           <h2>由父元素触发</h2>
           <p>要在悬停于整个按钮或按钮获得键盘焦点时播放动效，请在按钮上添加 <code>data-kubai-trigger</code>，并在图标上设置 <code>trigger=&quot;parent&quot;</code>：</p>
         </div>

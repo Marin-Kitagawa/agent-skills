@@ -81,7 +81,7 @@ export function GitHubStars({ className }: { className?: string }) {
       rel="noreferrer"
       data-kubai-trigger
       aria-label={label}
-      title={label}
+      data-tip={label}
       className={cn(buttonVariants({ variant: "outline" }), "gap-0 ps-2 pe-2.5 text-muted-foreground tabular-nums", className)}
     >
       {/* Narrow bars keep the count, which says more than the logo does. */}

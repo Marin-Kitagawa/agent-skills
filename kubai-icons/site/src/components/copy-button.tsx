@@ -28,8 +28,8 @@ function copyBySelection(text: string) {
   return ok;
 }
 
-/** Copies text and confirms it with a sound and a toast; `quiet` leaves the toast to the caller. */
-export async function copyText(text: string, { quiet = false }: { quiet?: boolean } = {}) {
+/** Copies text and confirms it with a sound and a toast. */
+export async function copyText(text: string) {
   let ok = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -38,12 +38,13 @@ export async function copyText(text: string, { quiet = false }: { quiet?: boolea
     ok = copyBySelection(text);
   }
   sound(ok ? "copy" : "error");
-  if (ok && !quiet) toast.success(pick(browserLocale(), "Copied", "已复制"));
+  if (ok) toast.success(pick(browserLocale(), "Copied", "已复制"));
   if (!ok) toast.error(pick(browserLocale(), "Copy failed", "复制失败"));
   return ok;
 }
 
-export function CopyButton({ text, className, onCopy }: { text: string; className?: string; onCopy?: () => void }) {
+/** `label`: what the button copies, for when the text beside it does not make that clear. */
+export function CopyButton({ text, label, className, onCopy }: { text: string; label?: string; className?: string; onCopy?: () => void }) {
   const [done, setDone] = useState(false);
   const tr = useTr();
   return (
@@ -51,7 +52,8 @@ export function CopyButton({ text, className, onCopy }: { text: string; classNam
       variant="ghost"
       size="icon-sm"
       className={cn("text-muted-foreground", className)}
-      aria-label={tr("Copy", "复制")}
+      aria-label={label ?? tr("Copy", "复制")}
+      data-tip={label}
       data-kubai-trigger
       onClick={async () => {
         if (await copyText(text)) {

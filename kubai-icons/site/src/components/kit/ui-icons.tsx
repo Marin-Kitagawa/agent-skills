@@ -11,6 +11,7 @@ import type { KubaiIconComponent, KubaiIconProps } from "kubai-icons-react";
 import arrowLeft from "kubai-icons/line/icons/arrow-left";
 import check from "kubai-icons/line/icons/check";
 import chevronDown from "kubai-icons/line/icons/chevron-down";
+import chevronLeft from "kubai-icons/line/icons/chevron-left";
 import chevronRight from "kubai-icons/line/icons/chevron-right";
 import chevronUp from "kubai-icons/line/icons/chevron-up";
 import circle from "kubai-icons/line/icons/circle";
@@ -21,7 +22,9 @@ import fileCode from "kubai-icons/line/icons/file-code";
 import info from "kubai-icons/line/icons/info";
 import loaderCircle from "kubai-icons/line/icons/loader-circle";
 import play from "kubai-icons/line/icons/play";
+import ruler from "kubai-icons/line/icons/ruler";
 import search from "kubai-icons/line/icons/search";
+import strokeWidth from "kubai-icons/line/icons/stroke-width";
 import triangleAlert from "kubai-icons/line/icons/triangle-alert";
 import x from "kubai-icons/line/icons/x";
 // Moving icons: the React components, with their hover motion.
@@ -29,6 +32,7 @@ import Bookmark from "kubai-icons-react/line/icons/bookmark";
 import Copy from "kubai-icons-react/line/icons/copy";
 import Download from "kubai-icons-react/line/icons/download";
 import ExternalLink from "kubai-icons-react/line/icons/external-link";
+import FileText from "kubai-icons-react/line/icons/file-text";
 import Languages from "kubai-icons-react/line/icons/languages";
 import LayoutGrid from "kubai-icons-react/line/icons/layout-grid";
 import Link from "kubai-icons-react/line/icons/link";
@@ -39,6 +43,8 @@ import MoreHorizontal from "kubai-icons-react/line/icons/more-horizontal";
 import Pause from "kubai-icons-react/line/icons/pause";
 import Play from "kubai-icons-react/line/icons/play";
 import Plus from "kubai-icons-react/line/icons/plus";
+import Rocket from "kubai-icons-react/line/icons/rocket";
+import Sliders from "kubai-icons-react/line/icons/sliders";
 import SunLine from "kubai-icons-react/line/icons/sun";
 import Upload from "kubai-icons-react/line/icons/upload";
 import Volume2 from "kubai-icons-react/line/icons/volume-2";
@@ -48,8 +54,8 @@ type Variant = "outline" | "fill";
 export type UiIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & { size?: number | string; strokeWidth?: number; title?: string };
 
 /** A still line icon: its markup and nothing else. */
-function still(icon: KubaiIconData, name: string, variant?: Variant) {
-  const C = forwardRef<SVGSVGElement, UiIconProps>(({ size = 24, strokeWidth, title, className, ...rest }, ref) => {
+function still(icon: KubaiIconData, name: string, variant?: Variant, stroke?: number) {
+  const C = forwardRef<SVGSVGElement, UiIconProps>(({ size = 24, strokeWidth = stroke, title, className, ...rest }, ref) => {
     // Masks in the markup need an id of their own on the page.
     const id = "k" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
     const inner = useMemo(() => ({ __html: (title ? `<title>${title.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>` : "") + lineIconMarkup(icon, { strokeWidth, variant }).replace(/__K__/g, id) }), [strokeWidth, title, id]);
@@ -74,6 +80,13 @@ function still(icon: KubaiIconData, name: string, variant?: Variant) {
   return C;
 }
 
+/**
+ * A chevron, drawn to sit beside text. The icon fills two thirds of its own grid, which is taller
+ * than the letters next to it, so here it gets a wider margin: at size-4 it is 8px tall, with a
+ * stroke about as thick as the text's. The box keeps its size, so spacing and rotation still work.
+ */
+const chevron = (icon: KubaiIconData, name: string) => still({ ...icon, viewBox: "-4 -4 32 32" }, name, undefined, 2.25);
+
 /** A line icon that plays its motion when the control around it is hovered. */
 function moving(Icon: KubaiIconComponent, name: string, variant?: Variant) {
   const C = forwardRef<SVGSVGElement, UiIconProps & Pick<KubaiIconProps, "hover">>((props, ref) => <Icon ref={ref} trigger="parent" variant={variant} {...props} />);
@@ -83,9 +96,10 @@ function moving(Icon: KubaiIconComponent, name: string, variant?: Variant) {
 
 export const ArrowLeftIcon = still(arrowLeft, "ArrowLeftIcon");
 export const CheckIcon = still(check, "CheckIcon");
-export const ChevronDownIcon = still(chevronDown, "ChevronDownIcon");
-export const ChevronRightIcon = still(chevronRight, "ChevronRightIcon");
-export const ChevronUpIcon = still(chevronUp, "ChevronUpIcon");
+export const ChevronDownIcon = chevron(chevronDown, "ChevronDownIcon");
+export const ChevronLeftIcon = chevron(chevronLeft, "ChevronLeftIcon");
+export const ChevronRightIcon = chevron(chevronRight, "ChevronRightIcon");
+export const ChevronUpIcon = chevron(chevronUp, "ChevronUpIcon");
 export const CircleIcon = still(circle, "CircleIcon");
 export const CircleAlertIcon = still(circleAlert, "CircleAlertIcon");
 export const CircleCheckIcon = still(circleCheck, "CircleCheckIcon");
@@ -95,7 +109,9 @@ export const FileCodeIcon = still(fileCode, "FileCodeIcon");
 export const InfoIcon = still(info, "InfoIcon");
 export const LoaderIcon = still(loaderCircle, "LoaderIcon");
 export const PlayFillIcon = still(play, "PlayFillIcon", "fill");
+export const RulerIcon = still(ruler, "RulerIcon");
 export const SearchIcon = still(search, "SearchIcon");
+export const StrokeWidthIcon = still(strokeWidth, "StrokeWidthIcon");
 export const TriangleAlertIcon = still(triangleAlert, "TriangleAlertIcon");
 export const XIcon = still(x, "XIcon");
 
@@ -103,6 +119,7 @@ export const BookmarkIcon = moving(Bookmark, "BookmarkIcon");
 export const BookmarkFillIcon = moving(Bookmark, "BookmarkFillIcon", "fill");
 export const CopyIcon = moving(Copy, "CopyIcon");
 export const DownloadIcon = moving(Download, "DownloadIcon");
+export const FileTextIcon = moving(FileText, "FileTextIcon");
 export const ExternalLinkIcon = moving(ExternalLink, "ExternalLinkIcon");
 export const LanguagesIcon = moving(Languages, "LanguagesIcon");
 export const LayoutGridIcon = moving(LayoutGrid, "LayoutGridIcon");
@@ -114,6 +131,8 @@ export const PauseIcon = moving(Pause, "PauseIcon");
 export const PlayIcon = moving(Play, "PlayIcon");
 export const PlusIcon = moving(Plus, "PlusIcon");
 export const MoonIcon = moving(MoonLine, "MoonIcon");
+export const RocketIcon = moving(Rocket, "RocketIcon");
+export const SlidersIcon = moving(Sliders, "SlidersIcon");
 export const SunIcon = moving(SunLine, "SunIcon");
 export const UploadIcon = moving(Upload, "UploadIcon");
 export const VolumeIcon = moving(Volume2, "VolumeIcon");

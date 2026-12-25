@@ -10,7 +10,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.">
+      <Title lead="shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.">
         {page.title}
       </Title>
       <h2>Install</h2>

@@ -21,6 +21,35 @@ export default function Page() {
           </ul>
           <h2>Large icon sets</h2>
           <p>Each icon uses SVG filters for its shadow and highlight. If you show hundreds of icons, render only the visible rows, or use the <Link href="/docs/static/">static SVG files</Link> in <code>&lt;img&gt;</code> tags, which the browser rasterizes once.</p>
+          <h2>Sidebars, toolbars and icon walls</h2>
+          <p>A layered icon&apos;s shadow and highlight are SVG filters, and the browser computes them again each time the icon is repainted. Icons painted in the same compositing layer repaint together, so one moving icon, or a parent that keeps repainting, makes its neighbors repaint too. This matters where 10 to 30 animated icons sit close together, as in a sidebar, a navigation list, a toolbar or an icon wall.</p>
+          <p>Give each icon a compositing layer of its own: put <code>will-change: transform</code> on an element around the icon, such as the icon slot of a navigation item or a grid tile, and keep it there all the time.</p>
+        </div>
+      <Code lang="tsx" code={`import { Folder } from "kubai-icons-react";
+
+export function NavItem() {
+  return (
+    <a href="/files" className="nav-item">
+      <span className="icon-slot">
+        <Folder size={20} trigger="auto" />
+      </span>
+      Files
+    </a>
+  );
+}`} />
+      <Code lang="css" code={`.icon-slot {
+  display: inline-flex;
+  will-change: transform;
+}`} />
+      <div className="my-5 space-y-5">
+          <p>Do not put <code>will-change</code> on the <code>&lt;svg&gt;</code> itself. Safari draws an SVG with filters a fraction of a pixel off when it is a layer of its own, and adding the layer only while the icon moves makes the shadow and highlight jump when the motion starts and ends. Chromium places a layer on whole pixels, so where the wrapper&apos;s size is fractional, the gap between two icons can differ by 1px; the icons stay sharp.</p>
+          <p>Then look for what keeps the area repainting:</p>
+          <ul>
+            <li><code>backdrop-filter</code> on elements over or beside the icons;</li>
+            <li>a collapse or expand transition that animates <code>width</code> instead of <code>transform</code>;</li>
+            <li>animations that never stop and are painted in the same layer as the icons.</li>
+          </ul>
+          <p>The <Link href="/docs/guides/line/">line</Link> and <Link href="/docs/guides/duotone/">two-tone</Link> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.</p>
           <h2>Deep imports</h2>
           <p>Dev servers often load the whole package index, which references every icon. To avoid this, import each icon from its own file:</p>
         </div>

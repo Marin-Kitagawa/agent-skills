@@ -11,7 +11,7 @@ const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标；免费版只有 Stroke Rounded 一种风格"],
   ["网格与描边", "线性：24 网格，圆角描边，粗细可取大于 0 的任意值（默认 2）。双色：16 网格，实心", "24 网格，圆角描边，默认粗细 1.5，可调整"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性约 1,440 个，双色 802 个，分层 979 个（加上带角标和带斜线的版本共 3,105 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
+  ["图标数量", "线性 1,463 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，全部免费", "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "一种颜色；Pro 版的双色风格可设置主色和辅色"],
   ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
@@ -70,7 +70,7 @@ export default function Page() {
         <thead><tr><th>Hugeicons 风格</th><th>外观</th><th>Kubai 中最接近的</th></tr></thead>
         <tbody>
           <tr><td>Stroke Rounded（免费）</td><td>单色圆角线条</td><td>线性风格，<code>variant=&quot;outline&quot;</code></td></tr>
-          <tr><td>Stroke Sharp、Stroke Standard（Pro）</td><td>直角或普通转角的线条</td><td>没有直角风格，用 <code>outline</code></td></tr>
+          <tr><td>Stroke Sharp、Stroke Standard（Pro）</td><td>直角或普通转角的线条</td><td>线性风格配合<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>（<code>sharp</code> 或 <code>crisp</code>）</td></tr>
           <tr><td>Solid（Pro）</td><td>实心形状，细节镂空</td><td>线性风格，<code>variant=&quot;fill&quot;</code></td></tr>
           <tr><td>Duotone（Pro）</td><td>线条加浅色填充的区域</td><td>线性风格，<code>variant=&quot;solid-tint&quot;</code></td></tr>
           <tr><td>Twotone（Pro）</td><td>两种颜色的线条</td><td>线性风格，<code>variant=&quot;line-duo&quot;</code></td></tr>
@@ -109,7 +109,7 @@ import { Home, Bell } from "kubai-icons-react/line";
       <h2>没有直接对应的部分</h2>
       <ul>
         <li><strong>带编号的多种画法。</strong>Kubai Icons 每个物件只有一种画法，<code>Home01Icon</code>、<code>Home02Icon</code> 等都对应 <code>Home</code>。</li>
-        <li><strong>Pro 版的风格。</strong>最接近实心风格的是 <code>variant=&quot;fill&quot;</code> 和<Link href="/zh/docs/guides/duotone/">双色风格</Link>。没有直角风格。</li>
+        <li><strong>Pro 版的多种风格。</strong>实心效果可用线性图标的 <code>variant=&quot;fill&quot;</code> 或<Link href="/zh/docs/guides/duotone/">双色风格</Link>；直角与紧凑圆角可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>生成。</li>
         <li><strong>线性风格里没有的物件。</strong>Hugeicons 覆盖的物件更多。先在<Link href="/zh/icons/?style=line">线性图标</Link>中搜索；没有的话，可以使用同名的分层或双色图标，或用 Skill 绘制。</li>
       </ul>
       <h2>名称对照表</h2>

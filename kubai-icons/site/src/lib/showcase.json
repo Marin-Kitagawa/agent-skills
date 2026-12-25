@@ -566,8 +566,8 @@
     "badge": "Go · MyGo",
     "via": "yldm-tech/mygo-kubai-icons",
     "summary": {
-      "en": "Community Go port rendering 2,871 layered animated icons natively on MyGo.",
-      "zh": "官方 README 推荐的 MyGo 原生 UI 社区移植库（2,871 个分层动效图标）。"
+      "en": "Official Go module rendering 5,400+ animated icons across all three styles natively on MyGo.",
+      "zh": "MyGo 原生 UI 官方 Go 模块，原生绘制分层、双色与线性全部三种风格共 5,400+ 个动效图标。"
     }
   },
   {
@@ -579,8 +579,8 @@
     "badge": "Go · NSGo",
     "via": "nsgo-dev/nsgo-icons-kubai",
     "summary": {
-      "en": "2,871 layered animated icons for native Go desktop apps on NSGo, used by EcoPaste.",
-      "zh": "面向 NSGo 原生 Go 应用的 2,871 个动效图标库，已被 EcoPaste 采用。"
+      "en": "5,400+ animated icons across all three styles for native Go apps on NSGo, used by EcoPaste.",
+      "zh": "面向 NSGo 原生 Go 应用的 5,400+ 个全风格动效图标模块，已被 EcoPaste 采用。"
     }
   },
   {

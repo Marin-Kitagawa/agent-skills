@@ -40,6 +40,8 @@ export function Example() {
             </tbody>
           </table>
           <p>其他 SVG 属性，例如 <code>className</code>、<code>style</code>、事件处理函数和 <code>ref</code>，会透传给 <code>&lt;svg&gt;</code> 元素。</p>
+          <h2>风格与导入路径</h2>
+          <p>从 <code>kubai-icons-react</code> 导入分层图标，从 <code>kubai-icons-react/duotone</code> 导入<Link href="/zh/docs/guides/duotone/">双色图标</Link>，从 <code>kubai-icons-react/line</code> 导入<Link href="/zh/docs/guides/line/">线性图标</Link>。线性图标额外支持 <code>strokeWidth</code> 与四种变体，并可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>在圆润与锐利之间重绘造型。</p>
           <h2>由父元素触发</h2>
           <p>要在悬停于整个按钮或按钮获得键盘焦点时播放动效，请在按钮上添加 <code>data-kubai-trigger</code>，并在图标上设置 <code>trigger=&quot;parent&quot;</code>：</p>
         </div>

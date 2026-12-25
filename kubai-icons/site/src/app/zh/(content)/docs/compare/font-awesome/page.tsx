@@ -10,7 +10,7 @@ export const metadata = learnMeta(HREF, "zh");
 const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "免费版：solid、regular 和品牌图标。Pro 版另有 light、thin、duotone 等风格"],
   ["动效", "每个图标有各自的悬停动效，表现自身含义：铃铛会摇动，文件夹会打开", "可开启的通用动画，例如 spin、beat、bounce 和 shake，可用于任何图标并循环播放"],
-  ["图标数量", "线性约 1,440 个，双色 802 个，分层 979 个（加上带角标和带斜线的版本共 3,105 个）", "免费版约 2,000 个，包括品牌图标；Pro 版数量多得多"],
+  ["图标数量", "线性 1,463 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "免费版约 2,000 个，包括品牌图标；Pro 版数量多得多"],
   ["尺寸", "size prop，单位为像素", "相对文字大小的尺寸，例如 lg 或 2x"],
   ["颜色", "一个主色，所有色调都由它派生", "一种颜色；duotone 图标可设置主色和辅色"],
   ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "Web 字体加 CSS、SVG 加 JavaScript，以及 React、Vue 和 Angular 组件"],
@@ -37,7 +37,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Font Awesome 是一套历史较长的图标工具包，分为免费版和付费的 Pro 版，可以作为 Web 字体或 SVG 组件使用。Kubai Icons 有线性、双色和分层彩色三种风格，名称共用，每个图标都有各自的悬停动效，全部使用 MIT 许可证。">
+      <Title lead="Font Awesome 是一套历史较长的图标工具包，分为免费版和付费的 Pro 版，可以作为 Web 字体或 SVG 组件使用。Kubai Icons 有线性、双色和分层彩色三种风格，名称共用，每个图标都有各自的悬停动效，图标使用 MIT 许可证。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>

@@ -98,7 +98,8 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
   return (
     <div
       ref={ref}
-      className={cn(tile(), "@container rise-in aspect-square rounded-card lg:rounded-tile", playing && "bg-surface-hover")}
+      // Its own layer, so one icon's repaints while moving leave its neighbours' filters alone.
+      className={cn(tile(), "@container rise-in aspect-square rounded-card will-change-transform lg:rounded-tile", playing && "bg-surface-hover")}
       // Tiles arrive along the diagonals, after the headline.
       style={{ "--i": 2 + (index % 5) + Math.floor(index / 5) } as CSSProperties}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}

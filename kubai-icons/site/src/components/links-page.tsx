@@ -12,7 +12,7 @@ export function LinksPage({ locale }: { locale: Locale }) {
       <h1 className="sr-only">{pick(locale, "Partners", "合作伙伴")}</h1>
       <FriendWall
         friends={friends}
-        open={{ title: pick(locale, "Become a partner", "成为合作伙伴"), action: pick(locale, "Message on X", "在 X 上联系"), href: SPONSOR_POST }}
+        open={{ title: pick(locale, "Become a partner", "成为合作伙伴"), note: pick(locale, "Promote your product", "推广你的产品"), action: pick(locale, "Message on X", "在 X 上联系"), href: SPONSOR_POST }}
       />
     </Container>
   );

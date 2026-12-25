@@ -8,6 +8,7 @@ import { KubaiIcon } from "kubai-icons-react";
 import { animate, toSvg, type KubaiIconData } from "kubai-icons";
 import { loadSvgImage } from "@/lib/export";
 import { cn } from "@/lib/utils";
+import { IconWait } from "./skeleton";
 
 export type IconLook = { color?: string; variant?: "color" | "soft"; badgeColor?: string };
 type Pose = "rest" | "hover";
@@ -197,7 +198,7 @@ export function IconImage({ icon, size, raster = size, pose = "rest", ...look }:
   const inset = (size - side) / 2;
   return (
     <span className="relative block shrink-0" style={{ width: size, height: size }}>
-      {!shown && <span className="absolute inset-[14%] rounded-control bg-muted-foreground/8" />}
+      {!shown && <IconWait size={size} className="absolute inset-0" />}
       <canvas
         ref={ref}
         aria-hidden

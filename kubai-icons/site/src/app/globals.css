@@ -84,13 +84,14 @@
   --text-control--line-height: 1.25rem;
   --text-code: 0.8125rem;
   --text-code--line-height: 1.65;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
 
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-brand: var(--brand);
   --color-positive: var(--positive);
+  --color-skeleton: var(--skeleton);
 }
 
 /* Spacing scale: page gutter, vertical rhythm between sections, header height, the gap
@@ -148,6 +149,11 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  /* The radius of a part that sits 1, 3 or 4px inside a control's edge, so the space between the two is even. */
+  --nest: 1;
+  --radius-in-1: calc(var(--radius) - 1px * var(--nest));
+  --radius-in-3: calc(var(--radius) - 3px * var(--nest));
+  --radius-in-4: calc(var(--radius) - 4px * var(--nest));
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -165,6 +171,10 @@
   --surface: color-mix(in oklab, var(--muted) 60%, transparent);
   --surface-hover: var(--muted);
 }
+
+/* Placeholders for what is still loading (.skeleton below). */
+:root { --skeleton: oklch(0.93 0 0); }
+.dark { --skeleton: oklch(0.31 0 0); }
 
 .dark {
   --background: oklch(0.145 0 0);
@@ -242,9 +252,10 @@
 .tk-tag { color: var(--code-tag); }
 .tk-attr { color: var(--code-attr); }
 
-/* The keyboard focus indicator. An outline follows each control's own corners. */
+/* The keyboard focus indicator. An outline follows each control's own corners. The colour is opaque: over a
+   field's border it is one even ring, where a see-through one shows the border as a second, darker line. */
 :root {
-  --focus: color-mix(in oklab, var(--foreground) 55%, transparent);
+  --focus: color-mix(in oklab, var(--foreground) 55%, var(--background));
 }
 
 /* After a click or tap, a modifier key on its own doesn't bring the ring up (see PointerMode).
@@ -256,6 +267,18 @@
   outline: none;
 }
 
+/* A focused text field darkens its own edge. A second line inside the edge would come out thicker round the
+   bends: a browser takes only the line's width off the radius, too little for a squircle. The clear outline
+   shows in Windows high contrast. */
+:is(input, textarea, select):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+:is(input, textarea, select):focus-visible:not([aria-invalid="true"]),
+.field:has(> input:focus-visible) {
+  border-color: var(--focus);
+}
+
 /* For controls inside a scrolling list, which would cut off anything drawn outside them. */
 @utility focus-inset {
   &:focus-visible {
@@ -263,14 +286,15 @@
   }
 }
 
-/* For an area that fills a rounded panel's corner: the ring sits inside it, with its own corners. */
+/* For an area that fills a rounded panel's corner: the ring sits inside it, with its own corners.
+   `--area` is the panel's radius as a multiple of the base one: 2.2 for rounded-panel, 1.4 for rounded-card. */
 @utility focus-area {
   outline: none;
   &::after {
     content: "";
     position: absolute;
     inset: 6px;
-    border-radius: calc(var(--radius) * 1.8);
+    border-radius: calc(var(--area, 2.2) * var(--radius) - 6px * var(--nest));
     pointer-events: none;
   }
   &:focus-visible::after,
@@ -290,9 +314,6 @@
   :is(a, button):not([class*="rounded"]):focus-visible {
     border-radius: 3px;
     outline-offset: 2px;
-  }
-  :is(input, textarea, select):focus-visible {
-    outline-offset: -1px;
   }
   .sr-only:focus-visible {
     outline: none;
@@ -329,7 +350,10 @@
 /* Continuous corners where the browser supports them. A squircle reads tighter than a
    circular arc of the same radius, so the base radius grows to keep the same look. */
 @supports (corner-shape: squircle) {
-  :root { --radius: 1rem; }
+  /* The space round the bend of a squircle stays even when the inner radius is 1.84 x the gap smaller:
+     (√2 - 1) / (√2 (1 - 2^-¼)), where a circular arc needs the gap itself. */
+  :root { --radius: 1rem; --nest: 1.84; }
+  .focus-area::after { corner-shape: squircle; }
   [class*="rounded"]:not(.rounded-full):not(.rounded-pill):not(.rounded-none) {
     corner-shape: squircle;
   }
@@ -370,6 +394,17 @@
   from { scale: 0.6; }
 }
 .swap-pop { animation: swap-pop 0.28s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+
+/* A name that takes another's place in a short list: both slide the way the list goes (--way, 1 or -1),
+   out of sight at the edges. The easing is Material 3's "emphasized". */
+@keyframes slide-in {
+  from { translate: calc(var(--way) * var(--rtl, 1) * (100% + 12px)); }
+}
+@keyframes slide-out {
+  to { translate: calc(var(--way) * var(--rtl, 1) * (-100% - 12px)); }
+}
+.slide-in { animation: slide-in 0.3s cubic-bezier(.2, 0, 0, 1) backwards; }
+.slide-out { animation: slide-out 0.3s cubic-bezier(.2, 0, 0, 1) forwards; }
 
 /* Blocks rising out of a blur. `--i` is a block's place in the sequence. */
 @keyframes rise-in {
@@ -423,6 +458,50 @@
 @media (prefers-reduced-motion: reduce) {
   .page-in, .swap-pop, .rise-in, .reveal { animation: none; }
   .nav-progress:not(.nav-progress-done) { animation: none; scale: 1 1; opacity: 0.6; }
+}
+
+/* ---------- Skeletons (kit/skeleton.tsx) ----------
+   An area that is still loading: bars of one solid colour, and one light that passes over all
+   of them. The light has the colour of a tile and is blended so that it only moves a bar toward
+   that colour: tiles, and the gaps between them, never change. The ground under the tiles is
+   --skeleton-ground, the page unless set. It fades in late, so a quick load never shows it, and
+   what it stands for replaces it at once. */
+.skeleton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--skeleton-ground, var(--background));
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  /* A long area lights up over its first screen only. */
+  height: min(100%, 100dvh);
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--muted) 60%, var(--skeleton-ground, var(--background))) 50%, transparent 75%);
+  opacity: 0.8;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  translate: -100% 0;
+  animation: skeleton-light 1.8s ease-in-out infinite;
+}
+.dark .skeleton::after { mix-blend-mode: darken; }
+[dir="rtl"] .skeleton::after { animation-name: skeleton-light-rtl; }
+@keyframes skeleton-light {
+  from { translate: -100% 0; }
+  80%, to { translate: 100% 0; }
+}
+@keyframes skeleton-light-rtl {
+  from { translate: 100% 0; }
+  80%, to { translate: -100% 0; }
+}
+@keyframes skeleton-in {
+  from { opacity: 0; }
+}
+.skeleton, .skeleton-in { animation: skeleton-in 0.15s ease-out 0.12s backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { content: none; }
+  .skeleton, .skeleton-in { animation-duration: 1ms; }
 }
 
 /* Non-Latin scripts have no use for the tight tracking set for Latin headings, and tall scripts need more room. */

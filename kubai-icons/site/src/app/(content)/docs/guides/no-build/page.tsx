@@ -27,9 +27,11 @@ export default function Page() {
         <thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>name</code></td><td>None</td><td>The icon&apos;s kebab-case name, such as <code>folder-plus</code>. An unknown name renders nothing.</td></tr>
+          <tr><td><code>icon-style</code></td><td>layered</td><td><code>duotone</code> for the <Link href="/docs/guides/duotone/">two-tone style</Link> or <code>line</code> for the <Link href="/docs/guides/line/">line style</Link>; leave unset for layered icons.</td></tr>
           <tr><td><code>size</code></td><td>24</td><td>Width and height in pixels.</td></tr>
           <tr><td><code>color</code></td><td>currentColor</td><td>The accent color that every tone is calculated from.</td></tr>
-          <tr><td><code>variant</code></td><td>color</td><td><code>soft</code> uses lighter fills and darker outlines.</td></tr>
+          <tr><td><code>variant</code></td><td>color / outline</td><td>Layered: <code>color</code> or <code>soft</code>. Line: <code>outline</code>, <code>line-duo</code>, <code>fill</code> or <code>solid-tint</code>.</td></tr>
+          <tr><td><code>stroke-width</code></td><td>2</td><td>Stroke width for <code>icon-style=&quot;line&quot;</code> (any value above 0).</td></tr>
           <tr><td><code>badge-color</code></td><td>dark gray</td><td>Color of the badge disc, or <code>semantic</code>.</td></tr>
           <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>, <code>parent</code>, <code>auto</code> or <code>none</code>. See below.</td></tr>
           <tr><td><code>label</code></td><td>None</td><td>Accessible name. Without it, screen readers skip the icon.</td></tr>
@@ -78,9 +80,11 @@ declare module "solid-js" {
     interface IntrinsicElements {
       "kubai-icon": JSX.HTMLAttributes<HTMLElement> & {
         name?: string;
+        "icon-style"?: "layered" | "duotone" | "line";
         size?: number | string;
         color?: string;
-        variant?: "color" | "soft";
+        variant?: "color" | "soft" | "outline" | "line-duo" | "fill" | "solid-tint";
+        "stroke-width"?: number | string;
         "badge-color"?: string;
         trigger?: "hover" | "parent" | "auto" | "none";
         label?: string;
@@ -129,7 +133,7 @@ export class ToolbarComponent {
       <Faq
         heading="Questions"
         items={[
-          { q: "Which version does the CDN script load?", a: "A URL with `@0` loads the latest 0.x release, so new icons become available without changing the page. The CDN can take a while to switch to a new release. Pin an exact version, such as `kubai-icons@0.16.0`, to keep a page unchanged." },
+          { q: "Which version does the CDN script load?", a: "A URL with `@0` loads the latest 0.x release, so new icons become available without changing the page. The CDN can take a while to switch to a new release. Pin an exact version, such as `kubai-icons@0.31.1`, to keep a page unchanged." },
           { q: "Does the web component work with React, Vue, Svelte or Solid?", a: "It does, but the `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte` and `kubai-icons-solid` packages are a better fit there: they render on the server and take props." },
           { q: "How do I find an icon's name?", a: "Open the icon browser and search by word or meaning. Each icon's panel shows its kebab-case name, such as `calendar-check`." },
           { q: "Is the motion accessible?", a: "Keyboard focus plays the motion as hover does, a tap plays it on touch screens, and `prefers-reduced-motion` skips the animation." },

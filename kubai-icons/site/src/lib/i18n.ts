@@ -63,8 +63,8 @@ const LOADERS: Record<string, () => Promise<{ default: Messages }>> = {
 const loaded = new Map<Locale, Messages>();
 const loading = new Map<Locale, Promise<Messages>>();
 
-/** The language's text if it has arrived, or nothing to wait for when it needs none. */
-export const messagesReady = (locale: Locale) => !LOADERS[locale] || loaded.has(locale);
+/** Whether a language's text comes from a file that has to be fetched. */
+export const needsMessages = (locale: Locale) => locale in LOADERS;
 
 /** Fetches a language's text once. Afterwards `pick` can use it. */
 export function loadMessages(locale: Locale): Promise<Messages> {
@@ -72,10 +72,14 @@ export function loadMessages(locale: Locale): Promise<Messages> {
   if (!load) return Promise.resolve({});
   let promise = loading.get(locale);
   if (!promise) {
-    promise = load().then(({ default: messages }) => {
+    const fetched: Promise<Messages> = load().then(({ default: messages }) => {
       loaded.set(locale, messages);
+      // Marked the way React marks a promise it has read, so `use` returns the text at once
+      // instead of waiting a turn for a promise that has already settled.
+      Object.assign(fetched, { status: "fulfilled", value: messages });
       return messages;
     });
+    promise = fetched;
     loading.set(locale, promise);
   }
   return promise;

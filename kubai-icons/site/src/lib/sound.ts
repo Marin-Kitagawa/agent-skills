@@ -66,6 +66,12 @@ function bus() {
   return ctx;
 }
 
+/** Sets the sound up ahead of a drag that plays notes: doing it at the first note stops the page for a moment.
+ *  Browsers want a click or a key on the page first, so before one this does nothing. */
+export function warmSound() {
+  if (!ctx && soundEnabled() && navigator.userActivation?.hasBeenActive !== false) bus();
+}
+
 /** A note, or with `wave: "click"` a burst of noise narrowed round `f`. */
 type Note = { f: number; to?: number; at?: number; len: number; wave?: OscillatorType | "click"; level?: number };
 
@@ -145,4 +151,17 @@ export function sound(cue: Cue) {
   if (!c) return;
   const start = c.currentTime + 0.005;
   for (const n of CUES[cue]) note(c, start, n);
+}
+
+/**
+ * The note of a line style, from round (0) to sharp (1): the same few milliseconds go from a soft sine to
+ * a dry square wave, whose overtones come in one by one, and up a chord on the way.
+ */
+export function styleNote(v: number) {
+  if (typeof window === "undefined" || !soundEnabled() || document.hidden) return;
+  const c = bus();
+  if (!c) return;
+  const start = c.currentTime + 0.005, f = 523.25 * 2 ** ([0, 4, 7, 12][Math.round(v * 3)] / 12), len = 0.15 - 0.07 * v;
+  note(c, start, { f, len, level: 0.7 - 0.25 * v });
+  if (v) for (const k of [3, 5, 7]) note(c, start, { f: f * k, len: len * 0.8, level: (0.5 * v) / k });
 }

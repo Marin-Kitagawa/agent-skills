@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { IntentLink } from "@/components/kit/intent-link";
 import { IconLinks } from "@/components/browser/icon-links";
 import { IconPageView } from "@/components/browser/icon-page-view";
-import { allCategories, familyOf, iconByName, relatedTo, localNameOf, zhWords } from "@/lib/catalog";
+import { allCategories, familyOf, iconByName, relatedTo, stylesOf, localNameOf, zhWords } from "@/lib/catalog";
 import { localize, pick, type Locale } from "@/lib/i18n";
 import { absolute, iconLabel, pageMeta, SITE_NAME } from "@/lib/seo";
 import { REPO, reportIconUrl } from "@/lib/site";
@@ -107,7 +107,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
         ]}
       />
       <div className="grid gap-x-8 gap-y-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-        <IconPageView meta={meta} related={family} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
+        <IconPageView meta={meta} styles={stylesOf(name)} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
         {/* A card like the panel beside it, so the two line up at the top. */}
         <section aria-labelledby="about-icon" className="overflow-hidden rounded-panel border">
           <h2 id="about-icon" className="border-b px-4 py-3 font-heading text-subheading font-semibold">{pick(locale, "About this icon", "关于此图标")}</h2>

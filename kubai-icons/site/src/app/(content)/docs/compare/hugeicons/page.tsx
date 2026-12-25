@@ -11,7 +11,7 @@ const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Line icons; the free set is drawn in one style, Stroke Rounded"],
   ["Grid & stroke", "Line: 24 grid, rounded strokes, any width above 0 (default 2). Two-tone: 16 grid, solid", "24 grid, rounded strokes, 1.5 wide by default and adjustable"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; icons are static SVG"],
-  ["Icons", "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
+  ["Icons", "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, all free", "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color; the two-color Pro styles take a primary and a secondary color"],
   ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI and Go", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
@@ -70,7 +70,7 @@ export default function Page() {
         <thead><tr><th>Hugeicons style</th><th>Looks like</th><th>Closest in Kubai</th></tr></thead>
         <tbody>
           <tr><td>Stroke Rounded (free)</td><td>Rounded lines in one color</td><td>Line style, <code>variant=&quot;outline&quot;</code></td></tr>
-          <tr><td>Stroke Sharp, Stroke Standard (Pro)</td><td>Lines with square or plain corners</td><td>No sharp-cornered style; use <code>outline</code></td></tr>
+          <tr><td>Stroke Sharp, Stroke Standard (Pro)</td><td>Lines with square or plain corners</td><td>Line style reshaped with the <Link href="/docs/guides/style-engine/">style engine</Link> (<code>sharp</code> or <code>crisp</code>)</td></tr>
           <tr><td>Solid (Pro)</td><td>Filled shapes with details cut out</td><td>Line style, <code>variant=&quot;fill&quot;</code></td></tr>
           <tr><td>Duotone (Pro)</td><td>Lines over areas filled in a lighter color</td><td>Line style, <code>variant=&quot;solid-tint&quot;</code></td></tr>
           <tr><td>Twotone (Pro)</td><td>Lines in two colors</td><td>Line style, <code>variant=&quot;line-duo&quot;</code></td></tr>
@@ -109,7 +109,7 @@ import { Home, Bell } from "kubai-icons-react/line";
       <h2>What has no direct equivalent</h2>
       <ul>
         <li><strong>Numbered alternatives.</strong> Kubai Icons has one drawing per object, so <code>Home01Icon</code>, <code>Home02Icon</code> and the rest all map to <code>Home</code>.</li>
-        <li><strong>Pro styles.</strong> The closest to a solid style are <code>variant=&quot;fill&quot;</code> and the <Link href="/docs/guides/duotone/">two-tone style</Link>. There is no sharp-cornered style.</li>
+        <li><strong>Pro styles.</strong> Solid shapes match <code>variant=&quot;fill&quot;</code> or the <Link href="/docs/guides/duotone/">two-tone style</Link>, and sharp or crisp corners come from the <Link href="/docs/guides/style-engine/">style engine</Link>.</li>
         <li><strong>Objects outside the line set.</strong> Hugeicons covers more objects. Search the <Link href="/icons/?style=line">line icons</Link>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the skill.</li>
       </ul>
       <h2>Name table</h2>

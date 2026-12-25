@@ -1,5 +1,6 @@
 "use client";
 import { HoverIcon } from "@/components/kit/icon-image";
+import { IconWait } from "@/components/kit/skeleton";
 import { useIcon } from "@/components/browser/icon-tile";
 import { MIXED, mixedColor, usePrefs } from "@/components/browser/prefs";
 import type { IconMeta } from "@/lib/icons";
@@ -12,7 +13,7 @@ export function MotionDemo({ meta, text }: { meta: IconMeta; text: string }) {
   return (
     <div data-kubai-trigger className="flex items-start gap-3">
       <span className="grid size-10 shrink-0 place-items-center rounded-control bg-surface">
-        {icon ? <HoverIcon icon={icon} size={28} color={color} variant={prefs.variant} /> : null}
+        {icon ? <HoverIcon icon={icon} size={28} color={color} variant={prefs.variant} /> : icon === null ? null : <IconWait size={28} />}
       </span>
       <span className="pt-2">{text}</span>
     </div>

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import type { Locale } from "./i18n";
-import { localName, withLocalWords, type Category, type IconIndex, type IconMeta, type KeywordIndex, type RawKeywords } from "./icons";
+import { localName, withLocalWords, type Category, type IconIndex, type IconMeta, type IconStyle, type KeywordIndex, type RawKeywords } from "./icons";
 
 let cached: IconIndex | null = null;
 const index = () => (cached ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/index.json"), "utf8")) as IconIndex);
@@ -49,6 +49,14 @@ export const baseIcons = () => index().icons.filter((i) => !i.base);
 export const iconByName = (name: string) => baseIcons().find((i) => i.name === name);
 /** The icon and all of its badged versions. */
 export const familyOf = (name: string) => index().icons.filter((i) => i.name === name || i.base === name);
+/** The same family in the styles that also draw it, each icon marked with its style. */
+export const stylesOf = (name: string): Partial<Record<IconStyle, IconMeta[]>> => {
+  const drawn = (style: "duotone" | "line") => {
+    const icons = (index()[style] ?? []).filter((i) => i.name === name || i.base === name).map((i) => ({ ...i, style }));
+    return icons.some((i) => !i.base) ? { [style]: icons } : {};
+  };
+  return { layered: familyOf(name), ...drawn("duotone"), ...drawn("line") };
+};
 export const allCategories = (): Category[] => {
   const used = new Set(baseIcons().map((i) => i.category));
   return index().categories.filter((c) => used.has(c.id));
@@ -70,6 +78,12 @@ export function relatedTo(meta: IconMeta, limit = 12) {
     .slice(0, limit)
     .map(({ i }) => i);
 }
+
+/** The styles with icons marked new. */
+export const freshStyles = (): IconStyle[] => {
+  const ix = index();
+  return ([["layered", ix.icons], ["duotone", ix.duotone], ["line", ix.line]] as const).flatMap(([style, icons]) => (icons?.some((i) => i.new) ? [style] : []));
+};
 
 /** The icons on the showcase page's wall, as the build put them in their own chunk. */
 export const showcaseIcons = () => index().showcase ?? [];

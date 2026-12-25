@@ -10,7 +10,7 @@ export const metadata = learnMeta(HREF, "en");
 const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Free: solid, regular and brand icons. Pro adds light, thin, duotone and other styles"],
   ["Animation", "A hover motion for each icon that acts out its meaning: a bell rings, a folder opens", "General animations you switch on, such as spin, beat, bounce and shake, that loop on any icon"],
-  ["Icons", "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)", "About 2,000 in the free set, including brand logos; Pro has many more"],
+  ["Icons", "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "About 2,000 in the free set, including brand logos; Pro has many more"],
   ["Sizing", "A size prop in pixels", "Sizes relative to the text, such as lg or 2x"],
   ["Color", "One accent color; every shade is derived from it", "One color; duotone icons take a primary and a secondary color"],
   ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI and Go", "Web fonts with CSS, SVG with JavaScript, and components for React, Vue and Angular"],
@@ -37,7 +37,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Font Awesome is a long-running icon toolkit with a free set and a paid Pro set, used as a web font or as SVG components. Kubai Icons comes in three styles that share names, line, two-tone and layered color, and every icon has its own hover motion. Kubai Icons is MIT licensed throughout.">
+      <Title lead="Font Awesome is a long-running icon toolkit with a free set and a paid Pro set, used as a web font or as SVG components. Kubai Icons comes in three styles that share names, line, two-tone and layered color, and every icon has its own hover motion. The Kubai icons are MIT licensed.">
         {page.title}
       </Title>
       <h2>At a glance</h2>

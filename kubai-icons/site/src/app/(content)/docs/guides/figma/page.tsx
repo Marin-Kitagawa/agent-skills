@@ -46,7 +46,7 @@ export default function Page() {
       <h2>Every icon as files</h2>
       <p>For a full local copy, for example to build an asset library or bundle icons into a native app, install the static package:</p>
       <Code lang="bash" code="npm install kubai-icons-static" />
-      <p><code>svg/</code> holds every icon in the default blue (<code>#5393FF</code>) and <code>svg-soft/</code> every icon in the soft variant. <code>icons.json</code> lists each icon&apos;s category and tags. Each file includes a margin for the drop shadow, so to match an animated icon shown at 24px, place the file at 28px.</p>
+      <p><code>svg/</code> holds every layered icon in the default blue (<code>#5393FF</code>) and <code>svg-soft/</code> in the soft variant; <code>svg-duotone/</code>, <code>svg-duotone-mono/</code> and <code>svg-line/</code> hold the two-tone and line styles. <code>icons.json</code>, <code>duotone.json</code> and <code>line.json</code> list each icon&apos;s category and tags. Layered files include a margin for the drop shadow, so to match an animated layered icon shown at 24px, place the file at 28px.</p>
       <p>Xcode draws many of these files blurry at larger sizes. For iOS and macOS apps, use the <Link href="/docs/swift/">Swift package</Link>, which draws the icons natively in all three styles.</p>
       <Faq
         heading="Questions"

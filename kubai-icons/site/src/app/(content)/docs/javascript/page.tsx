@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "JavaScript icons & web component", path: "/docs/javascript/", description: "Create animated SVG icons from plain JavaScript or the kubai-icon web component, with no framework and tree-shakable imports." });
@@ -22,6 +23,8 @@ document.querySelector("#toolbar").append(
       <p>
         <code>trigger: &quot;parent&quot;</code> and <code>trigger: &quot;auto&quot;</code> work only if you add the icon to the page synchronously after creating it, as in this example. To add an icon later, see <a href="#server-rendering">Render on the server</a> and bind it yourself.
       </p>
+      <h2>Styles</h2>
+      <p>Import layered icons from <code>kubai-icons</code>, <Link href="/docs/guides/duotone/">two-tone icons</Link> from <code>kubai-icons/duotone</code>, and <Link href="/docs/guides/line/">line icons</Link> from <code>kubai-icons/line</code> (which also accept <code>strokeWidth</code> and the four line variants). Line icons in plain JavaScript projects can also be reshaped from round to sharp with the <Link href="/docs/guides/style-engine/">style engine</Link>.</p>
       <h2>Replace placeholders</h2>
       <p>Add an element with <code>data-kubai</code> wherever you want an icon, then call <code>replaceIcons</code> to replace each element with its SVG. List every icon you use in the <code>icons</code> option. This example assumes a bundler:</p>
       <Code lang="html" code={`<i data-kubai="folder" data-size="32"></i>

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PlusIcon } from "@/components/kit/ui-icons";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -47,7 +47,28 @@ const Knob = ({ color, style }: { color: string; style: React.CSSProperties }) =
 // Applying a colour redraws every icon on screen, so a drag applies it a few times a second.
 const APPLY_EVERY = 90;
 
-function Panel({ value, onChange, hexLabel }: { value: string; onChange: (hex: string) => void; hexLabel: string }) {
+export type Swatch = { value: string; name: string; fill?: string };
+
+/** One round colour button. Its edge is where the selection ring sits. */
+export function SwatchButton({ swatch, on, onPick, className }: { swatch: Swatch; on: boolean; onPick: (value: string) => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      aria-label={swatch.name}
+      data-tip={swatch.name}
+      onClick={() => onPick(swatch.value)}
+      className={cn("focus-inset shrink-0 rounded-pill p-1 ring-inset transition-shadow", on ? "ring-2 ring-foreground/60 in-[[data-glide]]:ring-0" : "hover:ring-2 hover:ring-foreground/20", className)}
+      style={{ background: `${swatch.fill ?? swatch.value} content-box` }}
+    />
+  );
+}
+
+/** Ready-made colours, shown above the panel. */
+type Presets = { options: Swatch[]; label: string };
+
+function Panel({ value, onChange, hexLabel, presets }: { value: string; onChange: (hex: string) => void; hexLabel: string; presets?: Presets }) {
   const [hsv, setHsv] = useState(() => hexToHsv(value));
   const [text, setText] = useState(value.toUpperCase());
   const latest = useRef(value);
@@ -71,6 +92,11 @@ function Panel({ value, onChange, hexLabel }: { value: string; onChange: (hex: s
   const hex = hsvToHex(hsv), pure = `hsl(${hsv.h} 100% 50%)`;
   return (
     <>
+      {presets && (
+        <div role="radiogroup" aria-label={presets.label} className="-m-1 grid grid-cols-7">
+          {presets.options.map((o) => <SwatchButton key={o.value} swatch={o} on={o.value.toUpperCase() === hex} onPick={type} className="aspect-square" />)}
+        </div>
+      )}
       <div
         aria-hidden
         {...dragHandlers((x, y) => pick({ ...hsv, s: x, v: 1 - y }))}
@@ -92,6 +118,25 @@ function Panel({ value, onChange, hexLabel }: { value: string; onChange: (hex: s
   );
 }
 
+/** A colour panel that opens from the button given as its child: saturation and brightness, hue,
+ * and a hex field, under any presets. */
+export function ColorPopover({ value, onChange, hexLabel, presets, children }: {
+  value: string;
+  onChange: (hex: string) => void;
+  hexLabel: string;
+  presets?: Presets;
+  children: ReactNode;
+}) {
+  return (
+    <Popover>
+      {children}
+      <PopoverContent align="start" sideOffset={10} className="w-56 gap-3 rounded-card p-3">
+        <Panel value={value} onChange={onChange} hexLabel={hexLabel} presets={presets} />
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 /** A round button that opens a colour panel: saturation and brightness, hue, and a hex field. */
 export function ColorPicker({ value, active, onChange, label, hexLabel }: {
   value: string;
@@ -101,19 +146,16 @@ export function ColorPicker({ value, active, onChange, label, hexLabel }: {
   hexLabel: string;
 }) {
   return (
-    <Popover>
+    <ColorPopover value={value} onChange={onChange} hexLabel={hexLabel}>
       <PopoverTrigger
         aria-label={label}
-        title={label}
+        data-tip={label}
         className={cn("focus-inset grid size-8 shrink-0 place-items-center rounded-pill text-muted-foreground ring-inset transition-shadow hover:ring-2 hover:ring-foreground/20 pointer-coarse:size-9", active && "ring-2 ring-foreground/60 hover:ring-foreground/60")}
       >
         <span className={cn("grid size-6 place-items-center rounded-pill pointer-coarse:size-7", !active && "border")} style={active ? { background: value } : undefined}>
           {!active && <PlusIcon className="size-3.5" />}
         </span>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={10} className="w-56 gap-3 rounded-card p-3">
-        <Panel value={value} onChange={onChange} hexLabel={hexLabel} />
-      </PopoverContent>
-    </Popover>
+    </ColorPopover>
   );
 }

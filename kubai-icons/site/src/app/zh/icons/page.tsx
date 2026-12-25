@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IconBrowser } from "@/components/browser/icon-browser";
 import { IconIndex } from "@/components/browser/icon-index";
 import { Container } from "@/components/kit/layout";
-import { allCategories, firstChunk } from "@/lib/catalog";
+import { allCategories, firstChunk, freshStyles } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 import { browserSets } from "@/learn/style-sets";
 
@@ -16,7 +16,7 @@ export default function IconsPage() {
   return (
     <Container className="pt-8 lg:pt-stick">
       <h1 className="sr-only">搜索动态 SVG 图标</h1>
-      <IconBrowser categories={allCategories()} firstChunk={firstChunk()} sets={browserSets("zh")} footer={<IconIndex locale="zh" />} />
+      <IconBrowser categories={allCategories()} fresh={freshStyles()} firstChunk={firstChunk()} sets={browserSets("zh")} footer={<IconIndex locale="zh" />} />
     </Container>
   );
 }
