@@ -1,0 +1,18 @@
+{
+  "name": "kubai-icons-style",
+  "version": "0.33.1",
+  "description": "The Kubai style engine: redraws the Kubai line icons a project uses anywhere between round and sharp, with one command.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": { "kubai-icons-style": "./dist/bin.js" },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "engines": { "node": ">=20" },
+  "files": ["dist", "LICENSE", "README.md"],
+  "keywords": ["icons", "svg", "icon-style", "cli", "kubai"],
+  "homepage": "https://icons.kubai.design/docs/guides/style-engine/",
+  "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/style" },
+  "bugs": "https://github.com/kubai087/kubai-icons/issues",
+  "publishConfig": { "access": "public", "provenance": true }
+}

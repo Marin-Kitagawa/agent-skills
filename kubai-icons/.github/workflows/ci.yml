@@ -34,7 +34,7 @@ jobs:
         run: npm run build -w site
       - name: Check package contents
         run: |
-          for p in core react vue svelte solid static; do (cd packages/$p && npm pack --dry-run >/dev/null); done
+          for p in core react vue svelte solid static style; do (cd packages/$p && npm pack --dry-run >/dev/null); done
 
   sheets:
     name: Contact sheets

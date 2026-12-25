@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": ["../tools/changelog.mjs", { "repo": "kubai087/kubai-icons", "maintainers": ["kubai087"] }],
   "commit": false,
-  "fixed": [["kubai-icons", "kubai-icons-react", "kubai-icons-vue", "kubai-icons-svelte", "kubai-icons-solid", "kubai-icons-static"]],
+  "fixed": [["kubai-icons", "kubai-icons-react", "kubai-icons-vue", "kubai-icons-svelte", "kubai-icons-solid", "kubai-icons-static", "kubai-icons-style"]],
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
