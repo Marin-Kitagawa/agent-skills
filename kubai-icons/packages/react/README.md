@@ -34,6 +34,6 @@ Three styles share the same names where an icon exists in more than one:
 | Two-tone | `kubai-icons-react/duotone` |
 | Line | `kubai-icons-react/line` |
 
-Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`outline`, `line-duo`, `fill` or `solid-tint`).
+Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`outline`, `line-duo`, `fill` or `solid-tint`). To reshape line icons anywhere from `round` to `sharp`, run `npx kubai-icons-style@latest sharp` in your project root; see the [style engine guide](https://icons.kubai.design/docs/guides/style-engine/).
 
 [Documentation](https://icons.kubai.design/docs/react/) · MIT License

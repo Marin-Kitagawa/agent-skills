@@ -220,11 +220,16 @@ const mergePose = (a, b) => ({
   o: b.o ?? a.o
 });
 
-/** Transform for a pose about the point o. */
-export function transform(p) {
-  const [ox, oy] = p.o || [12, 12];
+/**
+ * Transform for a pose about the point o. For a part a style's fit moved or made smaller (fit:
+ * [k, dx, dy], from data-fit) the pose is the designed one, fitted: the point goes with the part
+ * and the travel is as much smaller as the part is.
+ */
+export function transform(p, fit) {
+  const [k, dx, dy] = fit || [1, 0, 0], o = p.o || [12, 12];
+  const ox = fit ? f(o[0] * k + dx) : o[0], oy = fit ? f(o[1] * k + dy) : o[1];
   const s = p.s ?? 1, sx = s * (p.sx ?? 1), sy = s * (p.sy ?? 1);
-  return `translate(${f((p.x ?? 0) + ox)} ${f((p.y ?? 0) + oy)}) rotate(${f(p.r ?? 0)}) scale(${f(sx)} ${f(sy)}) translate(${-ox} ${-oy})`;
+  return `translate(${f((p.x ?? 0) * k + ox)} ${f((p.y ?? 0) * k + oy)}) rotate(${f(p.r ?? 0)}) scale(${f(sx)} ${f(sy)}) translate(${-ox} ${-oy})`;
 }
 
 /** Targets of one effect as groups of layer names; 'all' is the whole drawing. */
@@ -288,12 +293,24 @@ export function attach(svg, fx) {
     const target = el || maskEl;
     return target ? pathCenter(target) : [12, 12];
   };
+  // The fit of a part a style moved or made smaller (render's data-fit): [k, dx, dy], else null.
+  const fits = new Map();
+  const fitOf = (el) => {
+    if (!fits.has(el)) { const v = (el.getAttribute('data-fit') || '').split(' ').map(Number); fits.set(el, v.length === 3 && v.every(Number.isFinite) ? v : null); }
+    return fits.get(el);
+  };
   const parts = list.map((given) => {
     // spec.fill: settings that differ in the fill variant (a knock-out must keep its rim)
     const spec = fill && given.fill ? { ...given, ...given.fill } : given;
     const gs = groups(spec), E = EFFECTS[spec.t];
     if (!E) throw new Error(`Unknown effect ${spec.t}`);
-    return { spec, gs, E, len: E.len(spec, gs.length), o: spec.oBadge ? centre(gs[0][0]) : spec.o };
+    let o = spec.o;
+    if (spec.oBadge) {
+      // measured on the part as drawn: taken back to where it was designed, as every origin is
+      const c = centre(gs[0][0]), el = find(gs[0][0])[0], [k, dx, dy] = (el && fitOf(el)) || [1, 0, 0];
+      o = [(c[0] - dx) / k, (c[1] - dy) / k];
+    }
+    return { spec, gs, E, len: E.len(spec, gs.length), o };
   });
   const names = [...new Set(parts.flatMap((p) => p.gs.flat()))];
   const nodes = Object.fromEntries(names.map((n) => [n, find(n)]));
@@ -335,7 +352,8 @@ export function attach(svg, fx) {
     for (const n of names) {
       const q = pose[n] || {};
       for (const el of nodes[n]) {
-        el.setAttribute('transform', transform(q));
+        const fit = fitOf(el);
+        el.setAttribute('transform', transform(q, fit));
         if (q.a != null || ghost[n]) el.setAttribute('opacity', f(clamp(q.a ?? 0)));
         else el.removeAttribute('opacity');
         if (q.w != null && !fill) {
@@ -348,7 +366,9 @@ export function attach(svg, fx) {
             let k = 0;
             for (let e = p; e && e !== el; e = e.parentNode) k++;
             const b = bend.get(p);
-            if (!b || k < b.k) bend.set(p, { k, gx, gy, o: q.o || [12, 12] });
+            // a path with its own transform is drawn as designed and fitted by that transform
+            const [ox, oy] = q.o || [12, 12], at = fit && !p.hasAttribute('transform') ? [ox * fit[0] + fit[1], oy * fit[0] + fit[2]] : [ox, oy];
+            if (!b || k < b.k) bend.set(p, { k, gx, gy, o: at });
           }
         }
         if (q.clip != null || q.clipY != null) el.setAttribute('clip-path', `url(#${clipTo(q.clip, q.clipY)})`);

@@ -40,4 +40,5 @@ for `DynamicIcon`, which loads an icon by name in the browser. It renders its
 Props include `size`, `color`, `variant`, `badgeColor`, `trigger` (`hover`,
 `parent`, `auto` or `none`), `hover`, `active`, `defaultActive`, `onActiveChange`, and
 `title`, plus SVG attributes. Line icons take `strokeWidth` and the variants
-`outline`, `line-duo`, `fill`, or `solid-tint`.
+`outline`, `line-duo`, `fill`, or `solid-tint`, and can be reshaped anywhere from
+`round` to `sharp` via `npx kubai-icons-style@latest` ([style engine guide](https://icons.kubai.design/docs/guides/style-engine/)).

@@ -23,12 +23,17 @@ const gapOf = (s) => n(0.5 * s + 0.75);
 const BG = 'var(--kl-bg, #FFFFFF)';
 const LIGHT = `var(--kl-light, color-mix(in srgb, currentColor 42%, ${BG}))`;
 const FILL = `var(--kl-fill, color-mix(in srgb, currentColor 20%, ${BG}))`;
+/** The paints that follow CSS: the lines, the light tone, the fill, and a badge drawn in one of them. */
+export const LINE_INKS = { dark: 'currentColor', light: LIGHT, fill: FILL, badge: (c) => `var(--ki-b, ${c})` };
 
 /** The stroke width to draw: any width above 0 as given; anything else draws the regular one. */
 export function lineStroke(s) {
   const v = Number(s);
   return Number.isFinite(v) && v > 0 ? n(v) : LINE_STROKE.regular;
 }
+/** The kept stroke whose geometry a stroke is drawn with: the nearest, the first given of two as near
+ * (the regular one: object keys list 2 before 1.5 and 2.5). */
+export const lineGeo = (s, kept = [2, 1.5, 2.5]) => kept.reduce((a, b) => (Math.abs(b - s) < Math.abs(a - s) ? b : a));
 /** The variant to draw: one of LINE_VARIANTS, else outline. */
 export const lineVariant = (v) => (LINE_VARIANTS.includes(v) ? v : 'outline');
 
@@ -41,17 +46,15 @@ export const lineVariant = (v) => (LINE_VARIANTS.includes(v) ? v : 'outline');
 export function lineMarkup(def, { s = LINE_STROKE.regular, variant = 'outline', colors } = {}) {
   s = lineStroke(s);
   variant = lineVariant(variant);
-  const geos = Object.keys(def.w).map(Number);
-  const geo = geos.reduce((a, b) => (Math.abs(b - s) < Math.abs(a - s) ? b : a));
-  const snap = def.w[String(geo)];
+  const snap = def.w[String(lineGeo(s, Object.keys(def.w).map(Number)))];
   const fill = variant === 'fill', duo = variant === 'solid-tint', two = variant === 'line-duo';
   const L = fill ? snap.f : snap.o;
-  const dark = colors?.dark ?? 'currentColor', light = colors?.light ?? LIGHT, area = colors?.fill ?? FILL;
+  const { dark = LINE_INKS.dark, light = LINE_INKS.light, fill: area = LINE_INKS.fill } = colors ?? {};
   // A badge follows --ki-b when it is set (badgeColor), as on the layered icons; fixed colours don't.
   const ink = (l) => {
     const c = two && l.lit ? light : dark;
     if (l.key !== 'badge') return c;
-    return colors ? colors.badge ?? c : `var(--ki-b, ${c})`;
+    return colors ? colors.badge ?? c : LINE_INKS.badge(c);
   };
   const byName = {};
   for (const l of L) if (!/^\d+$/.test(l.key)) byName[l.key] = l;
@@ -172,14 +175,29 @@ export function lineStill(def, { s = LINE_STROKE.regular, variant = 'outline', c
 /** A built line icon: the shape every icon module exports, with its layers kept for redrawing. */
 export const line = (name, def) => ({ name, viewBox: LINE_VIEWBOX, style: 'line', line: def, markup: lineMarkup(def), tap: false, ...(def.tone ? { tone: def.tone } : {}) });
 
-/** The markup of a line icon for the given options (stroke width and variant). */
-export const lineIconMarkup = (ic, { strokeWidth, variant } = {}) =>
-  strokeWidth == null && (variant == null || lineVariant(variant) === 'outline') ? ic.markup : lineMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant });
+/**
+ * The markup of an icon in another shape (made by `npx kubai-icons-style`), at stroke s in a variant.
+ * line.t holds it for each variant and kept stroke, with {p<index>} for a path of line.p and {a,b}
+ * for a number that follows the stroke, a + b * s (shapeIcon in packages/style/src/engine.js).
+ */
+export function shapedMarkup({ p, t }, { s = LINE_STROKE.regular, variant = 'outline' } = {}) {
+  s = lineStroke(s);
+  const kept = t[lineVariant(variant)];
+  return kept[lineGeo(s, Object.keys(kept).map(Number))].replace(/\{p(\d+)\}/g, (_, i) => p[i]).replace(/\{([^,{}]+),([^{}]+)\}/g, (_, a, b) => n(+a + b * s));
+}
+
+/**
+ * The markup of a line icon for the given options (stroke width and variant). An icon with no
+ * layers kept (w: {}, one shaped and copied on the site) is drawn as it is.
+ */
+export const lineIconMarkup = (ic, { strokeWidth, variant } = {}) => ic.line.t ? shapedMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant }) :
+  !Object.keys(ic.line.w).length || strokeWidth == null && (variant == null || lineVariant(variant) === 'outline') ? ic.markup : lineMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant });
 
 /** Attaches the hover motion to a rendered line <svg>; the same controller as animate(). */
 export function animateLine(svg, ic, { variant } = {}) {
   // The draw effect fades parts instead of drawing them in the fill variant.
-  svg.setAttribute('data-variant', lineVariant(variant));
+  // A shaped icon says in its drawing which variant it was made in.
+  svg.setAttribute('data-variant', lineVariant(svg.querySelector('[data-made]')?.getAttribute('data-made') ?? variant));
   const m = attach(svg, ic.line.fx);
   let on = false;
   return {

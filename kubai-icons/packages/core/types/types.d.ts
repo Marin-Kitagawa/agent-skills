@@ -8,7 +8,7 @@ export interface KubaiIconData {
   /** 'duotone' for the two-tone style (kubai-icons/duotone), 'line' for the line style (kubai-icons/line); absent for layered icons. */
   readonly style?: 'duotone' | 'line';
   /** Line icons: the layers at strokes 1.5, 2 and 2.5 and the motion, for drawing any stroke and variant. */
-  readonly line?: { w: Record<string, unknown>; fx: unknown; enter?: unknown };
+  readonly line?: { w: Record<string, unknown>; fx: unknown; enter?: unknown; p?: readonly string[]; t?: Record<string, Record<string, string>> };
   /** The icon's own viewBox when it isn't the layered one (two-tone: '0 0 16 16'). */
   readonly viewBox?: string;
   /** Two-tone icons: the hover motion, as poses of named layers. */
