@@ -1,14 +1,15 @@
 # Releasing
 
-Kubai Icons ships two kinds of release from this repository, plus the Swift package,
-which follows the npm packages. They are versioned separately and their notes are
+Kubai Icons ships two kinds of release from this repository, plus the Swift package and Go
+modules, which follow the npm packages. They are versioned separately and their notes are
 written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
-| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
-| The skill (`kubai-icons`, `kubai-duotone`) | `v<version>` | `metadata.version` in `SKILL.md` | People who draw icons with the skill |
+| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`, `kubai-icons-style`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
+| The skill (`kubai-icons`, `kubai-duotone`, `kubai-line`) | `v<version>` | `metadata.version` in each `SKILL.md` | People who draw icons with the skill |
 | The Swift package (`KubaiIcons`) | `<version>` in [kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift) | The npm packages' version | Developers of Apple apps |
+| The Go modules (`packages/mygo`, `packages/nsgo`) | `packages/mygo/v<version>`, `packages/nsgo/v<version>` | The npm packages' version | Developers of MyGo and NSGo apps |
 
 ## Release notes, both kinds
 
@@ -56,6 +57,7 @@ Write the summary as one line in the form the changelog will show:
 "kubai-icons-svelte": minor
 "kubai-icons-solid": minor
 "kubai-icons-static": minor
+"kubai-icons-style": minor
 ---
 
 Add 7 two-tone icons: terminal, code, brackets, umbrella, cloud-rain, cloud-snow and backpack.
@@ -153,8 +155,8 @@ One or two sentences on what this release changes for someone drawing icons.
 unzip kubai-icons-v<version>.zip -d ~/.claude/skills/
 ```
 
-Or paste the install prompt from the [README](https://github.com/kubai087/kubai-icons#install) into Claude Code.
+Or paste the install prompt from the [README](https://github.com/kubai087/kubai-icons#install-the-skill) into Claude Code.
 ````
 
-Leave out a section that has nothing in it. Add the `kubai-duotone` zips to the table when
-that skill changes in the same release.
+Leave out a section that has nothing in it. Add the `kubai-duotone` and `kubai-line` zips to
+the table when those skills change in the same release.

@@ -145,10 +145,12 @@ The npm packages are versioned together with Changesets. Merging to `master` ope
 
 ### The skill
 
-A skill release ships two zips built from a committed revision: the standard skill, and a copy for skill marketplaces that read `version`, `display_name`, `display_name_en`, `description_zh` and `description_en` at the top of the frontmatter instead of under `metadata`.
+A skill release ships zips built from a committed revision: the standard skill, and a copy for skill marketplaces that read `version`, `display_name`, `display_name_en`, `description_zh` and `description_en` at the top of the frontmatter instead of under `metadata`.
+
+A third zip, `-workbuddy.zip`, is for the listing on [WorkBuddy](https://open.workbuddy.cn), which wants a single `SKILL.md` at the root of the zip, one level of folders, an `author` and at most 3 MB. The script moves the files, rewrites the paths in them and turns the `SKILL.md` of each style into `STYLE.md`; the example prompts and the author shown on the listing are in `scripts/pack.mjs`.
 
 1. In a pull request, raise `metadata.version` in `SKILL.md`, and update the other metadata fields if the name or description changed.
-2. After it merges, build both zips from `master`:
+2. After it merges, build the zips from `master`:
 
    ```bash
    node scripts/pack.mjs
@@ -160,10 +162,13 @@ A skill release ships two zips built from a committed revision: the standard ski
    gh release create v<version> dist/kubai-icons-v<version>.zip dist/kubai-icons-v<version>-platform.zip
    ```
 
+4. Upload `dist/kubai-icons-v<version>-workbuddy.zip` on WorkBuddy (发布管理 → 技能 → 更新版本) and submit it for review.
+
 ## Licensing
 
-The repository holds three parts under three licences; see [LICENSING.md](LICENSING.md).
+The repository holds four parts under four licences; see [LICENSING.md](LICENSING.md).
 
-- Contributions to the icons and packages (`icons/`, `badges/`, `packages/`) are accepted under the [MIT License](licenses/LICENSE-ICONS).
+- Contributions to the icons and packages (`icons/`, `badges/`, `packages/` except `packages/style/`) are accepted under the [MIT License](licenses/LICENSE-ICONS).
+- Contributions to the style engine (`packages/style/`) are accepted under section 6 of the [Kubai Style Engine License](licenses/LICENSE-ENGINE).
 - Contributions to the website (`site/`, `tools/`, `tests/`, `docs/`) are accepted under the terms in [LICENSE-SITE](licenses/LICENSE-SITE).
 - Contributions to the skill are accepted under the [Kubai Icons License](LICENSE): by submitting one, you grant Kubai087 the rights described in its section 8, and a merged gallery icon becomes one of the skill's examples. The grant isn't exclusive: an icon you designed is still yours to use anywhere else.
