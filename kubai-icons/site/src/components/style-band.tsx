@@ -18,9 +18,10 @@ import {
   Lightbulb as LightbulbLine, Lock as LockLine, Mail as MailLine, Mic as MicLine, Music as MusicLine, Settings as SettingsLine,
   ShoppingCart as ShoppingCartLine, Trash as TrashLine, Wifi as WifiLine,
 } from "kubai-icons-react/line";
+import { DocLink } from "@/components/doc-link";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/kit/segmented";
-import { panel, tile } from "@/components/kit/styles";
+import { panel, tile, raised } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import type { IconStyle } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,7 @@ export function StyleBand({ className }: { className?: string }) {
   // The loop runs only while the icons are on screen, unless paused or with reduced motion.
   const running = useWallLoop(ref);
 
+  const option = STYLE_OPTIONS.find((o) => o.value === style) ?? STYLE_OPTIONS[0];
   const styleSwitch = (
     <Segmented
       fill
@@ -107,7 +109,7 @@ export function StyleBand({ className }: { className?: string }) {
     <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-10", className)}>
       <div className="space-y-6">
         <div className="space-y-3">
-          <span className="inline-flex h-6 items-center rounded-pill bg-[#5A76F2]/10 px-2.5 text-caption font-medium text-[#4B66E0] dark:bg-[#5A76F2]/20 dark:text-[#AEBCF8]">
+          <span className={cn("inline-flex h-8 items-center rounded-pill px-3 text-caption font-medium whitespace-nowrap", raised)}>
             {tr("3 styles", "3 种风格")}
           </span>
           <h2 id="style-band" className="font-heading text-title font-semibold text-balance">{tr("One name. Three styles.", "一套图标，三种风格")}</h2>
@@ -147,9 +149,11 @@ export function StyleBand({ className }: { className?: string }) {
             {style === "layered" ? tr("Browse layered icons", "浏览分层图标") : style === "duotone" ? tr("Browse two-tone icons", "浏览双色图标") : tr("Browse line icons", "浏览线性图标")}
             <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
           </Button>
-          <Button size="lg" variant="ghost" nativeButton={false} className="w-full text-muted-foreground max-sm:h-11 sm:w-auto" render={<Link href={loc(style === "layered" ? "/docs/design/" : style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/")} />}>
-            {tr("Read the guide", "查看指南")}
-          </Button>
+          <DocLink
+            href={style === "layered" ? "/docs/design/" : style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/"}
+            about={tr(option.en, option.zh)}
+            className="self-center max-sm:h-11 sm:px-2"
+          />
         </div>
       </div>
       <div ref={ref} className="grid grid-cols-5 gap-tiles">

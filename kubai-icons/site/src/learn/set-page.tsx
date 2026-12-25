@@ -5,10 +5,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DocLink } from "@/components/doc-link";
 import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
 import { LineLookControls } from "@/components/browser/line-look";
+import { LineShapeControls } from "@/components/browser/line-shape-controls";
 import { Container, Heading } from "@/components/kit/layout";
 import { chip } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
@@ -78,13 +80,16 @@ function StyleLinks({ current, hrefs, locale }: { current: SetStyle; hrefs: [Set
   );
 }
 
-/** The style links, and for the line style the variant and stroke width the icons are drawn at. */
+/** The style links, and for the line style the variant, stroke width and shape the icons are drawn at. */
 function StyleBar({ style, children }: { style: SetStyle; children: ReactNode }) {
   if (style !== "line") return children;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-      {children}
-      <LineLookControls className="max-sm:w-full" />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        {children}
+        <LineLookControls className="max-sm:w-full" />
+      </div>
+      <LineShapeControls />
     </div>
   );
 }
@@ -181,9 +186,9 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         </p>
         <Code code={code} lang="tsx" />
         <p className="max-w-3xl text-body text-muted-foreground">
-          {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see `}
-          <Link href={localize(layered ? "/docs/" : `/docs/guides/${style}/`, locale)} className="text-foreground underline underline-offset-4">{zh ? "文档" : "the docs"}</Link>{zh ? "。" : "."}
+          {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见文档。` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see the docs.`}
         </p>
+        <DocLink href={layered ? "/docs/" : `/docs/guides/${style}/`} about={zh ? "文档" : "Docs"} />
       </PageSection>
       <Faq
         grid

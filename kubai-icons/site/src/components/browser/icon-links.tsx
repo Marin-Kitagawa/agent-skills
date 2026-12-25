@@ -20,7 +20,7 @@ export function IconLinks({ icons, locale = "en", style = "layered" }: { icons: 
         const name = locale === "en" ? undefined : localNameOf(i, locale);
         return (
           <li key={i.name}>
-            <IntentLink href={localize(iconHref(style, i.name), locale)} title={name ? `${name} ${i.name}` : undefined} data-kubai-trigger={style === "line" || undefined} className={cn(tile(), "aspect-[4/3] w-full content-center sm:aspect-square gap-2 p-2 text-center")}>
+            <IntentLink href={localize(iconHref(style, i.name), locale)} data-tip={name ? `${name} ${i.name}` : undefined} data-kubai-trigger={style === "line" || undefined} className={cn(tile(), "aspect-[4/3] w-full content-center sm:aspect-square gap-2 p-2 text-center")}>
               {style === "line" ? (
                 // Live, at the line variant and stroke width chosen on the page or in the browser.
                 <LinePreview name={i.name} size={40} src={previewPath(style, i.name)} alt={`${name ?? iconLabel(i.name)}${STYLE_ALT.line[locale === "zh" ? 1 : 0]}`} />

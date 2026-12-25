@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, toSvg, type KubaiIconData } from "kubai-icons";
 import { loadIcon, peekIcon } from "@/lib/icons";
-import type { LineVariant } from "@/lib/line";
-import { useLineSettings } from "@/lib/line-settings";
+import { isRound, type LineVariant } from "@/lib/line";
+import { useDrawnSettings, useShaped } from "@/lib/line-shape";
+import { IconWait } from "./skeleton";
 
 /** A line icon's data, loading the line chunk on first use. */
 export function useLineIcon(name: string) {
@@ -19,42 +20,61 @@ export function useLineIcon(name: string) {
 }
 
 /**
- * A line-style icon (kubai-icons/line), drawn live at the stroke width and variant chosen in the
- * browser unless given. It plays its motion when the pointer enters the nearest
+ * A line icon in a shape the packages don't ship, as an icon module: its drawing is final, so it
+ * keeps no layers, only the motion of the icon it was drawn from.
+ */
+const shapedIcon = (icon: KubaiIconData, markup: string): KubaiIconData => ({ ...icon, markup, line: { w: {}, fx: icon.line?.fx } });
+
+/**
+ * A line-style icon (kubai-icons/line), drawn live at the stroke width, variant and shape chosen in
+ * the browser unless given (a given stroke or variant keeps the shape). It plays its motion when the pointer enters the nearest
  * [data-kubai-trigger] (the tile), like the other styles, or while `hover` is set.
  */
 export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: { name: string; size: number; color: string; variant?: LineVariant; s?: number; hover?: boolean; badgeColor?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const ctl = useRef<ReturnType<typeof animate> | null>(null);
-  const settings = useLineSettings();
+  const ctl = useRef<((on: boolean) => void) | null>(null);
+  // Shaped icons follow the settings one drawn set at a time; as shipped they follow at once.
+  const settings = useDrawnSettings(), round = isRound(settings.shape);
   const v = variant ?? settings.variant, sw = s ?? settings.s;
-  const icon = useLineIcon(name);
+  const shipped = useLineIcon(name);
+  const markup = useShaped(round ? null : { name, variant: v, s: sw, shape: settings.shape }, () => ref.current?.parentElement ?? null);
+  const last = useRef<KubaiIconData | undefined>(undefined);
+  const ready = useMemo(() => {
+    if (!shipped || (!round && markup === undefined)) return undefined;
+    return round || markup === null ? shipped : shapedIcon(shipped, markup!);
+  }, [shipped, round, markup]);
+  // While a new drawing is on its way, the icon keeps the one it has.
+  const icon = ready ?? (last.current?.name === name ? last.current : undefined);
   // Drawn before the browser paints, so a tile never shows a frame without its icon.
   useLayoutEffect(() => {
     const el = ref.current;
+    last.current = icon;
     if (!el || !icon) return;
     el.innerHTML = toSvg(icon, { size, color, strokeWidth: sw, variant: v, badgeColor });
     const svg = el.querySelector("svg");
     if (!svg) return;
-    const c = animate(svg, icon, { variant: v });
-    ctl.current = c;
+    // The motion is set up on the first hover: it measures the icon's parts, too much to do for a
+    // whole grid each time a slider moves.
+    let c: ReturnType<typeof animate> | null = null;
+    const play = (on: boolean) => { if (on) c ??= animate(svg, icon, { variant: v }); c?.hover(on); };
+    ctl.current = play;
     const trigger = (el.closest("[data-kubai-trigger]") as HTMLElement | null) ?? el;
-    const enter = () => c.hover(true), leave = () => c.hover(false);
+    const enter = () => play(true), leave = () => play(false);
     trigger.addEventListener("pointerenter", enter);
     trigger.addEventListener("pointerleave", leave);
     return () => {
       trigger.removeEventListener("pointerenter", enter);
       trigger.removeEventListener("pointerleave", leave);
-      c.destroy();
+      c?.destroy();
       ctl.current = null;
     };
   }, [icon, v, sw, size, color, badgeColor]);
   useEffect(() => {
-    if (hover !== undefined) ctl.current?.hover(hover);
+    if (hover !== undefined) ctl.current?.(hover);
   }, [hover, icon, v, sw, size, color, badgeColor]);
   return (
     <span className="grid place-items-center" style={{ width: size, height: size }}>
-      {!icon && <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />}
+      {!icon && <IconWait size={size} />}
       {/* Filled by the effect, not by React. */}
       <span ref={ref} className="contents" />
     </span>

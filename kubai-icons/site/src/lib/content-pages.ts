@@ -28,6 +28,7 @@ import * as guide7 from "@/app/(content)/docs/guides/figma/page";
 import * as guide8 from "@/app/(content)/docs/guides/duotone/page";
 import * as guide9 from "@/app/(content)/docs/guides/line/page";
 import * as guide10 from "@/app/(content)/docs/guides/iconify/page";
+import * as guide11 from "@/app/(content)/docs/guides/style-engine/page";
 import * as compare0 from "@/app/(content)/docs/compare/lucide/page";
 import * as compare1 from "@/app/(content)/docs/compare/heroicons/page";
 import * as compare2 from "@/app/(content)/docs/compare/phosphor/page";
@@ -69,6 +70,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/guides/duotone": guide8,
   "docs/guides/line": guide9,
   "docs/guides/iconify": guide10,
+  "docs/guides/style-engine": guide11,
   "docs/compare/lucide": compare0,
   "docs/compare/heroicons": compare1,
   "docs/compare/phosphor": compare2,

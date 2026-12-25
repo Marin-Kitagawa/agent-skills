@@ -106,6 +106,15 @@ export const GUIDES: LearnPage[] = [
     description: "Line icons on a 24 grid with any stroke width above 0, in four variants from outline to solid tint, each with a hover motion. Switch from the layered icons with one import.",
     zhDescription: "24 网格的线性图标，粗细可取大于 0 的任意值，提供从线性到面性填充的四种变体，悬停时播放动效。从分层图标切换只需修改一行 import。",
   },
+  {
+    href: "/docs/guides/style-engine/",
+    label: "Style engine",
+    zh: "风格引擎",
+    title: "Style engine: line icons from round to sharp",
+    zhTitle: "风格引擎：从圆润到锐利的线性图标",
+    description: "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid or JavaScript project with one command.",
+    zhDescription: "在圆润与锐利之间自由重塑 Kubai 线性图标的转角与线条，一条命令即可同步到 React、Vue、Svelte、Solid 或 JavaScript 项目。",
+  },
 ];
 
 export const COMPARISONS: LearnPage[] = [

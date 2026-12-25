@@ -1,22 +1,34 @@
 "use client";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react";
-import { BookmarkFillIcon, BookmarkIcon, CheckIcon, ChevronRightIcon, CopyIcon, DownloadIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
+import { BookmarkFillIcon, BookmarkIcon, ChevronDownIcon, ChevronRightIcon, CopyIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CodeBlock } from "@/components/code-block";
-import { copyText } from "@/components/copy-button";
+import { CopyButton, copyText } from "@/components/copy-button";
+import { ColorPopover } from "@/components/kit/color-picker";
+import { PopoverTrigger } from "@/components/ui/popover";
 import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
 import { useLineSettings } from "@/lib/line-settings";
+import { isRound } from "@/lib/line";
+import { useShaped } from "@/lib/line-shape";
+import { ShapeCommand } from "./line-shape-controls";
+import { IconWait, NameWait } from "@/components/kit/skeleton";
+import { IconLink } from "@/components/kit/icon-link";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
+import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
+import { useSmoothHeight } from "@/components/kit/use-smooth-height";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, localBadgeName, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
+import { highlightSnippet } from "@/lib/highlight-snippet";
 import { track } from "@/lib/analytics";
+import { toast } from "sonner";
 import { burst } from "@/lib/ceremony";
 import { sound } from "@/lib/sound";
 import { REPO, asset } from "@/lib/site";
@@ -24,7 +36,7 @@ import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
-import { PREVIEW_SIZE, type Badge as BadgeMode } from "./prefs";
+import { PREVIEW_SIZE, SWATCHES, type Badge as BadgeMode } from "./prefs";
 import { useIcon, useLocalName } from "./icon-tile";
 
 type Props = {
@@ -35,20 +47,24 @@ type Props = {
   variant: "color" | "soft";
   badge: BadgeMode;
   onBadge: (b: BadgeMode) => void;
+  /** Sets the accent colour, which every icon in the browser shares. */
+  onColor: (hex: string) => void;
   onOpen: (m: IconMeta) => void;
   /** Searches the browser for a keyword. Without it, keywords link to the browser. */
   onKeyword?: (word: string) => void;
-  /** Filters the browser by category. When given, the line above the name becomes a trail. */
+  /** Filters the browser by category. When given, the category shows beside the name and links to it. */
   onCategory?: (id: string) => void;
   /** The element or component that renders the icon's name, and the line under it. */
   title: ElementType;
   description: ElementType;
   /** The heading in place of the icon's code name, on the icon's own page. */
   heading?: string;
-  /** Shown in the preview until the live icon has loaded. */
+  /** Shown in the preview until the live icon has loaded, in place of a bar. */
   placeholder?: ReactNode;
-  /** A link at the foot of the panel, such as the dialog's link to the icon's own page. */
-  footer?: ReactNode;
+  /** The dialog's link to the icon's own page, shown beside the link to its source. */
+  pageLink?: ReactNode;
+  /** Controls above the preview, such as the style switch on the icon's own page. */
+  controls?: ReactNode;
 };
 
 const LANG_KEY = "kubai-icons:code";
@@ -86,22 +102,13 @@ const PLAY_MS = 1100;
 /** Lets the panel finish appearing before a touch preview starts. */
 const AUTOPLAY_DELAY = 320;
 
-/** How long a button shows that its copy or download is done. */
-const DONE_MS = 1600;
-
-/** An icon that turns into a tick for a moment once its action is done. */
-const DoneIcon = ({ done, icon: Icon }: { done: boolean; icon: ElementType }) => (
-  <span data-icon="inline-start" className="grid *:[grid-area:1/1] *:transition-[opacity,scale] *:duration-200 *:ease-out motion-reduce:*:transition-none">
-    <Icon className={cn("size-4", done && "scale-50 opacity-0")} />
-    <CheckIcon className={cn("size-4", !done && "scale-50 opacity-0")} />
-  </span>
-);
+/** The side of a downloaded PNG, in pixels. */
+const PNG_SIZE = 512;
 
 /** A small label above a group of controls. */
-const Label = ({ children }: { children: React.ReactNode }) => <p className="text-caption font-medium text-muted-foreground">{children}</p>;
 
 /** One icon's preview, code and downloads, in the dialog or on the icon's own page. */
-export function IconDetail({ meta, related, categories, color, variant, badge, onBadge, onOpen, onCategory, onKeyword, title: Title, description: Description, heading, placeholder, footer }: Props) {
+export function IconDetail({ meta, related, categories, color, variant, badge, onBadge, onColor, onOpen, onCategory, onKeyword, title: Title, description: Description, heading, placeholder, pageLink, controls }: Props) {
   const bc = badge === "semantic" ? "semantic" : undefined;
   const mainBc = meta.badge ? bc : undefined;
   const icon = useIcon(meta);
@@ -110,11 +117,14 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const locale = useLocale();
   const loc = useLocalize();
   const [keywords, setKeywords] = useState<Keywords | null>(null);
+  const [noKeywords, setNoKeywords] = useState(false);
   const [showKeywords, setShowKeywords] = useState(false);
   const owner = meta.base ?? meta.name;
   useEffect(() => {
     let live = true;
-    loadKeywords(locale).then((all) => { if (live) setKeywords(all[owner] ?? null); }).catch(() => { /* the panel works without them */ });
+    setNoKeywords(false);
+    // The panel works without them.
+    loadKeywords(locale).then((all) => { if (live) setKeywords(all[owner] ?? null); }).catch(() => { if (live) setNoKeywords(true); });
     return () => { live = false; };
   }, [owner, locale]);
   const [pinned, setPinned] = useState(false);
@@ -150,7 +160,12 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const catName = cat ? tr(cat.en, cat.zh ?? cat.en) : undefined;
   const facets = locale === "en" ? FACETS : [{ key: "local" as const, label: languageOf(locale).name, zh: languageOf(locale).name }, ...FACETS];
   const duo = meta.style === "duotone", line = meta.style === "line";
-  const { variant: lineVariant, s: stroke } = useLineSettings();
+  const { variant: lineVariant, s: stroke, shape } = useLineSettings();
+  // In a shape the packages don't ship, the code stays the same and a command brings the shape to the
+  // project (ShapeCommand); the SVG and PNG files are drawn ahead, ready before a click asks for them.
+  const shaped = line && !isRound(shape);
+  const badgeInk = mainBc ? icon?.tone : undefined;
+  const still = useShaped(shaped && icon ? { name: meta.name, variant: lineVariant, s: stroke, shape, still: { color: hex, size: 32, ...(badgeInk ? { badge: badgeInk } : {}) } } : null);
   const snippets = useMemo((): Record<string, string> => {
     // A line icon also takes the stroke width and variant chosen in the browser.
     if (line) {
@@ -160,12 +175,16 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/line";\n</script>\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/line";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}" :stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
         solid: `import { ${P} } from "kubai-icons-solid/line";\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
-        html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
+        // The web component draws the default shape only: another is the drawing itself.
+        html: shaped && still ? still : `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
-        // Swift leaves out its defaults: a stroke of 2 and the outline variant.
-        swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
-        // Go leaves out its defaults too.
-        ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
+        // The Swift and Go packages have the default shape only.
+        ...(shaped ? {} : {
+          // Swift leaves out its defaults: a stroke of 2 and the outline variant.
+          swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
+          // Go leaves out its defaults too.
+          ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
+        }),
       };
     }
     // A two-tone icon has the same name and props, from the duotone path of each package.
@@ -190,213 +209,225 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
       ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
-  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
+  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, still]);
+  // A drawing is long: it scrolls in a block of a usual height.
+  const tall = (k: string) => (shaped && k === "html" ? "[&_pre]:h-36 [&_pre]:overflow-y-auto" : undefined);
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
+  const samples = useSmoothHeight<HTMLDivElement>(snippets[shownLang]);
+  const npm = shownLang !== "swift" && !shownLang.endsWith("go");
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
-  const svgText = () => (!icon ? "" : line && icon.line ? lineStill(icon.line, { s: stroke, variant: lineVariant, color: hex, size: 32, ...(mainBc && icon.tone ? { badge: icon.tone } : {}) }) : resolvedSvg(icon, { color, variant, badgeColor: mainBc, size: 96 }));
-  // The button shows a tick for a moment after a copy or a download. A copy also plays the
-  // icon's motion and blooms sparks from the button.
-  const [done, setDone] = useState<"copy" | "svg" | "png" | null>(null);
-  const doneTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(doneTimer.current), []);
-  useEffect(() => { setDone(null); }, [meta.name]);
-  const celebrate = (kind: "copy" | "svg" | "png", button: HTMLElement) => {
-    window.clearTimeout(doneTimer.current);
-    setDone(kind);
-    doneTimer.current = window.setTimeout(() => setDone(null), DONE_MS);
-    if (kind !== "copy") return sound("download");
-    play();
-    burst(button, color);
+  const svgText = () => (!icon ? "" : shaped && still ? still : line && icon.line ? lineStill(icon.line, { s: stroke, variant: lineVariant, color: hex, size: 32, ...(mainBc && icon.tone ? { badge: icon.tone } : {}) }) : resolvedSvg(icon, { color, variant, badgeColor: mainBc, size: 96 }));
+  const saveFile = (format: "svg" | "png", file: Blob) => {
+    download(`${meta.name}.${format}`, file);
+    sound("download");
+    toast.success(tr("Downloaded", "已下载"));
+    track("icon_download", { icon: meta.name, format });
   };
   const actions = {
-    copyName: () => { copyText(meta.name); track("icon_copy", { icon: meta.name, format: "name" }); },
-    copyColor: () => { copyText(hex); track("icon_copy", { icon: meta.name, format: "color" }); },
+    // A copy also plays the icon's motion and blooms sparks from the button.
     copySvg: async (e: React.MouseEvent<HTMLElement>) => {
-      const button = e.currentTarget, svg = svgText();
-      if (!(await copyText(svg, { quiet: true }))) return;
-      celebrate("copy", button);
+      const button = e.currentTarget;
+      if (!(await copyText(svgText()))) return;
+      play();
+      burst(button, color);
       track("icon_copy", { icon: meta.name, format: "svg" });
     },
-    svg: (e: React.MouseEvent<HTMLElement>) => {
-      const svg = svgText();
-      download(`${meta.name}.svg`, new Blob([svg], { type: "image/svg+xml" }));
-      celebrate("svg", e.currentTarget);
-      track("icon_download", { icon: meta.name, format: "svg" });
-    },
-    png: async (e: React.MouseEvent<HTMLElement>) => {
-      const button = e.currentTarget, svg = svgText();
-      download(`${meta.name}.png`, await svgToPng(svg, 512));
-      celebrate("png", button);
-      track("icon_download", { icon: meta.name, format: "png" });
-    },
+    svg: () => saveFile("svg", new Blob([svgText()], { type: "image/svg+xml" })),
+    png: async () => saveFile("png", await svgToPng(svgText(), PNG_SIZE)),
   };
   const variants = related.filter((r) => r.base);
   const root = related.find((r) => !r.base);
   const local = useLocalName(meta);
-  const rootLocal = useLocalName(root);
+  // Local names come with the keywords. A bar holds their place until then, so the English name
+  // never shows first; it stays only when the keywords can't be had.
+  const naming = locale !== "en" && !noKeywords && !peekKeywords(locale);
   // The title is a readable name: the page's heading, the local name, or the code name written
-  // as words ("arrow-up" as "Arrow up"). The code name shows beside it when it reads differently,
-  // and on an icon's page, where the title names the family, so it shows which version is open.
+  // as words ("arrow-up" as "Arrow up"). The code name has its own line below.
   const readable = heading ?? local ?? iconLabel(meta.name);
-  const plain = readable.toLowerCase().replace(/\s+/g, "-") === meta.name;
-  const codeName = locale !== "en" || (heading ? meta.base : !plain) ? meta.name : null;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[17rem_minmax(0,1fr)]">
-      {/* The preview and its size samples are one block. Narrow screens place them side by
-          side, so the actions stay in view. */}
-      <div className="flex bg-surface sm:flex-col">
+    <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[16rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
+      {/* The preview and its size samples are one panel, set into the card with corners that follow
+          the card's. Phones show the preview alone, on the same side margins as everything below it. */}
+      <div className="m-4 mb-0 flex flex-col rounded-card bg-surface sm:m-2 sm:me-0">
+        {controls && <div className="flex justify-center px-3 pt-3">{controls}</div>}
         <button
           type="button"
           data-kubai-trigger
           onClick={() => { if (matchMedia("(hover: none)").matches) play(); else setPinned((v) => !v); }}
-          className="focus-area relative grid aspect-square w-32 shrink-0 place-items-center sm:aspect-auto sm:min-h-54 sm:w-full sm:flex-1 [&>span]:scale-[0.6] sm:[&>span]:scale-100"
+          className="focus-area relative [--area:1.4] grid h-40 w-full place-items-center sm:h-auto sm:min-h-64 sm:flex-1 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
           aria-label={tr("Play the hover motion", "播放悬停动效")}
         >
-          {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder}
-          <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity pointer-coarse:flex", pinned && "opacity-0")}>
+          {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
+          <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity sm:pointer-coarse:flex", pinned && "opacity-0")}>
             <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
           </small>
         </button>
-        <div className="flex flex-1 items-end justify-center gap-3 pe-12 pb-7 ps-3 max-[389px]:[&>:last-child]:hidden sm:flex-none sm:gap-4 sm:p-panel">
+        {/* Equal tiles along the panel's foot, every sample centred on one line and every label on another. */}
+        <div className="m-2 grid grid-cols-4 gap-2 max-sm:hidden">
           {[16, 24, 32, 48].map((s) => (
-            <div key={s} className="flex flex-col items-center gap-1.5">
-              {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : <span style={{ width: s, height: s }} />}
+            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2">
+              <div className="grid h-12 place-items-center">
+                {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
+              </div>
               <span className="text-caption text-muted-foreground tabular-nums">{s}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* A container, so the actions fit this column's width rather than the window's: one row
-          from @md, and two to a row below 290px, where SVG, PNG and the two icons no longer fit. */}
-      <div className="@container flex min-w-0 flex-col gap-6 p-panel">
+      <div className="flex min-w-0 flex-col gap-5 px-4 pt-4 pb-5 sm:gap-6 sm:p-panel">
         {/* Every line here keeps one line's height, so switching versions never moves
             the controls below. */}
-        <header key={meta.name} className="relative">
-          <Description className={cn("flex h-5 items-center gap-0.5 pe-24 text-control whitespace-nowrap sm:pe-8 text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
-            {onCategory ? (
-              <>
-                <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={cn("tap relative", quietLink, root && meta.base && "max-sm:hidden")}>{catName}</a>
-                {root && meta.base && (
-                  <>
-                    <ChevronRightIcon aria-hidden className="size-4 shrink-0 max-sm:hidden rtl:rotate-180" />
-                    <button type="button" onClick={() => onOpen(root)} className={cn("tap relative", quietLink)}>{rootLocal ?? root.name}</button>
-                  </>
-                )}
-                <ChevronRightIcon aria-hidden className="size-4 shrink-0 rtl:rotate-180" />
-                <span className="min-w-0 truncate text-foreground">{local && meta.base ? localBadgeName(meta, locale) : local ?? meta.name}</span>
-              </>
-            ) : null}
-            {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative ms-2 shrink-0", quietLink)}>by @{meta.by}</a>}
-          </Description>
-          <div className="flex h-8 items-center gap-1">
-            <Title className={cn("min-w-0 truncate text-heading font-semibold", codeName && "shrink-0")}>{readable}</Title>
-            {codeName && <span className="ms-1 min-w-0 truncate font-mono text-control text-muted-foreground">{codeName}</span>}
-            <Button variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" onClick={actions.copyName} aria-label={tr("Copy name", "复制英文名")} title={tr("Copy name", "复制英文名")}>
-              <CopyIcon />
-            </Button>
-            <button type="button" onClick={actions.copyColor} aria-label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} title={tr("Copy color", "复制色值")} className={cn("tap absolute -top-1 end-0 flex h-7 shrink-0 items-center gap-1.5 rounded-control border px-2 font-mono text-caption sm:relative sm:top-0 sm:ms-auto", quietLink)}>
-              <span aria-hidden className="size-3 rounded-pill" style={{ background: color }} />
-              {hex}
-            </button>
+        <header key={meta.name} className="flex flex-col">
+          <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
+            <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
+            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
+              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className="tap relative inline-flex h-6 items-center rounded-control bg-muted px-2 transition-colors hover:text-foreground">{catName}</a>}
+              {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative", quietLink)}>by @{meta.by}</a>}
+            </Description>
+          </div>
+          {/* The two values to copy: the name used in code, and the colour, which also opens its panel. */}
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+            <div className="flex max-w-full min-w-0 items-center gap-2">
+              <CopyField text={meta.name} label={tr("Copy name", "复制英文名")} onCopy={() => track("icon_copy", { icon: meta.name, format: "name" })}>
+                <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
+              </CopyField>
+              <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
+                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: SWATCHES, label: tr("Accent color", "主色") }}>
+                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
+                    <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
+                    {hex}
+                  </PopoverTrigger>
+                </ColorPopover>
+              </CopyField>
+            </div>
+            {/* Set out by the icons' inset, so they start at the edge of the fields when they wrap below them. */}
+            <div className="-ms-2 flex shrink-0">
+              {pageLink}
+              <IconLink label={tr("View source on GitHub", "在 GitHub 上查看源码")} link={<a href={source} target="_blank" rel="noreferrer" />}>
+                <GithubIcon className="size-4" />
+              </IconLink>
+            </div>
           </div>
         </header>
 
-        <div className="grid grid-cols-[1fr_1fr_auto_auto] gap-2 @max-[290px]:grid-cols-2 @max-[290px]:[&>*]:w-full @md:grid-cols-[1fr_auto_auto_auto_auto]">
-          <Button size="xl" className="col-span-4 has-data-[icon=inline-start]:ps-5 @max-[290px]:col-span-2 @md:col-span-1" onClick={actions.copySvg}>
-            <DoneIcon done={done === "copy"} icon={CopyIcon} />
-            <span key={done === "copy" ? "done" : "idle"} >{done === "copy" ? tr("Copied", "已复制") : tr("Copy SVG", "复制 SVG")}</span>
-          </Button>
-          <Button size="xl" variant="outline" onClick={actions.svg}><DoneIcon done={done === "svg"} icon={DownloadIcon} />SVG</Button>
-          <Button size="xl" variant="outline" onClick={actions.png}><DoneIcon done={done === "png"} icon={DownloadIcon} />PNG</Button>
-          <span className="sr-only" aria-live="polite">{done === "copy" ? tr("Copied", "已复制") : done ? tr("Downloaded", "已下载") : ""}</span>
+        <div className="flex gap-2">
+          {/* One button in two parts: the wide part copies, the end part opens the downloads. The
+              frame draws the button, and each part only tints its own area. It fills the row on
+              phones only. */}
+          <div className="flex h-11 min-w-0 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow) max-sm:flex-1">
+            <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-medium whitespace-nowrap sm:min-w-48")}>
+              <CopyIcon className="size-[18px]" />
+              {tr("Copy SVG", "复制 SVG")}
+            </button>
+            <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
+            <DropdownMenu>
+              <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
+                <ChevronDownIcon className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
+                <DropdownMenuItem className="px-2.5 py-2" onClick={actions.svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
+                <DropdownMenuItem className="px-2.5 py-2" onClick={actions.png}>{tr("Download {format}", "下载 {format}", { format: "PNG" })}</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
           {/* Collections hold layered icons. */}
           {!duo && !line && (
-            <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} title={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
+            <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
               {saved ? <BookmarkFillIcon /> : <BookmarkIcon />}
             </Button>
           )}
-          <a href={source} target="_blank" rel="noreferrer" className={buttonVariants({ size: "icon-xl", variant: "outline" })} aria-label={tr("View source on GitHub", "在 GitHub 上查看源码")} title={tr("View source on GitHub", "在 GitHub 上查看源码")}>
-            <GithubIcon />
-          </a>
         </div>
 
         {variants.length > 0 && (
           <section className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <Label>{tr("Badges", "角标")}</Label>
-              <Segmented
-                value={badge}
-                onChange={onBadge}
-                label={tr("Badge color", "角标颜色")}
-                options={[
-                  { value: "mono", label: tr("Mono", "单色") },
-                  { value: "semantic", label: tr("Color", "彩色") },
-                ]}
-              />
-            </div>
-            <div className="relative isolate flex flex-wrap gap-2">
+            <Segmented
+              value={badge}
+              onChange={onBadge}
+              label={tr("Badge color", "角标颜色")}
+              options={[
+                { value: "mono", label: tr("Mono badges", "单色角标") },
+                { value: "semantic", label: tr("Color badges", "双色角标") },
+              ]}
+            />
+            <BadgeRow>
               <Glide still selector="[aria-current=true]" className="rounded-card bg-surface-hover ring-1 ring-foreground/20" />
               {root && <VariantChip meta={root} active={root.name === meta.name} color={color} variant={variant} onOpen={onOpen} />}
               {variants.map((r) => (
                 <VariantChip key={r.name} meta={r} active={r.name === meta.name} color={color} variant={variant} badge={bc} onOpen={onOpen} />
               ))}
-            </div>
+            </BadgeRow>
           </section>
         )}
 
         {snippets && (
           <Tabs value={shownLang} onValueChange={pickLang} className="min-w-0 gap-2">
-            <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&>[role=tab]]:shrink-0">
+            <TabsList>
               <TabsTrigger value="react">React</TabsTrigger>
               <TabsTrigger value="vue">Vue</TabsTrigger>
               <TabsTrigger value="svelte">Svelte</TabsTrigger>
               <TabsTrigger value="solid">Solid</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
-              <TabsTrigger value="swift">Swift</TabsTrigger>
+              {"swift" in snippets && <TabsTrigger value="swift">Swift</TabsTrigger>}
               {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
-            {/* Every snippet reserves its space, so the panel keeps its height across tabs. */}
-            <div className="grid">
+            {/* Every snippet reserves its space, so the panel keeps its height across tabs. On phones,
+                where that would leave much of the screen empty, only the chosen one takes room, and the
+                height eases from one to the next. */}
+            <div ref={samples} className="grid grid-rows-[minmax(0,1fr)]">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} className="invisible [grid-area:1/1]" />
+                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1] max-sm:hidden", tall(k))} />
               ))}
               {Object.keys(snippets).map((k) => (
-                <TabsContent key={k} value={k} className="[grid-area:1/1]">
-                  <CodeBlock code={snippets[k]} className="h-full" onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                <TabsContent key={k} value={k} className={cn("[grid-area:1/1] inert:hidden", tall(k) && "relative sm:[grid-area:1/1/3/2]")}>
+                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className={cn("h-full overflow-hidden", tall(k), tall(k) && "sm:absolute sm:inset-0 sm:[&_pre]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
+              {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}
+              {shaped && (
+                <div inert={shownLang === "html"} className={cn("space-y-2 pt-2 [grid-area:2/1]", shownLang === "html" && "invisible max-sm:hidden")}>
+                  <p className="text-caption text-muted-foreground">{tr("To apply this style in your project, run once:", "要在项目中应用当前风格，请在根目录运行一次：")}</p>
+                  <ShapeCommand via="icon" />
+                </div>
+              )}
             </div>
           </Tabs>
         )}
 
         {meta.new && (
-          <section className="space-y-2">
+          <section>
             <p className="flex items-start gap-2 text-caption text-muted-foreground">
               <span className="shrink-0 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>
               {meta.since
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装")}
             </p>
-            {meta.since && shownLang !== "swift" && !shownLang.endsWith("go") && <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
+            {/* Swift and Go have no npm package to update, so the command folds away for them. */}
+            {meta.since && (
+              <div className={cn("grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", npm ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="min-h-0 overflow-hidden" inert={!npm}>
+                  <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} className="mt-2" onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />
+                </div>
+              </div>
+            )}
           </section>
         )}
 
-        {!keywords && footer}
+        {/* Every layered icon has keywords, so their row keeps its place while they load. */}
+        {!keywords && !meta.style && !noKeywords && (
+          <span aria-hidden className="skeleton-in flex h-[1.125rem] items-center"><span className="h-2.5 w-14 rounded-sm bg-skeleton" /></span>
+        )}
         {keywords && (
           <section>
-            <div className="flex items-center justify-between gap-4">
             <button type="button" aria-expanded={showKeywords} onClick={() => setShowKeywords((v) => !v)} className={cn("tap relative flex items-center gap-0.5 text-caption font-medium", quietLink)}>
               {tr("Keywords", "关键词")}
               <ChevronRightIcon aria-hidden className={cn("size-4 transition-transform duration-200 motion-reduce:transition-none", showKeywords ? "rotate-90" : "rtl:rotate-180")} />
             </button>
-            {footer}
-            </div>
             <div className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", showKeywords ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="min-h-0 overflow-hidden" inert={!showKeywords}>
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 pt-3">
@@ -435,20 +466,48 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   );
 }
 
+/** One part of the copy button: transparent, tinted under the pointer, while pressed and while its menu is open. */
+const splitPart = "tap focus-inset relative flex items-center justify-center transition-colors select-none hover:bg-primary-foreground/10 active:bg-primary-foreground/5 aria-expanded:bg-primary-foreground/10";
+
+/** A value in a frame, with a button that copies it. */
+function CopyField({ text, label, className, onCopy, children }: { text: string; label: string; className?: string; onCopy: () => void; children: ReactNode }) {
+  return (
+    <div className={cn("flex h-8 min-w-0 items-center rounded-control border font-mono text-caption text-muted-foreground", className)}>
+      {children}
+      <span aria-hidden className="h-full border-s" />
+      <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-(--radius-in-1) border-0" onCopy={onCopy} />
+    </div>
+  );
+}
+
+/** An icon's badged versions: one row that scrolls on phones, whole rows from edge to edge elsewhere. */
+function BadgeRow({ children }: { children: ReactNode }) {
+  const { ref, style, arrows } = useScrollRow<HTMLDivElement>();
+  return (
+    <div className="relative">
+      {arrows}
+      {/* Room around the tiles, so the row doesn't cut the chosen tile's ring or a focus outline. */}
+      <div ref={ref} style={style} className={cn("relative isolate -m-1 grid gap-2 p-1 max-sm:auto-cols-[3rem] max-sm:grid-flow-col sm:grid-cols-[repeat(auto-fill,minmax(3rem,1fr))]", scrollRow)}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function VariantChip({ meta, active, color, variant, badge, onOpen }: { meta: IconMeta; active: boolean; color: string; variant: "color" | "soft"; badge?: string; onOpen: (m: IconMeta) => void }) {
   const icon = useIcon(meta);
   const local = useLocalName(meta);
   return (
     <button
       type="button"
-      title={local ?? meta.name}
+      data-tip={local ?? meta.name}
       aria-current={active}
       data-kubai-trigger
       onClick={() => onOpen(meta)}
       onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant, badgeColor: badge }, PREVIEW_SIZE); }}
-      className={cn(tile({ active }), "size-12 rounded-card")}
+      className={cn(tile({ active }), "aspect-square w-full rounded-card")}
     >
-      {meta.style === "line" ? <LineIcon name={meta.name} size={28} color={color} badgeColor={badge} /> : icon ? <HoverIcon icon={icon} size={28} color={color} variant={variant} badgeColor={badge} /> : null}
+      {meta.style === "line" ? <LineIcon name={meta.name} size={28} color={color} badgeColor={badge} /> : icon ? <HoverIcon icon={icon} size={28} color={color} variant={variant} badgeColor={badge} /> : icon === null ? null : <IconWait size={28} />}
     </button>
   );
 }

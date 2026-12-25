@@ -4,6 +4,7 @@ import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { IconMeta } from "@/lib/icons";
 import { languageOf } from "@/lib/i18n";
 import { useLocale } from "@/lib/use-locale";
+import { TilesWait } from "@/components/kit/skeleton";
 import { IconTile } from "./icon-tile";
 import { MIXED, mixedColors } from "./prefs";
 
@@ -22,6 +23,24 @@ const snap = (px: number) => {
   return Math.round(px * ratio) / ratio;
 };
 
+/** Enough tiles to fill a tall screen; the rest are cut off. */
+const WAIT_TILES = 96;
+
+/**
+ * The grid while the list of icons loads: a screen of tiles in the columns IconGrid will use,
+ * which CSS works out here, so they are in the page's HTML and in place before the script runs.
+ */
+export function IconGridWait({ tile, size, count = WAIT_TILES }: { tile: number; size: number; count?: number }) {
+  return (
+    <div aria-hidden className="skeleton h-dvh">
+      {/* At least four columns. The spare pixel keeps rounding from dropping the fourth. */}
+      <div className="grid" style={{ gap: GAP, gridTemplateColumns: `repeat(auto-fill, minmax(min(${tile}px, (100% - ${GAP * 3 + 1}px) / 4), 1fr))` }}>
+        <TilesWait count={Math.min(count, WAIT_TILES)} size={size} />
+      </div>
+    </div>
+  );
+}
+
 /** A windowed grid: only the rows near the viewport are in the DOM. */
 export function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
   icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
@@ -34,6 +53,8 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, activeN
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Measured before the first paint too, so the tiles take over from the placeholders at once.
+    setWidth(el.clientWidth);
     const ro = new ResizeObserver(() => setWidth(el.clientWidth));
     ro.observe(el);
     return () => ro.disconnect();

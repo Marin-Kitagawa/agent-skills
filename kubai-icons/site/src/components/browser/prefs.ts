@@ -14,7 +14,7 @@ export const LINE_COLOR = "#64748B";
 export const colorFor = (p: Prefs, style: IconStyle) => (p.picked ? p.color : style === "line" ? LINE_COLOR : p.color);
 export { SWATCHES, MIXED_FILL, mixedColor, mixedColors } from "@/lib/palette";
 
-export const PREVIEW_SIZE = 128;
+export const PREVIEW_SIZE = 160;
 const KEY = "kubai-icons:preferences";
 
 /** Viewer preferences, remembered in this browser when storage is available. */

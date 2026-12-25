@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, SearchIcon } from "@/components/kit/ui-icons";
+import { ArrowLeftIcon, CopyIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Segmented } from "@/components/kit/segmented";
-import { SizeControl } from "@/components/kit/size-control";
+import { SizeField } from "@/components/kit/size-control";
 import { LineIcon } from "@/components/kit/line-icon";
 import { LineVariantSample } from "@/components/kit/line-variant-sample";
 import { warmIcon } from "@/components/kit/icon-image";
@@ -21,7 +21,7 @@ import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
-import { setLineSettings, useLineSettings } from "@/lib/line-settings";
+import { setLineSettings, useLineSetting } from "@/lib/line-settings";
 import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
@@ -29,8 +29,9 @@ import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
-import { IconGrid } from "./icon-grid";
+import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
+import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
 import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixedColors, usePrefs } from "./prefs";
 
@@ -69,11 +70,12 @@ function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSe
 }
 
 /**
+ * `fresh`: the styles with new icons, so the New category has its place before the icons load.
  * `sets`: each style's icon sets, on the English and Chinese pages, which open in place.
  * `footer`: the layered style's "All icons by category" section, shown under the browser while
  * the layered style is on show; the other styles show their own in its place.
  */
-export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { categories: Category[]; firstChunk?: string; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
+export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer }: { categories: Category[]; firstChunk?: string; fresh?: IconStyle[]; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
   // Both start downloading with the page instead of waiting for the app to start.
   preload(asset("/data/index.json"), { as: "fetch", crossOrigin: "anonymous" });
   if (firstChunk) preloadModule(asset(firstChunk), { as: "script" });
@@ -101,12 +103,21 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   // screen is ready.
   const duo = styleKey !== "layered";
   const color = colorFor(prefs, styleKey);
-  const lineSettings = useLineSettings();
+  const lineVariant = useLineSetting("variant"), lineStroke = useLineSetting("s");
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
   const [failed, setFailed] = useState(false);
+  // What the address asks for shows from the first paint, while the icons are still loading.
+  useLayoutEffect(() => {
+    const u = readUrl();
+    if (u.q) setQ(u.q);
+    if (u.cat) setCat(u.cat);
+    // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
+    if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const load = useCallback(() => {
     setFailed(false);
     loadIndex().then((ix) => {
@@ -114,11 +125,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
       const u = readUrl();
       if (u.q) loadKeywords(locale).catch(() => { /* names and tags still search */ });
       else loadKeywordsLater(locale);
-      setQ(u.q);
-      setCat(u.cat);
-      // A style in the address shows from the first render, with nothing to wait for. Links to a
-      // layered icon set name the layered style too, so a saved style doesn't hide the set.
-      if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
       if (u.icon) setOpen(listOf(ix, u.style === "duotone" || u.style === "line" ? u.style : "layered").find((i) => i.name === u.icon) ?? null);
     }, () => setFailed(true));
   }, []);
@@ -173,7 +179,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
 
   // The style on show has a New category only while some of its icons are new.
   const newSet = useMemo(() => list.filter((i) => i.new).map((i) => i.name).join(","), [list]);
-  const hasNew = newSet !== "";
+  const hasNew = index ? newSet !== "" : Boolean(fresh?.includes(styleKey));
   // The icon sets of the style on show, and the one open in the grid.
   const styleSets = useMemo(() => sets?.[styleKey] ?? [], [sets, styleKey]);
   const openSet = cat.startsWith(SET) ? styleSets.find((x) => SET + x.id === cat) : undefined;
@@ -185,7 +191,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   useEffect(() => { if (index && ((cat === NEW_CAT && !hasNew) || (cat.startsWith(SET) && !openSet))) setCat(""); }, [index, cat, hasNew, openSet]);
   const newSeen = useNewSetSeen(newSet);
   // Opening the New category, or an icon in it, retires its mark.
-  useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
+  useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
   const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
 
@@ -250,7 +256,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         {hasNew && (
           <button type="button" aria-current={cat === NEW_CAT} onClick={() => pickCat(NEW_CAT)} className={cn(navItem({ active: cat === NEW_CAT }), big)}>
             <span className="truncate">{tr("New", "新增")}</span>
-            {!newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
+            {index && !newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
           </button>
         )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
@@ -269,6 +275,12 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
     const root = open.base ?? open.name;
     return list.filter((i) => i.name === root || i.base === root);
   }, [open, list]);
+
+  // Only layered icons have pages of their own; the other styles share the page of the same name.
+  const openPage = useMemo(() => {
+    const name = open?.base ?? open?.name;
+    return name && index?.icons.some((i) => !i.base && i.name === name) ? name : undefined;
+  }, [open, index]);
 
   // The grid may trail the slider, which keeps the thumb under the pointer.
   const trailingSize = useDeferredValue(prefs.size);
@@ -309,9 +321,10 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             <Kbd className="absolute top-1/2 end-3.5 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
           </div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
+          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Swatches
-              className="w-full flex-nowrap justify-between overflow-x-auto sm:w-auto sm:flex-wrap sm:justify-start sm:overflow-visible"
+              className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
               options={[
                 { value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL },
@@ -324,7 +337,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             />
             {/* The style and its variants (彩色/柔和, or the line variants) share a row; on phones
                 each takes a full row, its items equally wide. */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
+            <div className="flex grow flex-wrap items-center gap-x-3 gap-y-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
             <Segmented
               fill
               value={prefs.style}
@@ -336,7 +349,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
               // The four variants as small samples of themselves; their names show on hover.
               <Segmented
                 fill
-                value={lineSettings.variant}
+                value={lineVariant}
                 onChange={(variant) => setLineSettings({ variant })}
                 label={tr("Variant", "变体")}
                 dense
@@ -354,14 +367,13 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             )}
             </div>
             {!duo && selectButton("max-lg:hidden")}
-            {/* Size ends the first row, except in the line style, where it moves down beside the
-                stroke width so the two sit side by side (one per row only on narrow screens). */}
-            {styleKey !== "line" && (
-              // Grows into whatever the first row has left; when it wraps it takes the whole row,
-              // never sitting alone at one end.
-              <SizeControl
-                stretch
-                className="min-w-64 grow basis-64"
+            {/* Size, and in the line style the stroke width, end the row. The style switches take the free
+                space, so on one line these stand at its end, and where they wrap, at the start of the next.
+                On phones they share a full row. */}
+            <div className="flex gap-2 max-sm:w-full">
+              <SizeField
+                icon={RulerIcon}
+                className="max-sm:flex-1"
                 label={tr("Icon size", "尺寸")}
                 commonLabel={tr("Common icon sizes", "常用尺寸")}
                 pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")}
@@ -372,43 +384,35 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
                 presets={[16, 24, 32, 48]}
                 onChange={(size) => { setSizing(true); setPrefs({ size }); }}
               />
-            )}
-            {/* The row opens and closes by its height, so the grid below slides instead of jumping. */}
-            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid w-full basis-full transition-[grid-template-rows,margin] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "-mt-3 grid-rows-[0fr]")}>
-              <div className="min-h-0 overflow-hidden">
-                <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  <SizeControl
-                    stretch
-                    label={tr("Icon size", "尺寸")}
-                    commonLabel={tr("Common icon sizes", "常用尺寸")}
-                    pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")}
-                    value={prefs.size}
-                    min={16}
-                    max={64}
-                    step={4}
-                    presets={[16, 24, 32, 48]}
-                    onChange={(size) => { setSizing(true); setPrefs({ size }); }}
-                  />
-                  <SizeControl
-                    stretch
-                    label={tr("Stroke width", "粗细")}
-                    commonLabel={tr("Common stroke widths", "常用粗细")}
-                    pixelsLabel={tr("Stroke width", "粗细")}
-                    value={lineSettings.s}
-                    min={LINE_STROKE.min}
-                    max={LINE_STROKE.max}
-                    step={LINE_STROKE.step}
-                    decimals
-                    presets={LINE_STROKES}
-                    onChange={(s) => setLineSettings({ s })}
-                  />
-                </div>
+              {styleKey === "line" && (
+                <SizeField
+                  icon={StrokeWidthIcon}
+                  className="max-sm:flex-1"
+                  label={tr("Stroke width", "粗细")}
+                  commonLabel={tr("Common stroke widths", "常用粗细")}
+                  pixelsLabel={tr("Stroke width", "粗细")}
+                  value={lineStroke}
+                  min={LINE_STROKE.min}
+                  max={LINE_STROKE.max}
+                  step={LINE_STROKE.step}
+                  decimals
+                  presets={LINE_STROKES}
+                  onChange={(s) => setLineSettings({ s })}
+                />
+              )}
+            </div>
+          </div>
+            {/* The row opens and closes by its height, so the grid below slides instead of jumping. Only its height
+                is clipped: the slider's bead stands at the very edge, and its shadow reaches past the sides. */}
+            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+              <div className="min-h-0 overflow-y-clip">
+                <LineShapeControls className="mt-3 border-t pt-3" />
               </div>
             </div>
           </div>
           </div>
         </div>
-        <div className="min-h-dvh">
+        <div className="min-h-dvh" aria-busy={!index && !failed}>
           {openSet && (
             // The set on show, with the way back to every icon and a link to the set's own page.
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -427,12 +431,14 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
               <p className="text-muted-foreground">{tr("The icons could not be loaded.", "图标加载失败")}</p>
               <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
             </div>
-          ) : index && results.length === 0 ? (
+          ) : !index ? (
+            <IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} />
+          ) : results.length === 0 ? (
             <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
                 {styleKey === "line" ? (
-                  <LineIcon name="search" size={40} color="#5393FF" variant={lineSettings.variant} s={lineSettings.s} />
+                  <LineIcon name="search" size={40} color="#5393FF" variant={lineVariant} s={lineStroke} />
                 ) : styleKey === "duotone" ? (
                   <SearchDuo size={40} color="#5393FF" trigger="parent" />
                 ) : (
@@ -464,7 +470,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         className="lg:hidden"
         title={tr("Categories", "分类")}
         raised={saved > 0}
-        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{results.length}</span> : null}</>}
+        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{results.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
         trailing={!duo && <>
           <span aria-hidden className="h-5 w-px bg-border" />
           {selectButton("h-9 rounded-pill px-3.5", true)}
@@ -475,11 +481,13 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
       <IconDialog
         meta={open}
         related={related}
+        page={openPage}
         categories={index?.categories ?? []}
         color={color === MIXED ? (openColor ?? mixedColor(open?.base ?? open?.name ?? "")) : color}
         variant={prefs.variant}
         badge={prefs.badge}
         onBadge={(badge) => setPrefs({ badge })}
+        onColor={(next) => setPrefs({ color: next, picked: true })}
         onClose={() => { setOpen(null); setOpenColor(null); }}
         onOpen={openIcon}
         onCategory={(id) => { pickCat(id); setOpen(null); setOpenColor(null); }}

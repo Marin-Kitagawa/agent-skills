@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
-import { LineWall } from "@/learn/style-wall";
+import { LineWall } from "@/learn/style-walls";
 import { learnMeta, learnPage } from "@/learn/pages";
 
 const HREF = "/docs/guides/line/";
@@ -42,6 +42,9 @@ import { Lock, Camera } from "kubai-icons-react/line";
       <h2>粗细</h2>
       <p><code>strokeWidth</code> 可取大于 0 的任意值，默认为 2；本站的图标库提供 0.25 到 3，初始为 1.75。建议与旁边文字的字重对应：细体用 1.5，常规用 2，中等用 2.25，粗体用 2.5。在 Vue 中写作 <code>:stroke-width</code>，在 Web Component 上写作 <code>stroke-width</code>。</p>
       <p>在 24 像素、粗细为 2 时，所有边缘都落在整像素上。外轮廓按外边缘定位，所以图标在任何粗细下都保持同样的尺寸，内部细节会随粗细调整位置以保持间距。1.5 到 2.5 之间的粗细逐个图标检查过，其他粗细按最接近的已校验粗细绘制。</p>
+      <h2>从圆润到锐利</h2>
+      <p>在<Link href="/zh/icons/?style=line">图标库</Link>中拖动<strong>风格引擎</strong>滑块，线性图标可从默认的圆润造型平滑过渡到中性、利落直至锐利，圆角半径、曲率衔接、部件间距与线条端点会随之协同调整；点击滑块旁的<strong>分项微调</strong>按钮则可单独控制每一项参数。</p>
+      <p>各档预设的造型特征、项目接入命令与支持范围，详见<Link href="/zh/docs/guides/style-engine/">风格引擎指南</Link>。</p>
       <h2>变体</h2>
       <table>
         <thead><tr><th><code>variant</code></th><th>效果</th></tr></thead>

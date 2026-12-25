@@ -13,7 +13,7 @@ export function Title({ children, lead }: { children: ReactNode; lead?: ReactNod
   return (
     <header className="mb-8 space-y-3">
       <h1 className="font-heading text-title font-semibold">{children}</h1>
-      {lead ? <p className="text-lead text-muted-foreground">{lead}</p> : null}
+      {lead ? <p className="text-body text-muted-foreground">{lead}</p> : null}
     </header>
   );
 }
