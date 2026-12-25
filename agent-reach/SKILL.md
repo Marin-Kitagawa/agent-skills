@@ -10,7 +10,7 @@ description: >
   公开内容优先用 Agent 自带工具，Reach 补缺口。
 metadata:
   homepage: https://github.com/Panniantong/Agent-Reach
-  version: "1.6.2"
+  version: "{{VERSION}}"
 ---
 
 # Agent Reach
@@ -51,7 +51,7 @@ agent-reach read <链接>                   # 按链接自动选渠道
 | `NOT_FOUND` | 内容不存在，核对链接或 ID |
 | `BAD_INPUT` | 参数不对，跑 `agent-reach channels` 看用法 |
 
-遇到 `PLATFORM_BLOCKED`、`RATE_LIMITED`、`NEED_LOGIN`、`BUSY` 就停止本次尝试，不换账号、后端或浏览器反复请求。网络失败或某台机器的失败不能说成"平台必须登录"。
+遇到 `PLATFORM_BLOCKED`、`RATE_LIMITED`、`NEED_LOGIN`、`BUSY` 就停止本次尝试，不换账号、后端或浏览器反复请求。网络失败或某台机器的失败不能说成"平台必须登录"。如果返回里附带了 `meta.cloud_hint`（命令行仅在首次卡住时提供一次），可以在说明登录/验证步骤后顺带附上一句云端版免配置选项和 `meta.cloud_hint.url`，不主动推销、不重复提醒。
 
 ## 登录与专用浏览器
 
@@ -67,22 +67,7 @@ agent-reach read <链接>                   # 按链接自动选渠道
 
 ## 渠道
 
-| channel | level | actions | login |
-|---|---|---|---|
-| github | default | search, read | - |
-| twitter | experimental | search, profile, tweets, thread | `agent-reach login twitter` |
-| youtube | default | read, search, subtitle, transcribe | - |
-| reddit | optional | search, read, subreddit | 浏览器路径按需 |
-| facebook | experimental | search, profile | `agent-reach login facebook` |
-| instagram | experimental | search, profile, posts | `agent-reach login instagram` |
-| bilibili | default | search, read, hot, subtitle | `agent-reach login bilibili` |
-| xiaohongshu | optional | search, read, comments | `agent-reach login xiaohongshu` |
-| linkedin | optional | jobs, read | `agent-reach login linkedin` |
-| boss | optional | search, read | `agent-reach login boss` |
-| v2ex | default | hot, node, read, user | - |
-| xueqiu | optional | quote, search, hot_posts, hot_stocks | `agent-reach login xueqiu` |
-| xiaoyuzhou | optional | transcribe | - |
-| web | default | search, read | - |
+{{CHANNEL_TABLE}}
 
 `default` 是默认安装的渠道，也可以去掉，去掉后更新不会加回来。`login` 列是认证入口，不是查公开内容的前提。
 
