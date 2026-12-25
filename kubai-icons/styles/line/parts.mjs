@@ -4,6 +4,7 @@
 // shape is drawn the same way wherever it appears. Coordinates follow GUIDE.md §1: the 24 grid,
 // outlines placed by their outer edge, centre lines on whole numbers at the regular stroke 2.
 export { geo, shell, line, solid } from './kit.mjs';
+import { bent, arc, drawn } from './smooth.mjs';
 
 export const n = (v) => +(+v).toFixed(3);
 export const P = 'primary', S = 'secondary', D = 'detail';
@@ -48,7 +49,18 @@ export function heelThumb(C, R, T, rt, J, f = 0.75) {
 }
 
 // Open rounded "U" by centre line: down the left, along the bottom, up the right.
-export const cup = (x0, y0, x1, y1, c) => `M${n(x0)} ${n(y0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V${n(y0)}`;
+// A piece cut from a closed outline (a box left open along one side, a triangle without its tip)
+// ends where a corner's curve ends, and that differs by style: a tighter corner is shorter.
+// toEnds carries the ends of piece d in a straight line to those of ref, the same piece as
+// designed (drawn inside withStyle(null, ...)), so the piece is as long, and the space beyond its
+// ends as wide, in every style.
+export function toEnds(d, ref) {
+  const nums = (s) => s.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number);
+  const first = (s) => nums(s.split(/(?=[LCQAZ])/)[0]).slice(0, 2), last = (s) => nums(s).slice(-2);
+  const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3, a = first(ref), b = last(ref);
+  return (far(a, first(d)) ? `M${n(a[0])} ${n(a[1])}L${d.replace(/^M\s*/, '')}` : d) + (far(b, last(d)) ? `L${n(b[0])} ${n(b[1])}` : '');
+}
+export const cup = (x0, y0, x1, y1, c) => bent([[x0, y0], [x0, y1, arc(c)], [x1, y1, arc(c)], [x1, y0]]);
 // Upside-down U by centre line: up the left, over the top, down the right (shackle, handle).
 export const arch = (x0, x1, top, y) => { const r = (x1 - x0) / 2; return `M${n(x0)} ${n(y)}V${n(top + r)}A${n(r)} ${n(r)} 0 0 1 ${n(x1)} ${n(top + r)}V${n(y)}`; };
 /**
@@ -66,6 +78,8 @@ export const LOCK_REACH = 6;
 // stroke to round it.
 export function heart(g, { w = 22, top = 3.3, tip = 22.6, round = 0 } = {}) {
   const { h } = g, R = (w / 2 + 0.8 * h) / 1.8, r = R - h, d = w / 2 - R, cy = top + R, ty = tip - h;
+  // the point's rounding is a corner: drawn as the style draws a corner of that radius
+  round = drawn(round);
   const xl = 12 - d - r, my = cy - Math.sqrt(Math.max(r * r - d * d, 0));
   // where the bend meets the 45° line to the point, and the bend's two handles
   // (a short, wide heart moves the bend's end down the 45° line, so the bend keeps some length)
@@ -180,28 +194,98 @@ export function flagCloth(g, { x0 = 4, x1 = 22, y0 = 2, y1 = 15, depth = 4 } = {
   return `M${n(x0)} ${n(top)}H${n(xr)}A${n(R)} ${n(R)} 0 0 0 ${n(xr)} ${n(bot)}H${n(x0)}Z`;
 }
 // Five-point star; the points are rounded, so they are drawn out by what the rounding takes back.
+// Where a style squares the points and joins them at a point (styles.mjs, join 'miter'), a small
+// star (in a frame, as a badge: g.sc) has no room left for its counter: its points are as long
+// as it is wide, and the fit that follows makes it smaller still. Its inner corners then move
+// out, without a step, so the counter keeps STAR.open between them and the middle at the size
+// the star is placed (the join at an inner corner reaches 1.1 half strokes); no farther than
+// STAR.wide, where it would read as a pentagon. Wider points are shorter ones too (69 degrees
+// at 0.6 against 53), so the star is fitted less. Every corner stays a point, and a star drawn
+// at full size keeps its shape at every weight.
+const STAR = { open: 2.6, wide: 0.62 };
 export function star(g, { cy = 12.3, R = 10.2, k = 0.5, tip = 1.1 } = {}) {
   const Rc = R - g.h + tip * (1 / Math.sin(Math.PI / 10) - 1), pts = [];
+  if (g.style?.join === 'miter') k = Math.max(k, Math.min(STAR.wide, (STAR.open / g.sc + 1.1 * g.h) / Rc));
   for (let i = 0; i < 10; i++) {
     const a = ((-90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
     pts.push([12 + rr * Math.cos(a), cy + rr * Math.sin(a)]);
   }
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 0.9 : tip)));
 }
+// An arrowhead drawn whole in the fill: the arrow's legs (the last subpath of layer arrow) and a
+// solid behind them (layer head), from leg end a over the tip t to leg end b. Round ends melt into
+// the solid; flat ones would stick out of it as four notched corners. With flat ends the head is
+// one triangle instead, as wide as the flat legs reach, its back a little behind them, and the
+// legs stop inside it.
+export function flatHead(g, layers, [a, t, b], arrow = 'arrow', head = 'head') {
+  if (g.style?.cap !== 'flat') return layers;
+  const u = [(a[0] + b[0]) / 2 - t[0], (a[1] + b[1]) / 2 - t[1]], leg = Math.hypot(a[0] - t[0], a[1] - t[1]), cos = Math.hypot(...u) / leg;
+  const at = (p, by) => { const k = Math.max(0.1, 1 - by / leg); return [t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k]; };
+  const in1 = (0.75 * g.h) / cos, in2 = in1 + g.h, legs = g.pl([at(a, in2), t, at(b, in2)]);
+  return layers.map((l) => (l.ghost ? l
+    : l.n === arrow ? { ...l, d: l.d.replace(/M[^M]*$/, legs) }
+    : l.n === head ? { ...l, k: 'shell', d: g.pl([at(a, in1), t, at(b, in1)], true) } : l));
+}
+// The clear band under a clip (fill) x0..x1, its bottom at yb, on a board whose top edge is at 3 and
+// whose sides stand 5 outside the clip: straight sides up through the top. They cross the board's
+// round top corners at a slant, which would leave a thin point of board beside the band; a round
+// notch where they cross (centred on the crossing, read on a circle of radius 4.25) meets both
+// edges square instead. A style that squares the corners takes the notches back with them.
+export function clipCut(g, x0, x1, yb) {
+  const w = g.g, xl = x0 - w, xr = x1 + w, R = 4.25 * relief(g), off = Math.max(0, x0 - 5 + R - xl), r = 0.5 * g.s * relief(g);
+  const yc = 3 + R - Math.sqrt(Math.max(0, R * R - off * off));
+  return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + (r > 0.1 ? g.circ(xl, yc, r) + g.circ(xr, yc, r) : '');
+}
 // Gear: eight teeth, as one rounded polygon.
 export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   const ro = R - g.h, ri = root - g.h, pts = [], rad = [];
+  // Neighbouring teeth cross a little at their feet, which the rounding there takes up. The squarer
+  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, that point is the foot.
+  const one = g.style?.join === 'miter', sq = one ? 1 : g.square;
+  const foot = [ri * Math.cos(base / ri), ri * Math.sin(base / ri)], k = (foot[1] - top) / (ro - foot[0]), T = Math.tan(Math.PI / 8);
+  const mx = (top + k * ro) / (T + k), low = [foot[0] + (mx - foot[0]) * sq, foot[1] + (mx * T - foot[1]) * sq];
   for (let i = 0; i < 8; i++) {
-    const c = ((i * 45 - 90) * Math.PI) / 180, ab = base / ri;
+    const c = ((i * 45 - 90) * Math.PI) / 180, ab = Math.atan2(low[1], low[0]), ri = Math.hypot(...low);
     const u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
     // tooth tops are flat at the outer radius, so the four upright teeth sit on whole pixels
-    pts.push([12 + ri * Math.cos(c - ab), 12 + ri * Math.sin(c - ab)]); rad.push(0.75);
+    if (!one) { pts.push([12 + ri * Math.cos(c - ab), 12 + ri * Math.sin(c - ab)]); rad.push(0.75); }
     for (const k of [-1, 1]) { pts.push([12 + ro * u[0] + k * top * v[0], 12 + ro * u[1] + k * top * v[1]]); rad.push(1.1); }
     pts.push([12 + ri * Math.cos(c + ab), 12 + ri * Math.sin(c + ab)]); rad.push(0.75);
   }
   return g.polygon(pts, rad);
 }
+/**
+ * How much of the rounding where a clear band meets an edge a style keeps: all of it up to crisp
+ * (a smaller one leaves thin strips beside round bands), then less and less, none with square corners.
+ */
+export const relief = (g) => Math.min(1, (1 - g.square) / 0.6);
 // Speaker: a box and its cone, x 1..10.
 // Speaker: a box and a cone, 9 wide. The cone's tips are sharp and rounded, so their corners are
 // drawn out past 3..21 by what the rounding takes back, and the ink reaches 3..21.
-export const speaker = (g) => { const { h } = g, e = 1.7 - h; return g.polygon([[1 + h, 7.5], [4.5, 7.5], [10 - h, 3 + h - e], [10 - h, 21 - h + e], [4.5, 16.5], [1 + h, 16.5]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };
+// (q: as its corners turn square the cone's tips would reach out by three units, so they come in,
+// and the box's edges move onto whole pixels)
+export const speaker = (g) => { const { h } = g, q = Math.max(0, 2 * g.square - 1), e = 1.7 - h - 1.75 * q, b = 7.5 + 0.5 * q; return g.polygon([[1 + h, b], [4.5, b], [10 - h, 3 + h - e], [10 - h, 21 - h + e], [4.5, 24 - b], [1 + h, 24 - b]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };
+// A gear drawn at the size of a cloud's mark, solid by its ink edge with a round hub hole, so the
+// ring round the hole is one stroke wide and the teeth stay square: six broad teeth, since the
+// settings gear's eight would close up once scaled down. R is the outer edge of the tooth tops,
+// root the outer edge of the gaps between them; at the mark's 0.8 the upright tooth tops land on
+// whole pixels.
+export function smallGear(g, cx, cy, { teeth = 6, R = 6.25, root = 4.75, top = 1.2, base = 1.9 } = {}) {
+  const pts = [], rad = [], hole = root - g.s;
+  for (let i = 0; i < teeth; i++) {
+    const c = ((i * 360) / teeth - 90) * Math.PI / 180, ab = base / root, u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
+    pts.push([cx + root * Math.cos(c - ab), cy + root * Math.sin(c - ab)]); rad.push(0.4);
+    for (const k of [-1, 1]) { pts.push([cx + R * u[0] + k * top * v[0], cy + R * u[1] + k * top * v[1]]); rad.push(0.5); }
+    pts.push([cx + root * Math.cos(c + ab), cy + root * Math.sin(c + ab)]); rad.push(0.4);
+  }
+  // the hole runs the other way round, so it stays empty
+  return g.polygon(pts, rad) + `M${n(cx + hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx - hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx + hole)} ${n(cy)}Z`;
+}
+// The corners and middles of a dashed square, 2..22 (square-dashed, margin): four corners and a
+// short dash in the middle of each side.
+export function dashedSquare(g) {
+  const { h } = g, a = 2 + h, b = 22 - h, c = 5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear);
+  const corner = (...p) => g.bent([p[0], [...p[1], g.arcOf(g.round(c))], p[2]]);
+  return corner([a, a + c], [a, a], [a + c, a]) + corner([b - c, a], [b, a], [b, a + c]) + corner([b, b - c], [b, b], [b - c, b]) + corner([a + c, b], [a, b], [a, b - c]) +
+    g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m);
+}

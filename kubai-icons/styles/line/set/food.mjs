@@ -9,7 +9,7 @@ import { off } from '../variants.mjs';
 // bottom corners (4), and a handle on its right side that is the right half of a rounded box of
 // radius 3, by centre lines; x is the body's right side, from y0 to y1, and xr the handle's.
 const BODY_C = [1.5, 1.5, 4, 4];
-const handle = (x, y0, y1, xr = x + 5) => `M${x} ${y0}H${xr - 3}A3 3 0 0 1 ${xr} ${y0 + 3}V${y1 - 3}A3 3 0 0 1 ${xr - 3} ${y1}H${x}`;
+const handle = (g, x, y0, y1, xr = x + 5) => g.bent([[x, y0], [xr, y0, g.arcOf(g.round(3))], [xr, y1, g.arcOf(g.round(3))], [x, y1]]);
 
 // A path of M, L, H, V, A and Z (absolute) turned by deg about (12, 12) and scaled by k about it,
 // then moved by dx, dy.
@@ -90,7 +90,7 @@ const F = {
     draw(g) {
       return [
         shell(g.box(3, 8, 14, 10, BODY_C), { n: 'cup', role: P }),
-        line(handle(17 - g.h, 10, 16, 22 - g.h), { n: 'handle', role: S }),
+        line(handle(g, 17 - g.h, 10, 16, 22 - g.h), { n: 'handle', role: S }),
         line(g.span(2, 21, 22, 21), { n: 'saucer', role: S }),
         line(g.span(8, 2, 8, 6), { n: 's1', role: D }),
         line(g.span(12, 2, 12, 6), { n: 's2', role: D })
@@ -106,7 +106,7 @@ const F = {
     plan: '主体：杯身（高）；辅助：把手（同咖啡杯的把手）',
     weights: { [P]: 0.76, [S]: 0.24 },
     draw(g) {
-      return [shell(g.box(2, 2, 15, 20, BODY_C), { n: 'cup', role: P }), line(handle(17 - g.h, 7, 16, 22 - g.h), { n: 'handle', role: S })];
+      return [shell(g.box(2, 2, 15, 20, BODY_C), { n: 'cup', role: P }), line(handle(g, 17 - g.h, 7, 16, 22 - g.h), { n: 'handle', role: S })];
     },
     // 举杯: the mug tips as if lifted to drink
     fx: { t: 'keys', on: 'all', o: [9.5, 22], r: [-6, 2], y: [-0.5, 0], ms: 380 }
@@ -121,7 +121,8 @@ const F = {
       const { h } = g, top = 1 + h, f = 1 + h, k = 23 - h;
       return [
         line(`M${n(f)} ${n(top)}V9A4 4 0 0 0 ${n(f + 8)} 9V${n(top)}` + g.seg(f + 4, top, f + 4, 23 - h), { n: 'fork', role: P }),
-        shell(`M${n(k)} 15V${n(top)}A6 6 0 0 0 ${n(k - 6)} ${n(top + 6)}V13A2 2 0 0 0 ${n(k - 4)} 15Z`, { n: 'blade', role: S }),
+        // the blade: its curved back makes the form, its heel is a corner
+        shell(g.polygon([[k, top], [k, 15], [k - 6, 15], [k - 6, top]], [0, 0, g.arcOf(g.round(2)), g.arcOf(g.form(6))]), { n: 'blade', role: S }),
         line(g.seg(k, 15, k, 23 - h), { n: 'knife', role: S })
       ];
     },
@@ -203,7 +204,7 @@ const F = {
       return [
         shell(g.box(2, 8, 15, 14, BODY_C), { n: 'glass', role: P }),
         shell(cloud(g, [[6.4, 7 + dy, 3], [10.65, 6 + dy, 4], [14.55, 7.25 + dy, 2.75]], base), { n: 'foam', role: S }),
-        line(handle(17 - g.h, 12, 19, 22 - g.h), { n: 'handle', role: S })
+        line(handle(g, 17 - g.h, 12, 19, 22 - g.h), { n: 'handle', role: S })
       ];
     },
     // 干杯: the foam swells over the rim
@@ -276,7 +277,8 @@ const F = {
       const head = ctx?.variant === 'fill' ? `M8.5 ${n(top)}V7A3.5 3.5 0 0 0 15.5 7V${n(top)}` : `M8.5 ${n(top)}V10.5M15.5 ${n(top)}V10.5`;
       return [
         line(turn(`${head}M12 ${n(top)}V${n(yb + 3.2)}`, 45, -0.75, 0, k), { n: 'fork', role: P }),
-        shell(turn(`M14 13V${n(top)}A4.5 4.5 0 0 0 9.5 ${n(top + 4.5)}V11A2 2 0 0 0 11.5 13Z`, -45, -0.75, 0, k), { n: 'blade', role: S, occ: true, part: 'knife' }),
+        // the blade's back makes the form, its heel is a corner (as utensils)
+        shell(g.polygon(turnPts([[14, top], [14, 13], [9.5, 13], [9.5, top]].map(([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k]), -45).map(([x, y]) => [x - 0.75, y]), [0, 0, g.arcOf(g.round(2 * k)), g.arcOf(g.form(4.5 * k))]), { n: 'blade', role: S, occ: true, part: 'knife' }),
         line(turn(`M14 13V${n(yb + 3.2)}`, -45, -0.75, 0, k), { n: 'handle', role: S, gap: true, part: 'knife' })
       ];
     },
@@ -343,10 +345,10 @@ const F = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M9 8V7.5A3 3 0 0 1 15 7.5V8` + g.seg(12, 4.5, 12, 2 + h), { n: 'lid', role: S }),
-        line(g.seg(5, 14, 2.5 + h * 0.5, 10), { n: 'spout', role: S }),
-        line(handle(19, 11, 18, 21), { n: 'handle', role: S }),
-        shell(g.box(4, 8, 16, 14, [4.5, 4.5, 5, 5]), { n: 'body', role: P })
+        line(`M8 ${n(8 + h)}V7.5A3 3 0 0 1 14 7.5V${n(8 + h)}` + g.seg(11, 4.5, 11, 2 + h), { n: 'lid', role: S }),
+        line(g.seg(4 + h, 14, 2.5 + h * 0.5, 10), { n: 'spout', role: S }),
+        line(g.bent([[18 - h, 11], [22 - h, 11, g.arcOf(g.round(2.5))], [22 - h, 18, g.arcOf(g.round(2.5))], [18 - h, 18]]), { n: 'handle', role: S }),
+        shell(g.box(4, 8, 14, 14, [4.5, 4.5, 5, 5]), { n: 'body', role: P })
       ];
     },
     light: [],
@@ -488,7 +490,7 @@ const F = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M6 ${n(13 + h)}Q7.8 6.5 13.3 2.6M18 ${n(11.4 + h)}Q15.8 6.5 13.3 2.6`, { n: 'stems', role: S }),
+        line(`M6 ${n(13 + h)}Q7.8 6.5 13.3 2.6Q15.8 6.5 18 ${n(11.4 + h)}`, { n: 'stems', role: S }),
         solid(leafBy([13.9, 3], [20.8, 2.7], 1.6), { n: 'leaf', role: S }),
         shell(g.ring(6, 18, 5), { n: 'c0', role: P }),
         shell(g.ring(18, 16.4, 5), { n: 'c1', role: P })

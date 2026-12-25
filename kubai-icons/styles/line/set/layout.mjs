@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // layout: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: app-window kanban layout-dashboard columns rows grid sidebar panel-bottom list-view gallery-view
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, dashedSquare } from '../parts.mjs';
 import { counterOf, cornerOf } from '../kit.mjs';
 import { tidied } from '../tidy.mjs';
 
@@ -131,21 +131,19 @@ function distribute(axis, how, label) {
 const corners4 = (g) => {
   const { h } = g, r = 4 - h, K = 6 - 2 * h;
   return [[2 + h, 2 + h, 1, 1], [22 - h, 2 + h, -1, 1], [22 - h, 22 - h, -1, -1], [2 + h, 22 - h, 1, -1]].map(([x, y, sx, sy], i) =>
-    line(`M${n(x)} ${n(y + sy * K)}V${n(y + sy * r)}A${n(r)} ${n(r)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(x + sx * r)} ${n(y)}H${n(x + sx * K)}`, { n: `c${i}`, role: S }));
+    line(g.bent([[x, y + sy * K], [x, y, g.arcOf(r)], [x + sx * K, y]]), { n: `c${i}`, role: S }));
 };
 // Dots of a drag handle, centres given; a little larger than list dots so the grid reads.
 const dots = (g, xs, ys) => xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `d${i}`, role: P }));
 function gripOf(xs, ys, label, plan, fx) {
   const why = '手柄是一小组圆点，收在中间才读作一个整体，不撑满方框';
-  return { label, key: 'square', plan, weights: { [P]: 1 }, draw(g) { return xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], k) => solid(g.dot(x, y, 1.15), { n: `d${k}`, role: P })); }, fx, allow: { keyline: why, size: why } };
+  // space: a grid of dots at one pitch
+  return { label, key: 'square', space: false, plan, weights: { [P]: 1 }, draw(g) { return xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], k) => solid(g.dot(x, y, 1.15), { n: `d${k}`, role: P })); }, fx, allow: { keyline: why, size: why } };
 }
 // Half a square split in two: a bracket open toward the split, its ends 4 from the centre line.
 const halfBox = (g, T, right) => {
-  const { h } = g, c = 5 - h, x0 = right ? 22 - h : 2 + h, sx = right ? -1 : 1, xe = right ? 16 : 8, y0 = 2 + h, y1 = 22 - h;
-  const P0 = [[xe, y0], [x0 + sx * c, y0], [x0, y0 + c], [x0, y1 - c], [x0 + sx * c, y1], [xe, y1]].map(T);
-  const sw = right ? 1 : 0, t = (p) => `${n(p[0])} ${n(p[1])}`, flip = T([0, 1])[0] === 1;
-  const w = flip ? 1 - sw : sw;
-  return `M${t(P0[0])}L${t(P0[1])}A${n(c)} ${n(c)} 0 0 ${w} ${t(P0[2])}L${t(P0[3])}A${n(c)} ${n(c)} 0 0 ${w} ${t(P0[4])}L${t(P0[5])}`;
+  const { h } = g, c = 5 - h, x0 = right ? 22 - h : 2 + h, xe = right ? 16 : 8, y0 = 2 + h, y1 = 22 - h;
+  return g.bent([[xe, y0], [x0, y0, c], [x0, y1, c], [xe, y1]].map(([x, y, r]) => [...T([x, y]), ...(r ? [g.arcOf(g.round(r))] : [])]));
 };
 function splitSquare(vertical, label) {
   const T = vertical ? ([x, y]) => [y, x] : (p) => p;
@@ -239,14 +237,6 @@ function galleryEnd(vertical, label) {
     fx: { t: 'from', on: [['card'], ['l1'], ['l0']], by: true, stagger: 70, [ax]: 2 }
   };
 }
-// The corners and middles of a dashed square (shapes.mjs square-dashed): four corner arcs and a
-// short dash in the middle of each side.
-function dashedSquare(g) {
-  const { h } = g, a = 2 + h, b = 22 - h, c = 5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear), R = n(c);
-  const corner = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${R} ${R} 0 0 1 ${n(x1)} ${n(y1)}`;
-  return corner(a, a + c, a + c, a) + corner(b - c, a, b, a + c) + corner(b, b - c, b - c, b) + corner(a + c, b, a, b - c) +
-    g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m);
-}
 
 
 // --- Sheets, panels, boolean shapes -------------------------------------------------------------
@@ -268,7 +258,7 @@ function brackets(g, corners) {
   const { h } = g, c = 3.25 - h, K = 4.75 - 2 * h;
   return corners.map(([x, y, sx, sy]) => {
     const X = x + sx * h, Y = y + sy * h;
-    return `M${n(X)} ${n(Y + sy * K)}V${n(Y + sy * c)}A${n(c)} ${n(c)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(X + sx * c)} ${n(Y)}H${n(X + sx * K)}`;
+    return g.bent([[X, Y + sy * K], [X, Y, g.arcOf(c)], [X + sx * K, Y]]);
   }).join('');
 }
 const UNION = [[2, 2], [15, 2], [15, 9], [22, 9], [22, 22], [9, 22], [9, 15], [2, 15]];
@@ -493,6 +483,7 @@ export default tidied({
     fx: [{ t: 'keys', on: ['tall'], o: [12, 12], s: [0.9, 1.02] }, { t: 'keys', on: ['wide'], o: [12, 12], s: [1.06, 0.99] }]
   },
   group: {
+    space: false, // the corners are one frame
     label: '编组', key: 'square',
     plan: '主体：两个错开叠放的方块（8，错开 4，前面的挡住后面的一角）；辅助：四角的选框折角',
     weights: { [P]: 0.55, [S]: 0.45 },
@@ -521,6 +512,7 @@ export default tidied({
     fx: { t: 'draw', on: ['h', 'v'] }
   },
   fullscreen: {
+    space: false, // the corners are one frame
     label: '全屏显示', key: 'square',
     plan: '主体：中间的屏幕（12×10 圆角矩形）；辅助：四角的折角，表示铺满',
     weights: { [P]: 0.45, [S]: 0.55 },
@@ -696,7 +688,7 @@ export default tidied({
       const { h } = g, fill = ctx?.variant === 'fill';
       return [
         shell(outline(g, UNION, UNION_R), { n: 'shape', role: P }),
-        fill ? solid(g.rr(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
+        fill ? solid(g.area(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
           : line(g.polygon([[9 + h, 9 + h], [15 - h, 9 + h], [15 - h, 15 - h], [9 + h, 15 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
       ];
     },

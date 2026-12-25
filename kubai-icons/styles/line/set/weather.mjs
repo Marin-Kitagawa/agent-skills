@@ -14,6 +14,9 @@ const STEP = 0.7 * (CLOUD.base - CLOUD.top), CL_W = 22;
 // 16.5..23 and keep 2.5 from its base.
 const K = 9 / STEP, BASE = 14;
 const smallCloud = (g) => cloudAt(g, K, 12, BASE);
+// Where the bolt under that cloud starts: inside it, filled at its base. With a flat end the bolt runs
+// steeper and further up, so the square end of its clear band stays off the cloud's right side.
+const boltTop = (g, ctx) => (ctx?.variant === 'fill' ? [12.23, BASE] : g.style?.cap === 'flat' ? [13.6 - 1.6 * (g.s - 2), 9.9] : [15.5, 10.5]);
 // The same cloud in front of a sun or a moon: smaller, lower left, its crown under the left edge.
 const FRONT = { k: 8 / STEP, base: 21 };
 FRONT.cx = 1 + (CL_W / 2) * FRONT.k;
@@ -94,7 +97,7 @@ const W = {
     draw(g) {
       // outlined, the back cloud is an open line: it ends in round caps a clear space from the
       // front cloud's crown on the left and from its right end on the right
-      const kb = 7.5 / STEP, yb = 13.5, xb = 23 - (CL_W / 2) * kb, xf = 1 + (CL_W / 2) * K, far = g.g + g.h + 0.1;
+      const kb = 7.5 / STEP, yb = 13.5, xb = 23 - (CL_W / 2) * kb, xf = 1 + (CL_W / 2) * K, far = g.g + g.h + (g.style?.cap === 'flat' ? 0.4 : 0.1);
       const B = lobes(kb, xb, yb), F = lobes(K, xf, 21), [bc, be] = [B[0], B.at(-1)], [fc, fe] = [F[CLOUD.crown], F.at(-1)];
       const from = meet(bc, bc[2] - g.h, fc, fc[2] + far).sort((p, q) => p[0] - q[0])[0], to = meet(be, be[2] - g.h, fe, fe[2] + far).sort((p, q) => q[0] - p[0])[0];
       return [
@@ -140,6 +143,7 @@ const W = {
     fx: [{ t: 'wiggle', on: ['moon'], o: MOON.c, deg: 12, hz: 2.2 }, { t: 'keys', on: ['cloud'], x: [0.9, -0.5] }]
   },
   'cloud-rain': {
+    level: ['r0', 'r1', 'r2'],
     label: '下雨', key: 'portrait', fit: 'y',
     allow: { optical: '云是主体，在上方分量重；云下留出雨线的位置，按整体轮廓定位' },
     plan: '主体：云（同云图标，缩小到约 0.78，在上方）；辅助：三道斜的雨线，在云宽的正中',
@@ -153,6 +157,7 @@ const W = {
     fx: fall(['r0', 'r1', 'r2'])
   },
   'cloud-drizzle': {
+    level: ['r0', 'r1', 'r2'],
     allow: { optical: '云是主体，下方的雨点很轻，按云的位置定位' },
     label: '小雨', key: 'portrait', fit: 'y',
     plan: '主体：云（同下雨）；辅助：三道短雨线，高低错开',
@@ -183,8 +188,9 @@ const W = {
     fx: { t: 'keys', on: [['f0'], ['f2'], ['f1']], by: true, stagger: 110, x: [0.8, -0.6], y: [0.7, 0.3] }
   },
   'cloud-lightning': {
+    trim: ['bolt'],
     label: '雷电', key: 'portrait', fit: 'y',
-    allow: { size: '云下只有一道闪电，下半部只占一条窄缝', optical: '云是主体，在上方分量重；闪电是细线，按整体轮廓定位' },
+    allow: { tint: '闪电右侧的云底收成竖直的平头，切口旁露出一小块淡色，仍在云的外形以内', size: '云下只有一道闪电，下半部只占一条窄缝', optical: '云是主体，在上方分量重；闪电是细线，按整体轮廓定位' },
     plan: '主体：云（同下雨）；辅助：闪电（折线，从云里穿出，切开云的底边；缩小后的闪电轮廓内部会合上，所以画成线），伸到 23',
     weights: { [P]: 0.58, [S]: 0.42 },
     draw(g, ctx) {
@@ -192,7 +198,7 @@ const W = {
       // cloud's base (its first stroke shortened along the same slope): a clear band ending
       // inside the cloud leaves a thin rim at every weight, so it bites a round notch out of the
       // base instead
-      const top = ctx?.variant === 'fill' ? [12.23, BASE] : [15.5, 10.5];
+      const top = boltTop(g, ctx);
       return [shell(smallCloud(g), { n: 'cloud', role: P }), line(g.pl([top, [8.5, 18], [15.5, 18], [10.5, 23 - g.h]]), { n: 'bolt', role: S, gap: true })];
     },
     light: ['bolt'],
@@ -304,6 +310,7 @@ const W = {
     fx: { t: 'keys', on: ['canopy'], o: [12, 13], gx: [0.45, 1.05], ms: 420 }
   },
   wind: {
+    space: false, // the lines keep one pitch
     label: '风', key: 'square',
     plan: '主体：三道风线（直线，末端卷成圆弧：上两道向上卷，下一道向下卷）',
     weights: { [P]: 1 },
@@ -367,6 +374,7 @@ const W = {
     fx: [{ t: 'keys', on: ['sun', 'rays'], y: [1.1], ms: 300 }, { t: 'keys', on: ['arrow'], y: [1.2], ms: 300 }]
   },
   tornado: {
+    space: false, // the bars keep one pitch
     nudge: [0, 1],
     label: '龙卷风', key: 'square',
     plan: '主体：五道横线，从上到下变短并左右错开，组成漏斗。行距 4 和 5（保持整像素），上宽下窄，整体下移 1',
@@ -471,6 +479,7 @@ const W = {
     fx: [{ t: 'keys', on: ['sun'], y: [-1, 0.2], ms: 320 }, { t: 'keys', on: ['rays'], o: [12, 17], y: [-1, 0.2], s: [1.06, 1], ms: 320 }]
   },
   'cloud-sun-rain': {
+    level: ['r0', 'r1', 'r2'],
     label: '阵雨', key: 'live',
     allow: { sliver: '日轮露在云右肩上方的只是一段月牙，粗字重下两端各留面积 0.5 以内的一小块', optical: '云和雨在左侧，右上的太阳只露出一段圆弧和几道光芒，很轻；左右都已到画布边，按整体轮廓定位' },
     plan: '主体：云（同云图标，缩小到约 0.61，在左侧）；辅助：太阳（右上，被云的右肩挡住一部分；线性里日轮画成开口的圆弧，加五道光芒）和云下正中的三道短雨线',
@@ -491,14 +500,16 @@ const W = {
     fx: [{ t: 'rotate', on: ['rays'], deg: 45, o: [15.5, 8.5] }, fall(['r0', 'r1', 'r2'], 1.2)]
   },
   'cloud-moon-rain': {
+    level: ['r0', 'r1', 'r2'],
     label: '夜间阵雨', key: 'live',
     plan: '主体：云（同阵雨）；辅助：新月（同月亮图标，缩小到 0.57，右上，左下角被云挡住）和三道雨线',
     weights: { [P]: 0.44, [S]: 0.56 },
     draw(g) {
-      // the moon's outer circle round (17, 7)
-      const k = 0.57;
+      // the moon's outer circle round (17, 7); as a style draws the parts closer it goes further behind
+      // the cloud, a little larger to fill its corner still, or the narrower band round the cloud would only just cut it open and leave two thin points
+      const near = g.style?.space?.near ?? 0, e = 0.75 * near, k = 0.57 + 0.06 * near;
       return [
-        shell(crescent(g, k, 17 - 12 - 0.45 * k, 7 - 12 + 0.45 * k), { n: 'moon', role: S }),
+        shell(crescent(g, k, 17 - e - 12 - 0.45 * k, 7 + e - 12 + 0.45 * k), { n: 'moon', role: S }),
         shell(showerCloud(g), { n: 'cloud', role: P, occ: true }),
         ...showerRain(g)
       ];
@@ -521,6 +532,7 @@ const W = {
     fx: { t: 'keys', on: [['r0'], ['r1'], ['r2']], by: true, stagger: 80, x: [-1.2, 0.3], y: [1, 0], a: [0, 1] }
   },
   'cloud-rain-heavy': {
+    level: ['r0', 'r1', 'r2', 'r3'],
     label: '大雨', key: 'portrait', fit: 'y',
     plan: '主体：云（同下雨）；辅助：四道雨线（比下雨多一道，排得更密）',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -533,6 +545,7 @@ const W = {
     fx: fall(['r0', 'r1', 'r2', 'r3'])
   },
   'cloud-sleet': {
+    level: ['r0', 'r1'],
     label: '雨夹雪', key: 'portrait', fit: 'y',
     plan: '主体：云（同下雨）；辅助：两道短雨线（同小雨）和中间一片雪（实心点，同下雪）',
     weights: { [P]: 0.76, [S]: 0.24 },
@@ -549,11 +562,14 @@ const W = {
     allow: { optical: '云是主体，下方的雨点很轻，按云的位置定位' }
   },
   'cloud-lightning-rain': {
+    trim: ['bolt'],
+    level: ['r0', 'r1'],
     label: '雷阵雨', key: 'portrait', fit: 'y',
+    allow: { tint: '同雷电：闪电右侧的云底收成竖直的平头，切口旁露出一小块淡色' },
     plan: '主体：云（同雷电）；辅助：闪电（同雷电）和两侧的两道短雨线',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g, ctx) {
-      const top = ctx?.variant === 'fill' ? [12.23, BASE] : [15.5, 10.5];
+      const top = boltTop(g, ctx);
       return [
         shell(smallCloud(g), { n: 'cloud', role: P }),
         line(g.pl([top, [8.5, 18], [15.5, 18], [10.5, 23 - g.h]]), { n: 'bolt', role: S, gap: true }),
@@ -565,6 +581,7 @@ const W = {
     fx: [{ t: 'keys', on: ['bolt'], a: [0.15, 1, 0.15, 1], s: [1.06], o: [12, 16], ms: 520 }, fall(['r0', 'r1'], 1.2)]
   },
   'wind-snow': {
+    space: false, // the lines keep one pitch
     label: '暴风雪', key: 'square',
     plan: '主体：两道风线（同风，末端卷成圆弧：上一道向上卷，下一道向下卷）；辅助：右下的三片雪（实心点，同下雪）',
     weights: { [P]: 0.72, [S]: 0.28 },
@@ -671,6 +688,7 @@ const W = {
 
 Object.assign(W, {
   'sun-medium': {
+    space: false, // the dots and dashes keep one ring
     label: '中等日照', key: 'circle',
     plan: '主体：日轮（比晴大一点）；辅助：四道正向的光芒（同晴）和四个斜向的圆点（比低亮度小一点），亮度在晴和低亮度之间',
     weights: { [P]: 0.58, [S]: 0.42 },

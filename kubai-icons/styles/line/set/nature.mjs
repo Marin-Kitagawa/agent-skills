@@ -68,6 +68,39 @@ function halfEllipse(cx, cy, rx, ry, rot, t0) {
   return `M${p2(at(deg(t0)))}${q}${p2(at(deg(t0 + 90)))}${q}${p2(at(deg(t0 + 180)))}`;
 }
 
+/**
+ * The clear band round the front of a planet's ring (halfEllipse from t0 0) in a style with flat
+ * ends: square at its two ends, whose corners would leave steps in the planet's line (a circle of
+ * outer radius R round cx, cy) where it runs into them. There the line is cut straight across
+ * instead, at the first angle, coming down from above, that the band touches.
+ */
+function ringBand(g, cx, cy, rx, ry, rot, R) {
+  const w = g.h + g.g, a = deg(rot), P = [];
+  const at = (t) => [cx + rx * Math.cos(t) * Math.cos(a) - ry * Math.sin(t) * Math.sin(a), cy + rx * Math.cos(t) * Math.sin(a) + ry * Math.sin(t) * Math.cos(a)];
+  for (let t = 0; t <= 180; t += 5) P.push(at(deg(t)));
+  const past = (p, q) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]); return [p[0] + ((p[0] - q[0]) / l) * g.g, p[1] + ((p[1] - q[1]) / l) * g.g]; };
+  const Q = [past(P[0], P[1]), ...P, past(P.at(-1), P.at(-2))];
+  // each stretch of the band as a box round its line, and a disc where two meet
+  const near = (p) => Q.some((q, i) => {
+    if (!i) return false;
+    const [x0, y0] = Q[i - 1], dx = q[0] - x0, dy = q[1] - y0, l = Math.hypot(dx, dy), u = ((p[0] - x0) * dx + (p[1] - y0) * dy) / l, v = ((p[0] - x0) * dy - (p[1] - y0) * dx) / l;
+    return (u >= 0 && u <= l && Math.abs(v) < w) || (i < Q.length - 1 && Math.hypot(p[0] - q[0], p[1] - q[1]) < w);
+  });
+  const on = (t, r) => [cx + r * Math.cos(deg(t)), cy + r * Math.sin(deg(t))], r0 = R - g.s, rs = Array.from({ length: 33 }, (_, i) => r0 + (g.s * i) / 32);
+  const band = Q.slice(1).map((q, i) => {
+    const p = Q[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = (-(q[1] - p[1]) / l) * w, ny = ((q[0] - p[0]) / l) * w;
+    return g.pl([[p[0] + nx, p[1] + ny], [p[0] - nx, p[1] - ny], [q[0] - nx, q[1] - ny], [q[0] + nx, q[1] + ny]], true) + (i < Q.length - 2 ? g.ring(q[0], q[1], w + g.h) : '');
+  });
+  const across = [[240, -1], [300, 1]].map(([t0, dir]) => {
+    let t = t0; while (Math.abs(t - t0) < 120 && !rs.some((r) => near(on(t, r)))) t += dir * 0.25;
+    t -= dir * 0.5;
+    let e = t; while (Math.abs(e - t) < 40 && !rs.every((r) => near(on(e, r)))) e += dir * 0.25;
+    const [b, c] = dir > 0 ? [t, e] : [e, t];
+    return g.pl([on(b, r0 - 0.1), on(b, R + 0.1), ...[0.25, 0.5, 0.75].map((k) => on(b + (c - b) * k, R + 0.1)), on(c, R + 0.1), on(c, r0 - 0.1)], true);
+  });
+  return [...band, ...across].join('');
+}
+
 /** The parts of a whole ellipse (as in halfEllipse) that lie farther than R from (cx, cy), as polylines. */
 function ellipseOutside(cx, cy, rx, ry, rot, R) {
   const a = deg(rot), at = (t) => [cx + rx * Math.cos(t) * Math.cos(a) - ry * Math.sin(t) * Math.sin(a), cy + rx * Math.cos(t) * Math.sin(a) + ry * Math.sin(t) * Math.cos(a)];
@@ -225,6 +258,7 @@ const set = {
     fx: { t: 'keys', on: [['w0'], ['w1'], ['w2']], by: true, stagger: 90, x: [1, -0.8, 0.2] }
   },
   planet: {
+    allow: { bite: '光环斜着压过星球，下半部露出的月牙两端本来就是尖的' },
     label: '行星', key: 'landscape', fit: 'x',
     plan: '主体：星球（圆环）；辅助：倾斜的光环（椭圆，后半圈被星球挡住，前半圈压在星球上）。光环压扁后与星球墨量相近',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -270,7 +304,7 @@ const set = {
         line(t0 === 180 && t1 === 360 ? halfEllipse(12, 12, rx, ry, rot, 180) : back, { n: 'back', role: S, part: 'ring' }),
         shell(g.ring(12, 12, 8.75), { n: 'planet', role: P, occ: true }),
         meridian(g),
-        line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', gap: true })
+        line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', gap: true, ...(g.style?.cap === 'flat' ? { cutD: ringBand(g, 12, 12, rx, ry, rot, 8.75) } : {}) })
       ];
     },
     light: ['back', 'front', 'meridian'],
@@ -287,7 +321,7 @@ const set = {
     draw(g) {
       const { h } = g, k = 1.4 - (g.s - 2) * 0.5;
       return [
-        shell(g.polygon([[12, 10 + h], [19 - h, 16.5], [19 - h, 23 - h], [5 + h, 23 - h], [5 + h, 16.5]], [4.25, 3.8, 3.4, 3.4, 3.8]), { n: 'pad', role: P }),
+        shell(g.polygon([[12, 10 + h], [19 - h, 16.5], [19 - h, 23 - h], [5 + h, 23 - h], [5 + h, 16.5]], [4.25, 3.8, 3.4, 3.4, 3.8].map(g.form)), { n: 'pad', role: P }),
         ...[[3.3, 9.2], [8.6, 3.6], [15.4, 3.6], [20.7, 9.2]].map(([x, y], i) => solid(g.dot(x, y, k), { n: `t${i}`, role: S }))
       ];
     },
@@ -322,17 +356,27 @@ const set = {
       // outline: the ears' tips move apart as the stroke grows, so the head's top between their
       // clear bands stays a real piece of it
       const t = ctx?.variant === 'fill' ? d : Math.max(0, (g.s - 1.5) * 0.8);
+      // a tip cut flat stands lower than a round one: it is drawn higher, so no strip of the head's
+      // top is left above it
+      const tip = 3.4 - (g.style?.join === 'miter' ? 1.2 : 0);
+      // and its clear band runs on past it to a point, over the head's top: cut flat as well, it
+      // would leave a thin point of the head beside each ear
+      const band = (c, p) => {
+        if (g.style?.join !== 'miter') return {};
+        const w = g.h + g.g, k = w / (3 - g.h);
+        return { cutD: drop(g, c, 3 + g.g + g.h, [p[0] + (p[0] - c[0]) * k, p[1] + (p[1] - c[1]) * k]) };
+      };
       return [
         shell(g.box(5, 2, 14, 20, [6, 6, 6.5, 6.5]), { n: 'head', role: P }),
-        shell(drop(g, [5 - d, 12.5], 3, [8 - t, 3.4]), { n: 'ear1', role: P, occ: true }),
-        shell(drop(g, [19 + d, 12.5], 3, [16 + t, 3.4]), { n: 'ear2', role: P, occ: true }),
+        shell(drop(g, [5 - d, 12.5], 3, [8 - t, tip]), { n: 'ear1', role: P, occ: true, ...band([5 - d, 12.5], [8 - t, tip]) }),
+        shell(drop(g, [19 + d, 12.5], 3, [16 + t, tip]), { n: 'ear2', role: P, occ: true, ...band([19 + d, 12.5], [16 + t, tip]) }),
         // Filled, the face between the ears' clear bands is about 4.5 wide at eye height: eye holes
         // would run into the bands. The fill keeps the ears and the nose, which carry the dog.
         ...(ctx?.variant === 'fill' ? [] : [
           solid(g.dot(10.5, 12.25, k), { n: 'e1', role: D, on: 'head' }),
           solid(g.dot(13.5, 12.25, k), { n: 'e2', role: D, on: 'head' })
         ]),
-        solid(g.rr(10.5, 15, 3, 2, 1), { n: 'nose', role: D, on: 'head' })
+        solid(g.area(10.5, 15, 3, 2, 1), { n: 'nose', role: D, on: 'head' })
       ];
     },
     // 狗: the ears flap
@@ -452,8 +496,8 @@ const set = {
       return [
         line(`M10 ${n(yb)}V${n(3 + h)}A2 2 0 0 1 14 ${n(3 + h)}V${n(yb)}`, { n: 'trunk', role: P, only: 'outline' }),
         shell(g.rr(10, 1 + h, 4, yb - 1 - h, [2, 2, 0, 0]), { n: 'trunk', role: P, only: 'fill' }),
-        line('M10 15H7A3 3 0 0 1 4 12V8', { n: 'armL', role: S }),
-        line('M14 12H17A3 3 0 0 0 20 9V5', { n: 'armR', role: S }),
+        line(g.bent([[10, 15], [4, 15, g.arcOf(3)], [4, 8]]), { n: 'armL', role: S }),
+        line(g.bent([[14, 12], [20, 12, g.arcOf(3)], [20, 5]]), { n: 'armR', role: S }),
         line(g.span(3, yb, 21, yb), { n: 'ground', role: S })
       ];
     },
@@ -497,15 +541,21 @@ const set = {
   },
   trees: {
     anchor: 'base',
+    allow: { bite: '圆树冠的右侧沿着松树的斜边切开，切口两端是斜角' },
     label: '树林', key: 'live',
     plan: '主体：两棵树的树冠（左边圆形的树冠在后，右边两层的松树在前，挡住一部分）；辅助：两根树干',
     weights: { [P]: 0.84, [S]: 0.16 },
-    draw(g) {
-      const { h } = g, yb = 18;
+    draw(g, ctx) {
+      const { h } = g, yb = 18, w = h + g.g, xv = 7.05 + h;
+      // at(t): along the edge of the band beside the upper tier, t from its top
+      const T0 = [17, 1 + h * 1.2], l = Math.hypot(13.2 - T0[0], 8.5 - T0[1]), u = [(13.2 - T0[0]) / l, (8.5 - T0[1]) / l], at = (t) => [T0[0] - u[1] * w + u[0] * t, T0[1] + u[0] * w + u[1] * t];
       return [
         shell(g.ring(7, 7, 6), { n: 'round', role: P }),
         line(g.seg(7, 13 - h, 7, 23 - h), { n: 'trunkL', role: S }),
-        shell(g.polygon([[17, 1 + h * 1.2], [20.8, 8.5], [19.4, 8.5], [23 - h, yb], [11 + h, yb], [14.6, 8.5], [13.2, 8.5]], [1, 0.6, 0, 0.8, 0.8, 0, 0.6]), { n: 'pine', role: P, occ: true }),
+        // with sharp corners the step between the pine's two tiers would leave a strip of the
+        // round tree in it, so the clear band runs on along the upper tier's side as far as the trunk, and
+        // straight down beside it
+        shell(g.polygon([[17, 1 + h * 1.2], [20.8, 8.5], [19.4, 8.5], [23 - h, yb], [11 + h, yb], [14.6, 8.5], [13.2, 8.5]], [1, 0.6, 0, 0.8, 0.8, 0, 0.6]), { n: 'pine', role: P, occ: true, ...(g.style?.join === 'miter' ? { cutD: g.pl([at(-6), at((xv - at(0)[0]) / u[0]), [xv, 13.5], [11 - g.g, yb + w], [30, yb + w], [30, -3]], true) } : {}) }),
         line(g.seg(17, yb, 17, 23 - h), { n: 'trunkR', role: S })
       ];
     },
@@ -519,11 +569,12 @@ const set = {
     ends: 'out',
     plan: '主体：两座山峰（同山）；细节：高峰上的雪线（V 形折线，两端接到山坡，在面性中把雪顶分开）',
     weights: { [P]: 0.84, [D]: 0.16 },
-    draw(g) {
+    draw(g, ctx) {
       const { h } = g, pk = PEAKS(21 - h, h), y = 9;
       const L = [xAt(pk[0], pk[1], y), y], R = [xAt(pk[1], pk[2], y), y];
       return [
-        shell(g.polygon(pk, [0.8, 1.2, 0.5, 1.2, 0.8]), { n: 'peaks', role: P }),
+        // fill: a sharp lower peak stands lower, inside the snow line's hole, which would leave its tip loose
+        shell(g.polygon(ctx?.variant === 'fill' && g.style?.join === 'miter' ? pk.map((p, i) => (i === 3 ? [p[0] + 0.5, p[1] + 1.1 + 2 * Math.max(0, 1 - h)] : p)) : pk, [0.8, 1.2, 0.5, 1.2, 0.8]), { n: 'peaks', role: P }),
         line(g.pl([L, [8.5, 10.6], R]), { n: 'snow', role: D, on: 'peaks' })
       ];
     },
@@ -567,6 +618,7 @@ const set = {
     fx: { t: 'keys', on: 'all', o: [12, 12], r: [-3, 2.5, -1], y: [0.3, 0.1, 0], ms: 640 }
   },
   snail: {
+    level: ['feelers'],
     anchor: 'base',
     label: '蜗牛', key: 'landscape', fit: 'x',
     plan: '主体：螺壳（圆环）；辅助：身体（底线向右弯起成头）和两根触角；细节：壳里的螺纹（四分之三圈的圆弧）',
@@ -576,7 +628,7 @@ const set = {
       // thin dot of ink inside it)
       const { h } = g, r = 2 - Math.max(0, g.s - 2) * 1.2, cy = 15.5 - h;
       return [
-        line(`M${n(1 + h)} 21H17A3 3 0 0 0 20 18V11.5`, { n: 'body', role: S }),
+        line(g.bent([[1 + h, 21], [20, 21, g.arcOf(3)], [20, 11.5]]), { n: 'body', role: S }),
         line(g.pl([[17 + h, 5.5], [20, 11.5], [23 - h, 5.5]]), { n: 'feelers', role: S }),
         shell(g.ring(10, cy, 7), { n: 'shell', role: P }),
         ctx?.variant === 'fill' ? solid(g.circ(10, cy, r + g.h), { n: 'whorl', role: D, on: 'shell' }) : line(g.arc(10, cy, r, 90, 360), { n: 'whorl', role: D, on: 'shell' })
@@ -588,6 +640,7 @@ const set = {
   },
   turtle: {
     anchor: 'base',
+    tidy: { hook: 4.5 }, // (what the head's band leaves of the shell's front is a thin point)
     label: '乌龟', key: 'landscape', fit: 'x',
     plan: '主体：龟壳（半圆顶，底边平）；辅助：头（圆环，在右前方，挡住壳的一角）和两条腿',
     weights: { [P]: 0.54, [S]: 0.46 },

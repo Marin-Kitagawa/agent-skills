@@ -14,7 +14,7 @@ const CORNER = 3.5;
 // A block by its outer edge x0..x1 from top down to the ground: open at the bottom (outline).
 const block = (g, x0, x1, top) => {
   const { h } = g, a = x0 + h, b = x1 - h, t = top + h, c = CORNER - h, yb = 22 - h;
-  return `M${n(a)} ${n(yb)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(t)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(t + c)}V${n(yb)}`;
+  return g.bent([[a, yb], [a, t, g.arcOf(c)], [b, t, g.arcOf(c)], [b, yb]]);
 };
 // The same block closed, for the fill variant.
 const blockFill = (g, x0, x1, top) => { const { h } = g, c = CORNER - h; return g.rr(x0 + h, top + h, x1 - x0 - g.s, 22 - h - top - h, [c, c, 0, 0]); };
@@ -96,6 +96,14 @@ const about = (deg, [cx, cy]) => {
   return ([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c];
 };
 
+// The seat of a sofa or an armchair with its two arms, one closed form by its centre line: the
+// arms (4 wide, their tops half circles, which make the form) rise to ya at the outer edges a
+// and b, the cushion between them is at ys, the bottom at 18 with corners of 1.
+const seatWithArms = (g, a, b, ya, ys) => {
+  const top = g.arcOf(g.form(2)), foot = g.arcOf(g.round(1));
+  return g.polygon([[a, ya], [a + 4, ya], [a + 4, ys], [b - 4, ys], [b - 4, ya], [b, ya], [b, 18], [a, 18]], [top, top, 0, 0, top, top, foot, foot]);
+};
+
 const H = {
   building: {
     anchor: 'base',
@@ -124,7 +132,7 @@ const H = {
       const { h } = g, r = winR(g), c = CORNER - h, yb = 22 - h, t2 = 7 + h;
       const dots = [[7.5, 7.5], [7.5, 12], [7.5, 16.5], [16.5, 12], [16.5, 16.5]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `w${i}`, role: D, on: x < 12 ? 'tall' : 'low', vc: i }));
       return [
-        line(block(g, 2, 13, 2) + `M${n(13 - h)} ${n(t2)}H${n(22 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(22 - h)} ${n(t2 + c)}V${n(yb)}`, { n: 'body', role: P, only: 'outline' }),
+        line(block(g, 2, 13, 2) + g.bent([[13 - h, t2], [22 - h, t2, g.arcOf(c)], [22 - h, yb]]), { n: 'body', role: P, only: 'outline' }),
         shell(blockFill(g, 2, 13, 2), { n: 'tall', role: P, only: 'fill' }),
         shell(g.rr(12, t2, 10 - h, yb - t2, [0, c, 0, 0]), { n: 'low', role: P, only: 'fill' }),
         ground(g), ...dots
@@ -195,13 +203,13 @@ const H = {
     draw(g) {
       const { h } = g, a = 4 + h, b = 20 - h, t = 1 + h, c = 3.5 - h, yb = 23 - h;
       return [
-        line(`M${n(a)} ${n(yb)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(t)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(t + c)}V${n(yb)}`, { n: 'leaf', role: P, only: 'outline' }),
+        line(g.bent([[a, yb], [a, t, g.arcOf(c)], [b, t, g.arcOf(c)], [b, yb]]), { n: 'leaf', role: P, only: 'outline' }),
         shell(g.rr(a, t, b - a, yb - t, [c, c, 0, 0]), { n: 'leaf', role: P, only: 'fill' }),
         // the ground runs past the leaf's outer edge (4, 20) to the live area, more than a stroke
         line(g.seg(1 + h, yb, 23 - h, yb), { n: 'ground', role: S }),
         solid(g.circ(14.5, 13, winR(g)), { n: 'knob', role: D, on: 'leaf' }),
         // the leaf that swings open, hidden at rest; the outline stays as the doorway
-        line(`M${n(a)} ${n(yb)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(t)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(t + c)}V${n(yb)}`, { n: 'swing', role: P, ghost: true, only: 'outline' })
+        line(g.bent([[a, yb], [a, t, g.arcOf(c)], [b, t, g.arcOf(c)], [b, yb]]), { n: 'swing', role: P, ghost: true, only: 'outline' })
       ];
     },
     // 开门: the leaf swings open on its left hinge and closes, narrowing with the turn, the stroke
@@ -238,10 +246,10 @@ const H = {
       // the arms' outer edges stay on the live area's edges at every weight
       const { h, s } = g, a = 1 + h, b = 23 - h, p = (v) => n(v);
       return [
-        line(`M${p(a + 2)} 9V6.5A2.5 2.5 0 0 1 ${p(a + 4.5)} 4H${p(b - 4.5)}A2.5 2.5 0 0 1 ${p(b - 2)} 6.5V9`, { n: 'back', role: S, only: 'outline' }),
+        line(g.bent([[p(a + 2), 9], [p(a + 2), 4, g.arcOf(2.5)], [p(b - 2), 4, g.arcOf(2.5)], [p(b - 2), 9]]), { n: 'back', role: S, only: 'outline' }),
         shell(g.rr(a + 2, 4, b - a - 4, 9, [2.5, 2.5, 0, 0]), { n: 'back', role: S, only: 'fill' }),
         line(g.span(a + 2, 18, a + 2, 21) + g.span(b - 2, 18, b - 2, 21), { n: 'legs', role: S }),
-        shell(`M${p(a)} 17V11A2 2 0 0 1 ${p(a + 4)} 11V13H${p(b - 4)}V11A2 2 0 0 1 ${p(b)} 11V17A1 1 0 0 1 ${p(b - 1)} 18H${p(a + 1)}A1 1 0 0 1 ${p(a)} 17Z`, { n: 'seat', role: P })
+        shell(seatWithArms(g, a, b, 9, 13), { n: 'seat', role: P })
       ];
     },
     // 坐下：坐垫压低再弹回
@@ -351,7 +359,7 @@ const H = {
       const { h } = g, rim = 11, yb = 18, c = 3.5 - h, a = 4 + h, k = 1 + h;
       return [
         // the tap rises from the tub's own wall
-        line(`M${n(a)} ${rim}V${n(5 + h)}A2 2 0 0 1 ${n(a + 2)} ${n(3 + h)}H${n(a + 4)}A2 2 0 0 1 ${n(a + 6)} ${n(5 + h)}V7`, { n: 'tap', role: S }),
+        line(g.bent([[a, rim], [a, 3 + h, g.arcOf(2)], [a + 6, 3 + h, g.arcOf(2)], [a + 6, 7]]), { n: 'tap', role: S }),
         solid(g.dot(11, 9.4, 0.55), { n: 'drop', role: S, ghost: true }),
         line(cup(4 + h, rim, 20 - h, yb, c) + g.seg(8, yb, 8, 21 - h) + g.seg(16, yb, 16, 21 - h), { n: 'tub', role: P, only: 'outline' }),
         shell(g.rr(4 + h, rim, 16 - g.s, yb - rim, [0, 0, c, c]), { n: 'tub', role: P, only: 'fill' }),
@@ -369,7 +377,7 @@ const H = {
     draw(g) {
       const { h } = g, r = winR(g);
       return [
-        line(`M4 ${n(22 - h)}V${n(5.5 + h)}A3.5 3.5 0 0 1 7.5 ${n(2 + h)}H12.5A3.5 3.5 0 0 1 16 ${n(5.5 + h)}V${n(6 + h)}`, { n: 'pipe', role: S }),
+        line(g.bent([[4, 22 - h], [4, 2 + h, g.arcOf(3.5)], [16, 2 + h, g.arcOf(3.5)], [16, 6 + h]]), { n: 'pipe', role: S }),
         shell(`M${n(10 + h)} 12A${n(6 - h)} ${n(6 - h)} 0 0 1 ${n(22 - h)} 12Z`, { n: 'head', role: P }),
         ...[[13, 16], [19, 16], [16, 20]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `d${i}`, role: D, vc: i }))
       ];
@@ -427,8 +435,8 @@ const H = {
       const { h } = g, top = 2 + h * 1.15, ex = 23 - h, ey = 9, wl = 2 + h, wr = 22 - h, yb = 22 - h, c = 3.5 - h;
       return [
         shell(g.polygon([[12, top], [ex, ey], [wr, ey], [wr, yb], [wl, yb], [wl, ey], [24 - ex, ey]], [1.6, 0.8, 0, c, c, 0, 0.8]), { n: 'house', role: P }),
-        line(`M7 ${n(yb)}V12.5A1.5 1.5 0 0 1 8.5 11H15.5A1.5 1.5 0 0 1 17 12.5V${n(yb)}`, { n: 'door', role: S, on: 'house', only: 'outline' }),
-        solid(`M6 22V12.5A2.5 2.5 0 0 1 8.5 10H15.5A2.5 2.5 0 0 1 18 12.5V22Z`, { n: 'door', role: S, on: 'house', only: 'fill' }),
+        line(g.bent([[7, yb], [7, 11, g.arcOf(1.5)], [17, 11, g.arcOf(1.5)], [17, yb]]), { n: 'door', role: S, on: 'house', only: 'outline' }),
+        solid(g.polygon([[6, 10], [18, 10], [18, 22], [6, 22]], [g.arcOf(2.5), g.arcOf(2.5), 0, 0]), { n: 'door', role: S, on: 'house', only: 'fill' }),
         line(g.seg(7, 15, 17, 15), { n: 'slat', role: D, on: 'door' })
       ];
     },
@@ -443,7 +451,7 @@ const H = {
     draw(g) {
       const { h } = g, yb = 23 - h;
       return [
-        line(`M12 ${n(1 + h)}H17A3 3 0 0 1 20 ${n(4 + h)}V${n(yb)}`, { n: 'frame', role: S }),
+        line(g.bent([[12, 1 + h], [20, 1 + h, g.arcOf(3)], [20, yb]]), { n: 'frame', role: S }),
         line(g.span(1, yb, 23, yb), { n: 'ground', role: S }),
         shell(g.polygon([[12, 1 + h], [12, yb], [3 + h, 21 - h], [3 + h, 3.75]], [0.8, 0.5, 1, 1]), { n: 'leaf', role: P }),
         solid(g.circ(8, 12.5, 0.75 - Math.max(0, g.s - 2) * 0.3), { n: 'knob', role: D, on: 'leaf' })
@@ -549,7 +557,7 @@ const H = {
       return [
         shell(g.box(2, 1, 20, 22, 5), { n: 'plate', role: P }),
         // the rocker draws in at heavy strokes to keep the counter clear of the plate
-        shell(g.box(6 + Math.max(0, g.s - 2) * 0.5, 5 + Math.max(0, g.s - 2) * 0.5, 12 - Math.max(0, g.s - 2), 14 - Math.max(0, g.s - 2), 3.5), { n: 'rocker', role: D, on: 'plate' }),
+        shell(g.box(6 + Math.max(0, g.s - 2) * 0.5, 5 + Math.max(0, g.s - 2) * 0.5, 12 - Math.max(0, g.s - 2), 14 - Math.max(0, g.s - 2), g.follow(3.5, 5)), { n: 'rocker', role: D, on: 'plate' }),
         solid(g.circ(12, 10.75, winR(g)), { n: 'dot', role: D, on: 'rocker' })
       ];
     },
@@ -558,6 +566,7 @@ const H = {
     fx: { t: 'keys', on: ['dot'], y: [3, 0], ms: 420 }
   },
   'air-conditioner': {
+    level: ['a0', 'a1', 'a2'],
     label: '空调', key: 'landscape', fit: 'x',
     plan: '主体：室内机（横放的圆角矩形）；辅助：出风口下吹出的三道风；细节：机身上的出风口（横线，两端接到侧边）',
     weights: { [P]: 0.6, [S]: 0.22, [D]: 0.18 },
@@ -729,7 +738,7 @@ const H = {
     plan: '主体：机身（上面圆、下面方的横放形）；辅助：从顶上露出的两片面包（方顶，小圆角）；细节：侧面的拨杆（实心点）',
     weights: { [P]: 0.6, [S]: 0.3, [D]: 0.1 },
     draw(g) {
-      const { h } = g, t = 2 + h, slice = (a, b) => `M${a} 9V${n(t + 1.5)}A1.5 1.5 0 0 1 ${a + 1.5} ${n(t)}H${b - 1.5}A1.5 1.5 0 0 1 ${b} ${n(t + 1.5)}V9`;
+      const { h } = g, t = 2 + h, slice = (a, b) => g.bent([[a, 9], [a, t, g.arcOf(1.5)], [b, t, g.arcOf(1.5)], [b, 9]]);
       return [
         line(slice(5, 10) + slice(14, 19), { n: 'bread', role: S }),
         shell(g.box(2, 9, 20, 13, [5.5, 5.5, 3, 3]), { n: 'body', role: P }),
@@ -748,7 +757,7 @@ const H = {
     draw(g) {
       const { h } = g, yb = 22 - h;
       return [
-        line(`M8 8V5A2 2 0 0 1 10 3H14A2 2 0 0 1 16 5V8`, { n: 'handle', role: S }),
+        line(g.bent([[8, 8], [8, 3, g.arcOf(2)], [16, 3, g.arcOf(2)], [16, 8]]), { n: 'handle', role: S }),
         line(g.seg(6.5 - ((13 - 8) * (6.5 - 3.5 - h)) / (yb - 8), 13, 3, 9.5), { n: 'spout', role: S }),
         shell(g.polygon([[6.5, 8], [17.5, 8], [22.9 - h, yb], [3.5 + h, yb]], [1.5, 1.5, 2.75, 2.75]), { n: 'body', role: P })
       ];
@@ -772,7 +781,7 @@ const H = {
         line(g.arc(12, 13.5, 8, 205, 335) + g.seg(12, 5.5, 12, 2 + h), { n: 'lid', role: S })
       ];
     },
-    area: (g) => [{ n: 'pot', d: `M${n(4 + g.h)} 10V17.5A${n(4.5 - g.h)} ${n(4.5 - g.h)} 0 0 0 8.5 ${n(22 - g.h)}H15.5A${n(4.5 - g.h)} ${n(4.5 - g.h)} 0 0 0 ${n(20 - g.h)} 17.5V10Z` }],
+    area: (g) => { const x0 = 4 + g.h, yb = 22 - g.h, c = g.arcOf(4.5 - g.h); return [{ n: 'pot', d: g.polygon([[x0, 10], [24 - x0, 10], [24 - x0, yb], [x0, yb]], [0, 0, c, c]) }]; },
     light: [],
     // 煮汤: the lid lifts as it boils
     fx: { t: 'keys', on: ['lid'], o: [12, 10], y: [-1.4, 0, -0.8, 0], ms: 560 }
@@ -816,7 +825,7 @@ const H = {
     draw(g) {
       const { h } = g, yb = 21 - h, top = 12, xr = 23 - h;
       return [
-        line(`M6 ${top}V${n(5.5 + h)}A2.5 2.5 0 0 1 8.5 ${n(3 + h)}H${n(xr - 2.5)}A2.5 2.5 0 0 1 ${n(xr)} ${n(5.5 + h)}V${top}`, { n: 'handle', role: S }),
+        line(g.bent([[6, top], [6, 3 + h, g.arcOf(2.5)], [xr, 3 + h, g.arcOf(2.5)], [xr, top]]), { n: 'handle', role: S }),
         shell(g.polygon([[0.4 + h, yb], [xr, yb], [xr, top], [6, top]], [1, 2.25, 1.5, 4.5]), { n: 'base', role: P })
       ];
     },
@@ -850,10 +859,10 @@ const H = {
       // the arms' outer edges stay on the live area's edges at every weight
       const { h } = g, a = 1 + h, b = 23 - h, p = (v) => n(v);
       return [
-        line('M5 10V6A3 3 0 0 1 8 3H16A3 3 0 0 1 19 6V10', { n: 'back', role: S, only: 'outline' }),
+        line(g.bent([[5, 10], [5, 3, g.arcOf(3)], [19, 3, g.arcOf(3)], [19, 10]]), { n: 'back', role: S, only: 'outline' }),
         shell(g.rr(5, 3, 14, 10, [3, 3, 0, 0]), { n: 'back', role: S, only: 'fill' }),
         line(g.span(a + 2, 18, a + 2, 21) + g.span(b - 2, 18, b - 2, 21), { n: 'legs', role: S }),
-        shell(`M${p(a)} 17V12A2 2 0 0 1 ${p(a + 4)} 12V14H${p(b - 4)}V12A2 2 0 0 1 ${p(b)} 12V17A1 1 0 0 1 ${p(b - 1)} 18H${p(a + 1)}A1 1 0 0 1 ${p(a)} 17Z`, { n: 'seat', role: P })
+        shell(seatWithArms(g, a, b, 10, 14), { n: 'seat', role: P })
       ];
     },
     // 坐下: the seat sinks and springs back
@@ -884,8 +893,8 @@ const H = {
     weights: { [P]: 0.46, [S]: 0.38, [D]: 0.16 },
     draw(g) {
       return [
-        line('M3 13V7.5A3.5 3.5 0 0 1 6.5 4H17.5A3.5 3.5 0 0 1 21 7.5V13', { n: 'head', role: S }),
-        solid(g.rr(7, 8, 4, 3, 1) + g.rr(13, 8, 4, 3, 1), { n: 'pillows', role: D }),
+        line(g.bent([[3, 13], [3, 4, g.arcOf(3.5)], [21, 4, g.arcOf(3.5)], [21, 13]]), { n: 'head', role: S }),
+        solid(g.area(7, 8, 4, 3, 1) + g.rr(13, 8, 4, 3, 1), { n: 'pillows', role: D }),
         shell(g.box(1, 13, 22, 6, 2.25), { n: 'mattress', role: P }),
         line(g.seg(3, 19 - g.h, 3, 21 - g.h) + g.seg(21, 19 - g.h, 21, 21 - g.h), { n: 'legs', role: S })
       ];
@@ -900,8 +909,8 @@ const H = {
     weights: { [P]: 0.5, [S]: 0.42, [D]: 0.08 },
     draw(g) {
       return [
-        line('M5 13V7.5A3.5 3.5 0 0 1 8.5 4H15.5A3.5 3.5 0 0 1 19 7.5V13', { n: 'head', role: S }),
-        solid(g.rr(9.5, 8, 5, 3, 1), { n: 'pillow', role: D }),
+        line(g.bent([[5, 13], [5, 4, g.arcOf(3.5)], [19, 4, g.arcOf(3.5)], [19, 13]]), { n: 'head', role: S }),
+        solid(g.area(9.5, 8, 5, 3, 1), { n: 'pillow', role: D }),
         shell(g.box(3, 13, 18, 6, 2.25), { n: 'mattress', role: P }),
         line(g.seg(5, 19 - g.h, 5, 21 - g.h) + g.seg(19, 19 - g.h, 19, 21 - g.h), { n: 'legs', role: S })
       ];
@@ -919,7 +928,7 @@ const H = {
       const { h } = g, r = 0.85 - Math.max(0, g.s - 2) * 0.3, fill = ctx?.variant === 'fill', c = 3.5 - h;
       // the right door from the split (in the fill from where the split's hole ends) to the right edge
       const x0 = fill ? 12 + g.s : 12;
-      const rightDoor = `M${n(x0)} ${n(2 + h)}H${n(22 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(22 - h)} ${n(2 + h + c)}V${n(20 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(22 - h - c)} ${n(20 - h)}H${n(x0)}Z`;
+      const rightDoor = g.bent([[x0, 2 + h], [22 - h, 2 + h, g.arcOf(g.round(c))], [22 - h, 20 - h, g.arcOf(g.round(c))], [x0, 20 - h]]) + 'Z';
       return [
         shell(g.box(2, 2, 20, 18, 3.5), { n: 'body', role: P }),
         line(g.seg(12, 2 + h, 12, 20 - h), { n: 'split', role: D, on: 'body' }),
@@ -972,7 +981,7 @@ const H = {
     weights: { [P]: 0.92, [S]: 0.08 },
     draw(g) {
       const { h } = g, y = 3, yb = 23 - h;
-      const side = (k) => g.polygon([[12 + k * (10 - h), y], [12 + k * 2, y], [12 + k * 6, 15], [12 + k * 1.5, yb], [12 + k * (10 - h), yb]], [0, 0.8, 2.75, 0.8, 1.75]);
+      const side = (k) => g.polygon([[12 + k * (10 - h), y], [12 + k * 2, y], [12 + k * 6, 15], [12 + k * 1.5, yb], [12 + k * (10 - h), yb]], [0, 0.8, 2.75, g.blunt(0.8), 1.75]); // (the hems' points would meet)
       return [
         line(g.span(1, 3, 23, 3), { n: 'rod', role: S }),
         shell(side(-1), { n: 'left', role: P }),
@@ -1025,7 +1034,7 @@ const H = {
       return [
         line(g.span(3, yb, 15, yb), { n: 'base', role: S }),
         line(g.seg(3, 8, 9, 8), { n: 'lever', role: S }),
-        line(`M9 ${n(yb)}V6A3 3 0 0 1 12 3H18A3 3 0 0 1 21 6V9`, { n: 'spout', role: P }),
+        line(g.bent([[9, yb], [9, 3, g.arcOf(3)], [21, 3, g.arcOf(3)], [21, 9]]), { n: 'spout', role: P }),
         solid(g.circ(21, 13, winR(g)), { n: 'drop', role: D })
       ];
     },
@@ -1128,10 +1137,11 @@ const BEAUTY = {
       // corners. The handle's sides end on the circle's centre line at every weight.
       const { h } = g, cx = 8, cy = 9, r = 6 - h, yt = 5 + h, yb = 13 - h, xr = 22 - h, c = 1.75 - h, hb = 23 - h;
       const xAt = (y) => cx + Math.sqrt(r * r - (y - cy) ** 2), yAt = (x) => cy + Math.sqrt(r * r - (x - cx) ** 2);
-      const head = `M${n(xAt(yt))} ${n(yt)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(yt + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(yb)}H${n(xAt(yb))}A${n(r)} ${n(r)} 0 1 1 ${n(xAt(yt))} ${n(yt)}Z`;
+      // (the barrel is a bent line with two corners; the circle's arc closes the form)
+      const head = g.bent([[xAt(yt), yt], [xr, yt, g.arcOf(g.round(c))], [xr, yb, g.arcOf(g.round(c))], [xAt(yb), yb]]) + `A${n(r)} ${n(r)} 0 1 1 ${n(xAt(yt))} ${n(yt)}Z`;
       const x0 = 5 + h, x1 = 11 - h, hc = 2.25 - h;
       return [
-        line(`M${n(x0)} ${n(yAt(x0))}V${n(hb - hc)}A${n(hc)} ${n(hc)} 0 0 0 ${n(x0 + hc)} ${n(hb)}H${n(x1 - hc)}A${n(hc)} ${n(hc)} 0 0 0 ${n(x1)} ${n(hb - hc)}V${n(yAt(x1))}`, { n: 'handle', role: S, only: 'outline' }),
+        line(g.bent([[x0, yAt(x0)], [x0, hb, g.arcOf(hc)], [x1, hb, g.arcOf(hc)], [x1, yAt(x1)]]), { n: 'handle', role: S, only: 'outline' }),
         shell(g.rr(x0, cy, x1 - x0, hb - cy, [0, 0, hc, hc]), { n: 'handle', role: S, only: 'fill' }),
         shell(head, { n: 'head', role: P })
       ];

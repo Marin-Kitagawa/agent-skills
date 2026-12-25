@@ -13,14 +13,19 @@ const pull = (c, deg) => c / Math.sin((deg * Math.PI) / 360) - c;
 
 // Ticket outline by centre line: a rounded box with a half-round notch in each short side.
 function ticket(g, { x0 = 1, x1 = 23, y0 = 4, y1 = 20, c = 3.5, rn = 3 } = {}) {
-  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = c - h, m = (y0 + y1) / 2;
-  return `M${n(a + r)} ${n(t)}H${n(b - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b)} ${n(t + r)}V${n(m - rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(b)} ${n(m + rn)}V${n(u - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b - r)} ${n(u)}H${n(a + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a)} ${n(u - r)}V${n(m + rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(a)} ${n(m - rn)}V${n(t + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a + r)} ${n(t)}Z`;
+  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = g.arcOf(g.round(c - h)), m = (y0 + y1) / 2;
+  // two bent lines, the top and the bottom half, joined by the notches' half circles (which make the form)
+  const over = g.bent([[a, m - rn], [a, t, r], [b, t, r], [b, m - rn]]), under = g.bent([[b, m + rn], [b, u, r], [a, u, r], [a, m + rn]]);
+  return `${over}A${n(rn)} ${n(rn)} 0 0 0 ${n(b)} ${n(m + rn)}${under.replace(/^M[^LC]*/, '')}A${n(rn)} ${n(rn)} 0 0 0 ${n(a)} ${n(m - rn)}Z`;
 }
 // A pass by centre line: a rounded box with a half-round bite in the top and bottom edges at px,
 // where it tears.
 function pass(g, { x0 = 1, x1 = 23, y0 = 3, y1 = 21, c = 3.5, px = 16, rn = 2.5 } = {}) {
-  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = c - h;
-  return `M${n(a + r)} ${n(t)}H${n(px - rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(px + rn)} ${n(t)}H${n(b - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b)} ${n(t + r)}V${n(u - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b - r)} ${n(u)}H${n(px + rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(px - rn)} ${n(u)}H${n(a + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a)} ${n(u - r)}V${n(t + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a + r)} ${n(t)}Z`;
+  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = g.arcOf(g.round(c - h));
+  // two bent lines, right and left of the notches, joined by the notches' half circles (which
+  // make the form); the second goes on from where the first notch ends
+  const right = g.bent([[px + rn, t], [b, t, r], [b, u, r], [px + rn, u]]), left = g.bent([[px - rn, u], [a, u, r], [a, t, r], [px - rn, t]]);
+  return `${right}A${n(rn)} ${n(rn)} 0 0 0 ${n(px - rn)} ${n(u)}${left.replace(/^M[^LC]*/, '')}A${n(rn)} ${n(rn)} 0 0 0 ${n(px + rn)} ${n(t)}Z`;
 }
 // Perforation of a ticket at x: a short dash from each long side and one in the middle.
 const perforation = (g, x, y0, y1) => {
@@ -97,6 +102,7 @@ const set = {
     ]
   },
   'map-pinned': {
+    allow: { bite: '最粗时图钉的尖端离底环很近，留白在环的内侧留下很小的三角' },
     label: '地图标记', key: 'square',
     plan: '主体：定位针（与“定位”同形，缩小）；辅助：地面上的椭圆（被针挡住的后沿断开）；细节：针头中心的圆点（太小画不出圆环）',
     weights: { [P]: 0.5, [S]: 0.42, [D]: 0.08 },
@@ -250,7 +256,7 @@ const set = {
     draw(g) {
       const { h } = g, top = 12, y = 3 + h;
       return [
-        line(`M4 ${top + h}V${n(y + 2.5)}A2.5 2.5 0 0 1 6.5 ${n(y)}H17.5A2.5 2.5 0 0 1 20 ${n(y + 2.5)}V${top + h}`, { n: 'head', role: S, part: 'frame' }),
+        line(g.bent([[4, top + h], [4, y, g.arcOf(2.5)], [20, y, g.arcOf(2.5)], [20, top + h]]), { n: 'head', role: S, part: 'frame' }),
         line(g.seg(5.5 + g.s, 8, 11.25 - h, 8) + g.seg(12.75 + h, 8, 18.5 - g.s, 8), { n: 'pillows', role: D }),
         shell(g.box(1, top, 22, 7, 2.5), { n: 'bed', role: P }),
         line(g.seg(3, 19 - h, 3, 21 - h) + g.seg(21, 19 - h, 21, 21 - h), { n: 'legs', role: S, part: 'frame' })
@@ -426,16 +432,17 @@ Object.assign(set, {
       // the arrow keeps the counter from the diamond's inner edge (|x| + |y| from the centre)
       const inner = 12 - t - h * Math.SQRT2, k = Math.min(1, (inner - (h + counterOf(g.s)) * Math.SQRT2) / 5);
       const A = (x, y) => [12 + (x - 12) * k, 12 + (y - 12) * k];
-      const stem = `M${g.pt(...A(10, 15))}L${g.pt(...A(10, 12.5))}A${n(1.5 * k)} ${n(1.5 * k)} 0 0 1 ${g.pt(...A(11.5, 11))}`;
+      // the stem turns right in a corner; to gives where the shaft ends
+      const stem = (to) => g.bent([A(10, 15), [...A(10, 11), g.arcOf(g.round(1.5 * k))], A(to, 11)]);
       // fill: the head is a solid triangle, so no thin wedge of ink is left inside its arms
       if (ctx?.variant === 'fill') return [
         shell(g.polygon([[12, t], [b, 12], [12, b], [t, 12]], c), { n: 'sign', role: S }),
-        line(stem + `L${g.pt(...A(14.5, 11))}`, { n: 'arrow', role: P, on: 'sign' }),
+        line(stem(14.5), { n: 'arrow', role: P, on: 'sign' }),
         solid(g.polygon([A(13.4, 8.1), A(17, 11), A(13.4, 13.9)], 0.6), { n: 'arrow', role: P, on: 'sign' })
       ];
       return [
         shell(g.polygon([[12, t], [b, 12], [12, b], [t, 12]], c), { n: 'sign', role: S }),
-        line(stem + `L${g.pt(...A(16, 11))}` + g.pl([A(14, 9), A(16, 11), A(14, 13)]), { n: 'arrow', role: P, on: 'sign' })
+        line(stem(16) + g.pl([A(14, 9), A(16, 11), A(14, 13)]), { n: 'arrow', role: P, on: 'sign' })
       ];
     },
     // 指路: the turn is drawn in
@@ -476,6 +483,7 @@ Object.assign(set, {
     fx: [{ t: 'keys', on: ['b1'], x: [0.9, -0.25], ms: 300 }, { t: 'keys', on: ['b2'], x: [-0.9, 0.25], ms: 300 }]
   },
   road: {
+    level: ['edges'],
     label: '道路', key: 'square',
     plan: '主体：向远处收窄的两条路边；辅助：中间的三段标线（近处长、远处短）',
     weights: { [P]: 0.72, [S]: 0.28 },
@@ -497,10 +505,11 @@ Object.assign(set, {
     plan: '主体：桥身（下方一个半圆拱洞，一个闭合形）；辅助：桥面上的栏杆（一条横线和三根立柱）',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
-      const { h } = g, t = 8 + h, b = 21 - h, l = 1 + h, r = 23 - h, c = 3 - h, R = 5.5, f = Math.max(1.5 - h, 0.25);
+      const { h } = g, t = 8 + h, b = 21 - h, l = 1 + h, r = 23 - h, R = 5.5, C = g.arcOf(g.round(3 - h)), F = g.arcOf(g.round(Math.max(1.5 - h, 0.25)));
       return [
         line(g.span(1, 3 + h, 23, 3 + h) + [6, 12, 18].map((x) => g.seg(x, 3 + h, x, t)).join(''), { n: 'rail', role: S }),
-        shell(`M${n(l + c)} ${n(t)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r)} ${n(t + c)}V${n(b - f)}A${n(f)} ${n(f)} 0 0 1 ${n(r - f)} ${n(b)}H${12 + R}A${R} ${R} 0 0 0 ${12 - R} ${n(b)}H${n(l + f)}A${n(f)} ${n(f)} 0 0 1 ${n(l)} ${n(b - f)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l + c)} ${n(t)}Z`, { n: 'span', role: P })
+        // a bent line from one foot of the arch round the deck to the other; the arch closes it
+        shell(g.bent([[12 - R, b], [l, b, F], [l, t, C], [r, t, C], [r, b, F], [12 + R, b]]) + `A${R} ${R} 0 0 0 ${12 - R} ${n(b)}Z`, { n: 'span', role: P })
       ];
     },
     // 过桥: the railing is drawn along the deck
@@ -537,7 +546,7 @@ Object.assign(set, {
       // growing at heavy strokes to stay clear of the case
       const { h } = g, top = 4, bot = 18, r = Math.min(g.dr, 1.75), y = 23 - r, k = r / g.dr;
       return [
-        line(`M9 ${n(top + h)}V${n(1 + h + 1.5)}A1.5 1.5 0 0 1 10.5 ${n(1 + h)}H13.5A1.5 1.5 0 0 1 15 ${n(2.5 + h)}V${n(top + h)}`, { n: 'handle', role: S }),
+        line(g.bent([[9, top + h], [9, 1 + h, g.arcOf(1.5)], [15, 1 + h, g.arcOf(1.5)], [15, top + h]]), { n: 'handle', role: S }),
         shell(g.box(3, top, 18, bot - top, 4.5), { n: 'case', role: P }),
         solid(g.dot(7.5, y, k) + g.dot(16.5, y, k), { n: 'wheels', role: S })
       ];
@@ -553,7 +562,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, c = 3.5 - h, t = 1 + h, r = 23 - h;
       return [
-        line(`M${5 + h} ${n(8 - g.clear - h)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(5 + h + c)} ${n(t)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r)} ${n(t + c)}V15`, { n: 'back', role: S }),
+        line(g.bent([[5 + h, 8 - g.clear - h], [5 + h, t, g.arcOf(c)], [r, t, g.arcOf(c)], [r, 15]]), { n: 'back', role: S }),
         shell(ticket(g, { x0: 1, x1: 19, y0: 8, y1: 23, c: 3.5, rn: 2.5 }), { n: 'front', role: P })
       ];
     },
@@ -566,7 +575,7 @@ Object.assign(set, {
     plan: '主体：两个镜筒（圆角矩形）；辅助：顶上的两个目镜（与镜筒相连）和中间的转轴',
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
-      const { h } = g, top = 9, eye = (x0, x1) => `M${x0} ${n(top + h)}V${n(3.5 + h)}A1.5 1.5 0 0 1 ${x0 + 1.5} ${n(2 + h)}H${x1 - 1.5}A1.5 1.5 0 0 1 ${x1} ${n(3.5 + h)}V${n(top + h)}`;
+      const { h } = g, top = 9, eye = (x0, x1) => g.bent([[x0, top + h], [x0, 2 + h, g.arcOf(1.5)], [x1, 2 + h, g.arcOf(1.5)], [x1, top + h]]);
       return [
         line(eye(3, 9) + eye(15, 21) + g.seg(11 - h, 15, 13 + h, 15), { n: 'eyes', role: S }),
         shell(g.box(1, top, 10, 13, 4.5), { n: 'l', role: P }),
@@ -602,7 +611,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, t = 1 + h, b = 23 - h, y = 9;
       return [
-        line(`M7 ${n(b)}V${n(t + 3)}A3 3 0 0 1 10 ${n(t)}H14` + g.span(3, b, 11, b), { n: 'post', role: P }),
+        line(g.bent([[7, b], [7, t, g.arcOf(3)], [14, t]]) + g.span(3, b, 11, b), { n: 'post', role: P }),
         shell(g.polygon([[13, t], [17, t], [21.5 - h, y], [8.5 + h, y]], [0.75, 0.75, 1, 1]), { n: 'shade', role: S }),
         line(g.span(12.5, 11.5, 12, 13.5) + g.span(15, 11.5, 15, 14) + g.span(17.5, 11.5, 18, 13.5), { n: 'rays', role: D, ghost: true })
       ];
@@ -629,6 +638,7 @@ Object.assign(set, {
   },
 
   campfire: {
+    level: ['logs'],
     anchor: 'base',
     label: '篝火', key: 'square',
     plan: '主体：火焰（尖顶朝上）；辅助：下面交叉的两根木柴',
@@ -702,9 +712,9 @@ Object.assign(set, {
     draw(g) {
       return [
         shell(g.box(3, 9, 7, 8, 3.5), { n: 'sl', role: P }),
-        shell(g.box(4, 19, 5, 4, 2), { n: 'hl', role: S }),
+        shell(g.box(4, 19, 5, 4, g.form(2)), { n: 'hl', role: S }),
         shell(g.box(14, 1, 7, 8, 3.5), { n: 'sr', role: P }),
-        shell(g.box(15, 11, 5, 4, 2), { n: 'hr', role: S })
+        shell(g.box(15, 11, 5, 4, g.form(2)), { n: 'hr', role: S })
       ];
     },
     // 走: one foot steps, then the other

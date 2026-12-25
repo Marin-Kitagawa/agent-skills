@@ -1,14 +1,21 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // health: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: first-aid hospital-cross pill pills heart-pulse stethoscope syringe bandage virus brain tooth ambulance
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { enclose, slash } from '../kit.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, relief } from '../parts.mjs';
+import { enclose, slash, gapOf } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { fitEnds, flatten } from '../ends.mjs';
 import { tidied } from '../tidy.mjs';
 import { hit } from './commerce.mjs';
 import { windscreen } from './transport.mjs';
 
+// The wheel of the wheelchair with flat ends: open between the seat and the footrest, its end square
+// and clear of the footrest's bar (from (16.5, 12) along (0.376, 0.926)); a band across it leaves a thin point.
+const openWheel = (g) => {
+  const c = [8.75, 15.25], R = 7.75, far = (a) => (16.5 - c[0] - R * Math.cos(a)) * 0.926 - (12 - c[1] - R * Math.sin(a)) * 0.376;
+  let a = 0; while (a < 1 && far(a) < g.h + gapOf(g.s)) a += 0.005;
+  return g.arc(...c, R - g.h, ((a + g.h / (R - g.h)) * 180) / Math.PI, 340);
+};
 const R2 = Math.SQRT1_2;
 const pt = (q) => `${n(q[0])} ${n(q[1])}`;
 
@@ -109,7 +116,7 @@ function ambulanceFill(g) {
 // A zigzag knocked out of a fill leaves a sharp point of ink inside each turn, thinner than a
 // stroke near its tip (GUIDE.md §4.1). These fillets, knocked out with the line, round the hole's
 // inner corners to half a stroke (as its round joins round the outer ones), or as near as the arms
-// allow.
+// allow. A style that squares the corners takes them back.
 function fillets(g, pts) {
   const { h } = g;
   let d = '';
@@ -124,8 +131,8 @@ function fillets(g, pts) {
     // takes what room there is, ending short of the arm's other end
     const p = [vx + (b[0] * h) / Math.sin(th / 2), vy + (b[1] * h) / Math.sin(th / 2)], back = h / Math.tan(th / 2);
     const room = Math.min(Math.hypot(ax - vx, ay - vy), Math.hypot(bx - vx, by - vy)) - back - 0.1;
-    const t = Math.min(h / Math.tan(th / 2), room), r = t * Math.tan(th / 2);
-    if (t <= 0) continue;
+    const t = Math.min(h / Math.tan(th / 2), room) * relief(g), r = t * Math.tan(th / 2);
+    if (t <= 0.05) continue;
     const t1 = [p[0] + u[0] * t, p[1] + u[1] * t], t2 = [p[0] + w[0] * t, p[1] + w[1] * t];
     // from the vertex (inside the stroke, so the two knock-outs overlap) out to the inner edges,
     // and back round the arc that bulges toward the corner
@@ -143,7 +150,7 @@ const set = {
     draw(g) {
       const { h } = g, d = g.s - 2, t = 2 + h, c = 1.5;
       return [
-        line(`M8 ${n(5 + h)}V${n(t + c)}A${c} ${c} 0 0 1 ${8 + c} ${n(t)}H${16 - c}A${c} ${c} 0 0 1 16 ${n(t + c)}V${n(5 + h)}`, { n: 'handle', role: S }),
+        line(g.bent([[8, 5 + h], [8, t, g.arcOf(c)], [16, t, g.arcOf(c)], [16, 5 + h]]), { n: 'handle', role: S }),
         shell(g.box(1, 5, 22, 16, 4), { n: 'case', role: P }),
         line(plus(g, 12, 13, 2.75 - d), { n: 'cross', role: D, on: 'case' })
       ];
@@ -236,8 +243,9 @@ const set = {
     plan: '主体：耳管和导管（一笔线条：U 形耳管，向下再弯向右上）；辅助：听头（圆环）',
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
+      const ear = g.arcOf(g.round(1.5));
       return [
-        line(`M6.5 3H4.5A1.5 1.5 0 0 0 3 4.5V8.5A4 4 0 0 0 11 8.5V4.5A1.5 1.5 0 0 0 9.5 3H7.5M7 12.5V15.5A5.5 5.5 0 0 0 18 15.5V${n(14.5 - g.h)}`, { n: 'tube', role: P }),
+        line(`${g.bent([[6.5, 3], [3, 3, ear], [3, 8.5]])}A4 4 0 0 0 11 8.5${g.bent([[11, 8.5], [11, 3, ear], [7.5, 3]]).replace(/^M[^LC]*/, '')}M7 12.5V15.5A5.5 5.5 0 0 0 18 15.5V${n(14.5 - g.h)}`, { n: 'tube', role: P }),
         shell(g.ring(18, 10.5, 4), { n: 'head', role: S })
       ];
     },
@@ -515,9 +523,10 @@ Object.assign(set, {
     plan: '主体：片框（方形）；细节：脊柱和两对肋骨（随字重收拢）',
     weights: { [P]: 0.6, [D]: 0.4 },
     draw(g) {
+      // (square, a rib whose turned end would not reach out of its own stroke is a plain bar)
       // the bones keep their clear space from the film's inner edge at every weight
       const { s } = g, e = Math.max(0, s - 2), r = 1.5 - e, y0 = 7 + e, y1 = 12 + e;
-      const rib = (y, sg) => `M12 ${n(y)}H${n(12 + sg * (4.5 - r))}A${n(r)} ${n(r)} 0 0 ${sg > 0 ? 1 : 0} ${n(12 + sg * 4.5)} ${n(y + r)}`;
+      const rib = (y, sg) => (r < g.h + (g.square === 1 ? 0.3 : 0) && g.square >= 0.3 ? g.pl([[12, y], [12 + sg * 4.5, y]]) : g.bent([[12, y], [12 + sg * 4.5, y, g.arcOf(g.round(r))], [12 + sg * 4.5, y + r]]));
       return [
         shell(g.box(2, 2, 20, 20, 5), { n: 'film', role: P }),
         line(g.seg(12, y0, 12, 24 - y0), { n: 'spine', role: D, on: 'film' }),
@@ -629,7 +638,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, q = (3.6 - Math.max(0, g.s - 2) * 0.8) * Math.SQRT1_2;
       return [
-        line(`M10 ${n(19 - h)}V19A1 1 0 0 0 11 20H${n(16.75 + h)}`, { n: 'tube', role: S }),
+        line(g.bent([[10, 19 - h], [10, 20, g.arcOf(1)], [16.75 + h, 20]]), { n: 'tube', role: S }),
         shell(g.ring(10, 10, 9), { n: 'dial', role: P }),
         line(g.seg(10, 10, 10 + q, 10 - q), { n: 'needle', role: D, on: 'dial' }),
         shell(g.ring(19.75, 20, 3), { n: 'bulb', role: S })
@@ -688,13 +697,13 @@ Object.assign(set, {
   },
   wheelchair: {
     label: '轮椅', key: 'live',
-    allow: { optical: '大轮在左下，靠背和脚踏只是线条，按外框定位', sliver: '车架从轮子前面经过，间隙切开轮圈，与线性变体相同；不是镂空留下的碎块' },
+    allow: { bite: '靠背和座位压在轮子前面，露出的轮圈两端随弧线收尖', optical: '大轮在左下，靠背和脚踏只是线条，按外框定位', sliver: '车架从轮子前面经过，间隙切开轮圈，与线性变体相同；不是镂空留下的碎块' },
     plan: '主体：大轮（圆环；面性中仍是圆环）；辅助：靠背、座位和脚踏（一笔线条，压在轮子前面，留出间隙）。线条长，墨量超过轮子',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g, ctx) {
       const { h } = g;
       return [
-        (ctx?.variant === 'fill' ? line : shell)(g.ring(8.75, 15.25, 7.75), { n: 'wheel', role: P }),
+        g.style?.cap === 'flat' && ctx?.variant !== 'fill' ? shell(openWheel(g), { n: 'wheel', role: P, whole: g.ring(8.75, 15.25, 7.75) }) : (ctx?.variant === 'fill' ? line : shell)(g.ring(8.75, 15.25, 7.75), { n: 'wheel', role: P }),
         line(`M6 ${n(1 + h)}V12H16.5L19.75 20H${n(23 - h)}`, { n: 'frame', role: S, gap: true })
       ];
     },
@@ -736,6 +745,7 @@ Object.assign(set, {
     fx: { t: 'beat', on: ['cross'], o: [12, 7], amp: 0.12 }
   },
   sleep: {
+    trim: ['z1', 'z2'],
     label: '睡眠', key: 'live',
     light: [],
     plan: '主体：左下的大 Z；辅助：右上的小 Z',
@@ -743,8 +753,8 @@ Object.assign(set, {
     draw(g) {
       const { h } = g;
       return [
-        line(g.pl([[1 + h, 11], [14 - h, 11], [1 + h, 23 - h], [14 - h, 23 - h]]), { n: 'z1', role: P }),
-        line(g.pl([[16 + h, 1 + h], [23 - h, 1 + h], [16 + h, 9], [23 - h, 9]]), { n: 'z2', role: S })
+        line(g.bent([[1 + h, 11], [14 - h, 11], [1 + h, 23 - h], [14 - h, 23 - h]]), { n: 'z1', role: P }),
+        line(g.bent([[16 + h, 1 + h], [23 - h, 1 + h], [16 + h, 9], [23 - h, 9]]), { n: 'z2', role: S })
       ];
     },
     // 入睡: the Zs float up one after the other
@@ -758,7 +768,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g;
       return [
-        line(`M4 20V7A4 4 0 0 1 8 ${n(2 + h)}H16A4 4 0 0 1 20 7V20`, { n: 'frame', role: P }),
+        line(g.bent([[4, 20], [4, 2 + h, g.arcOf(4)], [20, 2 + h, g.arcOf(4)], [20, 20]]), { n: 'frame', role: P }),
         line(g.seg(4, 12, 20, 12), { n: 'bar', role: S }),
         solid(g.dot(4, 20.5) + g.dot(20, 20.5), { n: 'wheels', role: S })
       ];

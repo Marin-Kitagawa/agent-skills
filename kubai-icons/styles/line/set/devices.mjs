@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // devices: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, keyBox, circ, gapOf, counterOf } from '../kit.mjs';
-import { off, notched } from '../variants.mjs';
+import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid, relief } from '../parts.mjs';
+import { slash, badge, keyBox, circ, gapOf, counterOf, withStyle } from '../kit.mjs';
+import { off, notched, farHalf } from '../variants.mjs';
 import { tidy } from '../tidy.mjs';
 import { flatten, distance } from '../ends.mjs';
 
@@ -15,7 +15,7 @@ const SCR = 3.5;
 // above the case, or below it.
 export function strap(g, y0, top = true, w = 8) {
   const { h } = g, e = top ? 1 + h : 23 - h, k = top ? 1 : -1, sw = top ? 1 : 0, a = 12 - w / 2, b = 12 + w / 2;
-  return `M${n(a)} ${n(y0)}V${n(e + k)}A1 1 0 0 ${sw} ${n(a + 1)} ${n(e)}H${n(b - 1)}A1 1 0 0 ${sw} ${n(b)} ${n(e + k)}V${n(y0)}`;
+  return g.bent([[a, y0], [a, e, g.arcOf(1)], [b, e, g.arcOf(1)], [b, y0]]);
 }
 
 // The battery of icons.mjs: case, positive terminal and up to three cells (2 wide, 2 apart).
@@ -23,8 +23,8 @@ function battery(g, cells) {
   const { s } = g, my = 3 - s / 2, x0 = 6, y0 = 5 + s + my, y1 = 19 - s - my, w = 2;
   return [
     shell(g.box(1, 5, 20, 14, 3.75), { n: 'body', role: P }),
-    solid(g.rr(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
-    ...Array.from({ length: cells }, (_, i) => solid(g.rr(x0 + i * 2 * w, y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
+    solid(g.area(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
+    ...Array.from({ length: cells }, (_, i) => solid(g.area(x0 + i * 2 * w, y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
   ];
 }
 
@@ -64,10 +64,10 @@ const drive = (g) => [
 // The four corners of scan-qr's viewfinder (centre line).
 function viewfinder(g) {
   const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h, e = 9, f = 15;
-  return `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-    `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-    `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-    `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+  return g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+    g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+    g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+    g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
 }
 // The screen and stand of monitor.
 const monitorParts = (g) => [
@@ -97,13 +97,13 @@ function penShape(g, T, E, w, cone) {
 // A badge (kit.mjs) whose mark is drawn here: mark(g, x, y) draws it about the centre of the 8 box
 // in the bottom-right corner of the key shape, and it sits in the same round notch. The box stays
 // inside 22 (the square key shape), so a mark that grows outward with the stroke keeps on the
-// canvas, and its centre is on whole pixels.
-export function markBadge(icon, mark, { label } = {}) {
+// canvas, and its centre is on whole pixels. reach is how far the mark's ink goes from that centre.
+export function markBadge(icon, mark, { label, reach = 4 } = {}) {
   return {
     ...icon, label, base: icon.name, kind: 'badge', weights: null,
     draw(g, ctx) {
       const [, , x1, y1] = keyBox(icon.key), x = Math.min(x1, 22) - 4, y = Math.min(y1, 22) - 4;
-      return [...icon.draw(g, ctx), { ...mark(g, x, y), n: 'badge', role: 'primary', part: 'badge', cutD: circ(x, y, 4 + 0.4 + gapOf(g.s)), at: [x, y] }];
+      return [...icon.draw(g, ctx), { ...mark(g, x, y), n: 'badge', role: 'primary', part: 'badge', cutD: circ(x, y, reach + 0.4 + gapOf(g.s)), at: [x, y] }];
     }
   };
 }
@@ -132,6 +132,7 @@ export function openBox(d, side) {
 // to a clear space past its upper edge.
 const band = (s) => [-s / 2, s / 2 + gapOf(s)];
 /** The object of a slash variant changed in the line variants only: fix(L, g) returns its layers. */
+const webcamOff = (v) => ({ ...v, draw(g, ctx) { const L = v.draw(g, ctx); return ctx?.variant === 'fill' ? [...L, farHalf(g, 12, 10, Math.max(4 - (g.s - 2) * 0.5, 1.5 * g.s) - g.h, 'head')] : L; } });
 export const lineFix = (icon, fix) => ({ ...icon, draw: (g, ctx) => (ctx?.variant === 'fill' ? icon.draw(g, ctx) : fix(icon.draw(g, ctx), g, ctx)) });
 /**
  * A ring (outer radius R) crossed by the slash, as the arcs the band leaves on its two sides; an arc
@@ -233,6 +234,7 @@ const icons = {
     fx: { t: 'wiggle', on: ['screen'], o: [12, 17], deg: 6, hz: 2.2 }
   },
   tv: {
+    level: ['antenna'],
     label: '电视', key: 'landscape', fit: 'x',
     light: [], // one object (GUIDE.md §4.2)
     plan: '主体：屏幕；辅助：V 形天线（从屏幕上沿中点伸出）',
@@ -307,8 +309,8 @@ const icons = {
       // body is open there (nothing of it shows where a badge trims the sheet)
       const body = g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb]);
       return [
-        line(`M${n(6 + h)} ${n(8 + h)}V${n(2 + h + 1)}A1 1 0 0 1 ${n(7 + h)} ${n(2 + h)}H${n(17 - h)}A1 1 0 0 1 ${n(18 - h)} ${n(2 + h + 1)}V${n(8 + h)}`, { n: 'paper', role: S }),
-        line(openBox(body, 'bottom'), { n: 'body', role: P, only: 'outline' }),
+        line(g.bent([[6 + h, 8 + h], [6 + h, 2 + h, g.arcOf(1)], [18 - h, 2 + h, g.arcOf(1)], [18 - h, 8 + h]]), { n: 'paper', role: S }),
+        line(toEnds(openBox(body, 'bottom'), openBox(withStyle(null, () => g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb])), 'bottom')), { n: 'body', role: P, only: 'outline' }),
         shell(body, { n: 'body', role: P, only: 'fill' }),
         shell(g.box(6 + e, 14, 12 - 2 * e, 8, [0, 0, 1.5, 1.5]), { n: 'sheet', role: S, occ: true })
       ];
@@ -398,7 +400,7 @@ const icons = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M8 ${n(9 + h)}V${n(2 + h)}A1 1 0 0 1 9 ${n(1 + h)}H15A1 1 0 0 1 16 ${n(2 + h)}V${n(9 + h)}`, { n: 'plug', role: S, only: 'outline' }),
+        line(g.bent([[8, 9 + h], [8, 1 + h, g.arcOf(1)], [16, 1 + h, g.arcOf(1)], [16, 9 + h]]), { n: 'plug', role: S, only: 'outline' }),
         shell(g.box(7, 1, 10, 10, [2, 2, 0, 0]), { n: 'plug', role: S, only: 'fill' }),
         shell(g.box(4, 9, 16, 14, 4), { n: 'body', role: P })
       ];
@@ -452,7 +454,7 @@ const icons = {
     plan: '主体：天线杆和顶端的发射点；辅助：左右各两道信号弧（与无线网络同一做法）。内弧较短，给天线杆留出间距',
     weights: { [P]: 0.3, [S]: 0.7 },
     draw(g) {
-      const { s, h } = g, cy = 9, Ro = 10.25 - h, Ri = Ro - s - g.clear, ai = 28, ao = 40;
+      const { s, h } = g, cy = 9, tip = g.dr * (1.05 - (s - 2) * 0.4), Ro = 10.25 - h, Ri = (tip + Ro - h) / 2, ai = 28, ao = 40;
       const both = (R, a) => g.arc(12, cy, R, -a, a) + g.arc(12, cy, R, 180 - a, 180 + a);
       return [
         line(g.seg(12, cy, 12, 22 - h), { n: 'mast', role: P }),
@@ -510,23 +512,23 @@ const icons = {
       // is a closed form (its outline grows by h, so no part is thinner than a stroke): the same
       // bolt made smaller, its tips on the case's top and bottom edges, so the band cuts the case
       // square there. On the side where the band leaves the edge at a slant, an arc stroke round
-      // a fillet (radius h) clears the ink's sharp corner.
-      const { h } = g, c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
+      // a fillet (radius h, less as a style squares the corners) clears the ink's sharp corner.
+      const { h } = g, f = h * relief(g), c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
       const fillet = (A, B, y, e1) => {
         const L = Math.hypot(B[0] - A[0], B[1] - A[1]), e2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
         // the band's edge: the bolt's edge AB moved out by h + g, away from the bolt's middle
         const nx = e2[1], ny = -e2[0], sg = Math.sign((c[0] - A[0]) * nx + (c[1] - A[1]) * ny) || 1, o = h + g.g;
         const P0 = [A[0] - sg * nx * o, A[1] - sg * ny * o], P = [P0[0] + (e2[0] * (y - P0[1])) / e2[1], y];
         const th = Math.acos(e1[0] * e2[0] + e1[1] * e2[1]), bl = Math.hypot(e1[0] + e2[0], e1[1] + e2[1]);
-        const b = [(e1[0] + e2[0]) / bl, (e1[1] + e2[1]) / bl], dO = h / Math.sin(th / 2), O = [P[0] + b[0] * dO, P[1] + b[1] * dO];
+        const b = [(e1[0] + e2[0]) / bl, (e1[1] + e2[1]) / bl], dO = f / Math.sin(th / 2), O = [P[0] + b[0] * dO, P[1] + b[1] * dO];
         const foot = (e) => { const t = (O[0] - P[0]) * e[0] + (O[1] - P[1]) * e[1], F = [P[0] + e[0] * t, P[1] + e[1] * t], m = Math.hypot(F[0] - O[0], F[1] - O[1]); return [(F[0] - O[0]) / m, (F[1] - O[1]) / m]; };
-        const n1 = foot(e1), n2 = foot(e2), at = (u) => `${n(O[0] + 2 * h * u[0])} ${n(O[1] + 2 * h * u[1])}`;
-        return `M${at(n1)}A${n(2 * h)} ${n(2 * h)} 0 0 ${n1[0] * n2[1] - n1[1] * n2[0] > 0 ? 1 : 0} ${at(n2)}`;
+        const n1 = foot(e1), n2 = foot(e2), at = (u) => `${n(O[0] + (f + h) * u[0])} ${n(O[1] + (f + h) * u[1])}`;
+        return `M${at(n1)}A${n(f + h)} ${n(f + h)} 0 0 ${n1[0] * n2[1] - n1[1] * n2[0] > 0 ? 1 : 0} ${at(n2)}`;
       };
       return [
         ...battery(g, 0),
         shell(g.polygon(q), { n: 'bolt', role: P, occ: true }),
-        line(fillet(q[0], q[1], 5, [-1, 0]) + fillet(q[3], q[4], 19, [1, 0]), { n: 'fillets', role: P, on: 'body' })
+        ...(f > 0.1 ? [line(fillet(q[0], q[1], 5, [-1, 0]) + fillet(q[3], q[4], 19, [1, 0]), { n: 'fillets', role: P, on: 'body' })] : [])
       ];
     },
     fx: { t: 'variable', on: ['bolt'], mode: 'iterative', step: 260 }
@@ -561,8 +563,8 @@ const icons = {
       const xr = ctx?.variant === 'fill' ? 15 - Math.max(0, g.s - 2) * 1.6 : 15;
       return [
         shell(g.polygon([[2 + h, 2 + h], [17, 2 + h], [22 - h, 7], [22 - h, 22 - h], [2 + h, 22 - h]], [4.5 - h, 1.25, 1.25, 4.5 - h, 4.5 - h]), { n: 'disk', role: P }),
-        line(`M7 ${n(2 + h)}V7A1 1 0 0 0 8 8H${n(xr - 1)}A1 1 0 0 0 ${n(xr)} 7V${n(2 + h)}`, { n: 'shutter', role: D, on: 'disk' }),
-        line(`M7 ${n(22 - h)}V15A1 1 0 0 1 8 14H16A1 1 0 0 1 17 15V${n(22 - h)}`, { n: 'label', role: D, on: 'disk' })
+        line(g.bent([[7, 2 + h], [7, 8, g.arcOf(1)], [xr, 8, g.arcOf(1)], [xr, 2 + h]]), { n: 'shutter', role: D, on: 'disk' }),
+        line(g.bent([[7, 22 - h], [7, 14, g.arcOf(1)], [17, 14, g.arcOf(1)], [17, 22 - h]]), { n: 'label', role: D, on: 'disk' })
       ];
     },
     // 滑盖向左滑开再合上
@@ -642,10 +644,12 @@ const icons = {
     plan: '主体：屏幕（左下角断开）；辅助：左下角的发射点和两道信号弧（与无线网络同一做法）',
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g) {
-      const { s, h } = g, ox = 1 + h, oy = 21 - h, r2 = 9, r1 = r2 - s - g.clear, cr = SCR - h;
-      const ye = oy - r2 - h - g.clear - h, xe = ox + r2 + s + g.clear;
+      const { s, h } = g, ox = 1 + h, oy = 21 - h, cr = SCR - h;
+      // one gap all the way out: dot, arc, arc and the ends of the screen's outline
+      const e = Math.max(ox, 1 + 0.75 * g.dr) - ox + 0.75 * g.dr, gap = Math.max(g.clear, Math.min(counterOf(s), (9 - 1.5 * s - e) / 2)), r1 = e + gap + h, r2 = r1 + s + gap;
+      const ye = oy - r2 - h - gap - h, xe = ox + r2 + s + gap;
       return [
-        line(`M${n(ox)} ${n(ye)}V${n(3 + h + cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(1 + h + cr)} ${n(3 + h)}H${n(23 - h - cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(23 - h)} ${n(3 + h + cr)}V${n(21 - h - cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(23 - h - cr)} ${n(21 - h)}H${n(xe)}`, { n: 'screen', role: P }),
+        line(g.bent([[ox, ye], [ox, 3 + h, g.arcOf(cr)], [23 - h, 3 + h, g.arcOf(cr)], [23 - h, 21 - h, g.arcOf(cr)], [xe, 21 - h]]), { n: 'screen', role: P }),
         // the dot is wider than the stroke: it moves in from the corner to stay on the key shape
         solid(g.dot(Math.max(ox, 1 + 0.75 * g.dr), Math.min(oy, 21 - 0.75 * g.dr), 0.75), { n: 'dot', role: S, vc: 0 }),
         line(g.arc(ox, oy, r1, -90, 0), { n: 'w1', role: S, vc: 1 }),
@@ -661,10 +665,10 @@ const icons = {
     weights: { [P]: 0.55, [D]: 0.45 },
     draw(g) {
       const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h, e = 9, f = 15;
-      const corners = `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-        `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-        `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-        `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+      const corners = g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+        g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+        g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+        g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
       return [
         line(corners, { n: 'frame', role: P }),
         solid(g.area(6, 6, 5, 5, 1.25) + g.area(13, 6, 5, 5, 1.25) + g.area(6, 13, 5, 5, 1.25) + g.area(14, 14, 4, 4, 1), { n: 'code', role: D }),
@@ -1137,7 +1141,7 @@ const icons = {
     draw(g, ctx) {
       const { h } = g, screen = g.box(1, 1, 16, 14, 3.5);
       return [
-        line(openBox(screen, 'right'), { n: 'screen', role: P, only: 'outline' }),
+        line(toEnds(openBox(screen, 'right'), openBox(withStyle(null, () => g.box(1, 1, 16, 14, 3.5)), 'right')), { n: 'screen', role: P, only: 'outline' }),
         shell(screen, { n: 'screen', role: P, only: 'fill' }),
         line(g.seg(9, 15 - h, 9, 21) + g.span(5, 21, 13, 21), { n: 'stand', role: P }),
         shell(g.box(15, 8, 8, 15, 3), { n: 'phone', role: S, occ: true })
@@ -1237,7 +1241,7 @@ const icons = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M10 ${n(17 - h)}V18A4 4 0 0 0 14 ${n(23 - h)}H20`, { n: 'cord', role: S }),
+        line(g.bent([[10, 17 - h], [10, 23 - h, g.arcOf(4)], [20, 23 - h]]), { n: 'cord', role: S }),
         line(g.pl([[7 + h, 7 + h], [7 + h, 1 + h], [13 - h, 1 + h], [13 - h, 7 + h]]), { n: 'tip', role: P }),
         shell(g.box(4, 7, 12, 10, 3), { n: 'plug', role: P })
       ];
@@ -1440,7 +1444,7 @@ const icons = {
         shell(g.ring(12, cy, R), { n: 'ring', role: P }),
         // fill: the ring keeps a band one and a bit strokes wide, and the phone sits in the hole
         shell(g.ring(12, cy, R - 1.25 * s), { n: 'hole', role: D, on: 'ring', only: 'fill' }),
-        solid(g.rr(10, 7, 4, 6, 1.5), { n: 'phone', role: D }),
+        solid(g.area(10, 7, 4, 6, 1.5), { n: 'phone', role: D }),
         line(rays, { n: 'rays', role: D, ghost: true })
       ];
     },
@@ -1463,7 +1467,7 @@ const sheetClear = (v) => ({
     const ink = flatten(L.filter((l) => l.part === 'badge').map((l) => l.d).join('')), clear = g.s + gapOf(g.s) + 0.15;
     const reach = (y) => { let x = x0 + c; while (x < xr && distance([x + 0.05, y], ink) >= clear) x += 0.05; return n(x); };
     const xt = reach(y0), xb = reach(y1);
-    return L.map((l) => (l.n === 'sheet' ? { ...l, k: 'line', d: `M${xt} ${n(y0)}H${n(x0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${xb}` } : l));
+    return L.map((l) => (l.n === 'sheet' ? { ...l, k: 'line', d: g.bent([[xt, y0], [x0, y0], [x0, y1, g.arcOf(c)], [xb, y1]]) } : l));
   }
 });
 const PRINTER_B = named('printer');
@@ -1478,7 +1482,7 @@ Object.assign(icons, {
     draw(g) {
       const { h } = g, top = 9, bot = 17, c = 2 - h, x0 = 6 + h, x1 = 18 - h;
       return [
-        line(`M${n(x0)} ${n(top + h)}V${n(2 + h + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(2 + h)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(2 + h + c)}V${n(top + h)}`, { n: 'page', role: S }),
+        line(g.bent([[x0, top + h], [x0, 2 + h, g.arcOf(c)], [x1, 2 + h, g.arcOf(c)], [x1, top + h]]), { n: 'page', role: S }),
         shell(g.box(2, top, 20, bot - top, 3.5), { n: 'body', role: P }),
         ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, bot - h, x, (i % 2 ? 22 : 20.5) - h), { n: `s${i}`, role: D }))
       ];
@@ -1516,15 +1520,16 @@ export default {
   'printer-check': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'check', { label: '打印完成' })))), fx: { t: 'draw', on: ['badge'] } },
   // the antenna's left leg runs along the slash's band: only the right leg is drawn
   // a slightly rounder bottom-right corner keeps the slash's band from leaving a speck of the screen
-  'tv-off': tidy(off({ ...slash({ ...named('tv'), draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
+  'tv-off': tidy(off({ ...slash({ ...named('tv'), fillCut: [0, -2], draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
   // the slash crosses the lens near its middle: in the line variants the lens keeps one size, so
   // the band leaves a real arc of it on either side at every weight
-  'webcam-off': off({ ...slash(lineFix(named('webcam'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: g.ring(12, 10, 3.5 + g.h) } : l))), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55], ms: 260 }),
+  // (in the fill the far half of the dot in the lens goes with it)
+  'webcam-off': off({ ...slash(webcamOff(lineFix(named('webcam'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: g.ring(12, 10, 3.5 + g.h) } : l)))), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens', 'far'], o: [12, 10], s: [0.55], ms: 260 }),
   'printer-x': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'x', { label: '打印失败' })))), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   // only the top of the left prong would stand above the slash's band: it is left out
   unplug: off({ ...slash({ ...named('plug'), draw: (g, ctx) => icons.plug.draw(g, ctx).map((l) => (l.n === 'prongs' ? { ...l, d: g.seg(15, 1 + g.h, 15, 8 + g.h) } : l)) }, { label: '断开电源' }), allow: SLASH_CUT }, 'plug', { t: 'keys', on: ['prongs'], y: [1.5], ms: 260 }),
   // Power flows: the plug pushes into its socket and the bolt in the corner jitters.
-  'plug-zap': { ...tidy(notched(markBadge(named('plug'), boltMark, { label: '插头通电' }), clearNotch(['cable']))), fx: [{ t: 'keys', on: ['prongs', 'body', 'cable'], y: [-1, 0.2], ms: 300 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
+  'plug-zap': { ...tidy(notched(lineFix(markBadge(named('plug'), boltMark, { label: '插头通电' }), (L, g) => (g.s < 2 ? L : L.filter((l) => l.n !== 'cable'))), clearNotch(['cable']))), fx: [{ t: 'keys', on: ['prongs', 'body', 'cable'], y: [-1, 0.2], ms: 300 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
   // The server crashes: it jolts, and the bolt in the corner jitters.
   'server-crash': { ...tidy(notched(markBadge(named('server'), boltMark, { label: '服务器故障' }), clearNotch(['slots'], ['shelf']))), fx: [{ t: 'shake', on: ['rack', 'shelf', 'd0', 'd1', 'slots'], x: 0.5, ms: 420 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
 };

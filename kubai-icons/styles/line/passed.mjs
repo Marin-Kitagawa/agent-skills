@@ -14,14 +14,14 @@ import { layersOf, STROKES } from './kit.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.join(here, 'check-out', 'passed.json');
 // the code every icon's result depends on
-const ENGINE = ['kit.mjs', 'smooth.mjs', 'ends.mjs', 'motion.mjs', 'check.mjs', 'frames.mjs', 'pixel.mjs', 'optical.mjs', 'sliver.mjs', 'stub.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs'];
+const ENGINE = ['kit.mjs', 'smooth.mjs', 'spacing.mjs', 'ends.mjs', 'motion.mjs', 'check.mjs', 'frames.mjs', 'pixel.mjs', 'optical.mjs', 'sliver.mjs', 'stub.mjs', 'bite.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs'];
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
 const engine = hash(ENGINE.map((f) => fs.readFileSync(path.join(here, f), 'utf8')).join('\0'));
 
 /** The fingerprint of one icon as the checks see it. */
 export function fingerprint(icon) {
   const geo = STROKES.map((s) => ['outline', 'fill'].map((v) => layersOf(icon, s, v).map((l) => [l.n, l.d, l.k, l.tf, l.sc, l.ghost, l.gap, l.occ, l.cutD, l.cut, l.on, l.part, l.role, l.cap, l.only])));
-  const own = ['fx', 'enter', 'allow', 'weights', 'key', 'fit', 'nudge', 'anchor', 'ends', 'light', 'tint', 'kind'].map((k) => icon[k] ?? null);
+  const own = ['fx', 'enter', 'allow', 'weights', 'key', 'fit', 'nudge', 'anchor', 'ends', 'light', 'tint', 'kind', 'space', 'level', 'trim'].map((k) => icon[k] ?? null);
   return hash(engine + JSON.stringify([geo, own], (k, v) => (typeof v === 'function' ? String(v) : v)));
 }
 

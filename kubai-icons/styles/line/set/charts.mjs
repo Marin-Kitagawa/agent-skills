@@ -16,6 +16,9 @@ const axis = (g) => line(g.span(2, 22 - g.h, 22, 22 - g.h), { n: 'axis', role: S
 // (centre line); the corner at the middle of a disc sector with fc when it is convex.
 function sector(g, { cx = 12, cy = 12, R = 11, r = 0, a0, a1, gap = 2, f = 1, fc = 0.75 }) {
   const { h } = g, o = gap / 2 + h, ro = R - h, ri = r > 0 ? r + h : 0;
+  // its corners are drawn as the style draws a corner of that radius (they lie between an edge
+  // and an arc, which no polygon can declare)
+  f = g.drawn(f); fc = fc && g.drawn(fc);
   const rad = (a) => (a * Math.PI) / 180, A0 = rad(a0), A1 = rad(a1);
   const d0 = [Math.cos(A0), Math.sin(A0)], d1 = [Math.cos(A1), Math.sin(A1)];
   // inward normals: edge a0 leans toward larger angles, edge a1 toward smaller ones
@@ -30,11 +33,12 @@ function sector(g, { cx = 12, cy = 12, R = 11, r = 0, a0, a1, gap = 2, f = 1, fc
   };
   const O0 = fillet(d0, n0, ro, true), O1 = fillet(d1, n1, ro, true);
   const turn = (p, q) => ((((ang(q) - ang(p)) * 180) / Math.PI) + 360) % 360;
-  const fa = `A${n(f)} ${n(f)} 0 0 1 `;
-  const outer = `L${pt(O0.L)}${fa}${pt(O0.C)}A${n(ro)} ${n(ro)} 0 ${turn(O0.C, O1.C) > 180 ? 1 : 0} 1 ${pt(O1.C)}${fa}${pt(O1.L)}`;
+  // (a corner of no radius is the point itself)
+  const fil = (P) => (f > 1e-6 ? `A${n(f)} ${n(f)} 0 0 1 ${pt(P)}` : '');
+  const outer = `L${pt(O0.L)}${fil(O0.C)}A${n(ro)} ${n(ro)} 0 ${turn(O0.C, O1.C) > 180 ? 1 : 0} 1 ${pt(O1.C)}${fil(O1.L)}`;
   if (ri) {
     const I0 = fillet(d0, n0, ri, false), I1 = fillet(d1, n1, ri, false);
-    return `M${pt(I0.L)}${outer}L${pt(I1.L)}${fa}${pt(I1.C)}A${n(ri)} ${n(ri)} 0 ${turn(I0.C, I1.C) > 180 ? 1 : 0} 0 ${pt(I0.C)}${fa}${pt(I0.L)}Z`;
+    return `M${pt(I0.L)}${outer}L${pt(I1.L)}${fil(I1.C)}A${n(ri)} ${n(ri)} 0 ${turn(I0.C, I1.C) > 180 ? 1 : 0} 0 ${pt(I0.C)}${fil(I0.L)}Z`;
   }
   // the corner where the two edges meet: t d0 + o n0 = u d1 + o n1
   const bx = o * (n1[0] - n0[0]), by = o * (n1[1] - n0[1]), det = d0[0] * -d1[1] - d0[1] * -d1[0];
@@ -148,6 +152,7 @@ const CHARTS = {
     fx: { t: 'keys', on: [['l0', 'u0'], ['l1', 'u1'], ['l2', 'u2']], by: true, o: [12, 19.5], sy: [0.15, 1.04], stagger: 70 }
   },
   'chart-donut': {
+    space: false, // the slices stay round one centre
     label: '环形图', key: 'circle',
     plan: '主体：两段大的环；辅助：右上角四分之一的环。各段隔开 2，环宽 6.25',
     weights: { [P]: 0.75, [S]: 0.25 },
@@ -162,6 +167,7 @@ const CHARTS = {
     fx: { t: 'keys', on: ['s0'], x: [0.9], y: [-0.9], ms: 300 }
   },
   'chart-scatter': {
+    space: false, // the dots are data
     anchor: 'base',
     label: '散点图', key: 'square',
     plan: '主体：五个数据点（实心圆点，大致向右上）；辅助：横轴',
@@ -209,6 +215,7 @@ const CHARTS = {
     fx: { t: 'draw', on: ['d0', 'd1'] }
   },
   'chart-gantt': {
+    space: false, // the bars are data
     anchor: 'base',
     label: '甘特图', key: 'square',
     plan: '主体：三条任务条（横向，直线端点：两端是开始和结束的时间，要平），依次错开；辅助：横轴',
@@ -269,6 +276,7 @@ const CHARTS = {
     allow: { keyline: '箭头是重的一端，整体左移 0.5，右边到 22', size: '折线箭头是一条线，凸包是斜的长条' }
   },
   presentation: {
+    level: ['stand'],
     anchor: 'base',
     label: '演示', key: 'live',
     plan: '主体：白板（顶部横杆和开口向上的板面，连成一体）；辅助：支架（两条腿）；细节：板上的折线',
@@ -501,6 +509,7 @@ const CHARTS = {
     fx: { t: 'draw', on: ['v1', 'h1', 'v2'] }
   },
   'chart-bubble': {
+    space: false, // the bubbles are data
     anchor: 'base',
     label: '气泡图', key: 'square',
     plan: '主体：大小不同的三个气泡（大、中两个圆环，小的是实心点）；辅助：横轴',

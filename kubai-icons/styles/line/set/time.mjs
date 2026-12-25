@@ -63,6 +63,20 @@ function calendarBook(g) {
   const { s, h } = g, band = 8 - (s - 2) * 0.3;
   return { T: band + h, B: 22 - s, parts: [shell(g.box(2, 2, 20, 20, 5), { n: 'box', role: P }), line(g.seg(2 + s, band, 22 - s, band), { n: 'band', role: D, only: 'outline' })] };
 }
+// The header line beside a disc round (c, c) of radius R that covers its right end. With flat ends the
+// line stops square where the disc's clear band begins; run on, the band would shave it to a thin strip.
+const clearOfDisc = (g, band, c, R) => {
+  if (g.style?.cap !== 'flat') return band;
+  const [x0, y] = band.d.match(/-?[\d.]+/g).map(Number), r = R + gapOf(g.s), dy = c - y - g.h;
+  return { ...band, d: g.seg(x0, y, c - Math.sqrt(r * r - dy * dy) - g.h, y) };
+};
+// The book behind such a disc over its bottom right corner: its right side and its bottom end square, where
+// the whole of their width is clear of the disc's band.
+const openBook = (g, box, c, R) => {
+  if (g.style?.cap !== 'flat') return box;
+  const r = R + gapOf(g.s), x = 22 - g.h, inner = x - g.h - c, e = c - Math.sqrt(r * r - inner * inner) - g.h;
+  return { ...box, whole: g.bent([[2 + g.h, 2 + g.h], [x, 2 + g.h], [x, e + g.h], [c, c], [e + g.h, x], [2 + g.h, x]]) + 'Z', d: g.bent([[e, x], [2 + g.h, x], [2 + g.h, 2 + g.h], [x, 2 + g.h], [x, e]]) };
+};
 // The face of a clock whose bottom-right quarter is left open for an arrow, with its hands.
 const openClock = (g) => [
   line(g.arc(12, 12, 11 - g.h, 95, 345), { n: 'face', role: P }),
@@ -110,6 +124,7 @@ const TIME = {
     fx: { t: 'draw', on: ['week'] }
   },
   'alarm-clock': {
+    level: ['feet'],
     label: '闹钟', key: 'circle',
     allow: { keyline: '两个铃占了上方，表盘不能再大，否则粗字重出画布' },
     plan: '主体：表盘；辅助：两只铃（与表盘同心的短弧，隔开 1.5）和两只脚；细节：分针和时针（与时钟相同）',
@@ -222,6 +237,7 @@ const TIME = {
     fx: [{ t: 'keys', on: ['crown'], o: [12, 6], gy: [0.8], ms: 180 }, { t: 'rotate', on: ['hand'], deg: 360, o: [12, 14] }]
   },
   timer: {
+    space: false, // the hand and the tick stay on the dial's centre
     label: '计时器', key: 'circle',
     plan: '主体：表盘（顶部留口的圆弧）；辅助：缺口里的起点刻度；细节：从中心指向左上的指针',
     weights: { [P]: 0.82, [S]: 0.07, [D]: 0.11 },
@@ -271,7 +287,7 @@ const TIME = {
       // fill: the book is clipped where the clock's clear band runs out through its edge
       const cut = ctx?.variant === 'fill' ? { ...box, d: lessDisc(box.d, c, c, R + gapOf(s) + h) } : box;
       return [
-        cut, band,
+        ctx?.variant === 'fill' ? cut : openBook(g, box, c, R), clearOfDisc(g, band, c, R),
         shell(g.ring(c, c, R), { n: 'clock', role: S, occ: true, part: 'clock' }),
         line(g.seg(c, c, c, c - L) + g.seg(c, c, c + L * 0.9, c), { n: 'hands', role: D, on: 'clock', part: 'clock' })
       ];
@@ -297,15 +313,18 @@ const TIME = {
     fx: { t: 'draw', on: ['r1', 'r2'] }
   },
   'calendar-search': {
+    // the book's corner, cut on both sides by the lens and the handle, goes at every weight
+    tidy: { scrap: 7 },
     label: '搜索日程', key: 'square',
     plan: '主体：日历本（与日历相同，不画日期点）；辅助：右下角的放大镜（挡住日历一角）；细节：表头线',
     weights: { [P]: 0.5, [S]: 0.38, [D]: 0.12 },
     draw(g, ctx) {
       const { h } = g, k = Math.SQRT1_2, c = 14.75, R = 5.75, e = R - h, [box, band] = calendarBook(g).parts;
-      // fill: the book is clipped where the lens's clear band runs out through its edge
-      const cut = ctx?.variant === 'fill' ? { ...box, d: lessDisc(box.d, c, c, R + gapOf(g.s) + h) } : box;
+      // fill: the book is clipped where the lens's clear band runs out through its edge; a corner
+      // too small to stay inside the band (a style's) goes with it, behind the handle
+      const cut = ctx?.variant === 'fill' ? { ...box, d: lessDisc(box.d, c, c, R + gapOf(g.s) + h, true) } : box;
       return [
-        cut, band,
+        ctx?.variant === 'fill' ? cut : openBook(g, box, c, R), clearOfDisc(g, band, c, R),
         shell(g.ring(c, c, R), { n: 'lens', role: S, occ: true, part: 'glass' }),
         line(g.seg(c + e * k, c + e * k, 22 - h * k - h, 22 - h * k - h), { n: 'handle', role: S, occ: true, part: 'glass' })
       ];
@@ -430,6 +449,7 @@ export default tidied({
     fx: [{ t: 'keys', on: ['front', 'band', 'row'], x: [1], y: [1] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
   },
   'clock-fading': {
+    space: false, // the dashes are the rest of the dial
     label: '等待中', key: 'circle',
     plan: '主体：表盘（右半圈是实线，左半圈断成三段，像在逐渐淡去）；细节：分针和时针（与时钟相同，时针指向四点）',
     weights: { [P]: 0.8, [D]: 0.2 },

@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // development: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: code terminal database bug git-branch git-commit git-merge git-pull-request git-fork braces brackets function variable regex cube layers puzzle component workflow network
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, gapAngle } from '../parts.mjs';
 import { slash, badge, enclose, clearOf, counterOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import { markBadge, clearNotch, playMark, boltMark, lineFix } from './devices.mjs';
+import { curveHead } from './arrows.mjs';
 import { tidy } from '../tidy.mjs';
 
 // Git graphs are one family: every node is a ring of outer radius NODE on a centre whose x is
@@ -84,6 +85,8 @@ const eastToEquator = (v) => ({
     if (ctx?.variant === 'fill') return L;
     const west = L.find((l) => l.n === 'west'), foot = west && west.d.match(/(\S+) (\S+)$/).slice(1).map(Number);
     return L.map((l) => {
+      // where strokes meet at a point the equator runs on to the rim's end, and the two make a corner
+      if (l.n === 'equator' && g.style?.join === 'miter') return { ...l, d: g.seg(1.25 + g.h, 12, 23 - g.h, 12) };
       if (l.n === 'ring' && l.k === 'line') {
         const [, x0, y0] = l.d.match(/^M([\d.-]+)[ ,]([\d.-]+)/).map(Number), arcs = l.d.match(/A[^A]+/g), r = parseFloat(arcs[0].slice(1));
         const deg = (x, y) => (Math.atan2(y - 12, x - 12) * 180) / Math.PI;
@@ -136,6 +139,7 @@ const prompt = (g, x0, right, e) => {
 
 const SET = {
   code: {
+    level: ['slash'],
     label: '代码', key: 'landscape', fit: 'x',
     light: [],
     plan: '主体：左右两个尖括号和中间的斜杠（一组字形，一个整体）',
@@ -276,7 +280,7 @@ const SET = {
       const r = rim(g), c = 3;
       return [
         line(g.seg(6, 6 + r, 6, 18 - r), { n: 'main', role: S, part: 'graph' }),
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H13`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [13, 6]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 6, 18, 'n2'),
         node(g, 18, 18, 'n3')
@@ -294,7 +298,7 @@ const SET = {
       const r = rim(g), c = 3, y0 = 1, y = 12 + y0;
       return [
         line(g.seg(12, 18 + y0 - r, 12, y), { n: 'stem', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + y0 + r)}V${y - c}A${c} ${c} 0 0 0 ${6 + c} ${y}H${18 - c}A${c} ${c} 0 0 0 18 ${y - c}V${n(6 + y0 + r)}`, { n: 'fork', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + y0 + r], [6, y, g.arcOf(c)], [18, y, g.arcOf(c)], [18, 6 + y0 + r]]), { n: 'fork', role: S, part: 'graph' }),
         node(g, 6, 6 + y0, 'n1'),
         node(g, 18, 6 + y0, 'n2'),
         node(g, 12, 18 + y0, 'n3')
@@ -309,7 +313,11 @@ const SET = {
     plan: '主体：一对花括号（直线和圆弧，中间是尖）',
     weights: { [P]: 1 },
     draw(g) {
-      const brace = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(10)} 3H${x(9)}A3 3 0 0 ${sw} ${x(6)} 6V9A3 3 0 0 ${1 - sw} ${x(3)} 12A3 3 0 0 ${1 - sw} ${x(6)} 15V18A3 3 0 0 ${sw} ${x(9)} 21H${x(10)}`; };
+      // the corners at the ends as brackets has them; the two arcs that meet in the point make the form
+      const brace = (k) => {
+        const x = (v) => 12 + k * (v - 12), c = g.arcOf(g.round(3)), arc = (px, py) => `A3 3 0 0 ${k < 0 ? 0 : 1} ${n(x(px))} ${py}`;
+        return g.bent([[x(10), 3], [x(6), 3, c], [x(6), 9]]) + arc(3, 12) + arc(6, 15) + g.bent([[x(6), 15], [x(6), 21, c], [x(10), 21]]).replace(/^M[^LC]*/, '');
+      };
       return [line(brace(1), { n: 'left', role: P }), line(brace(-1), { n: 'right', role: P })];
     },
     // 展开: the braces open out and close again
@@ -321,7 +329,7 @@ const SET = {
     plan: '主体：一对方括号（圆角和花括号的上下角一致）',
     weights: { [P]: 1 },
     draw(g) {
-      const bracket = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(8.5)} 3H${x(6)}A3 3 0 0 ${sw} ${x(3)} 6V18A3 3 0 0 ${sw} ${x(6)} 21H${x(8.5)}`; };
+      const bracket = (k) => { const x = (v) => 12 + k * (v - 12); return g.bent([[x(8.5), 3], [x(3), 3, g.arcOf(3)], [x(3), 21, g.arcOf(3)], [x(8.5), 21]]); };
       return [line(bracket(1), { n: 'left', role: P }), line(bracket(-1), { n: 'right', role: P })];
     },
     // 展开: the brackets open out and close again
@@ -335,7 +343,7 @@ const SET = {
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       return [
-        line(`M7 21V7A4 4 0 0 1 11 3H13`, { n: 'f', role: P }),
+        line(g.bent([[7, 21], [7, 3, g.arcOf(4)], [13, 3]]), { n: 'f', role: P }),
         line(g.span(2, 11, 12, 11), { n: 'bar', role: P }),
         line(g.seg(15, 15, 21, 21) + g.seg(21, 15, 15, 21), { n: 'x', role: S })
       ];
@@ -360,6 +368,7 @@ const SET = {
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] }
   },
   regex: {
+    space: false, // two characters of a pattern
     nudge: [-1, 0],
     label: '正则表达式', key: 'square',
     light: [], // one expression, .*: no mark changes tone
@@ -399,11 +408,14 @@ const SET = {
     allow: { keyline: '正六边形按整像素放竖边，左右各缩进 0.75' }
   },
   layers: {
+    level: ['l2', 'l3'],
     label: '图层', key: 'square',
     plan: '主体：最上面的一层（扁菱形）；辅助：下面两层（只露出下沿的折线）',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g) {
-      const { h } = g, k = 0.42, hd = 4.4, w = hd / k, yc = 7.22, d = 4.6, xe = 3;
+      const { h } = g, hd = 4.4, yc = 7.22, d = 4.6, xe = 3;
+      // square, the top layer's side tips reach further: it is drawn steeper, so it stays as tall and as near the next layer
+      const k = 0.42 + 0.08 * g.square, w = g.style?.join === 'miter' ? Math.min(hd / k, 11 - h / Math.sin(Math.atan(k))) : hd / k;
       const fold = (dy) => g.pl([[xe, yc + hd + dy - (12 - xe) * k], [12, yc + hd + dy], [24 - xe, yc + hd + dy - (12 - xe) * k]]);
       return [
         line(fold(2 * d), { n: 'l3', role: S }),
@@ -420,11 +432,24 @@ const SET = {
     plan: '主体：拼图块（方块，上边和右边各凸出一个圆，左边和下边各凹进一个圆，一个闭合形）。凸起在右上，整体向右上移 1',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, dx = 1, dy = -1, x0 = 2 + h + dx, x1 = 18 - h + dx, y0 = 6 + h + dy, y1 = 22 - h + dy, c = 2.75, r = 2.75, e = 1.25, hw = Math.sqrt(r * r - e * e);
-      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-      const d = `M${n(x0)} ${n(y0 + c)}A${c} ${c} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(mx - hw)}A${r} ${r} 0 1 1 ${n(mx + hw)} ${n(y0)}H${n(x1 - c)}A${c} ${c} 0 0 1 ${n(x1)} ${n(y0 + c)}`
-        + `V${n(my - hw)}A${r} ${r} 0 1 1 ${n(x1)} ${n(my + hw)}V${n(y1 - c)}A${c} ${c} 0 0 1 ${n(x1 - c)} ${n(y1)}H${n(mx + hw)}A${r} ${r} 0 1 0 ${n(mx - hw)} ${n(y1)}`
-        + `H${n(x0 + c)}A${c} ${c} 0 0 1 ${n(x0)} ${n(y1 - c)}V${n(my + hw)}A${r} ${r} 0 1 0 ${n(x0)} ${n(my - hw)}Z`;
+      const { h } = g, x0 = 3 + h, x1 = 20 - h, y0 = 4 + h, y1 = 21 - h, c = g.arcOf(g.round(2.75));
+      // r: the radius of a knob and of a socket; f: the fillet that leads a side into them, so no
+      // corner stands in the mouth of a socket
+      const r = 2.5, f = g.drawn(0.6), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
+      // a knob's centre lies 0.5 past its side, which gives it a neck; a socket's lies on the side: a
+      // half circle, shallow enough to leave the piece its body
+      const past = (out) => (out > 0 ? 0.5 : 0), half = (out) => Math.sqrt((r + f) ** 2 - (f - past(out)) ** 2), a = half(1), b = half(-1);
+      // the knob (out 1) or socket (out -1) in the middle [x, y] of a side drawn in direction [tx, ty], clockwise round the piece
+      const knob = (out, x, y, tx, ty) => {
+        const at = (u, v) => `${n(x + tx * u + ty * out * v)} ${n(y + ty * u - tx * out * v)}`, e = past(out), hw = half(out), k = r / (r + f), sw = out > 0 ? 1 : 0;
+        const fillet = (u, v) => (f > 0.01 ? `A${n(f)} ${n(f)} 0 0 ${1 - sw} ${at(u, v)}` : '');
+        return `${fillet(-hw * k, e + (f - e) * k)}A${r} ${r} 0 ${e > f ? 1 : 0} ${sw} ${at(hw * k, e + (f - e) * k)}${fillet(hw, 0)}`;
+      };
+      // the four corners, joined by the knobs' arcs (which make the form)
+      const d = g.bent([[mx + a, y0], [x1, y0, c], [x1, my - a]]) + knob(1, x1, my, 0, 1)
+        + side([x1, my + a], [x1, y1, c], [mx + b, y1]) + knob(-1, mx, y1, -1, 0)
+        + side([mx - b, y1], [x0, y1, c], [x0, my + b]) + knob(-1, x0, my, 0, -1)
+        + side([x0, my - b], [x0, y0, c], [mx - a, y0]) + knob(1, mx, y0, 1, 0) + 'Z';
       return [shell(d, { n: 'piece', role: P })];
     },
     // 拼上: the piece lifts out and snaps back into place
@@ -451,7 +476,7 @@ const SET = {
       const { h } = g;
       return [
         shell(g.box(2, 2, 10, 10, 2.5), { n: 'a', role: P, vc: 0 }),
-        line(`M7 ${12 - h}V15A2 2 0 0 0 9 17H${12 + h}`, { n: 'link', role: S, vc: 1 }),
+        line(g.bent([[7, 12 - h], [7, 17, g.arcOf(2)], [12 + h, 17]]), { n: 'link', role: S, vc: 1 }),
         shell(g.box(12, 12, 10, 10, 2.5), { n: 'b', role: P, vc: 2 })
       ];
     },
@@ -466,7 +491,7 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M12 ${8 - h}V11` + `M6 ${14 + h}V13A2 2 0 0 1 8 11H16A2 2 0 0 1 18 13V${14 + h}`, { n: 'links', role: S, vc: 1 }),
+        line(`M12 ${8 - h}V11` + g.bent([[6, 14 + h], [6, 11, g.arcOf(2)], [18, 11, g.arcOf(2)], [18, 14 + h]]), { n: 'links', role: S, vc: 1 }),
         shell(g.box(7, 1, 10, 7, 1.75), { n: 'top', role: P, vc: 0 }),
         shell(g.box(2, 14, 8, 7, 1.75), { n: 'left', role: P, vc: 2 }),
         shell(g.box(14, 14, 8, 7, 1.75), { n: 'right', role: P, vc: 2 })
@@ -494,8 +519,8 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 3;
       return [
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H13`, { n: 'l1', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H11`, { n: 'l2', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [13, 6]]), { n: 'l1', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + r], [6, 18, g.arcOf(c)], [11, 18]]), { n: 'l2', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 18, 18, 'n2')
       ];
@@ -510,8 +535,8 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 3, a = 2.25;
       return [
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H12.5` + g.pl([[12.5 + a, 6 - a], [12.5, 6], [12.5 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H11.5` + g.pl([[11.5 - a, 18 - a], [11.5, 18], [11.5 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [12.5, 6]]) + g.pl([[12.5 + a, 6 - a], [12.5, 6], [12.5 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + r], [6, 18, g.arcOf(c)], [11.5, 18]]) + g.pl([[11.5 - a, 18 - a], [11.5, 18], [11.5 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 18, 18, 'n2')
       ];
@@ -565,7 +590,7 @@ const SET = {
       const r = rim(g), c = 3, x = 1;
       return [
         line(g.seg(6 + x, 6 + r, 6 + x, 18 - r), { n: 'main', role: S, part: 'graph' }),
-        line(`M${19 + x} 12.5V${6 + c}A${c} ${c} 0 0 0 ${19 + x - c} 6H${13 + x}`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[19 + x, 12.5], [19 + x, 6, g.arcOf(c)], [13 + x, 6]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 6 + x, 6, 'n1'),
         node(g, 6 + x, 18, 'n2'),
         line(g.span(19 + x, 15, 19 + x, 21) + g.span(16 + x, 18, 22 + x, 18), { n: 'plus', role: P })
@@ -727,8 +752,8 @@ const SET = {
       const { h } = g;
       return [
         shell(g.box(2, 2, 20, 20, 5), { n: 'board', role: P }),
-        line(`M11 9H12A2 2 0 0 0 14 7V${n(2 + h)}`, { n: 't1', role: D, on: 'board', ends: 'out' }),
-        line(`M10 ${n(22 - h)}V17A2 2 0 0 1 12 15H13`, { n: 't2', role: D, on: 'board', ends: 'out' }),
+        line(g.bent([[11, 9], [14, 9, g.arcOf(2)], [14, 2 + h]]), { n: 't1', role: D, on: 'board', ends: 'out' }),
+        line(g.bent([[10, 22 - h], [10, 15, g.arcOf(2)], [13, 15]]), { n: 't2', role: D, on: 'board', ends: 'out' }),
         solid(g.circ(9, 9, 2), { n: 'p1', role: D, on: 'board' }),
         solid(g.circ(15, 15, 2), { n: 'p2', role: D, on: 'board' })
       ];
@@ -757,7 +782,7 @@ const SET = {
     draw(g) {
       const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h;
       return [
-        line(`M${n(b)} 11V${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(b - c)} ${n(a)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(a)} ${n(a + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 0 ${n(a + c)} ${n(b)}H11`, { n: 'frame', role: S }),
+        line(g.bent([[b, 11], [b, a, g.arcOf(c)], [a, a, g.arcOf(c)], [a, b, g.arcOf(c)], [11, b]]), { n: 'frame', role: S }),
         shell(kite(g, [11.5 + g.h, 11.5 + g.h], 12 - g.s), { n: 'arrow', role: P })
       ];
     },
@@ -772,7 +797,7 @@ const SET = {
     draw(g) {
       const { h } = g, top = 17 + h;
       return [
-        line(`M4 ${n(top)}V14A2 2 0 0 1 6 12H18A2 2 0 0 1 20 14V${n(top)}M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
+        line(g.bent([[4, top], [4, 12, g.arcOf(2)], [20, 12, g.arcOf(2)], [20, top]]) + `M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
         shell(g.box(7, 1, 10, 8, 2), { n: 'root', role: P, part: 'map' }),
         shell(g.box(1, 17, 6, 6, 1.5) + g.box(9, 17, 6, 6, 1.5) + g.box(17, 17, 6, 6, 1.5), { n: 'pages', role: P, part: 'map' })
       ];
@@ -804,7 +829,7 @@ const SET = {
       const r = rim(g), k = 3.5 - g.h * 0.5;
       return [
         line(g.seg(6, 12.5, 6, 22 - g.h), { n: 'main', role: S }),
-        line(`M12 6H15A3 3 0 0 1 18 9V${n(18 - r)}`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[12, 6], [18, 6, g.arcOf(3)], [18, 18 - r]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 18, 18, 'node'),
         line(g.seg(6 - k, 6 - k, 6 + k, 6 + k) + g.seg(6 + k, 6 - k, 6 - k, 6 + k), { n: 'x', role: P })
       ];
@@ -827,6 +852,7 @@ const SET = {
     fx: { t: 'draw', on: ['l0', 'l1', 'l2'], stagger: 140 }
   },
   lambda: {
+    level: ['leg'],
     label: 'Lambda', key: 'portrait',
     light: [], // one letter
     plan: '主体：字母 λ（从左上的钩向右下的长笔画，和从中间斜向左下的短腿）',
@@ -848,7 +874,7 @@ const SET = {
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       return [
-        line(`M4 ${1 + g.h}V17.5A2.5 2.5 0 0 0 6.5 20H${23 - g.h}`, { n: 'axes', role: P }),
+        line(g.bent([[4, 1 + g.h], [4, 20, g.arcOf(2.5)], [23 - g.h, 20]]), { n: 'axes', role: P }),
         ...[[8.4, 15.6], [12.6, 11.4], [16.8, 7.2]].map(([x, y], i) => line(g.seg(x, y, x + 1.1, y - 1.1), { n: `d${i}`, role: S }))
       ];
     },
@@ -856,13 +882,14 @@ const SET = {
     fx: [{ t: 'draw', on: ['axes'] }, { t: 'keys', on: [['d0'], ['d1'], ['d2']], by: true, stagger: 120, a: [0.15, 1], ms: 320 }]
   },
   'scale-3d': {
+    space: false, // the rings mark the ends of the axes
     label: '三维缩放', key: 'live',
     plan: '主体：L 形的两条轴和从原点斜出的一条轴；辅助：两条轴末端的拖动手柄（小圆环，比轴略轻）。L 形的分量在左下，整体放在右上',
     allow: { keyline: '两个手柄已到可用区域的上边和右边，左下的 L 形偏重，左边和下边各留 1' },
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
       return [
-        line('M5 9.75V16.75A2.25 2.25 0 0 0 7.25 19H14.25M5.7 18.3L12 12', { n: 'axes', role: P }),
+        line(g.bent([[5, 9.75], [5, 19, g.arcOf(2.25)], [14.25, 19]]) + `M5.7 18.3L12 12`, { n: 'axes', role: P }),
         line(g.ring(5, 4, 3), { n: 'ha', role: S }),
         line(g.ring(20, 19, 3), { n: 'hb', role: S })
       ];
@@ -910,6 +937,22 @@ const canPts = {
     return L.map((l) => (l.n === 'can' ? { ...l, d: g.pl(pts, true) } : l));
   }
 };
+// The check leaves the middle arc whole, up to the side: in a style the side ends there with it, or a
+// short stub of it would hang below the arc.
+const toArc = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx), { x1 } = can(g), arc = L.find((l) => l.n === 'r2')?.d.match(/ (-?[\d.]+) (-?[\d.]+)$/);
+    if (!g.style || ctx?.variant === 'fill' || !arc || +arc[1] !== n(x1)) return L;
+    return L.map((l) => (l.n === 'can' ? { ...l, d: l.d.replace(new RegExp(`L${arc[1]} (-?[\\d.]+)$`), (all, y) => (+y > +arc[2] ? `L${arc[1]} ${n(+arc[2] + 0.1)}` : all)) } : l));
+  }
+});
+// The backup arrow about (x, y), outer radius BACKUP_R: an anticlockwise arc and its head.
+const BACKUP_R = 4.5;
+function backupRing(g, x, y) {
+  const r = BACKUP_R - g.h, end = 210, open = gapAngle({ g: g.g / 2, s: g.s }, r) + (g.style?.cap === 'flat' ? 14 : 0);
+  return g.arc(x, y, r, end + 360 - open, end) + g.pl(curveHead(x, y, r, end, false, 2.6));
+}
 const noMid = (L, g) => L.filter((l) => l.n !== 'r2').map((l) => (l.n === 'r1' && g.s > 2 ? { ...l, tf: `translate(0 ${n(-(g.s - 2) * 1.6)})` } : l));
 
 // layers-plus, fill: the folds below keep their left arms only, each stopping a stroke outside
@@ -945,9 +988,9 @@ export default {
   'bug-off': off({ ...slash(lineFix(SET.bug, (L) => L.map((l) => (l.n === 'legs' ? { ...l, d: l.d.match(/M[^M]*/g).filter((_, i) => i !== 3 && i !== 5).join('') } : l))), { label: '调试关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bug', { t: 'keys', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], s: [0.88], ms: 240 }),
   'database-plus': { ...tidy(notched(badge(canPts,  'plus', { label: '添加数据库' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'database-minus': { ...tidy(notched(badge(canPts,  'minus', { label: '移除数据库' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
-  'database-check': { ...tidy(notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
+  'database-check': { ...toArc(tidy(notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid))), fx: { t: 'draw', on: ['badge'] } },
   'layers-plus': { ...tidy(notched(badge(SET.layers, 'plus', { label: '添加图层' }), foldClear)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'webhook-off': off({ ...slash(SET.webhook, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
+  'webhook-off': off({ ...slash({ ...SET.webhook, bandLeast: 0.9 }, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
   // the right eye lies along the slash: only a sliver of it would show, so it is left out; the left
   // eye starts lower as the stroke grows, so it keeps clear of the slash
   'bot-off': off({ ...slash(lineFix(SET.bot, (L, g) => L.map((l) => (l.n === 'eyes' ? { ...l, d: g.seg(9, 12.5 + Math.max(0, Math.SQRT2 * (g.s + clearOf(g.s)) - 3.5 + 0.05), 9, 15.5) } : l))), { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),
@@ -955,17 +998,9 @@ export default {
   'layers-minus': { ...tidy(notched(badge(SET.layers, 'minus', { label: '移除图层' }), foldClear)), fx: { t: 'draw', on: ['badge'] } },
   // A bug with a play mark: the program is run under the debugger.
   'bug-play': { ...tidy(notched(markBadge(SET.bug, playMark, { label: '调试运行' }), clearNotch(['legs', 'seam']))), allow: { poke: '徽标的缺口正好切在右上那条腿和虫身的接点上，虫身的断口压在腿下，只在细字重露出一点' }, fx: { t: 'wiggle', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], deg: 8, hz: 3.4 } },
-  // A database with a circling arrow: a backup is made.
-  'database-backup': { ...tidy(notched(markBadge(canPts, (g, x, y) => {
-    const r = 3 - g.h, a1 = 200, e = [x + r * Math.cos(a1 * Math.PI / 180), y + r * Math.sin(a1 * Math.PI / 180)], k = 1.6;
-    // the head points the way the arc travels (clockwise) into its tip, along the chord over its
-    // last 2 units (on so small an arc the tangent at the very tip turns too far), its two arms at
-    // 45° either side of that direction
-    const b0 = a1 * Math.PI / 180 - 2 / r, q = [x + r * Math.cos(b0), y + r * Math.sin(b0)], L = Math.hypot(e[0] - q[0], e[1] - q[1]);
-    const t = [(e[0] - q[0]) / L, (e[1] - q[1]) / L];
-    const arm = (q) => { const c = Math.cos(q), sn = Math.sin(q); return [e[0] - k * (t[0] * c - t[1] * sn), e[1] - k * (t[0] * sn + t[1] * c)]; };
-    return line(g.arc(x, y, r, -70, a1) + g.pl([arm(Math.PI / 4), e, arm(-Math.PI / 4)]));
-  }, { label: '数据库备份' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 360, oBadge: true } },
+  // A database with an arrow circling back: a backup is made. The arrow is shaped as
+  // cloud-backup's: open at the left, the head on the upper end of the opening.
+  'database-backup': { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' }, ...tidy(notched(markBadge(canPts, (g, x, y) => line(backupRing(g, x, y)), { label: '数据库备份', reach: BACKUP_R }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: -360, oBadge: true } },
   // A database with a bolt: it is sped up.
   'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
   // A globe with a code mark: the code of a web page. The globe turns as globe does.

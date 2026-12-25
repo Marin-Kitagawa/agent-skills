@@ -151,6 +151,7 @@ const SET = {
     fx: { t: 'keys', on: ['tube'], y: [1, -0.4], ms: 360 }
   },
   telescope: {
+    level: ['tripod'],
     anchor: 'base',
     label: '天文望远镜', key: 'square',
     plan: '主体：斜指天空的镜筒；辅助：后端的目镜和三脚架',
@@ -255,13 +256,14 @@ const SET = {
       return [
         line(`M${n(2 + h)} ${n(top + 3)}A3 3 0 0 1 ${n(5 + h)} ${n(top)}H${n(22 - h)}`, { n: 'bar', role: P }),
         line(g.seg(8, top, 8, foot), { n: 'leg1', role: P }),
-        line(`M16 ${n(top)}V${n(foot - 3)}A3 3 0 0 0 19 ${n(foot)}H${n(22 - h)}`, { n: 'leg2', role: P })
+        line(g.bent([[16, top], [16, foot, g.arcOf(3)], [22 - h, foot]]), { n: 'leg2', role: P })
       ];
     },
     // 书写: the strokes are written in order
     fx: { t: 'draw', on: ['bar', 'leg1', 'leg2'], stagger: 120 }
   },
   sigma: {
+    trim: ['sigma'],
     label: '求和', key: 'square', fit: 'y',
     light: [],
     plan: '主体：字母 Σ（一笔，上下两横的右端略向内折）',

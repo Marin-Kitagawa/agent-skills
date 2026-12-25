@@ -2,6 +2,8 @@
 // sports: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: trophy medal target dumbbell dice soccer-ball basketball whistle
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { clearOf } from '../kit.mjs';
+import { withStyle } from '../smooth.mjs';
 
 // How far the basketball's middle seam is flattened at rest: opened out by this, it lies on the rim.
 const SPIN = 200;
@@ -31,6 +33,7 @@ const set = {
     fx: { t: 'keys', on: 'all', o: [12, 22], y: [-1.4, 0.2], r: [-5, 3] }
   },
   medal: {
+    level: ['straps'],
     label: '奖牌', key: 'portrait', fit: 'y',
     plan: '主体：奖牌（圆环）；辅助：两条挂带；细节：中心小圆环（随字重缩小，粗字重下仍留间距）',
     weights: { [P]: 0.58, [S]: 0.2, [D]: 0.22 },
@@ -151,7 +154,8 @@ const set = {
       const { h } = g, R = 8, cx = 9, cy = 13, r = R - h, T = cy - r, B = 12 - h, X = 23 - h, c = Math.max(2.25 - h, 0.5);
       const xi = cx + Math.sqrt(r * r - (B - cy) ** 2);
       return [
-        shell(`M${cx} ${n(T)}H${n(X - c)}A${n(c)} ${n(c)} 0 0 1 ${n(X)} ${n(T + c)}V${n(B - c)}A${n(c)} ${n(c)} 0 0 1 ${n(X - c)} ${n(B)}H${n(xi)}A${n(r)} ${n(r)} 0 1 1 ${cx} ${n(T)}Z`, { n: 'body', role: P }),
+        // the mouthpiece is a bent line with two corners; the chamber's arc closes the form
+        shell(g.bent([[cx, T], [X, T, g.arcOf(g.round(c))], [X, B, g.arcOf(g.round(c))], [xi, B]]) + `A${n(r)} ${n(r)} 0 1 1 ${cx} ${n(T)}Z`, { n: 'body', role: P }),
         shell(g.ring(cx, cy, 3.5), { n: 'pea', role: D, on: 'body' }),
         line(g.span(15, 1.25, 16, 3.25) + g.span(19, 1, 19, 3.25) + g.span(23, 1.25, 22, 3.25), { n: 'sound', role: S, ghost: true })
       ];
@@ -287,7 +291,8 @@ Object.assign(set, {
     plan: '主体：拳套（一个轮廓：圆顶的拳头，左侧连着拇指，下沿的一道缝把拇指和拳头分开，缝在拇指顶下面结束）；辅助：下面的护腕（与拳套隔开）',
     weights: { [P]: 0.65, [S]: 0.35 },
     draw(g) {
-      const { h } = g, top = Math.ceil(15 + h + g.clear);
+      // (on a whole pixel by the designed clear space; a closer style moves the cuff: spacing.mjs)
+      const { h } = g, top = Math.ceil(15 + h + withStyle(null, () => clearOf(g.s)));
       return [
         shell(g.polygon([[8, 1 + h], [21 - h, 1 + h], [21 - h, 15], [3 + h, 15], [3 + h, 8.5], [8, 8.5]], [5.75, 5.75, 2.5, 1.5, 2.25, 0.5]), { n: 'fist', role: P }),
         line(g.seg(8, 15, 8, 11.5), { n: 'seam', role: P, on: 'fist' }),

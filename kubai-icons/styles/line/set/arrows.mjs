@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // arrows: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: arrow-up arrow-down arrow-left arrow-right arrow-up-right arrow-up-left arrow-down-right arrow-down-left arrow-up-down arrow-left-right chevron-up chevron-down chevron-left chevron-right chevrons-up chevrons-down corner-down-right corner-up-left expand shrink external-link log-in log-out redo undo rotate-ccw sync merge split move import export
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, gapAngle } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid, gapAngle } from '../parts.mjs';
 import { enclose } from '../kit.mjs';
 
 // --- Arrow family -------------------------------------------------------------------------------
@@ -110,9 +110,9 @@ function corner(flip, label) {
     weights: { [P]: 1 },
     draw(g) {
       const { h } = g, x0 = 3, y0 = 15, r = 5.5, tip = [22 - h, y0];
-      const [a, b, c, d] = T([[x0, 2 + h], [x0, y0 - r], [x0 + r, y0], tip]);
+      const [a, b, c] = T([[x0, 2 + h], [x0, y0], tip]);
       const hd = T(headPts(tip, [1, 0], L1));
-      return [line(`M${n(a[0])} ${n(a[1])}L${n(b[0])} ${n(b[1])}A${r} ${r} 0 0 0 ${n(c[0])} ${n(c[1])}L${n(d[0])} ${n(d[1])}` + g.pl(hd), { n: 'arrow', role: P })];
+      return [line(g.bent([a, [...b, g.arcOf(g.round(r))], c]) + g.pl(hd), { n: 'arrow', role: P })];
     },
     fx: { t: 'keys', on: 'all', x: [flip ? -1.2 : 1.2, flip ? 0.25 : -0.25] },
     allow: { keyline: '横段在整像素 15 上，头部与单支箭头相同，下缘到 21.5', size: '转弯箭头是一笔折线，凸包缺一角' }
@@ -313,18 +313,17 @@ function dotArrow(dir, from, label) {
   };
 }
 
-// The turn of corner-down-right (down the left, round a corner, out to the right) mapped by m;
-// a reflection (det -1) reverses the arc.
-function turnAs(m, flip, label) {
+// The turn of corner-down-right (down the left, round a corner, out to the right) mapped by m.
+function turnAs(m, label) {
   return {
     label, key: 'square',
     plan: '主体：转弯的箭头（竖段、圆角、横段和头部一笔画成），与向右下转弯同形，转到另一个方向',
     weights: { [P]: 1 },
     draw(g) {
       const { h } = g, x0 = 3, y0 = 15, r = 5.5, tip = [22 - h, y0];
-      const [a, b, c, d] = [[x0, 2 + h], [x0, y0 - r], [x0 + r, y0], tip].map(m);
+      const [a, b, c] = [[x0, 2 + h], [x0, y0], tip].map(m);
       const hd = headPts(tip, [1, 0], L1).map(m);
-      return [line(`M${n(a[0])} ${n(a[1])}L${n(b[0])} ${n(b[1])}A${r} ${r} 0 0 ${flip ? 1 : 0} ${n(c[0])} ${n(c[1])}L${n(d[0])} ${n(d[1])}` + g.pl(hd), { n: 'arrow', role: P })];
+      return [line(g.bent([a, [...b, g.arcOf(g.round(r))], c]) + g.pl(hd), { n: 'arrow', role: P })];
     },
     // the arrow pushes on the way its head points
     fx: (() => { const o = m([0, 0]), e = m([1, 0]), dx = e[0] - o[0], dy = e[1] - o[1]; return { t: 'keys', on: 'all', x: [dx * 1.2, -dx * 0.25], y: [dy * 1.2, -dy * 0.25] }; })(),
@@ -405,7 +404,8 @@ const solidHead = (icon) => ({
     const [a, t, b] = L.find((l) => l.n === 'arrow').d.match(/M[^M]*$/)[0].match(/-?[\d.]+/g).map(Number).reduce((r, v, i) => (i % 2 ? (r[r.length - 1].push(v), r) : [...r, [v]]), []);
     const [bx, by] = unit((a[0] + b[0]) / 2 - t[0], (a[1] + b[1]) / 2 - t[1]), k = g.h;
     // the other variants keep it hidden (ghost), so the motion finds it in every variant
-    return [...L, solid(g.pl([t, a, [a[0] + bx * k, a[1] + by * k], [b[0] + bx * k, b[1] + by * k], b], true), { n: 'head', role: P, ...(ctx?.variant === 'fill' ? {} : { ghost: true }) })];
+    const head = solid(g.pl([t, a, [a[0] + bx * k, a[1] + by * k], [b[0] + bx * k, b[1] + by * k], b], true), { n: 'head', role: P, ...(ctx?.variant === 'fill' ? {} : { ghost: true }) });
+    return ctx?.variant === 'fill' ? flatHead(g, [...L, head], [a, t, b]) : [...L, head];
   }
 });
 
@@ -479,7 +479,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
       return [
-        line(`M11 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V13`, { n: 'box', role: S }),
+        line(g.bent([[11, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 13]]), { n: 'box', role: S }),
         line(arrow(g, [10, 14], [22 - h, 2 + h], L2), { n: 'arrow', role: P })
       ];
     },
@@ -494,7 +494,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4.5 - h, xr = 21 - h, y0 = 2 + h, y1 = 22 - h;
       return [
-        line(`M13 ${n(y0)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(y1)}H13`, { n: 'door', role: S }),
+        line(g.bent([[13, y0], [xr, y0, g.arcOf(c)], [xr, y1, g.arcOf(c)], [13, y1]]), { n: 'door', role: S }),
         line(arrow(g, [1 + h, 12], [14, 12], L1), { n: 'arrow', role: P })
       ];
     },
@@ -509,7 +509,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4.5 - h, xl = 3 + h, y0 = 2 + h, y1 = 22 - h;
       return [
-        line(`M11 ${n(y0)}H${n(xl + c)}A${n(c)} ${n(c)} 0 0 0 ${n(xl)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(xl + c)} ${n(y1)}H11`, { n: 'door', role: S }),
+        line(g.bent([[11, y0], [xl, y0, g.arcOf(c)], [xl, y1, g.arcOf(c)], [11, y1]]), { n: 'door', role: S }),
         line(arrow(g, [10, 12], [23 - h, 12], L1), { n: 'arrow', role: P })
       ];
     },
@@ -609,7 +609,7 @@ export default {
     draw(g) {
       const { h, s } = g, x0 = 3 + h, x1 = 21 - h, y0 = 7 + h, yb = 22 - h, c = 4 - h, tip = 20.5 - 1.75 * s;
       return [
-        line(`M7 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(yb)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1 - c)} ${n(y0)}H17`, { n: 'box', role: S }),
+        line(g.bent([[7, y0], [x0, y0, g.arcOf(c)], [x0, yb, g.arcOf(c)], [x1, yb, g.arcOf(c)], [x1, y0, g.arcOf(c)], [17, y0]]), { n: 'box', role: S }),
         line(arrow(g, [12, 2 + h], [12, tip], L2 - 1.2 * (s - 2)), { n: 'arrow', role: P })
       ];
     },
@@ -627,11 +627,11 @@ export default {
       // from y 10 to 18 where the arrow leaves; the head keeps 2 clear of the page
       const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = 3 - h, f = 4, ay = 14;
       return [
-        line(`M${n(x1)} 10V${n(y0 + f)}L${n(x1 - f)} ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V18`, { n: 'page', role: S }),
+        line(g.bent([[x1, 10], [x1, y0 + f], [x1 - f, y0], [x0, y0, g.arcOf(g.round(c))], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 18]]), { n: 'page', role: S }),
         line(arrow(g, [8, ay], [23 - h, ay], L2), { n: 'arrow', role: P })
       ];
     },
-    area: (g) => { const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = 3 - h; return [{ n: 'page', d: `M${n(x1)} ${n(y0 + 4)}L${n(x1 - 4)} ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}Z` }]; },
+    area: (g) => { const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = g.arcOf(g.round(3 - h)); return [{ n: 'page', d: g.polygon([[x0, y0], [x1 - 4, y0], [x1, y0 + 4], [x1, y1], [x0, y1]], [c, 0, 0, c, c]) }]; },
     light: ['arrow'],
     fx: { t: 'keys', on: ['arrow'], x: [0.9, -0.2] }
   },
@@ -659,12 +659,12 @@ export default {
   'arrow-big-down-dash': bigDash('down', '粗向下箭头（横线）'),
   'arrow-up-from-dot': dotArrow('up', true, '从圆点向上'),
   'arrow-down-to-dot': dotArrow('down', false, '向下到圆点'),
-  'corner-down-left': turnAs(([x, y]) => [24 - x, y], true, '换行'),
-  'corner-up-right': turnAs(([x, y]) => [x, 24 - y], true, '向右上转弯'),
-  'corner-right-down': turnAs(([x, y]) => [y, x], true, '向右下折返'),
-  'corner-left-down': turnAs(([x, y]) => [24 - y, x], false, '向左下转弯'),
-  'corner-right-up': turnAs(([x, y]) => [y, 24 - x], false, '向右上折返'),
-  'corner-left-up': turnAs(([x, y]) => [24 - y, 24 - x], true, '向左上折返'),
+  'corner-down-left': turnAs(([x, y]) => [24 - x, y], '换行'),
+  'corner-up-right': turnAs(([x, y]) => [x, 24 - y], '向右上转弯'),
+  'corner-right-down': turnAs(([x, y]) => [y, x], '向右下折返'),
+  'corner-left-down': turnAs(([x, y]) => [24 - y, x], '向左下转弯'),
+  'corner-right-up': turnAs(([x, y]) => [y, 24 - x], '向右上折返'),
+  'corner-left-up': turnAs(([x, y]) => [24 - y, 24 - x], '向左上折返'),
   'move-horizontal': twoWay('h', '左右移动'),
   'move-vertical': twoWay('v', '上下移动'),
   'move-diagonal': twoWay('d', '斜向移动'),

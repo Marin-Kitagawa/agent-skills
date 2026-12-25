@@ -21,6 +21,20 @@ const report = [], pokes = [];
 // The open ends of stroked lines that, in this frame, reach more than POKE past a stroke of another
 // element that they end in, as 'a>b' pairs of element indices (masked or faded parts left out).
 const POKE = 0.3;
+// Whether a line's end at point q is cut off by the clips its path has (kit.mjs levelEnds): the line is
+// drawn on past the cut there, into one of the pieces the clips take out.
+const cutOff = (p, q) => {
+  for (let at = p.getAttribute('clip-path'); at; ) {
+    const clip = p.ownerDocument.getElementById(at.slice(5, -1)), path = clip && clip.querySelector('path');
+    if (!path) return false;
+    for (const piece of path.getAttribute('d').split(/(?=M)/).slice(1)) {
+      const v = piece.match(/-?[0-9.]+/g).map(Number), pts = v.flatMap((x, i) => (i % 2 ? [] : [[x, v[i + 1]]]));
+      if (pts.filter(([x, y], i) => { const [x1, y1] = pts[(i + 1) % pts.length]; return y > q.y !== y1 > q.y && q.x < x + ((q.y - y) * (x1 - x)) / (y1 - y); }).length % 2) return true;
+    }
+    at = clip.getAttribute('clip-path');
+  }
+  return false;
+};
 const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
 const polyDist = (p, P) => { let b = Infinity; for (let k = 1; k < P.length; k++) b = Math.min(b, segDist(p, P[k - 1], P[k])); return b; };
 function poked(svg, limit = POKE) {
@@ -91,8 +105,33 @@ for (const [name, fx, title] of jobs) {
       if (op < 0.05) continue;
       const M = p.getScreenCTM(), L = p.getTotalLength(), stroked = p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none';
       const half = stroked ? ((+p.getAttribute('stroke-width') || 0) / 2) * Math.hypot(M.a, M.b) * u : 0;
+      const to = (q) => [(M.a * q.x + M.c * q.y + M.e - box.left) * u, (M.b * q.x + M.d * q.y + M.f - box.top) * u];
+      // A flat line end (butt) reaches half the stroke sideways only, not past the end: each open
+      // subpath is measured by itself, and within half a stroke of its ends the reach is sideways.
+      if (stroked && p.getAttribute('stroke-linecap') === 'butt') {
+        const local = (+p.getAttribute('stroke-width') || 0) / 2;
+        for (const sub of p.getAttribute('d').split(/(?=M)/)) {
+          const e = p.cloneNode(false); e.setAttribute('d', sub); p.parentNode.appendChild(e);
+          const len = e.getTotalLength(), open = !/Z\s*$/i.test(sub);
+          const cutA = open && cutOff(p, e.getPointAtLength(0)), cutB = open && cutOff(p, e.getPointAtLength(len));
+          for (let i = 0; i <= 80; i++) {
+            const at = (len * i) / 80;
+            // (a level end is drawn on past its cut, kit.mjs levelEnds)
+            if ((cutA && at < 2.4 * local) || (cutB && len - at < 2.4 * local)) continue;
+            const [x, y] = to(e.getPointAtLength(at));
+            let rx = half, ry = half;
+            if (open && (at < local || len - at < local)) {
+              const [x0, y0] = to(e.getPointAtLength(Math.max(0, at - 0.05))), [x1, y1] = to(e.getPointAtLength(Math.min(len, at + 0.05))), k = Math.hypot(x1 - x0, y1 - y0) || 1;
+              rx = (half * Math.abs(y1 - y0)) / k; ry = (half * Math.abs(x1 - x0)) / k;
+            }
+            worst = Math.max(worst, -x + rx, x + rx - 24, -y + ry, y + ry - 24);
+          }
+          e.remove();
+        }
+        continue;
+      }
       for (let i = 0; i <= 80; i++) {
-        const q = p.getPointAtLength((L * i) / 80), x = (M.a * q.x + M.c * q.y + M.e - box.left) * u, y = (M.b * q.x + M.d * q.y + M.f - box.top) * u;
+        const [x, y] = to(p.getPointAtLength((L * i) / 80));
         worst = Math.max(worst, -x + half, x + half - 24, -y + half, y + half - 24);
       }
     }

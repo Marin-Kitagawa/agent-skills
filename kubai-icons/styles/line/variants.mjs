@@ -3,6 +3,8 @@
 // the category files under set/: a slash that turns the object off (off, offFill) and a badge whose
 // notch leaves no thin wedges in the fill variant (notched, lessDisc).
 import { n } from './parts.mjs';
+import { activeStyle } from './smooth.mjs';
+import { openNotch } from './kit.mjs';
 
 // A slash variant: hover draws the slash while the object reacts; switching back on waits for
 // the slash to be erased, then plays the object's own motion.
@@ -31,9 +33,16 @@ export const offFill = (v, { fillCut, trim = {} } = {}) => ({
 // a shell's edge at a shallow angle it leaves a thin wedge of ink (GUIDE.md §4.1). Clipping the
 // path itself by the cut grown by half a stroke leaves a sharp corner there instead, which the
 // fill's round join turns into a round tip half a stroke across; elsewhere the clipped edge
-// meets the cut exactly. Paths of M, L, C, A (circular) and Z; a path the disc misses, or
-// crosses more than once each way, is returned as it is.
-export function lessDisc(d, cx, cy, r) {
+// meets the cut exactly. Paths of M, L, C, A (circular) and Z; a path the disc misses is returned
+// as it is. A disc that crosses the path more than once each way (a lens over the corner of a
+// box whose corner is too small to stay inside it: the edge leaves the disc before the corner
+// and comes back after it) cuts it into pieces: each stretch of the path outside the disc is
+// closed along the circle and kept as a subpath, so no stretch inside the disc is left to draw a
+// rim thinner than a stroke between the cut and the edge. The set as designed keeps such a path
+// as it is (one icon has one, archive-x at the regular stroke): only a style cuts it. With main
+// only the longest piece is kept: for a part that hides the rest (a lens whose handle runs out
+// over the corner it cuts off, where the handle's band would leave scraps of that corner).
+export function lessDisc(d, cx, cy, r, main = false) {
   const t = d.match(/[MLCAZ]|-?\d*\.?\d+(?:e-?\d+)?/g), S = [];
   let i = 0, c = '', x = 0, y = 0, x0 = 0, y0 = 0;
   const num = () => +t[i++];
@@ -78,15 +87,33 @@ export function lessDisc(d, cx, cy, r) {
       X.push({ k, u: (u0 + u1) / 2, out: f0 <= 0 });
     }
   });
-  if (X.length !== 2 || X[0].out === X[1].out) return d;
-  const E = X.find((q) => q.out), I = X.find((q) => !q.out), pe = P(S[E.k], E.u), pi = P(S[I.k], I.u);
-  let path = `M${pt(pe)}`;
-  if (E.k === I.k && I.u > E.u) path += piece(S[E.k], E.u, I.u);
-  else {
+  // the path from where it leaves the disc (E) to where it next enters it (I)
+  const run = (E, I) => {
+    let path = `M${pt(P(S[E.k], E.u))}`;
+    if (E.k === I.k && I.u > E.u) return path + piece(S[E.k], E.u, I.u);
     path += piece(S[E.k], E.u, 1);
     for (let k = (E.k + 1) % S.length; k !== I.k; k = (k + 1) % S.length) path += piece(S[k], 0, 1);
-    path += piece(S[I.k], 0, I.u);
+    return path + piece(S[I.k], 0, I.u);
+  };
+  if (activeStyle() && X.length > 2 && X.length % 2 === 0 && X.every((q, j) => q.out !== X[(j + 1) % X.length].out) && (d.match(/M/g) || []).length === 1) {
+    // each piece goes back along the circle against the way the path runs round the shape (the
+    // disc is a hole in it): with the angle falling where the path runs with it rising
+    const ring = S.flatMap((s) => Array.from({ length: 24 }, (_, j) => P(s, j / 24)));
+    const turn = ring.reduce((a, p, j) => { const q = ring[(j + 1) % ring.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
+    const TAU = 2 * Math.PI, sweep = turn > 0 ? 0 : 1;
+    // how far along the path a piece runs, in segments
+    const along = (E, I) => (((I.k + I.u - E.k - E.u) % S.length) + S.length) % S.length;
+    const pieces = X.map((E, j) => (E.out ? [E, X[(j + 1) % X.length]] : null)).filter(Boolean).sort((a, b) => along(...b) - along(...a));
+    return pieces.slice(0, main ? 1 : pieces.length).map(([E, I]) => {
+      const pe = P(S[E.k], E.u), pi = P(S[I.k], I.u);
+      const ai = Math.atan2(pi[1] - cy, pi[0] - cx), ae = Math.atan2(pe[1] - cy, pe[0] - cx);
+      const span = ((((sweep ? ae - ai : ai - ae) % TAU) + TAU) % TAU);
+      return `${run(E, I)}A${n(r)} ${n(r)} 0 ${span > Math.PI ? 1 : 0} ${sweep} ${pt(pe)}Z`;
+    }).join('');
   }
+  if (X.length !== 2 || X[0].out === X[1].out) return d;
+  const E = X.find((q) => q.out), I = X.find((q) => !q.out), pe = P(S[E.k], E.u), pi = P(S[I.k], I.u);
+  const path = run(E, I);
   // back along the circle, the way that runs inside the shape
   const poly = S.flatMap((s) => Array.from({ length: 24 }, (_, j) => P(s, j / 24)));
   const inside = ([px, py]) => { let w = false; for (let k = 0, m = poly.length - 1; k < poly.length; m = k++) { const [ax, ay] = poly[k], [bx, by] = poly[m]; if ((ay > py) !== (by > py) && px < ax + ((py - ay) * (bx - ax)) / (by - ay)) w = !w; } return w; };
@@ -96,6 +123,10 @@ export function lessDisc(d, cx, cy, r) {
   return `${path}A${n(r)} ${n(r)} 0 ${span > Math.PI ? 1 : 0} ${sweep} ${pt(pe)}Z`;
 }
 
+// A slash through the middle of a ring knocked out of a filled part (an iris, a lens): its clear
+// band would leave a scrap of the dot inside the ring on the far side. That half of the dot is
+// knocked out with the ring; r is the ring's radius (centre line), on the part it is cut from.
+export const farHalf = (g, cx, cy, r, on) => { const k = r * Math.SQRT1_2; return { k: 'solid', n: 'far', role: 'detail', on, only: 'fill', d: `M${n(cx - k)} ${n(cy - k)}A${n(r)} ${n(r)} 0 0 1 ${n(cx + k)} ${n(cy + k)}Z` }; };
 // A badge in the fill variant. Its round notch crosses the body's edges at a shallow angle and
 // would leave thin wedges of ink there (GUIDE.md §4.1): the shells it cuts are clipped by it
 // (lessDisc), so each cut edge ends in a round tip. fit(L, g, notch) then places the details
@@ -104,9 +135,8 @@ export function notched(v, fit = (L) => L) {
   return {
     ...v,
     draw(g, ctx) {
-      const L = v.draw(g, ctx);
-      if (ctx?.variant !== 'fill') return L;
-      const b = L.find((l) => l.n === 'badge'), [x, y] = b.at, R = +b.cutD.match(/A([\d.]+)/)[1];
+      if (ctx?.variant !== 'fill') return v.draw(g, ctx);
+      const L = openNotch(v.draw(g, ctx), g.s), b = L.find((l) => l.n === 'badge'), [x, y] = b.at, R = +b.cutD.match(/A([\d.]+)/)[1];
       return fit(L.map((l) => (l.k === 'shell' && !l.on && l !== b ? { ...l, d: lessDisc(l.d, x, y, R + g.h) } : l)), g, { x, y, R });
     }
   };

@@ -11,7 +11,7 @@ import { geo, shell, line, solid, slash, badge, enclose, counterOf } from './kit
 import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, CLOUD } from './parts.mjs';
 import { CATALOG } from './catalog.mjs';
 import { SETS } from './set/index.mjs';
-import { off, offFill, notched } from './variants.mjs';
+import { off, offFill, notched, farHalf } from './variants.mjs';
 import { tidy } from './tidy.mjs';
 
 const DEG = Math.PI / 180;
@@ -43,10 +43,10 @@ function backPerson(g) {
   // they do not fit its height) meeting at (right - h, yc); the back body's left corners sit at D
   // from them
   const [fx, fy, fw, fh, ft, fb] = body1, fit = Math.min(1, (fh - s) / (ft + fb - s));
-  const r1 = fit * (ft - h), r2 = fit * (fb - h), yc = fy + h + r1;
-  const at = (r, y) => fx + fw - h - r + Math.sqrt((r + D) ** 2 - (y - yc) ** 2);
+  const r1 = fit * (ft - h), r2 = g.drawn(fit * (fb - h)), yc = fy + h + r1, yd = fy + fh - h - r2;
+  const at = (r, y, c) => fx + fw - h - r + Math.sqrt((r + D) ** 2 - (y - c) ** 2);
   const [bx0, by0, bw, bh, bt, bb] = body2, top = by0 + h, bot = by0 + bh - h, right = bx0 + bw - h;
-  const body = g.polygon([[at(r1, top), top], [right, top], [right, bot], [at(r2, bot), bot]], [0, bt - h, bb - h, 0]);
+  const body = g.polygon([[at(r1, top, yc), top], [right, top], [right, bot], [at(r2, bot, yd), bot]], [0, g.form(bt - h), bb - h, 0]);
   return [head, body];
 }
 
@@ -108,7 +108,7 @@ const CORE = {
       return [
         shell(g.box(4, 2, 16, rim - 2 + g.h, [8, 8, 0, 0]), { n: 'body', role: P }),
         line(g.span(2, rim, 22, rim), { n: 'rim', role: P }),
-        solid(g.rr(10, rim + g.h + 2, 4, 3, [0.5, 0.5, 2, 2]), { n: 'clapper', role: S })
+        solid(g.area(10, rim + g.h + 2, 4, 3, [0.5, 0.5, 2, 2]), { n: 'clapper', role: S })
       ];
     },
     fx: [{ t: 'wiggle', on: ['body', 'rim'], o: [12, 2], deg: 8 }, { t: 'wiggle', on: ['clapper'], o: [12, 2], deg: 11, delay: 50 }],
@@ -193,10 +193,10 @@ const CORE = {
       const { h, s } = g, L = 5, yt = L + s + 2, x0 = 4 + h, x1 = 20 - h, rx0 = 2 - (s - 2) * 0.15, rx = ctx?.variant === 'fill' ? Math.max(rx0, s) : rx0, yb = 23 - h, c = 3.5 - h, r0 = yt + s + 1, r1 = yb - s - 2;
       return [
         line(cup(x0, yt, x1, yb, c), { n: 'can', role: P, only: 'outline' }),
-        shell(`M${n(x0)} ${n(yt)}H${n(x1)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1 - c)} ${n(yb)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0)} ${n(yb - c)}Z`, { n: 'can', role: P, only: 'fill' }),
+        shell(g.polygon([[x0, yt], [x1, yt], [x1, yb], [x0, yb]], [0, 0, g.arcOf(c), g.arcOf(c)]), { n: 'can', role: P, only: 'fill' }),
         line(g.seg(12 - rx, r0, 12 - rx, r1), { n: 'r1', role: D, on: 'can' }),
         line(g.seg(12 + rx, r0, 12 + rx, r1), { n: 'r2', role: D, on: 'can' }),
-        line(`M9 ${n(L)}V${n(1 + h + 1)}A1 1 0 0 1 10 ${n(1 + h)}H14A1 1 0 0 1 15 ${n(1 + h + 1)}V${n(L)}` + g.span(3, L, 21, L), { n: 'lid', role: S })
+        line(g.bent([[9, L], [9, 1 + h, g.arcOf(1)], [15, 1 + h, g.arcOf(1)], [15, L]]) + g.span(3, L, 21, L), { n: 'lid', role: S })
       ];
     },
     fx: { t: 'keys', on: ['lid'], o: [20.5, 5.1], y: [-1.6, -1.3], r: [-12, -10] }
@@ -250,7 +250,9 @@ const CORE = {
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g, ctx) {
       const { head1, body1, head2, body2 } = USERS, body = ([x, y, w, hh, t, b]) => g.box(x, y, w, hh, [t, t, b, b]);
-      const back = ctx?.variant === 'fill' ? backPerson(g) : [g.ring(...head2), body(body2)];
+      // (with flat ends the head behind stands clear, over its own body: the narrow band round the
+      // front head would take half the width off its side)
+      const back = ctx?.variant === 'fill' ? backPerson(g) : [g.ring(head2[0] + (g.style?.cap === 'flat' ? 1 : 0), ...head2.slice(1)), body(body2)];
       return [
         shell(back[0], { n: 'head2', role: S }),
         shell(back[1], { n: 'body2', role: S }),
@@ -368,6 +370,7 @@ const CORE = {
     fx: { t: 'keys', on: ['sun'], y: [3.2, 3.2, 0], a: [0, 0, 1] }
   },
   mic: {
+    space: false, // the cup keeps one distance all round the capsule
     label: '麦克风', key: 'portrait',
     plan: '主体：话筒头（胶囊）；辅助：支架、立杆和底座',
     weights: { [P]: 0.5, [S]: 0.5 },
@@ -439,8 +442,8 @@ const CORE = {
       const { s } = g, my = 3 - s / 2, x0 = 6, y0 = 5 + s + my, y1 = 19 - s - my, x1 = 16, gp = (x1 - x0) / 5, w = gp;
       return [
         shell(g.box(1, 5, 20, 14, 3.75), { n: 'body', role: P }),
-        solid(g.rr(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
-        ...[0, 1, 2].map((i) => solid(g.rr(x0 + i * (w + gp), y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
+        solid(g.area(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
+        ...[0, 1, 2].map((i) => solid(g.area(x0 + i * (w + gp), y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
       ];
     },
     fx: { t: 'variable', on: ['c0', 'c1', 'c2'], mode: 'cumulative', step: 220 }
@@ -538,7 +541,7 @@ const CORE = {
     draw(g) {
       const { h, s } = g, x0 = 3 + h, x1 = 21 - h, y0 = 10 + h, yb = 22 - h, c = 4 - h, L = 4.75 - 0.8 * (s - 1.75);
       return [
-        line(`M7.5 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(yb)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1 - c)} ${n(y0)}H16.5`, { n: 'box', role: S }),
+        line(g.bent([[7.5, y0], [x0, y0, g.arcOf(c)], [x0, yb, g.arcOf(c)], [x1, yb, g.arcOf(c)], [x1, y0, g.arcOf(c)], [16.5, y0]]), { n: 'box', role: S }),
         line(g.seg(12, 2 + h, 12, 16.5) + g.pl([[12 - L, 2 + h + L], [12, 2 + h], [12 + L, 2 + h + L]]), { n: 'arrow', role: P })
       ];
     },
@@ -548,6 +551,7 @@ const CORE = {
     allow: { keyline: '盒子宽 18，箭头才显得是从盒子里伸出' }
   },
   link: {
+    space: false, // the bar stays in the middle of the chain
     label: '链接', key: 'landscape', fit: 'x',
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
     plan: '主体：左右两个链环（各自一段直边加半圆，开口相对，中间留出间距）；辅助：穿过两个开口的连接杆',
@@ -649,8 +653,8 @@ const CORE = {
     draw(g) {
       const { h } = g, fx = 5, bot = 16 - (g.s - 2) * 0.3, top = 5 + h, xr = 22 - h, c = 3 - h;
       return [
-        line(`M${n(2 + h)} ${n(2 + h)}H${n(fx - 1.5)}A1.5 1.5 0 0 1 ${n(fx)} ${n(3.5 + h)}V${n(bot - 1.9)}A1.9 1.9 0 0 0 ${n(fx + 1.9)} ${n(bot)}H${n(xr)}`, { n: 'frame', role: S }),
-        line(`M${n(fx)} ${n(top)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(top + c)}V${n(bot)}`, { n: 'basket', role: P, only: 'outline' }),
+        line(g.bent([[2 + h, 2 + h], [fx, 2 + h, g.arcOf(1.5)], [fx, bot, g.arcOf(1.9)], [xr, bot]]), { n: 'frame', role: S }),
+        line(g.bent([[fx, top], [xr, top, g.arcOf(c)], [xr, bot]]), { n: 'basket', role: P, only: 'outline' }),
         shell(g.rr(fx, top, xr - fx, bot - top, [0, c, 0, 0]), { n: 'basket', role: P, only: 'fill' }),
         solid(g.circ(8, 20.25, 1.75), { n: 'w1', role: D }),
         solid(g.circ(18.6, 20.25, 1.75), { n: 'w2', role: D })
@@ -795,12 +799,15 @@ const CORE = {
     label: '调节', key: 'square',
     plan: '主体：两个滑钮；辅助：两条滑轨（被滑钮切开）',
     weights: { [P]: 0.7, [S]: 0.3 },
-    draw(g) {
+    draw(g, ctx) {
+      // fill: at the lightest strokes the knob stands a little further out, so its clear band takes the
+      // rail's short end whole
+      const x = ctx?.variant === 'fill' ? Math.max(16.5, 18.05 - g.g) : 16.5;
       return [
         line(g.span(2, 6, 22, 6), { n: 't1', role: S }),
         line(g.span(2, 18, 22, 18), { n: 't2', role: S }),
-        shell(g.ring(16.5, 6, 4), { n: 'k1', role: P, occ: true }),
-        shell(g.ring(7.5, 18, 4), { n: 'k2', role: P, occ: true })
+        shell(g.ring(x, 6, 4), { n: 'k1', role: P, occ: true }),
+        shell(g.ring(24 - x, 18, 4), { n: 'k2', role: P, occ: true })
       ];
     },
     fx: [{ t: 'keys', on: ['k1'], x: [-8.6, -8.6, 0] }, { t: 'keys', on: ['k2'], x: [8.6, 8.6, 0] }]
@@ -881,13 +888,14 @@ function clapperClear(v, k) {
   };
 }
 
+// eye-off, fill: the far half of the dot in the iris goes with it (farHalf).
 // eye-off, line variants: the iris keeps only its lower-left half, which runs into the slash;
 // the other half would leave a sliver of it beside the slash's clear band.
 const irisHalf = (v) => ({
   ...v,
   draw(g, ctx) {
     const L = v.draw(g, ctx);
-    if (ctx?.variant === 'fill') return L;
+    if (ctx?.variant === 'fill') return [...L, farHalf(g, 12, 12, 12 - +L.find((l) => l.n === 'iris').d.match(/^M(-?[\d.]+)/)[1], 'eye')];
     return L.map((l) => (l.n === 'iris' ? { ...l, d: g.arc(12, 12, 12 - +l.d.match(/^M(-?[\d.]+)/)[1], 45, 225) } : l));
   }
 });
@@ -898,9 +906,9 @@ export const VARIANTS = named({
   // object's own motion once the slash is gone.
   // The rim's right end beyond the slash would be a stub cut off by the band: in fill it stops inside the band.
   'bell-off': tidy(off({ ...offFill(slash(ICONS.bell, { label: '通知关闭' }), { trim: { rim: [0, { k: 1, c: 1 }] } }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bell', { t: 'keys', on: ['body', 'rim', 'clapper'], o: [12, 2], r: [7, -3], ms: 300 })),
-  'eye-off': tidy(off({ ...slash(irisHalf(ICONS.eye), { label: '隐藏' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'eye', { t: 'keys', on: ['eye', 'iris'], o: [12, 12], sy: [0.2], ms: 260 })),
+  'eye-off': tidy(off({ ...slash(irisHalf(ICONS.eye), { label: '隐藏' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'eye', { t: 'keys', on: ['eye', 'iris', 'far'], o: [12, 12], sy: [0.2], ms: 260 })),
   'mic-off': off({ ...slash(ICONS.mic, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'mic', { t: 'keys', on: ['head', 'stand', 'foot'], o: [12, 22], s: [0.88], ms: 240 }),
-  'wifi-off': off({ ...slash(ICONS.wifi, { label: '网络断开' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'wifi', { t: 'keys', on: [['a3'], ['a2'], ['a1'], ['dot']], by: true, stagger: 70, a: [0.2], ms: 220 }),
+  'wifi-off': off({ ...slash(ICONS.wifi, { label: '网络断开' }), tidy: { scrap: 2.5 }, allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'wifi', { t: 'keys', on: [['a3'], ['a2'], ['a1'], ['dot']], by: true, stagger: 70, a: [0.2], ms: 220 }),
   'speaker-off': off({ ...slash(ICONS.speaker, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'volume', { t: 'keys', on: ['speaker'], o: [12, 12], s: [0.86], ms: 240 }),
   'folder-plus': { ...tidy(notched(badge(ICONS.folder, 'plus', { label: '新建文件夹' }))), swap: 'folder', fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'user-check': { ...tidy(notched(badge(ICONS.user, 'check', { label: '已认证' }))), fx: { t: 'draw', on: ['badge'] } },

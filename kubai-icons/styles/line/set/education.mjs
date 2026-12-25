@@ -17,15 +17,18 @@ const cover = (g) => shell(g.box(3, 1, 18, 22, [4, 3, 3, 3.5]), { n: 'cover', ro
 const pages = (g, ctx) => {
   const { h } = g, r = 3.5 - h;
   if (ctx?.variant === 'fill') return line(g.seg(3 - h, 16 + h, 21 + h, 16 + h), { n: 'pages', role: D, on: 'cover' });
-  return line(`M${n(21 - h)} ${n(16 + h)}H6.5A${n(r)} ${n(r)} 0 0 0 ${n(3 + h)} 19.5`, { n: 'pages', role: D, on: 'cover' });
+  return line(g.bent([[21 - h, 16 + h], [3 + h, 16 + h, g.arcOf(g.round(r))], [3 + h, 19.5]]), { n: 'pages', role: D, on: 'cover' });
 };
 
 // The open book: two pages meeting at the spine, which dips 3 at the top and the bottom. Its
 // bottom is narrow (only the spine reaches down), so it stands 1 low to sit in the middle (nudge).
 const openBook = (g) => {
-  const { h } = g, xl = 1 + h, xr = 23 - h, yt = 4 + h, dip = 22 - h, pb = dip - 3, c = 2.75 - h;
-  const right = `A3 3 0 0 1 15 ${n(yt)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(yt + c)}V${n(pb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(pb)}H15A3 3 0 0 0 12 ${n(dip)}`;
-  const left = `A3 3 0 0 0 9 ${n(pb)}H${n(xl + c)}A${n(c)} ${n(c)} 0 0 1 ${n(xl)} ${n(pb - c)}V${n(yt + c)}A${n(c)} ${n(c)} 0 0 1 ${n(xl + c)} ${n(yt)}H9A3 3 0 0 1 12 ${n(yt + 3)}Z`;
+  const { h } = g, xl = 1 + h, xr = 23 - h, yt = 4 + h, dip = 22 - h, pb = dip - 3, c = g.arcOf(g.round(2.75 - h));
+  // each page's outer side is a bent line with two corners; the curves at the spine (3) make
+  // the form and are written as they are. A page goes on from where the spine's curve ends.
+  const on = (d) => d.replace(/^M[^LC]*/, '');
+  const right = `A3 3 0 0 1 15 ${n(yt)}` + on(g.bent([[15, yt], [xr, yt, c], [xr, pb, c], [15, pb]])) + `A3 3 0 0 0 12 ${n(dip)}`;
+  const left = `A3 3 0 0 0 9 ${n(pb)}` + on(g.bent([[9, pb], [xl, pb, c], [xl, yt, c], [9, yt]])) + `A3 3 0 0 1 12 ${n(yt + 3)}Z`;
   return { book: `M12 ${n(yt + 3)}` + right + left, page: `M12 ${n(yt + 3)}` + right, spine: g.seg(12, yt + 3, 12, dip) };
 };
 
@@ -83,6 +86,7 @@ const SET = {
     },
     // 翻页：书页绕书脊翻到左边，宽度随角度收窄再展开，线宽不变（GUIDE.md §5）
     fx: { t: 'leaf', on: ['leaf1', 'leaf2'], o: [12, 12], ms: 560, stagger: 220 },
+    allow: { hand: '翻动的书页在书脊处的弧（半径 3）与书的外形相同，是外形的一部分，不是圆角' },
     swap: 'book'
   },
   'book-marked': {
@@ -150,15 +154,16 @@ const SET = {
       // weights the strap rises to keep a stroke of ink above the pocket
       const sy = ctx?.variant === 'fill' ? Math.min(12, 16 - 2 * s) : 12;
       return [
-        line(`M9 ${n(top + h)}V${n(ht + 2)}A2 2 0 0 1 11 ${n(ht)}H13A2 2 0 0 1 15 ${n(ht + 2)}V${n(top + h)}`, { n: 'handle', role: S }),
+        line(g.bent([[9, top + h], [9, ht, g.arcOf(2)], [15, ht, g.arcOf(2)], [15, top + h]]), { n: 'handle', role: S }),
         shell(g.box(3, top, 18, 23 - top, [5.5, 5.5, 4, 4]), { n: 'bag', role: P }),
         line(g.seg(9, sy, 15, sy), { n: 'strap', role: D, on: 'bag' }),
-        line(`M8 ${n(yb)}V18.5A2.5 2.5 0 0 1 10.5 16H13.5A2.5 2.5 0 0 1 16 18.5V${n(yb)}`, { n: 'pocket', role: D, on: 'bag', ends: 'out' })
+        line(g.bent([[8, yb], [8, 16, g.arcOf(2.5)], [16, 16, g.arcOf(2.5)], [16, yb]]), { n: 'pocket', role: D, on: 'bag', ends: 'out' })
       ];
     },
     fx: { t: 'wiggle', on: 'all', o: [12, 1], deg: 6, hz: 2.4 }
   },
   whiteboard: {
+    level: ['legs'],
     label: '白板', key: 'square',
     plan: '主体：板面；辅助：两条支脚（短线，只占一成多）；细节：板上两行字（同文档的字线：离边 2、行距 4，末行短）',
     weights: { [P]: 0.67, [S]: 0.12, [D]: 0.21 },
@@ -181,7 +186,8 @@ const SET = {
     plan: '主体：两本立着的书（共用一条边，一高一矮）；辅助：斜靠在右边的第三本书（压在矮书的上角前面）',
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g) {
-      const { h } = g, W = 6.5, H = 16.5, Pt = tilt([15.6, 22], -9.5), c = 2.25 - h;
+      // (with square corners the leaning book stands clear of the short one: its band would shave the whole of its side)
+      const { h } = g, flat = g.style?.cap === 'flat', W = flat ? 5.75 : 6.5, H = 16.5, Pt = tilt(flat ? [16.25, 22] : [15.6, 22], flat ? -6.5 : -9.5), c = 2.25 - h;
       return [
         // the two upright books share one straight edge: square corners where they meet, so no
         // rounded corner of one pokes into the other
@@ -293,6 +299,7 @@ const SET = {
     fx: { t: 'keys', on: ['pens'], y: [-1, 0.2], ms: 320 }
   },
   'globe-stand': {
+    space: false, // the arm stays round the globe's centre
     anchor: 'base',
     label: '地球仪',
     key: 'live',
@@ -340,6 +347,7 @@ Object.assign(SET, {
     allow: { pixel: '书页内高 11，两行字按间距居中，不落在整像素上' }
   },
   'book-a': {
+    level: ['letter'],
     label: '字典',
     key: 'portrait',
     plan: '主体：封面和底部书页（与书本相同，一个物体）；细节：封面上的字母 A（两条斜腿和横杠，一笔连成）',

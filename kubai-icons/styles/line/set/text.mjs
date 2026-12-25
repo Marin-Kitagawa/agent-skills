@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // text: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: pen eraser highlighter table languages align-left align-center align-right align-justify bold italic underline strikethrough heading type text-size list-ordered list-checks indent outdent quote text-cursor clipboard-paste
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -30,7 +30,7 @@ const set = {
     draw(g) {
       const { h } = g, top = 10, sh = 14, x0 = 3 + h, x1 = 21 - h, tip = 23.9 - h * 1.5, y0 = 1 + h;
       return [
-        line(`M7 ${top}V${n(y0 + 2.5)}A2.5 2.5 0 0 1 9.5 ${n(y0)}H14.5A2.5 2.5 0 0 1 17 ${n(y0 + 2.5)}V${top}`, { n: 'barrel', role: S }),
+        line(g.bent([[7, top], [7, y0, g.arcOf(2.5)], [17, y0, g.arcOf(2.5)], [17, top]]), { n: 'barrel', role: S }),
         shell(g.polygon([[x0, top], [x1, top], [x1, sh], [12, tip], [x0, sh]], [1.3, 1.3, 1.8, 1.3, 1.8]), { n: 'nib', role: P }),
         line(g.seg(12, top, 12, 16.5), { n: 'slit', role: D, on: 'nib' })
       ];
@@ -48,7 +48,7 @@ const set = {
       const { h, s } = g, L = 20.35, W = 9.35, o = [11.6, 11.75], Pt = tilt(o, -45), dv = W / 2 - h;
       const foot = Pt([-L / 2 + 0.73, W / 2 - 0.73]);
       return [
-        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S }),
+        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S, free: [false, true] }), // it starts under the eraser's corner
         shell(g.rot(o[0], o[1], L - s, W - s, -45, 2.25 - h), { n: 'eraser', role: P }),
         line(g.pl([Pt([-2.75, -dv]), Pt([-2.75, dv])]), { n: 'band', role: D, on: 'eraser' })
       ];
@@ -92,6 +92,7 @@ const set = {
     fx: { t: 'draw', on: ['r1', 'r2', 'c1'] }
   },
   languages: {
+    level: ['A'],
     label: '翻译', key: 'live',
     plan: '主体：右下的字母 A（译成的语言）；辅助：左上的汉字"文"（原来的语言：点立在横上，撇从横的右段落下、向左下弯出，捺从撇的左上方起笔、穿过撇落到右下）。两字大小相近，沿对角线排开，横画伸到 A 的尖顶上方',
     weights: { [P]: 0.42, [S]: 0.58 },
@@ -240,6 +241,7 @@ const set = {
     fx: { t: 'keys', on: ['small'], o: [2, 22], s: [1.3], ms: 300 }
   },
   'list-ordered': {
+    trim: ['n2'],
     label: '编号列表', key: 'square',
     plan: '主体：四行字线（两项，每项两行）；细节：左侧编号 1 和 2，各占一项的高度',
     weights: { [P]: 0.61, [D]: 0.39 },
@@ -311,8 +313,8 @@ const set = {
     weights: { [P]: 1 },
     draw(g) {
       const [t, b] = CAP, r = 4, e = 6;
-      return [line(`M${12 + e} ${t}H${12 + r}A${r} ${r} 0 0 0 12 ${t + r}V${b - r}A${r} ${r} 0 0 0 ${12 + r} ${b}H${12 + e}`
-        + `M${12 - e} ${t}H${12 - r}A${r} ${r} 0 0 1 12 ${t + r}V${b - r}A${r} ${r} 0 0 1 ${12 - r} ${b}H${12 - e}`, { n: 'beam', role: P })];
+      return [line(g.bent([[12 + e, t], [12, t, g.arcOf(r)], [12, b, g.arcOf(r)], [12 + e, b]])
+        + g.bent([[12 - e, t], [12, t, g.arcOf(r)], [12, b, g.arcOf(r)], [12 - e, b]]), { n: 'beam', role: P })];
     },
     // the cursor blinks
     fx: { t: 'keys', on: 'all', a: [0.15, 1, 0.15], ms: 720 }
@@ -338,15 +340,6 @@ const set = {
     fx: { t: 'draw', on: ['l1', 'l2'] }
   }
 };
-
-// The clear band under a clip in the fill (as clipboard in files.mjs): straight sides up through
-// the top, with a round notch where they cross the board's round top corners (read on a circle
-// of radius 4.25 about the corner, whose centre is at 7.25), so no thin point of board is left
-// beside the band.
-function clipCut(g, x0, x1, yb) {
-  const w = g.g, xl = x0 - w, xr = x1 + w, yc = 7.25 - Math.sqrt(Math.max(0, 4.25 ** 2 - (7.25 - xl) ** 2)), r = 0.5 * g.s;
-  return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + g.circ(xl, yc, r) + g.circ(xr, yc, r);
-}
 
 // Letters and digits beside a main letter (headings, super- and subscript, cases), by centre
 // line. A heading's H stands on the cap height (CAP) with its stems at 3 and 11; its digit fills
@@ -377,6 +370,12 @@ const heading = (k, label, dx = 0) => ({
 });
 // Upper-case A by centre line: feet at x0 and x1 on the base line, apex at top, bar at barY.
 const letterA = (g, x0, x1, top, base, barY) => {
+  // With flat ends the feet are cut level (level: ['A']), which makes them wider than round ones: they
+  // stand in by as much, so the letter keeps its width. The bar runs from leg to leg.
+  if (g.style?.cap === 'flat') {
+    const lean = Math.atan2((x1 - x0) / 2, base - top), e = g.h * (Math.tan(lean) + 1 / Math.cos(lean) - 1), m = (x0 + x1) / 2, w = (x1 - x0) / 2 - e, b = (w * (barY - top)) / (base - top);
+    return g.pl([[m - w, base], [m, top], [m + w, base]]) + g.seg(m - b, barY, m + b, barY);
+  }
   const m = (x0 + x1) / 2, at = (y) => ((m - x0) * (base - y)) / (base - top);
   return g.pl([[x0, base], [m, top], [x1, base]]) + g.seg(m - at(barY), barY, m + at(barY), barY);
 };
@@ -407,12 +406,13 @@ const pilcrowDir = (dir, label) => ({
 const more = {
   // the narrow 1 leaves the right side light: the whole letter group moves right by 1
   'heading-1': heading(1, '一级标题', 1),
-  'heading-2': heading(2, '二级标题'),
+  'heading-2': { ...heading(2, '二级标题'), trim: ['num'] },
   'heading-3': heading(3, '三级标题'),
   'heading-4': heading(4, '四级标题'),
   'heading-5': heading(5, '五级标题'),
   'heading-6': { ...heading(6, '六级标题'), allow: { optical: '数字 6 的圆在下方，与其他标题的数字同一基线' } },
   superscript: {
+    trim: ['num'],
     label: '上标', key: 'square',
     plan: '主体：字母 x（两条斜线，占左下）；辅助：右上的小数字 2',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -426,6 +426,7 @@ const more = {
     fx: { t: 'from', on: ['num'], y: 5, a: 0 }
   },
   subscript: {
+    trim: ['num'],
     label: '下标', key: 'square',
     plan: '主体：字母 x（两条斜线，占左上）；辅助：右下的小数字 2',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -439,6 +440,7 @@ const more = {
     fx: { t: 'from', on: ['num'], y: -5, a: 0 }
   },
   'case-sensitive': {
+    level: ['A'],
     label: '区分大小写', key: 'square', fit: 'x',
     plan: '主体：大写 A；辅助：小写 a（圆环和右侧竖线，与 A 同一基线）',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -464,7 +466,10 @@ more.pilcrow = {
 };
 more['pilcrow-left'] = pilcrowDir(-1, '从右到左');
 more['pilcrow-right'] = pilcrowDir(1, '从左到右');
+// the mark stays in the middle of the arrow
+for (const n of ['pilcrow-left', 'pilcrow-right']) more[n].space = false;
 more['case-upper'] = {
+  level: ['A'],
   label: '大写', key: 'square', fit: 'x',
   plan: '主体：大写 A 和 B，同一字高和基线',
   weights: { [P]: 1 },
@@ -495,6 +500,7 @@ more['case-lower'] = {
 const head = (g, x, y, dx, dy, L) => g.pl([[x - dx * L - dy * L, y - dy * L - dx * L], [x, y], [x - dx * L + dy * L, y - dy * L + dx * L]]);
 Object.assign(more, {
   'spell-check': {
+    level: ['A'],
     label: '拼写检查', key: 'square',
     plan: '主体：字母 A（占左上，宽满方框的三分之二）；辅助：右下的对勾（从 A 的右脚下方起笔，长臂伸到右边）',
     allow: { size: '字母 A 的尖顶和对勾都是斜边，凸包缺两个角；两者已撑满方框' },
@@ -540,12 +546,13 @@ Object.assign(more, {
       return [
         line(letterLowA(g, 7, cy, R), { n: 'a', role: P }),
         line(g.circ(17, cy, R - h) + g.seg(17 - R + h, 2 + h, 17 - R + h, cy + R - h), { n: 'b', role: P }),
-        line(`M3 17V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V17`, { n: 'bracket', role: S })
+        line(g.bent([[3, 17], [3, 21, g.arcOf(2)], [21, 21, g.arcOf(2)], [21, 17]]), { n: 'bracket', role: S })
       ];
     },
     fx: { t: 'draw', on: ['bracket'] }
   },
   baseline: {
+    level: ['A'],
     anchor: 'base',
     label: '文字颜色', key: 'square', fit: 'y',
     plan: '主体：字母 A；辅助：下面的色条（与下划线的横线同长同位置）',
@@ -584,6 +591,7 @@ Object.assign(more, {
     fx: [{ t: 'keys', on: ['l0'], y: [-0.9], ms: 300 }, { t: 'keys', on: ['l2'], y: [0.9], ms: 300 }]
   },
   'letter-spacing': {
+    level: ['A'],
     label: '字间距', key: 'square',
     plan: '主体：字母 A（居中，与其他字母同高）；辅助：两侧向外的短箭头（表示字与字的距离）',
     weights: { [P]: 0.66, [S]: 0.34 },
@@ -600,6 +608,7 @@ Object.assign(more, {
     fx: [{ t: 'keys', on: ['left'], x: [-0.8, 0], ms: 300 }, { t: 'keys', on: ['right'], x: [0.8, 0], ms: 300 }]
   },
   'a-arrow-up': {
+    level: ['A'],
     label: '增大字号', key: 'landscape',
     plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向上的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -614,6 +623,7 @@ Object.assign(more, {
     fx: { t: 'keys', on: ['arrow'], y: [-1.2, 0.3], ms: 300 }
   },
   'a-arrow-down': {
+    level: ['A'],
     label: '减小字号', key: 'landscape',
     plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向下的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -643,12 +653,13 @@ Object.assign(more, {
     fx: { t: 'draw', on: ['sign'] }
   },
   'text-select': {
+    space: false, // the dashes are one frame
     label: '选择文本', key: 'square',
     plan: '主体：虚线选框（四个角和四边中段）；细节：框里的两行字（末行短）',
     weights: { [P]: 0.7, [D]: 0.3 },
     draw(g) {
       const { h } = g, a = 2 + h, b = 22 - h, c = 3.5, r = 3 - h * 0.5, m = [11, 13];
-      const corner = (x, y, sx, sy) => `M${n(x)} ${n(y + sy * c)}V${n(y + sy * r)}A${n(r)} ${n(r)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(x + sx * r)} ${n(y)}H${n(x + sx * c)}`;
+      const corner = (x, y, sx, sy) => g.bent([[x, y + sy * c], [x, y, g.arcOf(r)], [x + sx * c, y]]);
       const dashes = [
         corner(a, a, 1, 1), g.seg(m[0], a, m[1], a), corner(b, a, -1, 1), g.seg(b, m[0], b, m[1]),
         corner(b, b, -1, -1), g.seg(m[1], b, m[0], b), corner(a, b, 1, -1), g.seg(a, m[1], a, m[0])
@@ -730,8 +741,8 @@ Object.assign(more, {
       const r = 2, x = 9, t = 2 + g.h, b = 22 - g.h;
       return [
         shell(g.box(1, 7, 22, 10, 2.75), { n: 'field', role: P }),
-        line(`M${x + r + 0.5} ${n(t)}H${x + r}A${r} ${r} 0 0 0 ${x} ${n(t + r)}V${n(b - r)}A${r} ${r} 0 0 0 ${x + r} ${n(b)}H${x + r + 0.5}`
-          + `M${x - r - 0.5} ${n(t)}H${x - r}A${r} ${r} 0 0 1 ${x} ${n(t + r)}V${n(b - r)}A${r} ${r} 0 0 1 ${x - r} ${n(b)}H${x - r - 0.5}`, { n: 'beam', role: S, gap: true })
+        line(g.bent([[x + r + 0.5, t], [x, t, g.arcOf(r)], [x, b, g.arcOf(r)], [x + r + 0.5, b]])
+          + g.bent([[x - r - 0.5, t], [x, t, g.arcOf(r)], [x, b, g.arcOf(r)], [x - r - 0.5, b]]), { n: 'beam', role: S, gap: true })
       ];
     },
     light: ['beam'],
@@ -777,7 +788,7 @@ Object.assign(more, {
       const { h } = g, { o, L, W, open } = PEN_BOX, p = pencilAt(g, o, L, W, 4.8, 4.4), c = 5 - h, y0 = 2 + h, x0 = 2 + h, x1 = 22 - h, y1 = 22 - h;
       // The box runs from the end of its top edge round the left and bottom to the end of its
       // right edge; both ends stop the same way short of the pencil (it lies on the diagonal x + y = 24).
-      const box = `M${n(open)} ${n(y0)}L${n(x0 + c)} ${n(y0)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}L${n(x0)} ${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}L${n(x1 - c)} ${n(y1)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}L${n(x1)} ${n(24 - open)}`;
+      const R = g.arcOf(g.round(c)), box = g.bent([[open, y0], [x0, y0, R], [x0, y1, R], [x1, y1, R], [x1, 24 - open]]);
       // In the fill the box is a closed shape and the pencil cuts its way out through the corner.
       const e = W / 2 + g.g, k = Math.SQRT1_2, Pt = ([u, v]) => [o[0] + (u + v) * k, o[1] + (v - u) * k];
       const cut = g.polygon([[-g.g, -e], [L + 10, -e], [L + 10, e], [-g.g, e]].map(Pt));
@@ -818,7 +829,7 @@ Object.assign(more, {
       return [
         line(g.span(2, 3, 22, 3) + g.span(TX, 12, 22, 12) + g.span(TX, 21, 22, 21), { n: 'rows', role: P }),
         // the trunk hangs from the parent row's left end
-        line(`M${n(2 + g.h)} 3V10A2 2 0 0 0 ${n(4 + g.h)} 12H7M${n(2 + g.h)} 10V19A2 2 0 0 0 ${n(4 + g.h)} 21H7`, { n: 'tree', role: S })
+        line(g.bent([[2 + g.h, 3], [2 + g.h, 12, g.arcOf(2)], [7, 12]]) + g.bent([[2 + g.h, 10], [2 + g.h, 21, g.arcOf(2)], [7, 21]]), { n: 'tree', role: S })
       ];
     },
     light: ['tree'],
@@ -833,6 +844,9 @@ const smallA = (g, y) => letterA(g, 14, 21, y, y + 7, y + 5);
 const smallZ = (g, y) => `M14 ${y}H21L14 ${y + 7}H21`;
 const sortAZ = (asc, label) => ({
   label, key: 'square',
+  level: ['top', 'bottom'],
+  trim: ['top', 'bottom'],
+  space: { move: { bottom: [0, -0.5] } },
   plan: `主体：右侧上下两个小字母（${asc ? 'A 在上、Z 在下' : 'Z 在上、A 在下'}）；辅助：左侧向下的箭头`,
   weights: { [P]: 0.55, [S]: 0.45 },
   draw(g) {
@@ -867,7 +881,7 @@ Object.assign(more, {
     allow: { size: '空格符本身是一条扁的托架，加高就成了托盘' },
     draw(g) {
       const { h } = g, x0 = 2 + h, x1 = 22 - h, y0 = 8.5, yb = 15;
-      return [line(`M${n(x0)} ${y0}V${yb - 2.25}A2.25 2.25 0 0 0 ${n(x0 + 2.25)} ${yb}H${n(x1 - 2.25)}A2.25 2.25 0 0 0 ${n(x1)} ${yb - 2.25}V${y0}`, { n: 'bar', role: P })];
+      return [line(g.bent([[x0, y0], [x0, yb, g.arcOf(2.25)], [x1, yb, g.arcOf(2.25)], [x1, y0]]), { n: 'bar', role: P })];
     },
     // the space bar is pressed and springs back
     fx: { t: 'keys', on: 'all', y: [1.2, 0], ms: 240 }
@@ -943,7 +957,7 @@ Object.assign(more, {
       return [
         line(g.span(2, 2 + g.h, 22, 2 + g.h), { n: 'w0', role: P }),
         solid(g.area(2, y1, 20, m, m / 2), { n: 'w1', role: P }),
-        solid(g.area(2, 22 - k, 20, k, k / 2), { n: 'w2', role: P })
+        solid(g.area(2, 22 - k, 20, k, g.round(k / 2)), { n: 'w2', role: P })
       ];
     },
     // 线宽: each line is drawn again from the left edge, the thin one first
@@ -976,6 +990,8 @@ Object.assign(more, {
     fx: { t: 'draw', on: ['T'] },
   },
   letters: {
+    trim: ['Z'],
+    level: ['A'],
     label: '字母', key: 'square', fit: 'x',
     plan: '主体：大写 A 和 Z（字母表的首尾两个字母，同一字高和基线），表示字母',
     weights: { [P]: 1 },

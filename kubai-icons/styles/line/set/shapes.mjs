@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // shapes: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: circle square triangle hexagon pentagon octagon diamond infinity
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, dashedSquare } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { tidied } from '../tidy.mjs';
 import { off } from '../variants.mjs';
@@ -211,11 +211,7 @@ const SET = {
     plan: '主体：虚线方框（四个圆角和四段短边，与方块同大）。圆角段保留整段圆弧，边上的短段居中',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, a = 2 + h, b = 22 - h, c = 5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear), R = n(c);
-      const corner = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${R} ${R} 0 0 1 ${n(x1)} ${n(y1)}`;
-      return [line(
-        corner(a, a + c, a + c, a) + corner(b - c, a, b, a + c) + corner(b, b - c, b - c, b) + corner(a + c, b, a, b - c) +
-        g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m), { n: 'dash', role: P })];
+      return [line(dashedSquare(g), { n: 'dash', role: P })];
     },
     area: (g) => [{ n: 'dash', d: g.rr(2 + g.h, 2 + g.h, 20 - g.s, 20 - g.s, 5 - g.h) }],
     fx: { t: 'rotate', on: 'all', deg: 90, dip: 0.08 }

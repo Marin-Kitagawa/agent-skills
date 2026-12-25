@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // communication: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: mail-open mails message-circle messages messages-square bell-ring phone phone-call video-call headset megaphone at-sign hash reply rss voicemail dial-pad contact-book podcast radio-tower
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, lockMark, LOCK_REACH } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid, lockMark, LOCK_REACH, relief } from '../parts.mjs';
 import { keyBox, gapOf, circ, slash, counterOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import { fitEnds, flatten, distance } from '../ends.mjs';
@@ -123,7 +123,7 @@ function bellParts(g) {
   return [
     shell(g.box(4, 2, 16, rim - 2 + g.h, [8, 8, 0, 0]), { n: 'body', role: P }),
     line(g.span(2, rim, 22, rim), { n: 'rim', role: P }),
-    solid(g.rr(10, rim + g.h + 2, 4, 3, [0.5, 0.5, 2, 2]), { n: 'clapper', role: S })
+    solid(g.area(10, rim + g.h + 2, 4, 3, [0.5, 0.5, 2, 2]), { n: 'clapper', role: S })
   ];
 }
 // Ring tabs and cover of a bound book (notebook in files.mjs).
@@ -132,10 +132,10 @@ const cover = (g) => shell(g.box(6, 1, 15, 22, 3.75), { n: 'cover', role: P });
 const rings = (g, ys = [6, 12, 18]) => line(ys.map((y) => g.seg(3 + g.h, y, 6 + g.h, y)).join(''), { n: 'rings', role: S });
 
 // Copies of icons.mjs's mail and message-square, the bases of their variants here.
-// The flap: an arc from the middles of the two top corners, sagging by sag; also its centre and
+// The flap: an arc from the middles of the two top corners as they are drawn in the style, sagging by sag; also its centre and
 // radius, so a fill variant can test how close it comes to a notch.
 function mailFlap(g, sag = 6.6 - g.h * 0.6) {
-  const { h } = g, c = 4.25 - h, k = 0.293 * c, x0 = 1 + h + k, x1 = 23 - h - k, y0 = 3 + h + k;
+  const { h } = g, c = g.drawn(4.25 - h), k = 0.293 * c, x0 = 1 + h + k, x1 = 23 - h - k, y0 = 3 + h + k;
   const ch = x1 - x0, R = (ch * ch / 4 + sag * sag) / (2 * sag), cy = y0 + sag - R, a0 = (Math.asin((y0 - cy) / R) * 180) / Math.PI;
   return { d: g.arc(12, cy, R, a0, 180 - a0), cy, R, a0 };
 }
@@ -208,7 +208,7 @@ const phoneWith = (label, plan, mark, fx) => ({
 function tray(g, y0 = 10.5, sy = 13) {
   const { h } = g, c = 4.25 - h;
   return [
-    line(`M${n(1 + h)} ${y0}V${n(22 - h - c)}A${n(c)} ${n(c)} 0 0 0 ${n(1 + h + c)} ${n(22 - h)}H${n(23 - h - c)}A${n(c)} ${n(c)} 0 0 0 ${n(23 - h)} ${n(22 - h - c)}V${y0}`, { n: 'tray', role: S }),
+    line(g.bent([[1 + h, y0], [1 + h, 22 - h, g.arcOf(c)], [23 - h, 22 - h, g.arcOf(c)], [23 - h, y0]]), { n: 'tray', role: S }),
     line(g.pl([[1 + h, sy], [6.5, sy], [9, sy + 4], [15, sy + 4], [17.5, sy], [23 - h, sy]]), { n: 'slot', role: S })
   ];
 }
@@ -383,7 +383,7 @@ const SET = {
         line(`M${n(1 + h)} 14V${cy}A${n(R)} ${n(R)} 0 0 1 ${n(23 - h)} ${cy}V14`, { n: 'band', role: P }),
         shell(g.box(1, 12, 7, 7, 2.25), { n: 'cupL', role: P }),
         shell(g.box(16, 12, 7, 7, 2.25), { n: 'cupR', role: P }),
-        line(`M19.5 19A2 2 0 0 1 17.5 21H13.5`, { n: 'boom', role: S, part: 'mic' }),
+        line(g.bent([[19.5, 19], [19.5, 21, g.arcOf(g.round(2))], [13.5, 21]]), { n: 'boom', role: S, part: 'mic' }),
         solid(g.dot(12.5, 21, 1.15 - Math.max(0, g.s - 2) * 0.4), { n: 'mic', role: S, part: 'mic' })
       ];
     },
@@ -420,6 +420,7 @@ const SET = {
     fx: { t: 'draw', on: ['ring', 'tail'] }
   },
   hash: {
+    level: ['v1', 'v2'],
     label: '话题', key: 'square',
     light: [], // one glyph
     plan: '主体：井号（两条横线和两条斜竖线，一个符号）',
@@ -443,7 +444,7 @@ const SET = {
     draw(g) {
       const { h } = g, x = 2 + h, y = 9, L = 6;
       return [
-        line(`M${n(x)} ${y}H15A6 6 0 0 1 21 ${y + 6}V${n(22 - h)}`, { n: 'shaft', role: P }),
+        line(g.bent([[x, y], [21, y, g.arcOf(6)], [21, 22 - h]]), { n: 'shaft', role: P }),
         line(g.pl([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'head', role: P })
       ];
     },
@@ -481,6 +482,7 @@ const SET = {
     fx: { t: 'draw', on: ['r1', 'tape', 'r2'] }
   },
   'dial-pad': {
+    space: false, // a grid of dots at one pitch
     label: '拨号键盘', key: 'portrait',
     plan: '主体：十个按键（实心点：三行三列加最下面的 0）',
     allow: { optical: '四行按键已撑满竖向参考线；上面三行比最下一行重，光学中心偏上，没有下移的余地' },
@@ -505,9 +507,10 @@ const SET = {
       // outline (ends: 'out'). They cross it where the cover's bottom corners begin to round,
       // so a round notch (half a stroke) where each crosses meets both edges square. The
       // corners are read as circles of radius 3.75.
-      const xe = r + h, ye = 19.25 + Math.sqrt(3.75 ** 2 - (cx - xe - 9.75) ** 2);
-      const notch = solid(g.circ(cx - xe, ye, g.h) + g.circ(cx + xe, ye, g.h), { n: 'notch', role: D, on: 'cover', part: 'body' });
-      return [cover(g), rings(g), shell(g.ring(cx, 9.25, 3), { n: 'head', role: D, on: 'cover' }), body, ...(ctx?.variant === 'fill' ? [notch] : [])];
+      // A style that squares the corners takes the notches back with them.
+      const R = 3.75 * relief(g), xe = r + h, off = Math.max(0, 6 + R - (cx - xe)), ye = 23 - R + Math.sqrt(Math.max(0, R * R - off * off)), rn = g.h * relief(g);
+      const notch = solid(g.circ(cx - xe, ye, rn) + g.circ(cx + xe, ye, rn), { n: 'notch', role: D, on: 'cover', part: 'body' });
+      return [cover(g), rings(g), shell(g.ring(cx, 9.25, 3), { n: 'head', role: D, on: 'cover' }), body, ...(ctx?.variant === 'fill' && rn > 0.1 ? [notch] : [])];
     },
     fx: { t: 'bounce', on: ['head', 'body', 'notch'], o: [13.5, 22], amp: 0.8 }
   },
@@ -517,17 +520,18 @@ const SET = {
     plan: '主体：两道开口朝下的声波圆弧；辅助：话筒（实心点和下面的竖杆，立在底边）。话筒只有一点一线，占不到两成，所以声波作主体',
     weights: { [P]: 0.86, [S]: 0.14 },
     draw(g) {
-      const k = 1.1 - (g.s - 2) * 0.4, cy = 11;
+      const k = 1.1 - (g.s - 2) * 0.4, cy = 11, r = (k * g.dr + 8.75 - g.h) / 2; // the inner arc half way between the dot and the outer one
       return [
         solid(g.dot(12, cy, k), { n: 'dot', role: S, vc: 0 }),
         line(g.seg(12, 17, 12, 23 - g.h), { n: 'stem', role: S }),
-        line(g.arc(12, cy, 4.5, 135, 405), { n: 'w1', role: P, vc: 1 }),
+        line(g.arc(12, cy, r, 135, 405), { n: 'w1', role: P, vc: 1 }),
         line(g.arc(12, cy, 8.75, 130, 410), { n: 'w2', role: P, vc: 2 })
       ];
     },
     fx: { t: 'variable', on: ['dot', 'w1', 'w2'], mode: 'cumulative' }
   },
   'radio-tower': {
+    level: ['tower'],
     anchor: 'base',
     label: '信号塔', key: 'live',
     plan: '主体：塔身（人字形的两条腿和横撑，顶上实心点，立在底边）；辅助：两侧各两道信号弧（内弧随字重变短，离塔腿 1.25 以上）',
@@ -538,7 +542,7 @@ const SET = {
       return [
         line(g.pl([[7.5, yb], [12, cy], [16.5, yb]]) + g.seg(12 - w, 18, 12 + w, 18), { n: 'tower', role: P }),
         solid(g.dot(12, cy, k), { n: 'dot', role: P, vc: 0 }),
-        line(both(5, 22 - Math.max(g.s - 2, 0) * 10), { n: 'w1', role: S, vc: 1 }),
+        line(both((k * g.dr + 11 - g.s) / 2, 22 - Math.max(g.s - 2, 0) * 10), { n: 'w1', role: S, vc: 1 }),
         line(both(11 - h, 39), { n: 'w2', role: S, vc: 2 })
       ];
     },
@@ -647,12 +651,11 @@ const SET = {
       // fill the head is knocked out whole (as arrows.mjs's solidHead), so no thin wedge of ink is
       // left between its legs and the shaft
       const k = 1.1 - 0.3 * Math.max(0, g.s - 2), Pt = ([x, y]) => [16 + (x - 16) * k, 11 + (y - 11) * k], r = 2.5 * k;
-      const t = Pt([7, 11]), a = Pt([10, 8]), b = Pt([10, 14]), e = Pt([13.5, 11]), f = Pt([16, 13.5]), z = Pt([16, 15]);
-      const arrow = `M${g.pt(...t)}H${n(e[0])}A${n(r)} ${n(r)} 0 0 1 ${g.pt(...f)}V${n(z[1])}` + g.pl([a, t, b]);
+      const t = Pt([7, 11]), a = Pt([10, 8]), b = Pt([10, 14]), z = Pt([16, 15]);
+      const arrow = g.bent([t, [z[0], t[1], g.arcOf(g.round(r))], z]) + g.pl([a, t, b]);
       return [
         shell(roundBubble(g, 12, 12, RING), { n: 'bubble', role: S }),
-        line(arrow, { n: 'reply', role: P, on: 'bubble' }),
-        ...(ctx?.variant === 'fill' ? [solid(g.pl([t, a, [a[0] + g.h, a[1]], [b[0] + g.h, b[1]], b], true), { n: 'head', role: P, on: 'bubble' })] : [])
+        ...replyHead(g, ctx, line(arrow, { n: 'reply', role: P, on: 'bubble' }), [a, t, b])
       ];
     },
     fx: { t: 'keys', on: ['reply', 'head'], x: [-1, 0.2] }
@@ -740,7 +743,7 @@ const SET = {
       const { h, s } = g, k = 0.95 - (s - 2) * 0.35, ey = ctx?.variant === 'fill' ? Math.min(10.75, 12.5 + 4 * Math.SQRT1_2 - 1.5 * s - g.dr * k) : 10.75;
       return [
         shell(g.polygon([[2 + h, 2 + h], [16, 2 + h], [22 - h, 8], [22 - h, 22 - h], [2 + h, 22 - h]], [5 - h, 0.6, 0.6, 5 - h, 5 - h]), { n: 'sheet', role: P }),
-        line(`M16 ${n(2 + h)}V6A2 2 0 0 0 18 8H${n(22 - h)}`, { n: 'fold', role: S, only: 'outline' }),
+        line(g.bent([[16, 2 + h], [16, 8, g.blunt(g.arcOf(2))], [22 - h, 8]]), { n: 'fold', role: S, only: 'outline' }), // (squared, its corner would reach the eye)
         solid(g.dot(8.75, ey, k) + g.dot(14.25, ey, k), { n: 'eyes', role: D, on: 'sheet' }),
         line(g.arc(11.5, 12.5, 4, 45, 135), { n: 'mouth', role: D, on: 'sheet' })
       ];
@@ -792,7 +795,7 @@ const SET = {
     draw(g) {
       const { h } = g, y = 9, L = 6, x1 = 2 + h, x2 = x1 + 6;
       return [
-        line(`M${n(x2)} ${y}H15A6 6 0 0 1 21 ${y + 6}V${n(22 - h)}` + g.pl([[x2 + L, y - L], [x2, y], [x2 + L, y + L]]), { n: 'shaft', role: P }),
+        line(g.bent([[x2, y], [21, y, g.arcOf(6)], [21, 22 - h]]) + g.pl([[x2 + L, y - L], [x2, y], [x2 + L, y + L]]), { n: 'shaft', role: P }),
         line(g.pl([[x1 + L, y - L], [x1, y], [x1 + L, y + L]]), { n: 'head', role: P })
       ];
     },
@@ -835,17 +838,21 @@ const SET = {
   }
 };
 
+// A reply arrow; in the fill its head is knocked out whole.
+function replyHead(g, ctx, arrow, [a, t, b]) {
+  if (ctx?.variant !== 'fill') return [arrow];
+  return flatHead(g, [arrow, solid(g.pl([t, a, [a[0] + g.h, a[1]], [b[0] + g.h, b[1]], b], true), { n: 'head', role: P, on: 'bubble' })], [a, t, b], 'reply');
+}
 // The reply arrow of message-circle-reply fitted to message-square's bubble, whose inside is
 // lower: the shaft on y 11 and the bend down on x 16 (whole pixels), the head's arms shorter, so
 // it keeps the counter clear of the top and the bottom. At heavy weights it shrinks about the top
 // of its bend; in the fill the head is knocked out whole.
 function replyArrow(g, ctx) {
   const k = 1.1 - Math.max(0, g.s - 2) * 0.3, Pt = ([x, y]) => [16 + (x - 16) * k, 11 + (y - 11) * k], r = 2.5 * k;
-  const t = Pt([7, 11]), a = Pt([9.5, 8.5]), b = Pt([9.5, 13.5]), e = Pt([13.5, 11]), f = Pt([16, 13.5]), z = Pt([16, 15]);
-  const arrow = `M${g.pt(...t)}H${n(e[0])}A${n(r)} ${n(r)} 0 0 1 ${g.pt(...f)}V${n(z[1])}` + g.pl([a, t, b]);
+  const t = Pt([7, 11]), a = Pt([9.5, 8.5]), b = Pt([9.5, 13.5]), z = Pt([16, 15]);
+  const arrow = g.bent([t, [z[0], t[1], g.arcOf(g.round(r))], z]) + g.pl([a, t, b]);
   return [
-    line(arrow, { n: 'reply', role: P, on: 'bubble' }),
-    ...(ctx?.variant === 'fill' ? [solid(g.pl([t, a, [a[0] + g.h, a[1]], [b[0] + g.h, b[1]], b], true), { n: 'head', role: P, on: 'bubble' })] : [])
+    ...replyHead(g, ctx, line(arrow, { n: 'reply', role: P, on: 'bubble' }), [a, t, b])
   ];
 }
 // A card with a person cropped by its bottom edge (contact's portrait): the head at hy and the
