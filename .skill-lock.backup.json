@@ -49,15 +49,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "agent-reach": {
-      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "commit": "16a0e6525bb5c6dea16b696a42ec0836fd89711c",
       "installMode": "copy",
       "installedAt": "2026-12-20T05:58:48.672Z",
-      "skillFolderHash": "f3f8bb1134b8d906128e6f60aa2f49b496d0d96b",
+      "skillFolderHash": "07cdd656cfe1216f493dfa602875c8fedc865e31",
       "skillPath": "agent_reach/skill/SKILL.md",
       "source": "Panniantong/Agent-Reach",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
-      "updatedAt": "2026-12-20T05:58:48.672Z"
+      "updatedAt": "2026-12-22T04:21:49.635Z"
     },
     "algorithmic-art": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -165,14 +165,14 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "awwwards": {
-      "commit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6",
+      "commit": "f8ffba28b94a5ca20c5c75821af1c5fce5557a27",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "88b36f5e5021c00ce1e235d7f10dbe0e27652803",
+      "skillFolderHash": "d2c3bcb46c4b4d2986a77df49aa91a629f979ed1",
       "skillPath": "awwwards/SKILL.md",
       "source": "juliobsz/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/juliobsz/skills.git",
-      "updatedAt": "2026-12-12T01:51:10.829Z"
+      "updatedAt": "2026-12-24T03:48:14.415Z"
     },
     "banner-design": {
       "commit": "9b553f6f9ae69c4fa6d9cbeccc97f96d4c229d87",
@@ -490,14 +490,14 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "design": {
-      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
       "installedAt": "2026-12-05T12:12:36Z",
-      "skillFolderHash": "a717767e1bfdc7b26d4d4058856e184186da6648",
+      "skillFolderHash": "968a45944b71e3f9518e0236aa4ea435c97ea2f9",
       "skillPath": "cli/assets/skills/design/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-22T01:55:13.634Z"
+      "updatedAt": "2026-12-24T03:48:15.657Z"
     },
     "design-hillclimb": {
       "commit": "b339976333ea47fb85fc8483bb823443a765912c",
@@ -510,14 +510,14 @@
       "updatedAt": "2026-12-17T15:19:24.582Z"
     },
     "design-system": {
-      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
       "installedAt": "2026-12-05T12:12:36Z",
-      "skillFolderHash": "f537038b5dfc5ab9286998eb0538cd8b41514bfa",
+      "skillFolderHash": "5c48a048090a11c4e35f66b91e2b350134b31fd8",
       "skillPath": "cli/assets/skills/design-system/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-22T01:55:13.661Z"
+      "updatedAt": "2026-12-24T03:48:15.688Z"
     },
     "design-taste-frontend": {
       "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
@@ -550,15 +550,15 @@
       "updatedAt": "2026-12-12T01:51:13.214Z"
     },
     "diagram-design": {
-      "commit": "ff5f21a83c6d9376c111024d0fa8f375c01627fd",
+      "commit": "aadb0331b392a43329d6bae45f5976e22a519a24",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "777bc461ae5ca0162dd9e59c18132eef073acb95",
+      "skillFolderHash": "b32b57aa678c3a2b081fc47b78582cf8e7211333",
       "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-19T04:50:34.255Z"
+      "updatedAt": "2026-12-24T03:48:17.139Z"
     },
     "diffdock": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -686,14 +686,14 @@
       "updatedAt": "2026-12-22T01:55:13.793Z"
     },
     "find-skills": {
-      "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+      "commit": "248fea646fa7fdc2ebee05b7c083550047bc884b",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "0608b9862f6392aae590a5c5fc936dd76c7206ad",
+      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-12-22T01:55:17.475Z"
+      "updatedAt": "2026-12-22T12:39:11.983Z"
     },
     "finishing-a-development-branch": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -973,15 +973,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hyperframes": {
-      "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
+      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "dd12e6a5e5802cb145952478454979b1d10a7b9a",
+      "skillFolderHash": "aea9b00c9bdc199d30b2237ad1c2657cacbfdcae",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:13.862Z"
+      "updatedAt": "2026-12-25T02:43:52.185Z"
     },
     "hyperframes-animation": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -1008,15 +1008,15 @@
       "updatedAt": "2026-12-16T12:48:56.003Z"
     },
     "hyperframes-cli": {
-      "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
+      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "f82c7603ed80520fd70d0f52e7bbdf24f4e148e1",
+      "skillFolderHash": "4cfc2374d67f21da30a62217c2f16ee33adb9270",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:13.888Z"
+      "updatedAt": "2026-12-25T02:43:52.925Z"
     },
     "hyperframes-core": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -1125,15 +1125,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "impeccable": {
-      "commit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "commit": "55f7edda71f07aabab7855a65166841a25442dfe",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "7ca1e37cae01e88e2eb298743607d8a04b41b223",
+      "skillFolderHash": "8754e09228dcda9ea1ab1c8898fe3258f8a54ff6",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-22T12:39:14.154Z"
     },
     "infographics": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1164,25 +1164,25 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "jury": {
-      "commit": "86a4076e6ce3d4587fded76fbb6919388cfc1d1f",
+      "commit": "f8ffba28b94a5ca20c5c75821af1c5fce5557a27",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "c55d25d7188a4dc2550a4d939939f4f29d3b3125",
+      "skillFolderHash": "47852f09ef320a994e569dbff16128a082614181",
       "skillPath": "jury/SKILL.md",
       "source": "juliobsz/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/juliobsz/skills.git",
-      "updatedAt": "2026-12-07T03:25:23.291Z"
+      "updatedAt": "2026-12-24T03:48:15.063Z"
     },
     "kubai-icons": {
-      "commit": "d7975362dd125296bb48b790b4165149510cf864",
+      "commit": "83b14ac642f99a1df22e4da9b98542ab6012ec5d",
       "installMode": "copy",
       "installedAt": "2026-12-19T03:06:59.283Z",
-      "skillFolderHash": "d7975362dd125296bb48b790b4165149510cf864",
+      "skillFolderHash": "83b14ac642f99a1df22e4da9b98542ab6012ec5d",
       "skillPath": "SKILL.md",
       "source": "kubai087/kubai-icons",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kubai087/kubai-icons.git",
-      "updatedAt": "2026-12-22T01:55:27.907Z"
+      "updatedAt": "2026-12-25T02:43:59.954Z"
     },
     "lab-hardware-cad": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1340,15 +1340,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "media-use": {
-      "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
+      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "922739e98f210e1b3aff539cb522a989dd1c4d2a",
+      "skillFolderHash": "35538f43f2cc1751f1ab253a3fb0ec8616a74920",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:13.997Z"
+      "updatedAt": "2026-12-25T02:43:53.614Z"
     },
     "mempalace": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1612,15 +1612,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "papermorph": {
-      "commit": "7ccacb929cc2f17868aa71e9d4f8dba087cf6bf4",
+      "commit": "7a21cbdfdc75b4e4b807b9fb5aff9d3a669bd981",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "690b3fcaec8bd5955270b991b7be7f39cff0127c",
+      "skillFolderHash": "68e60a2ad82b5384f7d506f3f417c1890b831fa4",
       "skillPath": ".claude/skills/papermorph/SKILL.md",
       "source": "dozentwelve/papermorph",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dozentwelve/papermorph.git",
-      "updatedAt": "2026-12-18T03:47:26.136Z"
+      "updatedAt": "2026-12-24T03:48:20.876Z"
     },
     "paperzilla": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1989,14 +1989,14 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "remotion-to-hyperframes": {
-      "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
+      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "c4b0610fbe05e487a4849ac88fbaf8c429848c10",
+      "skillFolderHash": "ea3b2461ef1942cd7d049fe31f032793eb09f184",
       "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:14.037Z"
+      "updatedAt": "2026-12-25T02:43:54.366Z"
     },
     "requesting-code-review": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -2058,15 +2058,15 @@
       "updatedAt": "2026-12-22T01:55:14.055Z"
     },
     "reverse-engineer-anything": {
-      "commit": "7511032acc6d20d17a537e55273b0c3caf7b586a",
+      "commit": "0e451e1f169266021dc992381634d896dc53daba",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "4661c372a9afcaea71ec5be89c528a7bb3af80ef",
+      "skillFolderHash": "da7ee450700d5569fda5517ec37e4899f17339ad",
       "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
       "source": "morluto/rea",
       "sourceType": "github",
       "sourceUrl": "https://github.com/morluto/rea.git",
-      "updatedAt": "2026-12-22T01:55:28.047Z"
+      "updatedAt": "2026-12-25T02:44:01.819Z"
     },
     "router": {
       "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
@@ -2088,15 +2088,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "rust-anything": {
-      "commit": "f7624f826d3d3d8c199a40bcca5436df407c47c6",
+      "commit": "a672eed77f7cd54e8f068d0a4cc2d10125f7da2c",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:50:18.093Z",
-      "skillFolderHash": "ec97ca5f364390ded82eb0278b3bf24de980ef98",
+      "skillFolderHash": "cf72c72cc7a1b258a60885ff8559222acb85bb99",
       "skillPath": "skills/rust-anything/SKILL.md",
       "source": "erkamyaman/rust-anything",
       "sourceType": "github",
       "sourceUrl": "https://github.com/erkamyaman/rust-anything.git",
-      "updatedAt": "2026-12-22T01:55:28.076Z"
+      "updatedAt": "2026-12-24T03:48:21.563Z"
     },
     "sap-extension-creator": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2341,15 +2341,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "style-sampling": {
-      "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
+      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "31f636130cb12e4718ee4d5b64ac178a3c0c7343",
+      "skillFolderHash": "1a9209ede29127a8c6215de8aa8ed6596ebde570",
       "skillPath": "skills/style-sampling/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:14.081Z"
+      "updatedAt": "2026-12-25T02:43:55.086Z"
     },
     "subagent-driven-development": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -2513,15 +2513,15 @@
       "updatedAt": "2026-12-22T01:55:13.679Z"
     },
     "ui-ux-pro-max": {
-      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "commit": "b3e87f8afed9e67261a0b35991abff1385977e13",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "58574482ac4e7d589aaa5d26c339864e5d75ea56",
+      "skillFolderHash": "f8f72bef516233ba5c15054cf3b7c56c08cdd85a",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-22T01:55:13.754Z"
+      "updatedAt": "2026-12-25T02:43:49.568Z"
     },
     "umap-learn": {
       "installedAt": "2026-11-26T03:36:45.925Z",
