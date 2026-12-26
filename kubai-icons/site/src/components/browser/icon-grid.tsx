@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { IconMeta } from "@/lib/icons";
 import { languageOf } from "@/lib/i18n";
@@ -42,7 +42,7 @@ export function IconGridWait({ tile, size, count = WAIT_TILES }: { tile: number;
 }
 
 /** A windowed grid: only the rows near the viewport are in the DOM. */
-export function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
+export const IconGrid = memo(function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
   icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
   onOpen: (m: IconMeta, color: string) => void;
 }) {
@@ -79,7 +79,10 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, activeN
   );
   const cell = width ? (width - GAP * (cols - 1)) / cols : tile;
   const step = cell + GAP;
-  const v = useWindowVirtualizer({ count: rows, estimateSize: () => step, overscan: 6, scrollMargin: offset });
+  // A new list shows its rows on screen first; the ones beyond, kept ready for scrolling, follow.
+  const [ahead, setAhead] = useState(icons);
+  useEffect(() => { startTransition(() => setAhead(icons)); }, [icons]);
+  const v = useWindowVirtualizer({ count: rows, estimateSize: () => step, overscan: ahead === icons ? 6 : 1, scrollMargin: offset });
   useEffect(() => { v.measure(); }, [cell, v]);
   // When the list changes, it shows at once: tiles never travel and never fade, so results
   // stay put while typing.
@@ -123,4 +126,4 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, activeN
         )}
     </div>
   );
-}
+});
