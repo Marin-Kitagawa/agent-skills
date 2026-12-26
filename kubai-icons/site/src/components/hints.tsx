@@ -6,6 +6,8 @@ import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
 
 /** How long the pointer rests on something before its hint shows. With one already open, the next follows at once. */
 const REST = 350;
+/** How long a hint outlasts the pointer leaving, so crossing the gap to the next control still counts as following at once. */
+const LINGER = 150;
 
 export function Hints() {
   const [open, setOpen] = useState(false);
@@ -29,7 +31,7 @@ export function Hints() {
       if (el === over) return;
       over = el;
       window.clearTimeout(timer);
-      if (!el) hide();
+      if (!el) timer = window.setTimeout(hide, LINGER);
       else if (shown) show();
       else timer = window.setTimeout(show, wait);
     };
