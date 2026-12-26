@@ -18,12 +18,14 @@ import path from 'node:path';
 import { build, transform } from 'esbuild';
 import { loadIcons, categories, root, releases, sinceMap, compareVersions } from './registry.mjs';
 import { validate } from './validate.mjs';
-import { renderInner, renderSVG } from '../packages/core/src/render.js';
+import { renderInner, renderSVG, VIEWBOX } from '../packages/core/src/render.js';
+import { palette } from '../packages/core/src/color.js';
 import { duoMarkup } from '../packages/core/src/duotone.js';
 import { lineStill } from '../packages/core/src/line.js';
 import { ENGINE_VERSION } from '../styles/line/styles.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
+import { lineStrokes, packStrokes, shapeStrokes } from './sketch-strokes.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -406,9 +408,26 @@ if (targets.has('site')) {
   // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
   await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, banner: { js: ENGINE_NOTICE }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
+  // Sketch search: for each style, base icons only, the strokes someone would draw an icon with,
+  // and the worker that searches them. The browser loads them the first time the sketch pad opens, so
+  // they stay out of the initial page load.
+  const sketches = {
+    layered: icons.filter((ic) => !ic.base).map((ic) => [ic.name, shapeStrokes(renderInner(ic, { k: 'l', paint: palette('#5393FF', 'color'), names: false }), 31, -3)]),
+    duotone: duo.filter((x) => !x.meta.base).map((x) => [x.def.name, shapeStrokes(duoMarkup(x.def, { colors: { a: '#5A76F2', b: '#BDC8FA' } }), 16)]),
+    line: lineIcons.filter((x) => !x.meta.base).map((x) => [x.def.name, lineStrokes(x.def)]),
+  };
+  await build({ entryPoints: { _sketch: path.join(root, 'site/src/lib/sketch.worker.ts') }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2022', legalComments: 'none', logLevel: 'warning' });
+  for (const [style, list] of Object.entries(sketches)) {
+    const bare = list.filter(([, strokes]) => !strokes.length).map(([name]) => name);
+    if (bare.length) throw new Error(`sketch search: no strokes for ${style} ${bare.join(', ')}`);
+    write(path.join(out, `sketch-${style}.json`), JSON.stringify(Object.fromEntries(list.map(([name, strokes]) => [name, packStrokes(strokes)]))));
+  }
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
-  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape', '_sketch'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  for (const style of ['layered', 'duotone', 'line']) {
+    hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.json`))).digest('hex').slice(0, 10);
+  }
   // The site marks the icons of the latest release that added any, and those not released
   // yet, as new. The first release added every icon, so it marks none.
   const added = Object.keys(releases).sort(compareVersions);

@@ -1,9 +1,10 @@
 // Which new icons the visitor has already opened, and which set of them the New category last
-// showed, so the "New" marks go once they have been seen. Kept in this browser only.
+// showed, and which new features of the page they have tried, so the "New" marks go once they
+// have been seen. Kept in this browser only.
 import { useSyncExternalStore } from "react";
 
 const KEY = "kubai-seen-new";
-type Seen = { category: string; icons: string[] };
+type Seen = { category: string; icons: string[]; features?: string[] };
 const EMPTY: Seen = { category: "", icons: [] };
 
 let cache: Seen | null = null;
@@ -51,4 +52,12 @@ export const useNewSetSeen = (set: string) => useSyncExternalStore(subscribe, ()
 export function markNewSetSeen(set: string) {
   const seen = read();
   if (seen.category !== set) write({ ...seen, category: set });
+}
+
+/** True once the visitor has used this feature, and until the browser's record is read, so its mark never flashes. */
+export const useFeatureSeen = (name: string) => useSyncExternalStore(subscribe, () => Boolean(read().features?.includes(name)), () => true);
+
+export function markFeatureSeen(name: string) {
+  const seen = read();
+  if (!seen.features?.includes(name)) write({ ...seen, features: [...(seen.features ?? []), name] });
 }
