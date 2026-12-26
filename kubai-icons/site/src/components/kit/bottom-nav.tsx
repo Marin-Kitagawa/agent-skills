@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronUpIcon } from "@/components/kit/ui-icons";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Drawer, DrawerBody, DrawerContent, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,30 +32,27 @@ export function BottomNav({ label, title, progress, trailing, raised = false, cl
           footer && "pointer-events-none translate-y-3 opacity-0",
         )}
       >
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger className="tap focus-inset flex h-9 min-w-0 items-center gap-2 rounded-pill ps-3 pe-2.5 text-control font-medium transition-colors hover:bg-muted aria-expanded:bg-muted">
+        <Drawer open={open} onOpenChange={setOpen}>
+          <DrawerTrigger className="tap focus-inset flex h-9 min-w-0 items-center gap-2 rounded-pill ps-3 pe-2.5 text-control font-medium transition-colors hover:bg-muted aria-expanded:bg-muted">
             {progress !== undefined && <ProgressRing value={progress} />}
             <span className="min-w-0 truncate">{label}</span>
             <ChevronUpIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          </SheetTrigger>
-          <SheetContent side="bottom" className="max-h-[80dvh] gap-0 rounded-t-panel pb-[env(safe-area-inset-bottom)]">
-            <SheetHeader className="px-panel pt-5 pb-3">
-              <SheetTitle>{title}</SheetTitle>
-            </SheetHeader>
-            {/* Choosing a link or a row closes the sheet; a row that opens a list in place (aria-expanded) keeps it open. The current item opens in view. */}
-            <div
+          </DrawerTrigger>
+          <DrawerContent className="max-h-[calc(80dvh+3rem)]">
+            <DrawerTitle className="shrink-0 px-panel pt-5 pb-3">{title}</DrawerTitle>
+            {/* Choosing a link or a row closes the drawer; a row that opens a list in place (aria-expanded) keeps it open. The current item opens in view. */}
+            <DrawerBody
               ref={(box) => {
                 const item = box?.querySelector<HTMLElement>("[aria-current=page], [aria-current=true]");
                 if (box && item) box.scrollTop = item.offsetTop - (box.clientHeight - item.offsetHeight) / 2;
               }}
               onClick={(e) => { if ((e.target as Element).closest("a, button:not([aria-expanded])")) setOpen(false); }}
-              data-scrollbar
-              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-[calc(var(--panel)-0.625rem)] pb-5"
+              className={cn("relative flex-1 px-[calc(var(--panel)-0.625rem)]", drawerEnd)}
             >
               {children}
-            </div>
-          </SheetContent>
-        </Sheet>
+            </DrawerBody>
+          </DrawerContent>
+        </Drawer>
         {trailing}
       </div>
     </div>

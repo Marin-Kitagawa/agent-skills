@@ -1,8 +1,9 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { BookmarkFillIcon, DownloadIcon, LinkIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, drawerEnd } from "@/components/ui/drawer";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { copyText } from "@/components/copy-button";
 import { IconImage } from "@/components/kit/icon-image";
@@ -19,6 +20,7 @@ import { loadIndex, type IconMeta } from "@/lib/icons";
 import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
+import { usePhone } from "@/lib/use-phone";
 import { useIcon, useLocalName } from "./icon-tile";
 import { MIXED, MIXED_FILL, SWATCHES, mixedColor } from "./prefs";
 
@@ -27,6 +29,7 @@ import { MIXED, MIXED_FILL, SWATCHES, mixedColor } from "./prefs";
 export function CollectionDock() {
   const items = useCollection();
   const tr = useTr();
+  const phone = usePhone();
   const plural = (n: number) => tr(n === 1 ? "{n} icon" : "{n} icons", "{n} 个图标", { n });
   const [open, setOpen] = useState(false);
   const [format, setFormat] = useState<CollectionFormat>("svg");
@@ -77,9 +80,72 @@ export function CollectionDock() {
     setOpen(false);
     toast(tr("Collection cleared", "收藏夹已清空"), { action: { label: tr("Undo", "撤销"), onClick: () => replaceSaved(before) } });
   };
-  const colors = new Set(items.map((i) => i.color.toLowerCase()));
-  const variants = new Set(items.map((i) => i.variant));
   const label = tr("Download {format}", "下载 {format}", { format: format.toUpperCase() });
+
+  // The panel keeps its icons while it animates out, so clearing doesn't shrink the drawer on its way down.
+  const kept = useRef(items);
+  if (open) kept.current = items;
+  const shown = open ? items : kept.current;
+  const colors = new Set(shown.map((i) => i.color.toLowerCase()));
+  const variants = new Set(shown.map((i) => i.variant));
+  const title = tr("Collection", "收藏夹");
+  const summary = shown.length ? tr("{items}, kept in this browser.", "{items}，保存在此浏览器中", { items: plural(shown.length) }) : tr("Nothing saved yet.", "暂无收藏");
+  const panel = shown.length > 0 && (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-panel pb-4">
+        <Swatches
+          value={colors.size === 1 ? shown[0].color : MIXED}
+          options={[{ value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL }, ...SWATCHES.map((s) => ({ value: s.value, name: s.name }))]}
+          onChange={(color) => recolorSaved((i) => (color === MIXED ? mixedColor(i.name) : color))}
+          label={tr("Color of all saved icons", "所有收藏图标的颜色")}
+          customLabel={tr("Custom color", "自定义颜色")}
+          hexLabel={tr("Hex color", "十六进制颜色")}
+        />
+        {/* Nothing is highlighted while the saved icons differ. */}
+        <Segmented
+          value={variants.size === 1 ? shown[0].variant : ("" as SavedIcon["variant"])}
+          onChange={restyleSaved}
+          label={tr("Variant of all saved icons", "所有收藏图标的样式")}
+          options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
+        />
+      </div>
+      <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-panel pb-4">
+        {failed ? (
+          <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
+            <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
+            <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
+          </div>
+        ) : known ? (
+          <div className="grid grid-cols-5 gap-2">
+            {shown.map((item) => {
+              const meta = known.get(item.name);
+              return meta ? <SavedTile key={item.name} item={item} meta={meta} /> : null;
+            })}
+          </div>
+        ) : (
+          // One tile for each saved icon, whose number is known before the icons are.
+          <div aria-hidden className="skeleton grid grid-cols-5 gap-2 [--skeleton-ground:var(--popover)]">
+            <TilesWait count={shown.length} size={28} />
+          </div>
+        )}
+      </div>
+      <SheetFooter className={cn("border-t p-panel", phone && drawerEnd)}>
+        <div className="flex items-center gap-2">
+          <Segmented value={format} onChange={setFormat} label={tr("File format", "文件格式")} options={[{ value: "svg", label: "SVG" }, { value: "png", label: "PNG" }]} />
+          <Button className="flex-1" disabled={busy} onClick={save}>
+            <DownloadIcon data-icon="inline-start" />
+            {busy ? tr("Preparing", "准备中") : tr("Download ZIP", "下载 ZIP")}
+          </Button>
+        </div>
+        <div className="flex items-center justify-between">
+          <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => copyText(shareLink(items))} data-tip={tr("Open this link on another device to add these icons there", "在其他设备上打开此链接，即可添加这些图标")}>
+            <LinkIcon data-icon="inline-start" />{tr("Copy link", "复制链接")}
+          </Button>
+          <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={clear}>{tr("Clear", "清空")}</Button>
+        </div>
+      </SheetFooter>
+    </>
+  );
 
   return (
     <>
@@ -102,70 +168,27 @@ export function CollectionDock() {
         </div>
       </div>
 
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent className="gap-0 data-[side=right]:w-11/12">
-          <SheetHeader className="space-y-1 p-panel pb-4">
-            <SheetTitle>{tr("Collection", "收藏夹")}</SheetTitle>
-            <SheetDescription>{count ? tr("{items}, kept in this browser.", "{items}，保存在此浏览器中", { items: plural(count) }) : tr("Nothing saved yet.", "暂无收藏")}</SheetDescription>
-          </SheetHeader>
-          {count > 0 && (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-panel pb-4">
-                <Swatches
-                  value={colors.size === 1 ? items[0].color : MIXED}
-                  options={[{ value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL }, ...SWATCHES.map((s) => ({ value: s.value, name: s.name }))]}
-                  onChange={(color) => recolorSaved((i) => (color === MIXED ? mixedColor(i.name) : color))}
-                  label={tr("Color of all saved icons", "所有收藏图标的颜色")}
-                  customLabel={tr("Custom color", "自定义颜色")}
-                  hexLabel={tr("Hex color", "十六进制颜色")}
-                />
-                {/* Nothing is highlighted while the saved icons differ. */}
-                <Segmented
-                  value={variants.size === 1 ? items[0].variant : ("" as SavedIcon["variant"])}
-                  onChange={restyleSaved}
-                  label={tr("Variant of all saved icons", "所有收藏图标的样式")}
-                  options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
-                />
-              </div>
-              <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto px-panel pb-4">
-                {failed ? (
-                  <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
-                    <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
-                    <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
-                  </div>
-                ) : known ? (
-                  <div className="grid grid-cols-5 gap-2">
-                    {items.map((item) => {
-                      const meta = known.get(item.name);
-                      return meta ? <SavedTile key={item.name} item={item} meta={meta} /> : null;
-                    })}
-                  </div>
-                ) : (
-                  // One tile for each saved icon, whose number is known before the icons are.
-                  <div aria-hidden className="skeleton grid grid-cols-5 gap-2 [--skeleton-ground:var(--popover)]">
-                    <TilesWait count={count} size={28} />
-                  </div>
-                )}
-              </div>
-              <SheetFooter className="border-t p-panel">
-                <div className="flex items-center gap-2">
-                  <Segmented value={format} onChange={setFormat} label={tr("File format", "文件格式")} options={[{ value: "svg", label: "SVG" }, { value: "png", label: "PNG" }]} />
-                  <Button className="flex-1" disabled={busy} onClick={save}>
-                    <DownloadIcon data-icon="inline-start" />
-                    {busy ? tr("Preparing", "准备中") : tr("Download ZIP", "下载 ZIP")}
-                  </Button>
-                </div>
-                <div className="flex items-center justify-between">
-                  <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => copyText(shareLink(items))} data-tip={tr("Open this link on another device to add these icons there", "在其他设备上打开此链接，即可添加这些图标")}>
-                    <LinkIcon data-icon="inline-start" />{tr("Copy link", "复制链接")}
-                  </Button>
-                  <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={clear}>{tr("Clear", "清空")}</Button>
-                </div>
-              </SheetFooter>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
+      {phone ? (
+        <Drawer open={open} onOpenChange={setOpen}>
+          <DrawerContent>
+            <div className="flex shrink-0 flex-col gap-1 px-panel pt-5 pb-4 pe-14">
+              <DrawerTitle>{title}</DrawerTitle>
+              <DrawerDescription>{summary}</DrawerDescription>
+            </div>
+            {panel}
+          </DrawerContent>
+        </Drawer>
+      ) : (
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetContent className="gap-0">
+            <SheetHeader className="space-y-1 p-panel pb-4">
+              <SheetTitle>{title}</SheetTitle>
+              <SheetDescription>{summary}</SheetDescription>
+            </SheetHeader>
+            {panel}
+          </SheetContent>
+        </Sheet>
+      )}
     </>
   );
 }
