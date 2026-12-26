@@ -98,40 +98,51 @@ async function makeBitmap(icon: KubaiIconData, look: IconLook, pose: Pose, px: n
   }
 }
 
-// Jobs run a few at a time; each round starts the ones on or near the screen first.
+// Jobs run a few at a time, the ones on or near the screen first. One that ends makes room for the
+// next at once while the frame has time left, and in the next frame otherwise, so a screen of icons
+// fills quickly and the page still keeps up with the pointer.
 const PARALLEL = 6;
+const FRAME_SHARE = 9;
 type Job = { el: Element; key: string; run: () => Promise<Bitmap | null>; done: (bmp: Bitmap | null) => void };
 const jobs = new Set<Job>();
 const waiting = new Map<string, ((bmp: Bitmap | null) => void)[]>();
 let running = 0;
 let pumping = false;
+/** The jobs in the order they are to run, worked out anew each frame. */
+let order: Job[] = [];
+let frameEnd = 0;
 function pump() {
   pumping = false;
+  frameEnd = performance.now() + FRAME_SHARE;
   const h = window.innerHeight;
   // On-screen icons first, then the ones just outside the view.
   const rank = (j: Job) => {
     const r = j.el.getBoundingClientRect();
     return r.bottom > 0 && r.top < h ? 0 : r.bottom > -h / 2 && r.top < h * 1.5 ? 1 : 2;
   };
-  const order = [...jobs].map((j) => ({ j, at: rank(j) })).sort((a, b) => a.at - b.at).map(({ j }) => j);
-  for (const j of order) {
-    if (running >= PARALLEL) break;
-    jobs.delete(j);
-    const cached = recall(j.key);
-    if (cached) { j.done(cached); continue; }
-    const others = waiting.get(j.key);
-    if (others) { others.push(j.done); continue; }
-    waiting.set(j.key, [j.done]);
+  order = [...jobs].map((j) => ({ j, at: rank(j) })).sort((a, b) => a.at - b.at).map(({ j }) => j);
+  start();
+}
+function start() {
+  for (let j; running < PARALLEL && (j = order.shift());) {
+    // Its tile may have gone since the order was made.
+    if (!jobs.delete(j)) continue;
+    const { key, run, done } = j;
+    const cached = recall(key);
+    if (cached) { done(cached); continue; }
+    const others = waiting.get(key);
+    if (others) { others.push(done); continue; }
+    waiting.set(key, [done]);
     running++;
-    j.run().then((bmp) => {
-      if (bmp) remember(j.key, bmp);
-      for (const fn of waiting.get(j.key) ?? []) fn(bmp);
-      waiting.delete(j.key);
+    run().then((bmp) => {
+      if (bmp) remember(key, bmp);
+      for (const fn of waiting.get(key) ?? []) fn(bmp);
+      waiting.delete(key);
       running--;
-      schedule();
+      if (performance.now() < frameEnd) start();
+      else if (jobs.size) schedule();
     });
   }
-  if (jobs.size && running < PARALLEL) schedule();
 }
 function schedule() {
   if (!pumping) { pumping = true; requestAnimationFrame(pump); }
