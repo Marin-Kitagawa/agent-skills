@@ -52,10 +52,12 @@ describe('line icon shapes', () => {
     }
   });
 
-  it('draws every icon at the ends of the stroke range without failing', () => {
+  // every icon once, a quarter of them in each variant: a test of its own, so each has its own time limit
+  it.each(VARIANTS)('draws every icon at the ends of the stroke range without failing: %s', (variant) => {
     const bad = [];
     names.forEach((name, i) => {
-      const variant = VARIANTS[i % 4], s = i % 2 ? 3 : 0.25;
+      if (VARIANTS[i % 4] !== variant) return;
+      const s = i % 2 ? 3 : 0.25;
       for (const shape of [SHARP, { corner: 0.43, smooth: 0.2, space: 0.7, cap: i % 3 ? 'round' : 'flat' }]) {
         try { if (/NaN|undefined|Infinity/.test(drawShaped({ name, variant, s, shape }))) bad.push(`${name} ${variant} ${s}`); } catch (e) { bad.push(`${name} ${variant} ${s}: ${e.message}`); }
       }

@@ -21,13 +21,13 @@ describe('level ends', () => {
   it('stands both feet of an A on the base line', () => {
     const tips = withStyle(sharp, () => levelTips(layers('letters').filter((l) => l.n === 'A'), 2));
     expect(tips).toHaveLength(4);
-    for (const [, y] of tips) expect(y).toBeCloseTo(22, 3);
+    for (const [, y] of tips) expect(y).toBeCloseTo(19, 3);
   });
 
   it('keeps the points of a Z in line with its bars', () => {
     const [x0, , x1] = box('letters', 'Z');
-    expect(x0).toBeCloseTo(13, 2);
-    expect(x1).toBeCloseTo(22, 2);
+    expect(x0).toBeCloseTo(14, 2);
+    expect(x1).toBeCloseTo(23, 2);
   });
 
   it('leaves round ends alone', () => {

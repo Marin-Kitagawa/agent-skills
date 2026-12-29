@@ -10,7 +10,7 @@ import { translateTree } from '../site/src/lib/translate-tree';
 const site = path.resolve('site/src');
 const CALLS: Record<string, number> = { tr: 0, msg: 0, pick: 1, translated: 1 };
 
-const LEARN_SHARED = new Set(['pages.ts', 'style-wall.tsx']);
+const LEARN_SHARED = new Set(['pages.ts', 'style-wall.tsx', 'shared-wall.tsx']);
 
 function sourceFiles(dir: string, inLearn = false): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
