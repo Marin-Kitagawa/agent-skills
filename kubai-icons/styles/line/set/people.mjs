@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // people: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: user-round users-round user-group id-badge hand thumbs-up thumbs-down smile frown meh accessibility baby person-standing person-walking crown
-import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, smallGear } from '../parts.mjs';
+import { n, P, S, D, thumbPalm, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, smallGear } from '../parts.mjs';
 import { corner, notch, MARKS, MARK_FX, xform } from './communication.mjs';
 import { tidied } from '../tidy.mjs';
 import { flatten, inside } from '../ends.mjs';
@@ -93,9 +93,9 @@ const headDot = (g, x, y, r) => solid(g.circ(x, y, n(r)), { n: 'head', role: S }
 function thumb(g, flip) {
   // the fist is heavy and the thumb light: the drawing sits one pixel toward the thumb (nudge)
   const Y = (y) => (flip ? 25 - y : y - 1);
-  const pts = [[3, 10], [8, 10], [11.6, 2.75], [15.4, 4.1], [14.8, 10], [21.45, 10], [19.6, 21], [3, 21]].map(([x, y]) => [x, Y(y)]);
+  const pts = [[3, 10], [8, 10], [11.6, 2.75], [15.4, 4.1], [14.8, 10], [21.6, 10], [19.75, 21], [3, 21]].map(([x, y]) => [x, Y(y)]);
   return [
-    shell(g.polygon(pts, [1.1, 1.1, 2.2, 1.65, 0.8, 2.2, 2.2, 1.1]), { n: 'hand', role: P }),
+    shell(g.polygon(pts, [1.1, 1.1, 2.2, 1.9, 0.8, 3.25, 3.25, 1.1]), { n: 'hand', role: P }),
     line(g.seg(8, Y(10), 8, Y(21)), { n: 'seam', role: D, on: 'hand' })
   ];
 }
@@ -211,27 +211,27 @@ const SET = {
   hand: {
     label: '举手', key: 'live', fit: 'y',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：手掌轮廓（四指是并排的拱形，掌根圆，拇指从食指根部斜向左上伸出）；细节：指缝线（从指根画到较短手指的指尖，三条较长，约占四分之一）',
+    allow: { pixel: '无名指和小指各宽 3.5，给左边的拇指留出位置，两指之间的线在半像素上' },
+    plan: '主体：手掌轮廓（四指是并排的拱形，拇指与食指同宽，斜向左上伸出，与食指之间有圆的虎口；掌底是平的，两侧方圆角）；细节：指缝线（从较短手指的指尖画到指根，指根在中线以上，手掌占下面一半）',
     weights: { [P]: 0.75, [D]: 0.25 },
     draw(g, ctx) {
-      // Fingers 3 wide on whole pixels (x 9..21), long: the middle one reaches the top margin.
-      // As in most hand icons (Tabler, Phosphor, Lucide) the palm is round below: a wide heel
-      // runs on into the thumb, which leans up and out from the first finger's root and reaches
-      // the left margin; the hand stands on the bottom margin.
-      const { h } = g, K = 12.5, t = [2.75, 1, 1.75, 3.75].map((v) => v + h), b = 23 - h, R = 6.6, Rh = 8.25, Cx = 13;
-      const ht = heelThumb([Cx, b - Rh], Rh, [2.5 + h, 11.5], 1.5, [9, 14.5], 0.75);
+      // The first two fingers are 4 wide, the last two 3.5 (x 7..22); the middle one
+      // reaches the top margin. The gaps end above the middle, which leaves a full palm
+      // with a level base; the thumb is as wide as a finger and leans out to the left margin (thumbPalm).
+      const { h, s } = g, X = [7, 11, 15, 18.5, 23 - h], t = [2.5, 1, 2, 4.5].map((v, i) => v + h + (X[i + 1] - X[i]) / 2), th = thumbPalm(g, X[0], [X[4], t[3]], 12.5);
       const p = (q) => `${n(q[0])} ${n(q[1])}`;
-      const hand = `M${p(ht.start)}V${t[0] + 1.5}A1.5 1.5 0 0 1 12 ${t[0] + 1.5}V${t[1] + 1.5}A1.5 1.5 0 0 1 15 ${t[1] + 1.5}V${t[2] + 1.5}A1.5 1.5 0 0 1 18 ${t[2] + 1.5}V${t[3] + 1.5}A1.5 1.5 0 0 1 21 ${t[3] + 1.5}V${n(b - R)}A${R} ${R} 0 0 1 ${n(21 - R)} ${n(b)}H${n(Cx)}${ht.d}Z`;
+      const hand = `M${p(th.start)}${t.map((y, i) => { const r = n((X[i + 1] - X[i]) / 2); return `V${n(y)}A${r} ${r} 0 0 1 ${n(X[i + 1])} ${n(y)}`; }).join('')}${th.d}Z`;
+      // Fill variant: a finger between two gaps keeps 4 - w of ink, so past the regular weight the
+      // gaps narrow to round-ended slots of width 4 - s (as in hand-grab), same length.
+      const gaps = [1, 2, 3].map((i) => [X[i], Math.max(t[i - 1], t[i]), 11.5]), w = 3.5 - s;
       return [
         shell(hand, { n: 'hand', role: P }),
-        // Fill variant: a finger between two gaps keeps 3 - w of ink, so from the regular weight up
-        // the gaps narrow to round-ended slots of width 3 - s (as in hand-grab), same length.
-        ...(ctx?.variant === 'fill' && g.s > 1.5
-          ? [solid([[12, 0, 1], [15, 2, 1], [18, 2, 3]].map(([x, a, c]) => { const w = 3 - g.s, top = Math.max(t[a], t[c] ?? t[a]) + 1.5 - g.h; return g.area(x - w / 2, top, w, K + g.h - top, w / 2); }).join(''), { n: 'gaps', role: D, on: 'hand' })]
-          : [line(g.seg(12, t[0] + 1.5, 12, K) + g.seg(15, t[2] + 1.5, 15, K) + g.seg(18, t[3] + 1.5, 18, K), { n: 'gaps', role: D, on: 'hand' })])
+        ctx?.variant === 'fill' && w < s
+          ? solid(gaps.map(([x, y, e]) => g.area(x - w / 2, y - h, w, e + s - y, w / 2)).join(''), { n: 'gaps', role: D, on: 'hand' })
+          : line(gaps.map(([x, y, e]) => g.seg(x, y - 0.5, x, e)).join(''), { n: 'gaps', role: D, on: 'hand' })
       ];
     },
-    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 9, hz: 2.6 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 22], deg: 6, hz: 2.6 }
   },
   'thumbs-up': {
     label: '点赞', key: 'square',
@@ -387,8 +387,8 @@ const SET = {
     draw(g, ctx) {
       // Filled, the shoulders are cut out whole through the frame's bottom edge (as user-round),
       // and the head keeps a stroke clear of them.
-      const { h, s } = g, d = s - 2, R = 3.85 - d * 0.5, r = 6.6, cy = 23, yb = 22 - h, a = (Math.asin((yb - cy) / r) * 180) / Math.PI, fill = ctx?.variant === 'fill';
-      const hy = fill ? Math.min(9.9 + d * 0.25, cy - r - h - s - R) : 9.9 + d * 0.25;
+      const { h, s } = g, d = s - 2, R = 3.5 - d * 0.5, r = 7.6, cy = 24, yb = 22 - h, a = (Math.asin((yb - cy) / r) * 180) / Math.PI, fill = ctx?.variant === 'fill';
+      const hy = fill ? Math.min(9.9 + d * 0.25, cy - r - h - s - R) : 10.25 + d * 0.25;
       // the shoulders end on the frame's centre line, which curves up into its bottom corners
       const frame = g.box(2, 2, 20, 20, 5), F = flatten(frame), on = (t) => [12 + r * Math.cos(t), cy + r * Math.sin(t)];
       let lo = 1.5 * Math.PI, hi = 2 * Math.PI + (a * Math.PI) / 180;

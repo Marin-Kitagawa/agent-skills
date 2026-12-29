@@ -424,15 +424,15 @@ const SET = {
   },
   'two-factor': {
     label: '双重验证', key: 'portrait', fit: 'y',
-    plan: '主体：手机（竖放的圆角矩形）；细节：屏幕中间的锁（锁体和锁梁）',
+    plan: '主体：手机（竖放的圆角矩形）；细节：屏幕中间的锁（锁体 8×7，离机身内沿 2，内部留空 4×3；锁梁）',
     weights: { [P]: 0.72, [D]: 0.28 },
     draw(g, ctx) {
       // fill: at heavy weights the shackle widens and rises, as in shield-lock
-      const { h } = g, fill = ctx?.variant === 'fill', w = fill ? Math.max(2, g.s) : 2, top = 6 + h - (fill ? Math.max(0, g.s - 2) * 2 : 0);
+      const { h } = g, e = Math.max(0, g.s - 2) * 0.5, fill = ctx?.variant === 'fill', w = fill ? Math.max(2, g.s) : 2, top = 6 + h - (fill ? Math.max(0, g.s - 2) * 2 : 0);
       return [
         shell(g.box(4, 1, 16, 22, 4), { n: 'phone', role: P }),
         line(arch(12 - w, 12 + w, top, 11 + h), { n: 'shackle', role: D, on: 'phone' }),
-        shell(g.box(11 - w, 11, 2 + 2 * w, 6, 1.75), { n: 'lock', role: D, on: 'phone' })
+        shell(g.box(8 + e, 11, 8 - 2 * e, 7 - e, 2), { n: 'lock', role: D, on: 'phone' })
       ];
     },
     // the shackle swings open on its right leg and snaps shut, as lock's

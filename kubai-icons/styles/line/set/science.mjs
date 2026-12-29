@@ -65,15 +65,20 @@ const SET = {
     anchor: 'base',
     label: '烧瓶', key: 'portrait',
     ends: 'in',
-    plan: '主体：瓶身（窄颈，斜壁，平底）和瓶口的沿；细节：液面线（与瓶壁相连）',
-    weights: { [P]: 0.85, [D]: 0.15 },
-    draw(g) {
-      const { h } = g, top = 1 + h, nl = 10, nr = 14, sh = 9, xl = 2 + h, xr = 22 - h, yb = 23 - h;
+    plan: '主体：瓶身（窄颈，斜壁，平底）和瓶口的沿；细节：波浪形的液面（两端与瓶壁相连）和一个气泡',
+    weights: { [P]: 0.8, [D]: 0.2 },
+    draw(g, ctx) {
+      const { h } = g, top = 1 + h, nl = 10, nr = 14, sh = 9, xl = 1.2 + h, xr = 22.8 - h, yb = 23 - h, wy = 13.25;
       const at = (y) => nl - ((y - sh) * (nl - xl)) / (yb - sh);
       return [
-        shell(g.polygon([[nl, top], [nr, top], [nr, sh], [xr, yb], [xl, yb], [nl, sh]], [0.5, 0.5, 1.2, 1.6, 1.6, 1.2]), { n: 'flask', role: P }),
+        shell(g.polygon([[nl, top], [nr, top], [nr, sh], [xr, yb], [xl, yb], [nl, sh]], [0.5, 0.5, 1.2, 2.5, 2.5, 1.2]), { n: 'flask', role: P }),
         rim(g, nl - h, nr + h),
-        line(g.seg(at(LEVEL), LEVEL, 24 - at(LEVEL), LEVEL), { n: 'liquid', role: D, on: 'flask' })
+        // in the fill the surface dips at both ends and runs out square to the walls, which leaves
+        // no thin horn of glass above it
+        line(ctx?.variant === 'fill'
+          ? `M${n(at(wy) - g.s)} ${n(wy - g.s * 0.6)}L${n(at(wy))} ${wy}C${n(at(wy) + 1.6)} ${n(wy + 1)} 10.2 ${n(wy - 0.5)} 12 ${n(wy - 0.5)}S${n(22.4 - at(wy))} ${n(wy + 1)} ${n(24 - at(wy))} ${wy}L${n(24 - at(wy) + g.s)} ${n(wy - g.s * 0.6)}`
+          : `M${n(at(wy))} ${wy}C${n(at(wy) + 1.5)} ${n(wy - 1.2)} 10.4 ${n(wy - 1.2)} 12 ${wy}S${n(22.5 - at(wy))} ${n(wy + 1.2)} ${n(24 - at(wy))} ${wy}`, { n: 'liquid', role: D, on: 'flask' }),
+        solid(g.dot(10.25, n((36.25 - h) / 2), 0.62 - Math.max(0, g.s - 2) * 0.3), { n: 'bubble', role: D, on: 'flask' })
       ];
     },
     // swirled: the flask rocks on its base

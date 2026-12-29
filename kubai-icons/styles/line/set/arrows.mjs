@@ -159,18 +159,18 @@ function pair(vertical, label, plan) {
 function hump(back, label) {
   return {
     label, key: 'square', light: [],
-    plan: '主体：约 200° 的圆弧（从一侧越过顶部到另一侧）；辅助：箭头头部，与刷新同一做法：在弧端，沿弦回转',
+    plan: '主体：约 220° 的圆弧（从一侧越过顶部到另一侧，起笔的一端向内收，凸包更饱满）；辅助：箭头头部，与刷新同一做法：在弧端，沿弦回转',
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
-      const { h } = g, cx = 13.25, cy = 15.15, r = R_ARC - h;
+      const { h } = g, cx = 13.25, cy = 14.25, r = R_ARC - h;
       // undo: from the right end, counter-clockwise over the top, head at the left end
-      const a0 = 12, a1 = -192;
+      const a0 = 32, a1 = -192;
       let arc = g.arc(cx, cy, r, a0, a1), hd = curveHead(cx, cy, r, a1, false);
       if (!back) { arc = g.arc(24 - cx, cy, r, 180 - a0, 180 - a1); hd = mirror(hd); }
       return [line(arc, { n: 'arc', role: P }), line(g.pl(hd), { n: 'head', role: S })];
     },
     // the hump swings the way its head points, about the arc's own centre, and springs home
-    fx: { t: 'keys', on: 'all', o: [back ? 13.25 : 10.75, 15.15], r: back ? [-28, 4] : [28, -4] },
+    fx: { t: 'keys', on: 'all', o: [back ? 13.25 : 10.75, 14.25], r: back ? [-28, 4] : [28, -4] },
     allow: { keyline: '圆弧与刷新同径 18.5，头部在弧端向下伸出', size: '圆弧只越过顶部，凸包是扁的半圆' }
   };
 }
@@ -477,13 +477,13 @@ export default {
     plan: '主体：斜向箭头（从盒子里向右上伸出）；辅助：右上角开口的盒子。两者并用，头部用短的一种',
     weights: { [P]: 0.4, [S]: 0.6 },
     draw(g) {
-      const { h } = g, c = 4 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
+      const { h } = g, c = 6 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
       return [
         line(g.bent([[11, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 13]]), { n: 'box', role: S }),
         line(arrow(g, [10, 14], [22 - h, 2 + h], L2), { n: 'arrow', role: P })
       ];
     },
-    area: (g) => [{ n: 'box', d: g.rr(2 + g.h, 5 + g.h, 17 - g.s, 17 - g.s, 4 - g.h) }],
+    area: (g) => [{ n: 'box', d: g.rr(2 + g.h, 5 + g.h, 17 - g.s, 17 - g.s, 6 - g.h) }],
     light: ['arrow'],
     fx: { t: 'keys', on: ['arrow'], x: [1.2, -0.2], y: [-1.2, 0.2] }
   },

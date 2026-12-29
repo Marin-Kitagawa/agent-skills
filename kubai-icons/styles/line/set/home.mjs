@@ -104,6 +104,20 @@ const seatWithArms = (g, a, b, ya, ys) => {
   return g.polygon([[a, ya], [a + 4, ya], [a + 4, ys], [b - 4, ys], [b - 4, ya], [b, ya], [b, 18], [a, 18]], [top, top, 0, 0, top, top, foot, foot]);
 };
 
+// A factory: a low hall with a tapered chimney at its right end, smoke above it. flip puts the
+// chimney at the left, for a mark in the top right corner (ai.mjs).
+// (mitered, the mirrored chimney is lower, so its square corner stays clear of the badge)
+export function factoryParts(g, flip = false) {
+  const { h } = g, x0 = 1 + h, x1 = 23 - h, yb = 23 - h, yr = 11 + h, yc = 6 + h + (flip && g.style?.join === 'miter' ? 1 : 0) + Math.max(0, g.s - 2) * 0.5;
+  const xw = Math.max(6, 1 + g.s + h + counterOf(g.s)) + (g.style?.join === 'miter' ? 0.35 : 0), yw = 18 - Math.max(0, g.s - 2), xs = 22 - Math.max(0, h - 1), X = (x) => n(flip ? 24 - x : x);
+  const hall = [[x0, yb], [x0, yr], [12.2, yr], [13, yc], [18.4, yc], [x1, yb]].map(([x, y]) => [X(x), y]);
+  return [
+    shell(g.polygon(hall, [2.5, 2, 0.3, 1.2, 1.2, 1.5]), { n: 'plant', role: P }),
+    line(g.seg(X(xw), yw, X(xw + 3.5), yw), { n: 'window', role: D, on: 'plant' }),
+    line(`M${X(14.5)} ${n(2.45 + h)}C${X(15.8)} ${n(0.7 + h)} ${X(17.3)} ${n(0.7 + h)} ${X(18.4)} ${n(1.75 + h)}S${X(20.8)} ${n(2.8 + h)} ${X(xs)} ${n(1.3 + h)}`, { n: 'smoke', role: S })
+  ];
+}
+
 const H = {
   building: {
     anchor: 'base',
@@ -142,18 +156,13 @@ const H = {
   },
   factory: {
     anchor: 'base',
-    label: '工厂', key: 'square',
-    plan: '主体：厂房和烟囱（一个闭合形，锯齿屋顶的斜边是厂房需要的）；细节：一排窗（圆点）',
-    weights: { [P]: 0.92, [D]: 0.08 },
-    draw(g) {
-      const { h } = g, x0 = 2 + h, x1 = 22 - h, t = 2 + h, yb = 22 - h, c = 3.5 - h, r = winR(g);
-      return [
-        shell(g.polygon([[x0, yb], [x0, t], [8, t], [8, 12], [15, 8], [15, 12], [x1, 8], [x1, yb]], [c, 1.25, 1.25, 0, 0.8, 0, 0.8, c]), { n: 'plant', role: P }),
-        ...[7.5, 12, 16.5].map((x, i) => solid(g.circ(x, 16.5, r), { n: `w${i}`, role: D, on: 'plant', vc: i }))
-      ];
-    },
-    // 开工：窗依次亮起
-    fx: { t: 'variable', on: ['w0', 'w1', 'w2'], mode: 'cumulative', step: 140 }
+    label: '工厂', key: 'live',
+    ends: 'in',
+    plan: '主体：矮厂房和一根上窄下宽的烟囱（一个闭合形）；辅助：烟囱口的一缕烟；细节：厂房上的一条窗',
+    weights: { [P]: 0.78, [S]: 0.14, [D]: 0.08 },
+    draw: (g) => factoryParts(g),
+    // 开工：烟从烟囱口飘出来
+    fx: { t: 'draw', on: ['smoke'] }
   },
   hospital: {
     anchor: 'base',
@@ -246,8 +255,8 @@ const H = {
       // the arms' outer edges stay on the live area's edges at every weight
       const { h, s } = g, a = 1 + h, b = 23 - h, p = (v) => n(v);
       return [
-        line(g.bent([[p(a + 2), 9], [p(a + 2), 4, g.arcOf(2.5)], [p(b - 2), 4, g.arcOf(2.5)], [p(b - 2), 9]]), { n: 'back', role: S, only: 'outline' }),
-        shell(g.rr(a + 2, 4, b - a - 4, 9, [2.5, 2.5, 0, 0]), { n: 'back', role: S, only: 'fill' }),
+        line(g.bent([[p(a + 2), 9], [p(a + 2), 4, g.arcOf(4)], [p(b - 2), 4, g.arcOf(4)], [p(b - 2), 9]]), { n: 'back', role: S, only: 'outline' }),
+        shell(g.rr(a + 2, 4, b - a - 4, 9, [4, 4, 0, 0]), { n: 'back', role: S, only: 'fill' }),
         line(g.span(a + 2, 18, a + 2, 21) + g.span(b - 2, 18, b - 2, 21), { n: 'legs', role: S }),
         shell(seatWithArms(g, a, b, 9, 13), { n: 'seat', role: P })
       ];
@@ -294,7 +303,7 @@ const H = {
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
       const { h } = g, at = (r, a) => [12 + r * Math.cos((a * Math.PI) / 180), 12 + r * Math.sin((a * Math.PI) / 180)];
-      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(11 - h - 0.2, i * 90 - 90), 2)).join('');
+      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(11 - h - 0.2, i * 90 - 90), 2.6)).join('');
       return [shell(blades, { n: 'blades', role: P }), shell(g.ring(12, 12, 3.65), { n: 'hub', role: S })];
     },
     // 转起来：转过四分之一圈正好回到原样
@@ -464,8 +473,8 @@ const H = {
   garage: {
     anchor: 'base',
     label: '车库', key: 'square',
-    plan: '主体：车库外形（与首页同样带屋檐的坡屋顶，墙更宽）；辅助：宽的车库门（三条边，下面敞开）；细节：门上的两道横条',
-    weights: { [P]: 0.56, [S]: 0.2, [D]: 0.24 },
+    plan: '主体：车库外形（与首页同样带屋檐的坡屋顶，墙更宽）；辅助：宽的车库门（三条边，下面敞开）；细节：门上的一道横条，上下各留 2（两道时只剩 1，门会糊成一块）',
+    weights: { [P]: 0.6, [S]: 0.24, [D]: 0.16 },
     draw(g) {
       const { h } = g, top = 1 + h, ex = 23 - h, ey = top + (ex - 12) * 0.8, wl = 2 + h, wr = 22 - h, yb = 22 - h, c = 3.5 - h;
       // filled, at the heaviest weights the door's hole narrows so a stroke of wall stays by it
@@ -474,7 +483,7 @@ const H = {
         shell(g.polygon([[12, top], [ex, ey], [wr, ey], [wr, yb], [wl, yb], [wl, ey], [24 - ex, ey]], [1.6, 0.8, 0, c, c, 0, 0.8]), { n: 'house', role: P }),
         line(`M6 ${n(yb)}V13H18V${n(yb)}`, { n: 'door', role: S, on: 'house', only: 'outline' }),
         solid(`M${n(5 + d)} 22V12H${n(19 - d)}V22Z`, { n: 'door', role: S, on: 'house', only: 'fill' }),
-        line(g.seg(6, 16, 18, 16) + g.seg(6, 19, 18, 19), { n: 'slats', role: D, on: 'door' })
+        line(g.seg(6, 17, 18, 17), { n: 'slats', role: D, on: 'door' })
       ];
     },
     // 开车库: the doorway stays; the door's slats roll up to its top and come down again
@@ -1063,23 +1072,23 @@ function houseShape(g, { x0 = 5, x1 = 19, top = 2, yb = 21, slope = 1, ex = 22, 
 }
 const MORE = {
   'brush-cleaning': {
-    anchor: 'base',
-    label: '清洁刷', key: 'square',
+    label: '清洁刷', key: 'portrait', fit: 'y',
+    ends: 'out',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：刷座（横放的圆角矩形）和竖直的手柄（一个物体）；辅助：下面的四束刷毛（竖线，中间两束长）',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) {
-      // the bristles hang from the block's lower centre line
-      const { h } = g, y = 14 - h;
+    plan: '主体：竖直的宽刷子（一个轮廓：上面的短柄，下面方形的刷头，与刷子同形，不斜放）；细节：刷座与刷毛之间的一道横线、刷毛末端的两道短线',
+    allow: { optical: '刷头比短柄宽，分量在下，按外框定位' },
+    weights: { [P]: 0.7, [D]: 0.3 },
+    draw(g, ctx) {
+      // fill: the short lines are cut right through the lower edge
+      const { h } = g, end = 23 - h + (ctx?.variant === 'fill' ? g.s : 0), x0 = 3 + h, x1 = 21 - h, a = 8 + h, b = 16 - h, y0 = 1 + h, y1 = 23 - h, sh = 9, band = 14;
       return [
-        line(g.seg(12, 2 + h, 12, 9), { n: 'handle', role: P }),
-        ...[[6, 20], [10, 22 - h], [14, 22 - h], [18, 20]].map(([x, yb], i) => line(g.seg(x, y, x, yb), { n: `b${i}`, role: S, part: 'bristles' })),
-        shell(g.box(2, 9, 20, 5, 2), { n: 'block', role: P })
+        shell(g.polygon([[a, y0], [b, y0], [b, sh], [x1, sh], [x1, y1], [x0, y1], [x0, sh], [a, sh]], [1.75, 1.75, 0, 1.75, 1.75, 1.75, 1.75, 0]), { n: 'body', role: P }),
+        line(g.seg(x0, band, x1, band), { n: 'band', role: D, on: 'body' }),
+        line(g.seg(9, end, 9, y1 - 3) + g.seg(15, end, 15, y1 - 3), { n: 'bristles', role: D, on: 'body' })
       ];
     },
-    // Scrubbing: the brush works side to side, its bristles dragging behind; each bristle swings
-    // about its own top, so its end stays on the block.
-    fx: [{ t: 'keys', on: 'all', x: [1.3, -1.3, 0], ms: 640 }, ...[6, 10, 14, 18].map((x, i) => ({ t: 'keys', on: [`b${i}`], o: [x, 13], r: [5, -5, 0], ms: 640 }))]
+    // Scrubbing: the brush works side to side, leaning over as it goes
+    fx: { t: 'keys', on: 'all', o: [12, 3], x: [1.2, -1.2, 0], r: [5, -5, 0], ms: 640 }
   },
   'broom-sparkles': {
     label: '智能清理',

@@ -100,7 +100,9 @@ export function awayFrom(d) {
     const P = last ? to : from;
     let Q;
     if (c === 'A') { const e = arcCentre(...from, a); Q = arcAt(e, e.t1 + e.dt * (last ? 0.999 : 0.001)); }
-    else { const pts = [from]; for (let i = 0; i < a.length; i += 2) pts.push([a[i], a[i + 1]]); Q = (last ? pts.reverse() : pts).find((q) => Math.hypot(q[0] - P[0], q[1] - P[1]) > 1e-3); }
+    else { const pts = [from]; for (let i = 0; i < a.length; i += 2) pts.push([a[i], a[i + 1]]); if (last) pts.reverse(); const past = (far) => pts.find((q) => Math.hypot(q[0] - P[0], q[1] - P[1]) > far);
+      // (a corner a style squares can leave a step no longer than that)
+      Q = past(1e-3) ?? past(1e-6); }
     const k = Math.hypot(P[0] - Q[0], P[1] - Q[1]);
     return [(P[0] - Q[0]) / k, (P[1] - Q[1]) / k];
   };

@@ -56,8 +56,8 @@ const set = {
       const { s } = g;
       return [
         shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
-        shell(g.ring(12, 12, 6.5), { n: 'mid', role: S, on: 'outer' }),
-        solid(g.dot(12, 12, 1.4 - (s - 2) * 0.5), { n: 'eye', role: D, on: 'mid' })
+        shell(g.ring(12, 12, 6), { n: 'mid', role: S, on: 'outer' }),
+        solid(g.dot(12, 12, 1.2 - (s - 2) * 0.6), { n: 'eye', role: D, on: 'mid' })
       ];
     },
     // 命中: the rings take the hit from the centre out
@@ -68,7 +68,8 @@ const set = {
     plan: '主体：两片杠铃片（竖放的圆角矩形，随字重加宽，内部保持留空）；辅助：中间的握杆和两端的短杆。握杆只是一条线，占一成多',
     weights: { [P]: 0.85, [S]: 0.15 },
     draw(g) {
-      const { s, h } = g, w = 1 + 2 * s, l = 6.5, r = 17.5, top = 4, ht = 16;
+      // (the plates are 2 open inside, so they read as plates and not as thick bars)
+      const { s, h } = g, w = 2 + 2 * s, l = 7, r = 17, top = 4, ht = 16;
       return [
         line(g.seg(1 + h, 12, l - w / 2 + h, 12) + g.seg(l + w / 2 - h, 12, r - w / 2 + h, 12) + g.seg(r + w / 2 - h, 12, 23 - h, 12), { n: 'bar', role: S }),
         shell(g.box(l - w / 2, top, w, ht, 1.5 + h), { n: 'p1', role: P }),
@@ -98,7 +99,7 @@ const set = {
     // the seams divide the ball: in the fill variant they cut through its edge
     ends: 'out',
     draw(g, ctx) {
-      const { h } = g, rp = 4.75, cyp = 16 - rp * Math.cos(Math.PI / 5), rc = 11 - h, pts = [], seams = [];
+      const { h } = g, rp = 4, cyp = 15 - rp * Math.cos(Math.PI / 5), rc = 11 - h, pts = [], seams = [];
       for (let i = 0; i < 5; i++) {
         const a = ((-90 + i * 72) * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
         pts.push([12 + rp * c, cyp + rp * sn]);
@@ -257,19 +258,19 @@ Object.assign(set, {
   badminton: {
     label: '羽毛球', key: 'portrait', fit: 'y',
     ends: 'out',
-    plan: '主体：羽毛裙（上宽下窄的梯形）；辅助：下面的半圆球托（与羽毛裙共用一条边）；细节：两道羽毛骨（面性中不画：窄的羽毛裙里放不下两道镂空）',
-    weights: { [P]: 0.48, [S]: 0.16, [D]: 0.36 },
+    plan: '主体：羽毛裙（上宽下窄的梯形）；辅助：下面的半圆球托（与羽毛裙共用一条边）；细节：两道羽毛骨（从上沿向下到一半多，不伸进收窄的下半截；面性中不画：窄的羽毛裙里放不下两道镂空）',
+    weights: { [P]: 0.58, [S]: 0.2, [D]: 0.22 },
     draw(g) {
       const { h } = g, y = 16, t = 1 + h;
       return [
         shell(`M7.75 ${y}H16.25A4.25 4.25 0 0 1 7.75 ${y}Z`, { n: 'cork', role: S, part: 'shuttle' }),
         shell(g.polygon([[8.25, y], [15.75, y], [21 - h, t], [3 + h, t]], [0.5, 0.5, 1, 1]), { n: 'skirt', role: P, part: 'shuttle' }),
-        line(g.seg(10.5, y, 9.5, t) + g.seg(13.5, y, 14.5, t), { n: 'ribs', role: D, on: 'skirt', only: 'outline' })
+        line(g.seg(10.1, 9.5, 9.5, t) + g.seg(13.9, 9.5, 14.5, t), { n: 'ribs', role: D, on: 'skirt', only: 'outline' })
       ];
     },
     allow: { keyline: '球托下沿在纵向参考线以内 1', optical: '羽毛裙上宽下窄，分量在上，按外框定位' },
     // 发球: the shuttle flips over and settles
-    fx: { t: 'keys', on: 'all', o: [12, 18], r: [-12, 4], ms: 360 }
+    fx: { t: 'keys', on: 'all', o: [12, 16], r: [-8, 3], ms: 360 }
   },
   bowling: {
     label: '保龄球', key: 'circle',
@@ -288,15 +289,14 @@ Object.assign(set, {
   'boxing-glove': {
     label: '拳击手套', key: 'portrait',
     ends: 'out',
-    plan: '主体：拳套（一个轮廓：圆顶的拳头，左侧连着拇指，下沿的一道缝把拇指和拳头分开，缝在拇指顶下面结束）；辅助：下面的护腕（与拳套隔开）',
-    weights: { [P]: 0.65, [S]: 0.35 },
+    plan: '主体：拳套（一个轮廓：上宽下窄的圆拳头，左侧鼓出的拇指，下面收进护腕）；细节：拇指与拳头之间的一道缝、护腕上沿的一道线',
+    weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
-      // (on a whole pixel by the designed clear space; a closer style moves the cuff: spacing.mjs)
-      const { h } = g, top = Math.ceil(15 + h + withStyle(null, () => clearOf(g.s)));
+      const { h } = g, x0 = 3 + h, x1 = 21 - h, y0 = 1 + h, y1 = 23 - h;
       return [
-        shell(g.polygon([[8, 1 + h], [21 - h, 1 + h], [21 - h, 15], [3 + h, 15], [3 + h, 8.5], [8, 8.5]], [5.75, 5.75, 2.5, 1.5, 2.25, 0.5]), { n: 'fist', role: P }),
-        line(g.seg(8, 15, 8, 11.5), { n: 'seam', role: P, on: 'fist' }),
-        shell(g.box(8, top, 13, 23 - top, 1.75), { n: 'cuff', role: S })
+        shell(g.polygon([[8, y0], [x1, y0], [x1, 13.5], [18, 17], [18, y1], [9, y1], [9, 17], [x0, 14], [x0, 7], [8, 7]], [5.5, 5.5, 3.5, 0.5, 1.75, 1.75, 0.5, 4, 2.25, 0.5]), { n: 'fist', role: P }),
+        line(g.seg(8, 7, 8, 11), { n: 'seam', role: D, on: 'fist' }),
+        line(g.seg(9, 17, 18, 17), { n: 'band', role: D, on: 'fist' })
       ];
     },
     // 出拳: a quick jab forward and back
@@ -308,10 +308,10 @@ Object.assign(set, {
     plan: '主体：三角旗面；辅助：旗杆和地面上的球洞（椭圆）。球洞的椭圆横贯，墨量超过旗面',
     weights: { [P]: 0.32, [S]: 0.68 },
     draw(g) {
-      const { h } = g, rx = 10 - h, ry = 2.75 - h, cy = 19.25;
+      const { h } = g, rx = 10 - h, ry = 3 - h, cy = 19;
       return [
         shell(`M${n(12 - rx)} ${cy}A${n(rx)} ${n(ry)} 0 1 0 ${n(12 + rx)} ${cy}A${n(rx)} ${n(ry)} 0 1 0 ${n(12 - rx)} ${cy}Z`, { n: 'hole', role: S }),
-        line(g.seg(11, 2 + h, 11, 16.5 + h), { n: 'pole', role: S }),
+        line(g.seg(11, 2 + h, 11, 16 + h), { n: 'pole', role: S }),
         shell(g.polygon([[11, 2 + h], [21 - h, 6], [11, 10]], [0.5, 1.2, 0.5]), { n: 'flag', role: P })
       ];
     },
@@ -410,14 +410,14 @@ Object.assign(set, {
     plan: '主体：鞋身（鞋跟高、鞋头低，一个闭合形）；细节：鞋底线（面性中从鞋跟切开，在鞋头前停住，粗字重下上移，留出鞋底的宽度）',
     weights: { [P]: 0.71, [D]: 0.29 },
     draw(g, ctx) {
-      const { h } = g, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, fill = ctx?.variant === 'fill', y = fill ? 16 - Math.max(0, g.s - 2) : 16, c = fill ? 0.5 : 1.5;
+      const { h } = g, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, fill = ctx?.variant === 'fill', y = fill ? 16 - Math.max(0, g.s - 2) : 15, c = fill ? 0.5 : 1.5;
       return [
         shell(g.polygon([[l, t], [8, t], [10, 9.5], [15, 10.5], [r, 14], [r, b], [l, b]], [1.5, 1, 1, 1, 3.25, c, c]), { n: 'shoe', role: P }),
-        line(fill ? g.seg(l - g.s, y, 19, y) : g.seg(l, y, r, y), { n: 'sole', role: D, on: 'shoe', ends: 'keep' })
+        line(fill ? g.seg(l - g.s, y, 19, y) : g.seg(l, y, r - 0.25, y), { n: 'sole', role: D, on: 'shoe', ends: 'keep' })
       ];
     },
     // 跑步: the shoe kicks off and lands
-    fx: { t: 'keys', on: 'all', o: [21, 20], r: [-4.5, 1.5], ms: 340 }
+    fx: { t: 'keys', on: 'all', o: [21, 20], r: [-4, 1], ms: 340 }
   }
 });
 

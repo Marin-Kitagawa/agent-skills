@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // layout: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: app-window kanban layout-dashboard columns rows grid sidebar panel-bottom list-view gallery-view
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, dashedSquare } from '../parts.mjs';
+import { n, P, S, D, resize, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, dashedSquare } from '../parts.mjs';
 import { counterOf, cornerOf } from '../kit.mjs';
 import { tidied } from '../tidy.mjs';
 
@@ -54,8 +54,12 @@ function endPanel(y, dy, label, open) {
   };
 }
 
-// Tiles: rounded squares and bars laid out in the square 2..22 with 2 between them.
-const tile = (g, x0, y0, x1, y1, nm, role = P) => shell(g.box(x0, y0, x1 - x0, y1 - y0, cornerOf(Math.min(x1 - x0, y1 - y0))), { n: nm, role });
+// Tiles: rounded squares and bars laid out in the square 2..22 with 2 between them. A corner of the
+// whole layout is rounded as the square's own corner is, so the tiles read as one sheet cut up.
+const tile = (g, x0, y0, x1, y1, nm, role = P) => {
+  const c = cornerOf(Math.min(x1 - x0, y1 - y0)), at = (x, y) => ((x === 2 || x === 22) && (y === 2 || y === 22) ? 5.5 : c);
+  return shell(g.box(x0, y0, x1 - x0, y1 - y0, [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)]), { n: nm, role });
+};
 function tiles(label, plan, boxes, weights = { [P]: 1 }) {
   return {
     label, key: 'square', plan, weights,
@@ -74,7 +78,7 @@ const axisLine = (g, T, x, y0, y1, nm) => { const [a, b] = [T([x, y0]), T([x, y1
 // align: the bars (8 thick, 2 apart) laid against the axis at the start, across it at the centre,
 // or against it at the end.
 function alignTo(axis, at, label) {
-  const T = TR[axis], d = axis === 'v' ? 'x' : 'y';
+  const T = TR[axis], key = axis === 'v' ? 'gx' : 'gy';
   const [top, bot, ax] = { start: [[5, 23], [5, 14], 1], center: [[1, 23], [5, 19], 12], end: [[1, 19], [10, 19], 23] }[at];
   const side = { start: axis === 'v' ? '左' : '上', center: '中', end: axis === 'v' ? '右' : '下' }[at];
   return {
@@ -87,15 +91,15 @@ function alignTo(axis, at, label) {
       const x = ax === 1 ? 1 + h : ax === 23 ? 23 - h : ax;
       return [axisLine(g, T, x, 1 + h, 23 - h, 'axis'), bar(g, T, top[0], 3, top[1], 11, 'b0'), bar(g, T, bot[0], 13, bot[1], 21, 'b1')];
     },
-    // the shorter bar comes in from out of line and settles against the axis
-    fx: { t: 'from', on: ['b1'], [d]: { start: 4, center: 3, end: -4 }[at] }
+    // the bars change length, one longer as the other gets shorter, and stay in line with the axis
+    fx: [resize(['b0'], key, 0.6, T([{ start: 6, center: 12, end: 18 }[at], 12])), resize(['b1'], key, { start: 1.8, center: 1.5, end: 1.8 }[at], T([{ start: 6, center: 12, end: 18 }[at], 12]), 1)]
   };
 }
 // distribute: two bars (8 thick, 6 apart, one longer) standing across the axis, spread out
 // (center: a line through the middle of each), pushed to the ends (between: a line at each end,
 // on the bars' outer sides) or gathered about a centre line (justify).
 function distribute(axis, how, label) {
-  const T = TR[axis], d = axis === 'v' ? 'y' : 'x';
+  const T = TR[axis], key = axis === 'v' ? 'gy' : 'gx';
   // points are given as [along, across]: the bars stand upright side by side in the horizontal
   // family and lie one above the other in the vertical one
   const H = (p) => T(p);
@@ -119,9 +123,9 @@ function distribute(axis, how, label) {
         : how === 'between' ? [seg(1 + h, 1 + h, 23 - h, 'l0'), seg(23 - h, 1 + h, 23 - h, 'l1')] : [seg(12, 1 + h, 23 - h, 'l0')];
       return [...lines, ...bars];
     },
-    fx: how === 'center' ? [{ t: 'keys', on: ['b0', 'l0'], [d]: [-1, 0] }, { t: 'keys', on: ['b1', 'l1'], [d]: [1, 0] }]
-      : how === 'between' ? [{ t: 'from', on: ['b0'], [d]: 4 }, { t: 'from', on: ['b1'], [d]: -4 }]
-        : [{ t: 'from', on: ['b0'], [d]: -1 }, { t: 'from', on: ['b1'], [d]: 1 }]
+    // the bars change width one after the other and stay where they are aligned: on their own centre
+    // lines (center), against their own ends (between), or by the line between them (justify)
+    fx: { center: [[5, 0.5], [19, 0.5]], between: [[2, 0.5], [22, 0.5]], justify: [[8, 0.5], [16, 0.5]] }[how].map(([x, k], i) => resize([`b${i}`], key, k, H([12, x]), i * 3))
   };
 }
 
@@ -249,21 +253,21 @@ function outline(g, pts, radii) {
   const cl = pts.map((p, i) => { const a = inN(pts[(i + N - 1) % N], p), b = inN(p, pts[(i + 1) % N]); return [p[0] + h * (a[0] + b[0]), p[1] + h * (a[1] + b[1])]; });
   return g.polygon(cl, radii.map((r) => Math.max(r - h, 0)));
 }
-// Two squares 13 across (corner 3.25) overlapping by 6: A at 2..15, B at 9..22. The corners where
+// Two squares 14 across (corner 3.25) overlapping by 8: A at 2..16, B at 8..22. The corners where
 // their edges cross are cut corners (1.5); the inner corners of a union are square.
 // Corner brackets of a square's outline that is not part of the result (dashed in Figma and the
-// like): an L at each named corner, legs 4.75 by the ink along each side, rounded with the
+// like): an L at each named corner, legs of the given length by the ink along each side, rounded with the
 // square's corner.
-function brackets(g, corners) {
-  const { h } = g, c = 3.25 - h, K = 4.75 - 2 * h;
+function brackets(g, corners, leg = 4.75) {
+  const { h } = g, c = 3.25 - h, K = leg - 2 * h;
   return corners.map(([x, y, sx, sy]) => {
     const X = x + sx * h, Y = y + sy * h;
     return g.bent([[X, Y + sy * K], [X, Y, g.arcOf(c)], [X + sx * K, Y]]);
   }).join('');
 }
-const UNION = [[2, 2], [15, 2], [15, 9], [22, 9], [22, 22], [9, 22], [9, 15], [2, 15]];
+const UNION = [[2, 2], [16, 2], [16, 8], [22, 8], [22, 22], [8, 22], [8, 16], [2, 16]];
 const UNION_R = [3.25, 3.25, 0, 3.25, 3.25, 3.25, 0, 3.25];
-const BOOL = '两个 13 的方块错开 7、重叠 6（与 Figma 的布尔运算图标同法）';
+const BOOL = '两个 14 的方块错开 6、重叠 8（与 Figma 的布尔运算图标同法）';
 
 
 export default tidied({
@@ -501,7 +505,7 @@ export default tidied({
     label: '取消编组', key: 'square',
     plan: '主体：两个分开的横向方块（12×9），左上一个、右下一个，上下相距 2',
     weights: { [P]: 1 },
-    draw(g) { return [shell(g.box(2, 2, 12, 9, 2.25), { n: 'a', role: P }), shell(g.box(10, 13, 12, 9, 2.25), { n: 'b', role: P })]; },
+    draw(g) { return [shell(g.box(2, 2, 12, 9, 4), { n: 'a', role: P }), shell(g.box(10, 13, 12, 9, 4), { n: 'b', role: P })]; },
     fx: [{ t: 'keys', on: ['a'], x: [-1], y: [-0.8] }, { t: 'keys', on: ['b'], x: [1], y: [0.8] }]
   },
   frame: {
@@ -516,7 +520,7 @@ export default tidied({
     label: '全屏显示', key: 'square',
     plan: '主体：中间的屏幕（12×10 圆角矩形）；辅助：四角的折角，表示铺满',
     weights: { [P]: 0.45, [S]: 0.55 },
-    draw(g) { return [...corners4(g), shell(g.box(6, 7, 12, 10, 2.5), { n: 'screen', role: P })]; },
+    draw(g) { return [...corners4(g), shell(g.box(7, 7, 10, 10, 3), { n: 'screen', role: P })]; },
     // the corners push out to the edges and the screen grows to meet them
     fx: [{ t: 'keys', on: ['screen'], o: [12, 12], s: [1.12, 0.99] }, { t: 'keys', on: ['c0'], x: [-0.6, 0], y: [-0.6, 0] }, { t: 'keys', on: ['c1'], x: [0.6, 0], y: [-0.6, 0] }, { t: 'keys', on: ['c2'], x: [0.6, 0], y: [0.6, 0] }, { t: 'keys', on: ['c3'], x: [-0.6, 0], y: [0.6, 0] }]
   },
@@ -543,8 +547,8 @@ export default tidied({
   'gallery-horizontal': {
     label: '横向轮播', key: 'live', fit: 'x',
     plan: '主体：中间的卡片（14×20）；辅助：两侧的竖线（左右两张卡片的边，露出一点）',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) { return [line(g.span(1 + g.h, 2, 1 + g.h, 22), { n: 'l', role: S }), line(g.span(23 - g.h, 2, 23 - g.h, 22), { n: 'r', role: S }), shell(g.box(5, 2, 14, 20, 3.5), { n: 'card', role: P })]; },
+    weights: { [P]: 0.67, [S]: 0.33 },
+    draw(g) { return [line(g.span(1 + g.h, 5, 1 + g.h, 19), { n: 'l', role: S }), line(g.span(23 - g.h, 5, 23 - g.h, 19), { n: 'r', role: S }), shell(g.box(5, 2, 14, 20, 3.5), { n: 'card', role: P })]; },
     // the card swipes aside and springs back
     fx: { t: 'keys', on: ['card'], x: [-1.6, 0.3] }
   },
@@ -560,14 +564,16 @@ export default tidied({
     plan: '主体：上下两根横条（22×7，相距 4），撑满宽度',
     weights: { [P]: 1 },
     draw(g) { return [shell(g.box(1, 3, 22, 7, 1.75), { n: 'a', role: P }), shell(g.box(1, 14, 22, 7, 1.75), { n: 'b', role: P })]; },
-    fx: { t: 'from', on: ['a', 'b'], o: [12, 12], sx: 0.7 }
+    // the bars draw in from both sides and stretch out to them again, one after the other
+    fx: [resize(['a'], 'gx', 0.7, [12, 12]), resize(['b'], 'gx', 0.45, [12, 12], 2)]
   },
   'stretch-vertical': {
     label: '纵向拉伸', key: 'portrait',
     plan: '主体：左右两根竖条（7×22，相距 4），撑满高度',
     weights: { [P]: 1 },
     draw(g) { return [shell(g.box(3, 1, 7, 22, 1.75), { n: 'a', role: P }), shell(g.box(14, 1, 7, 22, 1.75), { n: 'b', role: P })]; },
-    fx: { t: 'from', on: ['a', 'b'], o: [12, 12], sy: 0.7 }
+    // the bars draw in from the top and bottom and stretch out to them again, one after the other
+    fx: [resize(['a'], 'gy', 0.7, [12, 12]), resize(['b'], 'gy', 0.45, [12, 12], 2)]
   },
   'bring-to-front': stack3(true, '移到最前'),
   'send-to-back': stack3(false, '移到最后'),
@@ -601,8 +607,8 @@ export default tidied({
   'gallery-vertical': {
     label: '纵向画廊', key: 'live', fit: 'y',
     plan: '主体：中间的卡片（20×14）；辅助：上下两条横线（上下两张卡片的边，露出一点），与横向轮播同法',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) { return [line(g.span(2, 1 + g.h, 22, 1 + g.h), { n: 't', role: S }), line(g.span(2, 23 - g.h, 22, 23 - g.h), { n: 'b', role: S }), shell(g.box(2, 5, 20, 14, 3.5), { n: 'card', role: P })]; },
+    weights: { [P]: 0.67, [S]: 0.33 },
+    draw(g) { return [line(g.span(5, 1 + g.h, 19, 1 + g.h), { n: 't', role: S }), line(g.span(5, 23 - g.h, 19, 23 - g.h), { n: 'b', role: S }), shell(g.box(2, 5, 20, 14, 3.5), { n: 'card', role: P })]; },
     // the card swipes up and springs back
     fx: { t: 'keys', on: ['card'], y: [-1.6, 0.3] }
   },
@@ -657,8 +663,8 @@ export default tidied({
     weights: { [P]: 0.7, [S]: 0.3 },
     draw(g) {
       return [
-        shell(outline(g, [[3, 3], [16, 3], [16, 10], [10, 10], [10, 16], [3, 16]], [3.25, 3.25, 1.5, 0, 1.5, 3.25]), { n: 'shape', role: P }),
-        line(brackets(g, [[23, 10, -1, 1], [23, 23, -1, -1], [10, 23, 1, -1]]), { n: 'cut', role: S })
+        shell(outline(g, [[3, 3], [17, 3], [17, 9], [9, 9], [9, 17], [3, 17]], [3.25, 3.25, 1.5, 0, 1.5, 3.25]), { n: 'shape', role: P }),
+        line(brackets(g, [[23, 9, -1, 1], [23, 23, -1, -1], [9, 23, 1, -1]]), { n: 'cut', role: S })
       ];
     },
     // 减去: the square that is taken away moves off and comes back
@@ -666,14 +672,14 @@ export default tidied({
   },
   'squares-intersect': {
     label: '相交形状', key: 'square',
-    plan: `主体：${BOOL}，两个方块的其余部分，各只画三个角（像虚线框），撑满方框；辅助：相交的部分（6×6，两角是原来方块的圆角，两角是交点的尖角）。相交的部分本身小，占不到四成，按辅助计；线性双色中两个方块用浅色，相交的部分保持深色`,
-    weights: { [P]: 0.7, [S]: 0.3 },
+    plan: `主体：${BOOL}，两个方块的其余部分，各只画三个角（像虚线框），撑满方框；辅助：相交的部分（8×8，内部留空 4，两角是原来方块的圆角，两角是交点的尖角）。相交的部分本身小，占不到四成，按辅助计；线性双色中两个方块用浅色，相交的部分保持深色`,
+    weights: { [P]: 0.59, [S]: 0.41 },
     light: ['a', 'b'],
     draw(g) {
       return [
-        line(brackets(g, [[2, 2, 1, 1], [15, 2, -1, 1], [2, 15, 1, -1]]), { n: 'a', role: P }),
-        line(brackets(g, [[22, 9, -1, 1], [22, 22, -1, -1], [9, 22, 1, -1]]), { n: 'b', role: P }),
-        shell(outline(g, [[9, 9], [15, 9], [15, 15], [9, 15]], [3.25, 1.5, 3.25, 1.5]), { n: 'shape', role: S })
+        line(brackets(g, [[2, 2, 1, 1], [16, 2, -1, 1], [2, 16, 1, -1]], 4.25), { n: 'a', role: P }),
+        line(brackets(g, [[22, 8, -1, 1], [22, 22, -1, -1], [8, 22, 1, -1]], 4.25), { n: 'b', role: P }),
+        shell(outline(g, [[8, 8], [16, 8], [16, 16], [8, 16]], [3.25, 1.5, 3.25, 1.5]), { n: 'shape', role: S })
       ];
     },
     // 相交: the two squares draw apart and back, leaving what they share
@@ -688,8 +694,8 @@ export default tidied({
       const { h } = g, fill = ctx?.variant === 'fill';
       return [
         shell(outline(g, UNION, UNION_R), { n: 'shape', role: P }),
-        fill ? solid(g.area(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
-          : line(g.polygon([[9 + h, 9 + h], [15 - h, 9 + h], [15 - h, 15 - h], [9 + h, 15 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
+        fill ? solid(g.area(8, 8, 8, 8, [3.25, 0, 3.25, 0]), { n: 'hole', role: P, on: 'shape' })
+          : line(g.polygon([[8 + h, 8 + h], [16 - h, 8 + h], [16 - h, 16 - h], [8 + h, 16 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
       ];
     },
     // 排除: the shared part is cut out again

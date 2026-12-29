@@ -1,38 +1,45 @@
-# 1463 个图标清单
+# 1663 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
 | 分类 | 数量 | 已画 |
 | --- | --- | --- |
-| 界面 | 115 | 115 |
-| 箭头 | 99 | 99 |
-| 布局 | 77 | 77 |
-| 文字与编辑 | 78 | 78 |
-| 文件 | 90 | 90 |
-| 沟通 | 79 | 79 |
-| 人物 | 51 | 51 |
-| 安全 | 50 | 50 |
-| 设备 | 103 | 103 |
-| 媒体 | 79 | 79 |
-| 图表 | 47 | 47 |
-| 商业与金融 | 61 | 61 |
-| 时间 | 35 | 35 |
-| 天气 | 44 | 44 |
-| 自然 | 32 | 32 |
-| 家居 | 61 | 61 |
-| 饮食 | 29 | 29 |
-| 出行与地图 | 49 | 49 |
-| 交通 | 48 | 48 |
-| 工具 | 46 | 46 |
-| 开发 | 60 | 60 |
-| 科学 | 21 | 21 |
-| 教育 | 21 | 21 |
-| 健康 | 37 | 37 |
-| 运动与游戏 | 23 | 23 |
+| 界面 | 130 | 130 |
+| 箭头 | 102 | 102 |
+| 布局 | 94 | 94 |
+| 文字与编辑 | 91 | 91 |
+| 文件 | 100 | 100 |
+| 沟通 | 90 | 90 |
+| 人物 | 54 | 54 |
+| 安全 | 54 | 54 |
+| 设备 | 74 | 74 |
+| 电源与连接 | 38 | 38 |
+| 游戏与玩具 | 8 | 8 |
+| 音乐与音频 | 33 | 33 |
+| 媒体 | 66 | 66 |
+| 图表 | 54 | 54 |
+| 商业与金融 | 67 | 67 |
+| 建筑 | 20 | 20 |
+| 时间 | 39 | 39 |
+| 天气 | 46 | 46 |
+| 自然 | 20 | 20 |
+| 动物 | 13 | 13 |
+| 家居 | 43 | 43 |
+| 饮食 | 25 | 25 |
+| 厨房 | 14 | 14 |
+| 出行与地图 | 52 | 52 |
+| 交通 | 51 | 51 |
+| 工具 | 58 | 58 |
+| 开发 | 81 | 81 |
+| 科学 | 23 | 23 |
+| 教育 | 25 | 25 |
+| 健康 | 39 | 39 |
+| 运动 | 22 | 22 |
 | 形状 | 28 | 28 |
-| **合计** | **1463** | **1463** |
+| 服饰与美妆 | 9 | 9 |
+| **合计** | **1663** | **1663** |
 
-## 界面（115）
+## 界面（130）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -50,11 +57,13 @@
 | filter | 筛选 | `line.3.horizontal.decrease` | ✓ |
 | sort | 排序 | `arrow.up.arrow.down` | ✓ |
 | star | 收藏 | `star` | ✓ |
+| star-tilt | 倾斜的星 | — | ✓ |
 | star-half | 半星评分 | `star.leadinghalf.filled` | ✓ |
 | sparkles | 智能生成 | `sparkles` | ✓ |
 | bookmark | 书签 | `bookmark` | ✓ |
 | flag | 标记 | `flag` | ✓ |
 | pin | 固定 | `pin` | ✓ |
+| pin-tilt | 斜图钉 | — | ✓ |
 | link | 链接 | `link` | ✓ |
 | link-2 | 链接 2 | — | ✓ |
 | unlink | 取消链接 | — | ✓ |
@@ -83,6 +92,7 @@
 | command | 命令键 | `command` | ✓ |
 | option | Option 键 | `option` | ✓ |
 | cursor | 指针 | `cursorarrow` | ✓ |
+| cursor-arrow | 箭头光标 | — | ✓ |
 | pointer | 手型 | `hand.point.up.left` | ✓ |
 | mouse-pointer-click | 点击 | `cursorarrow.click` | ✓ |
 | hand-grab | 抓取 | `hand.raised` | ✓ |
@@ -119,9 +129,11 @@
 | pin-off | 取消固定 | `pin.slash` | ✓ |
 | star-off | 取消收藏 | `star.slash` | ✓ |
 | sparkle | 闪光 | `sparkle` | ✓ |
+| sparkle-rays | 闪耀 | — | ✓ |
 | hand-tap | 轻点 | `hand.tap` | ✓ |
 | appearance | 外观 | `circle.lefthalf.filled` | ✓ |
 | delete | 删除键 | `delete.left` | ✓ |
+| backspace | 退格 | — | ✓ |
 | circle-slash | 无 | `circle.slash` | ✓ |
 | adult-content | 成人内容 | — | ✓ |
 | circle-dot-dashed | 进行中 | `circle.dotted` | ✓ |
@@ -151,8 +163,18 @@
 | replace | 替换 | — | ✓ |
 | replace-all | 全部替换 | — | ✓ |
 | pencil-sparkles | 智能书写 | — | ✓ |
+| scaling-ai | 智能放大 | — | ✓ |
+| sliders-ai | 智能调节 | — | ✓ |
+| eye-ai | 智能视觉 | — | ✓ |
+| bookmark-ai | 智能收藏 | — | ✓ |
+| link-ai | 智能链接 | — | ✓ |
+| settings-ai | 智能设置 | — | ✓ |
+| cursor-ai | 智能操作 | — | ✓ |
+| funnel-ai | 智能筛选 | — | ✓ |
+| blend-ai | 智能融合 | — | ✓ |
+| star-ai | 智能推荐 | — | ✓ |
 
-## 箭头（99）
+## 箭头（102）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -179,6 +201,7 @@
 | expand | 展开 | `arrow.up.left.and.arrow.down.right` | ✓ |
 | shrink | 收起 | `arrow.down.right.and.arrow.up.left` | ✓ |
 | external-link | 外部链接 | `arrow.up.forward.square` | ✓ |
+| external-link-circle | 外部链接（圆形） | — | ✓ |
 | log-in | 登录 | `rectangle.portrait.and.arrow.forward` | ✓ |
 | log-out | 退出 | `rectangle.portrait.and.arrow.right` | ✓ |
 | redo | 重做 | `arrow.uturn.forward` | ✓ |
@@ -255,8 +278,10 @@
 | rotate-3d | 三维旋转 | `rotate.3d` | ✓ |
 | arrows-to-axis-horizontal | 水平收拢 | — | ✓ |
 | arrows-from-axis-horizontal | 水平展开 | — | ✓ |
+| expand-ai | 智能扩图 | — | ✓ |
+| download-ai | 智能下载 | — | ✓ |
 
-## 布局（77）
+## 布局（94）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -284,10 +309,14 @@
 | panels-right-bottom | 右栏和底栏 | — | ✓ |
 | panels-top-left | 顶栏和左栏 | — | ✓ |
 | layout-grid | 宫格布局 | `square.grid.2x2` | ✓ |
+| apps | 应用 | — | ✓ |
 | layout-list | 列表布局 | `list.bullet.rectangle` | ✓ |
 | layout-template | 版式模板 | `rectangle.3.group` | ✓ |
+| layout-masonry | 瀑布流布局 | — | ✓ |
 | layout-panel-left | 左大右小布局 | `rectangle.split.1x2` | ✓ |
+| layout-sidebar | 侧栏布局 | — | ✓ |
 | layout-panel-top | 上大下小布局 | `rectangle.split.2x1` | ✓ |
+| layout-header | 页头布局 | — | ✓ |
 | columns-2 | 两栏 | `rectangle.split.2x1` | ✓ |
 | app-windows | 多窗口 | `macwindow.on.rectangle` | ✓ |
 | grid-3x3 | 九宫格 | `square.grid.3x3` | ✓ |
@@ -305,8 +334,10 @@
 | align-vertical-justify-center | 垂直居中排列 | — | ✓ |
 | group | 编组 | `square.on.square.dashed` | ✓ |
 | ungroup | 取消编组 | `square.on.square` | ✓ |
+| ungroup-shapes | 拆分图形 | — | ✓ |
 | frame | 画框 | `number` | ✓ |
 | fullscreen | 全屏显示 | `viewfinder.rectangular` | ✓ |
+| aspect-ratio | 画面比例 | — | ✓ |
 | square-split-horizontal | 左右分屏 | `rectangle.split.2x1` | ✓ |
 | square-split-vertical | 上下分屏 | `rectangle.split.1x2` | ✓ |
 | app-window-mac | 桌面窗口 | `macwindow` | ✓ |
@@ -315,6 +346,7 @@
 | grip-vertical | 竖向拖动手柄 | `circle.grid.2x1` | ✓ |
 | grip-horizontal | 横向拖动手柄 | `circle.grid.2x1` | ✓ |
 | gallery-horizontal | 横向轮播 | `rectangle.stack` | ✓ |
+| carousel | 轮播 | — | ✓ |
 | gallery-thumbnails | 缩略图 | `rectangle.grid.1x2` | ✓ |
 | stretch-horizontal | 横向拉伸 | `rectangle.split.1x2` | ✓ |
 | stretch-vertical | 纵向拉伸 | `rectangle.split.2x1` | ✓ |
@@ -328,6 +360,7 @@
 | separator-horizontal | 水平分隔 | — | ✓ |
 | separator-vertical | 垂直分隔 | — | ✓ |
 | gallery-vertical | 纵向画廊 | — | ✓ |
+| carousel-vertical | 竖向轮播 | — | ✓ |
 | gallery-vertical-end | 纵向画廊末页 | — | ✓ |
 | gallery-horizontal-end | 横向画廊末页 | — | ✓ |
 | rectangle-ellipsis | 输入框 | `ellipsis.rectangle` | ✓ |
@@ -337,12 +370,22 @@
 | squares-subtract | 减去形状 | — | ✓ |
 | squares-intersect | 相交形状 | — | ✓ |
 | squares-exclude | 排除形状 | — | ✓ |
+| form-ai | 智能表单 | — | ✓ |
+| frame-ai | 智能画板 | — | ✓ |
+| layout-template-ai | 智能布局 | — | ✓ |
+| layout-dashboard-ai | 智能看板 | — | ✓ |
+| layout-grid-ai | 智能应用中心 | — | ✓ |
+| app-window-ai | 智能建站 | — | ✓ |
+| sidebar-ai | 智能侧栏 | — | ✓ |
+| kanban-ai | 智能项目 | — | ✓ |
+| columns-ai | 智能分栏 | — | ✓ |
 
-## 文字与编辑（78）
+## 文字与编辑（91）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
 | pencil | 编辑 | `pencil` | ✓ |
+| pencil-scribble | 涂写 | — | ✓ |
 | pen | 钢笔 | `pencil.tip` | ✓ |
 | eraser | 橡皮擦 | `eraser` | ✓ |
 | highlighter | 荧光笔 | `highlighter` | ✓ |
@@ -420,8 +463,20 @@
 | type-outline | 空心字 | — | ✓ |
 | letters | 字母 | `character` | ✓ |
 | message-square-quote | 引用回复 | `quote.bubble` | ✓ |
+| square-pen-ai | 智能编辑 | — | ✓ |
+| eraser-ai | 智能消除 | — | ✓ |
+| highlighter-ai | 智能划重点 | — | ✓ |
+| languages-ai | 智能翻译 | — | ✓ |
+| spell-check-ai | 智能校对 | — | ✓ |
+| align-left-ai | 智能排版 | — | ✓ |
+| text-cursor-input-ai | 提示词输入 | — | ✓ |
+| list-ai | 智能清单 | — | ✓ |
+| list-checks-ai | 智能任务 | — | ✓ |
+| table-ai | 智能表格 | — | ✓ |
+| copy-ai | 智能仿写 | — | ✓ |
+| signature-ai | 智能签名 | — | ✓ |
 
-## 文件（90）
+## 文件（100）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -515,8 +570,18 @@
 | clipboard-type | 剪贴板文字 | — | ✓ |
 | folder-input | 导入文件夹 | — | ✓ |
 | folder-output | 导出文件夹 | — | ✓ |
+| clipboard-ai | 智能纪要 | — | ✓ |
+| file-text-ai | 智能文档 | — | ✓ |
+| notebook-text-ai | 智能笔记 | — | ✓ |
+| sticky-note-ai | 智能便签 | — | ✓ |
+| newspaper-ai | 智能资讯 | — | ✓ |
+| contract-ai | 智能合同 | — | ✓ |
+| folder-ai | 智能文件夹 | — | ✓ |
+| archive-ai | 智能归档 | — | ✓ |
+| inbox-ai | 智能收件箱 | — | ✓ |
+| stamp-ai | 智能盖章 | — | ✓ |
 
-## 沟通（79）
+## 沟通（90）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -599,8 +664,19 @@
 | message-square-diff | 变更消息 | — | ✓ |
 | message-square-share | 分享消息 | — | ✓ |
 | mail-question-mark | 邮件疑问 | — | ✓ |
+| headset-ai | 智能客服 | — | ✓ |
+| podcast-ai | 智能播客 | — | ✓ |
+| message-square-ai | 智能对话 | — | ✓ |
+| message-circle-ai | 智能助手 | — | ✓ |
+| message-square-text-ai | 智能回答 | — | ✓ |
+| mail-ai | 智能邮件 | — | ✓ |
+| phone-ai | 智能外呼 | — | ✓ |
+| bell-ai | 智能提醒 | — | ✓ |
+| reply-ai | 智能回复 | — | ✓ |
+| megaphone-ai | 智能营销 | — | ✓ |
+| send-ai | 智能发送 | — | ✓ |
 
-## 人物（51）
+## 人物（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -635,6 +711,7 @@
 | user-round-check | 头像已认证 | `person.crop.circle.badge.checkmark` | ✓ |
 | user-round-x | 移除头像 | `person.crop.circle.badge.xmark` | ✓ |
 | user-square | 方形头像 | `person.crop.square` | ✓ |
+| id-photo | 证件照 | — | ✓ |
 | contact | 联系人 | `person.crop.rectangle` | ✓ |
 | person-running | 跑步 | `figure.run` | ✓ |
 | person-waving | 挥手 | `figure.wave` | ✓ |
@@ -643,10 +720,8 @@
 | wink | 眨眼 | — | ✓ |
 | annoyed | 不满 | — | ✓ |
 | ghost | 幽灵 | — | ✓ |
-| glasses | 眼镜 | `eyeglasses` | ✓ |
 | mars | 男性 | — | ✓ |
 | venus | 女性 | — | ✓ |
-| shirt | 衣服 | `tshirt` | ✓ |
 | balloon | 气球 | `balloon` | ✓ |
 | user-round-minus | 移除头像 | `person.crop.circle.badge.minus` | ✓ |
 | user-round-search | 查找成员 | — | ✓ |
@@ -655,8 +730,12 @@
 | user-round-lock | 账户锁定 | — | ✓ |
 | user-check | 已认证 | `person.badge.checkmark` | ✓ |
 | hat-glasses | 无痕浏览 | — | ✓ |
+| user-ai | 数字人 | — | ✓ |
+| users-ai | 智能团队 | — | ✓ |
+| heart-ai | 智能陪伴 | — | ✓ |
+| thumbs-up-ai | 智能评价 | — | ✓ |
 
-## 安全（50）
+## 安全（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -710,8 +789,12 @@
 | combination-lock | 密码锁 | — | ✓ |
 | security-key | 安全密钥 | — | ✓ |
 | scan-fingerprint | 指纹扫描 | `touchid` | ✓ |
+| scan-face-ai | 智能识脸 | — | ✓ |
+| shield-ai | 智能防护 | — | ✓ |
+| fingerprint-ai | 智能指纹 | — | ✓ |
+| lock-ai | 智能加密 | — | ✓ |
 
-## 设备（103）
+## 设备（74）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -724,11 +807,76 @@
 | watch | 智能手表 | `applewatch` | ✓ |
 | keyboard | 键盘 | `keyboard` | ✓ |
 | mouse | 鼠标 | `computermouse` | ✓ |
+| mouse-wired | 有线鼠标 | — | ✓ |
 | printer | 打印 | `printer` | ✓ |
 | scanner | 扫描仪 | `scanner` | ✓ |
 | server | 服务器 | `server.rack` | ✓ |
 | hard-drive | 硬盘 | `externaldrive` | ✓ |
 | cpu | 处理器 | `cpu` | ✓ |
+| save | 保存 | `square.and.arrow.down` | ✓ |
+| webcam | 摄像头 | `web.camera` | ✓ |
+| conference-camera | 会议摄像头 | — | ✓ |
+| scan-qr | 扫码 | `qrcode.viewfinder` | ✓ |
+| monitor-check | 显示器已连接 | — | ✓ |
+| monitor-play | 屏幕播放 | `play.display` | ✓ |
+| smartphone-charging | 手机充电 | — | ✓ |
+| smartphone-nfc | 手机感应 | — | ✓ |
+| phone-vibrate | 振动 | `iphone.radiowaves.left.and.right` | ✓ |
+| tablet-smartphone | 多设备 | `ipad.and.iphone` | ✓ |
+| projector | 投影仪 | `videoprojector` | ✓ |
+| projector-screen | 投影幕布 | — | ✓ |
+| remote | 遥控器 | `appletvremote.gen4` | ✓ |
+| sd-card | 存储卡 | `sdcard` | ✓ |
+| sim-card | SIM 卡 | `simcard` | ✓ |
+| memory-stick | 内存条 | `memorychip` | ✓ |
+| fitness-band | 智能手环 | — | ✓ |
+| hard-drive-download | 下载到硬盘 | — | ✓ |
+| hard-drive-upload | 从硬盘上传 | — | ✓ |
+| scan | 扫描文档 | `doc.viewfinder` | ✓ |
+| scan-barcode | 扫描条码 | `barcode.viewfinder` | ✓ |
+| scan-text | 识别文字 | `text.viewfinder` | ✓ |
+| monitor-x | 显示器断开 | — | ✓ |
+| monitor-smartphone | 电脑和手机 | `macbook.and.iphone` | ✓ |
+| e-reader | 电子书阅读器 | — | ✓ |
+| pc-case | 主机 | `pc` | ✓ |
+| trackpad | 触控板 | — | ✓ |
+| walkie-talkie | 对讲机 | — | ✓ |
+| monitor-off | 显示器关闭 | — | ✓ |
+| mouse-off | 鼠标关闭 | — | ✓ |
+| printer-check | 打印完成 | — | ✓ |
+| tv-off | 电视关闭 | — | ✓ |
+| webcam-off | 摄像头关闭 | — | ✓ |
+| printer-x | 打印失败 | — | ✓ |
+| memory-card | 微型存储卡 | `sdcard` | ✓ |
+| server-rack | 服务器机柜 | `server.rack` | ✓ |
+| stylus | 触控笔 | `applepencil` | ✓ |
+| computer | 电脑主机 | `pc` | ✓ |
+| monitor-cloud | 云桌面 | — | ✓ |
+| server-nas | 网络存储 | — | ✓ |
+| monitor-pause | 暂停投屏 | — | ✓ |
+| monitor-stop | 停止投屏 | — | ✓ |
+| server-crash | 服务器故障 | — | ✓ |
+| ring-light | 补光灯 | — | ✓ |
+| paper-shredder | 碎纸机 | — | ✓ |
+| item-tracker | 防丢器 | `airtag` | ✓ |
+| scan-text-ai | 智能识字 | — | ✓ |
+| monitor-ai | 电脑操作 | — | ✓ |
+| smartphone-ai | 手机操作 | — | ✓ |
+| cpu-ai | 智能芯片 | — | ✓ |
+| server-ai | 智能运维 | — | ✓ |
+| keyboard-ai | 智能键盘 | — | ✓ |
+| laptop-ai | 笔记本智能操作 | — | ✓ |
+| tablet-ai | 平板智能操作 | — | ✓ |
+| watch-ai | AI 手表 | — | ✓ |
+| printer-ai | 智能打印 | — | ✓ |
+| hard-drive-ai | 本地模型 | — | ✓ |
+| memory-stick-ai | 模型内存 | — | ✓ |
+| scan-barcode-ai | 智能扫码 | — | ✓ |
+
+## 电源与连接（38）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
 | usb | U 盘 | `cable.connector` | ✓ |
 | router | 路由器 | `wifi.router` | ✓ |
 | wifi | 无线网络 | `wifi` | ✓ |
@@ -743,13 +891,8 @@
 | battery-charging | 电池 | `battery.100.bolt` | ✓ |
 | plug | 插头 | `powerplug` | ✓ |
 | power | 电源 | `power` | ✓ |
-| save | 保存 | `square.and.arrow.down` | ✓ |
-| webcam | 摄像头 | `web.camera` | ✓ |
-| game-console | 游戏机 | `gamecontroller` | ✓ |
-| gamepad | 游戏手柄 | `gamecontroller` | ✓ |
-| earbuds | 无线耳机 | `airpods` | ✓ |
 | cast | 投屏 | `airplayvideo` | ✓ |
-| scan-qr | 扫码 | `qrcode.viewfinder` | ✓ |
+| socket | 插座 | `poweroutlet.type.b` | ✓ |
 | battery-plus | 电量增加 | — | ✓ |
 | bluetooth-connected | 蓝牙已连接 | — | ✓ |
 | bluetooth-searching | 蓝牙搜索中 | — | ✓ |
@@ -758,68 +901,73 @@
 | signal-low | 信号弱 | `cellularbars` | ✓ |
 | signal-medium | 信号中 | `cellularbars` | ✓ |
 | signal-high | 信号强 | `cellularbars` | ✓ |
-| monitor-check | 显示器已连接 | — | ✓ |
-| monitor-play | 屏幕播放 | `play.display` | ✓ |
-| smartphone-charging | 手机充电 | — | ✓ |
-| smartphone-nfc | 手机感应 | — | ✓ |
-| phone-vibrate | 振动 | `iphone.radiowaves.left.and.right` | ✓ |
-| tablet-smartphone | 多设备 | `ipad.and.iphone` | ✓ |
-| projector | 投影仪 | `videoprojector` | ✓ |
-| projector-screen | 投影幕布 | — | ✓ |
-| joystick | 摇杆 | — | ✓ |
-| remote | 遥控器 | `appletvremote.gen4` | ✓ |
-| sd-card | 存储卡 | `sdcard` | ✓ |
-| sim-card | SIM 卡 | `simcard` | ✓ |
-| memory-stick | 内存条 | `memorychip` | ✓ |
 | usb-c-port | USB-C 接口 | — | ✓ |
 | ethernet-port | 网口 | — | ✓ |
 | hdmi-port | HDMI 接口 | — | ✓ |
 | charger | 充电器 | — | ✓ |
 | wireless-charger | 无线充电器 | — | ✓ |
-| smart-speaker | 智能音箱 | `homepod` | ✓ |
-| fitness-band | 智能手环 | — | ✓ |
-| hard-drive-download | 下载到硬盘 | — | ✓ |
-| hard-drive-upload | 从硬盘上传 | — | ✓ |
-| disc | 光盘 | `opticaldisc` | ✓ |
-| scan | 扫描文档 | `doc.viewfinder` | ✓ |
-| scan-barcode | 扫描条码 | `barcode.viewfinder` | ✓ |
-| scan-text | 识别文字 | `text.viewfinder` | ✓ |
 | signal-zero | 无信号 | `cellularbars` | ✓ |
-| monitor-x | 显示器断开 | — | ✓ |
-| monitor-smartphone | 电脑和手机 | `macbook.and.iphone` | ✓ |
-| e-reader | 电子书阅读器 | — | ✓ |
-| music-player | 音乐播放器 | `ipod` | ✓ |
-| pc-case | 主机 | `pc` | ✓ |
-| trackpad | 触控板 | — | ✓ |
 | usb-port | USB 接口 | — | ✓ |
-| walkie-talkie | 对讲机 | — | ✓ |
 | bluetooth-off | 蓝牙关闭 | — | ✓ |
-| monitor-off | 显示器关闭 | — | ✓ |
-| mouse-off | 鼠标关闭 | — | ✓ |
-| printer-check | 打印完成 | — | ✓ |
-| tv-off | 电视关闭 | — | ✓ |
-| webcam-off | 摄像头关闭 | — | ✓ |
-| printer-x | 打印失败 | — | ✓ |
 | unplug | 断开电源 | — | ✓ |
 | wifi-off | 网络断开 | `wifi.slash` | ✓ |
 | cable | 数据线 | `cable.connector` | ✓ |
-| memory-card | 微型存储卡 | `sdcard` | ✓ |
 | modem | 调制解调器 | — | ✓ |
-| server-rack | 服务器机柜 | `server.rack` | ✓ |
-| stylus | 触控笔 | `applepencil` | ✓ |
-| computer | 电脑主机 | `pc` | ✓ |
-| monitor-cloud | 云桌面 | — | ✓ |
-| server-nas | 网络存储 | — | ✓ |
-| monitor-pause | 暂停投屏 | — | ✓ |
-| monitor-stop | 停止投屏 | — | ✓ |
-| gamepad-directional | 方向键手柄 | — | ✓ |
 | plug-zap | 插头通电 | — | ✓ |
-| server-crash | 服务器故障 | — | ✓ |
-| ring-light | 补光灯 | — | ✓ |
-| paper-shredder | 碎纸机 | — | ✓ |
-| item-tracker | 防丢器 | `airtag` | ✓ |
+| plug-ai | 智能接入 | — | ✓ |
 
-## 媒体（79）
+## 游戏与玩具（8）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| game-console | 游戏机 | `gamecontroller` | ✓ |
+| gamepad | 游戏手柄 | `gamecontroller` | ✓ |
+| dice | 骰子 | `dice` | ✓ |
+| joystick | 摇杆 | — | ✓ |
+| dartboard | 飞镖靶 | `target` | ✓ |
+| gamepad-directional | 方向键手柄 | — | ✓ |
+| d-pad | 十字键 | — | ✓ |
+| gamepad-ai | 智能游戏 | — | ✓ |
+
+## 音乐与音频（33）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| earbuds | 无线耳机 | `airpods` | ✓ |
+| mic | 麦克风 | `mic` | ✓ |
+| music | 音乐 | `music.note` | ✓ |
+| headphones | 耳机 | `headphones` | ✓ |
+| speaker | 扬声器 | `speaker` | ✓ |
+| volume | 音量 | `speaker.wave.2` | ✓ |
+| record | 录制 | `record.circle` | ✓ |
+| playlist | 播放列表 | `music.note.list` | ✓ |
+| album | 专辑 | `square.stack` | ✓ |
+| radio | 收音机 | `radio` | ✓ |
+| equalizer | 均衡器 | `slider.vertical.3` | ✓ |
+| audio-lines | 音频波形 | `waveform` | ✓ |
+| metronome | 节拍器 | `metronome` | ✓ |
+| smart-speaker | 智能音箱 | `homepod` | ✓ |
+| disc | 光盘 | `opticaldisc` | ✓ |
+| music-player | 音乐播放器 | `ipod` | ✓ |
+| volume-1 | 音量低 | `speaker.wave.1` | ✓ |
+| volume-2 | 音量中 | `speaker.wave.2` | ✓ |
+| volume-x | 静音 | — | ✓ |
+| volume-plus | 音量加 | `speaker.plus` | ✓ |
+| volume-minus | 音量减 | `speaker.minus` | ✓ |
+| music-2 | 音符 | `music.note` | ✓ |
+| audio-waveform | 声波 | `waveform.path` | ✓ |
+| airplay-audio | 无线投放音频 | `airplayaudio` | ✓ |
+| music-off | 音乐关闭 | — | ✓ |
+| headphones-off | 耳机关闭 | — | ✓ |
+| mic-off | 静音 | `mic.slash` | ✓ |
+| speaker-off | 静音 | `speaker.slash` | ✓ |
+| mic-ai | 语音输入 | — | ✓ |
+| volume-ai | 智能配音 | — | ✓ |
+| music-ai | 智能作曲 | — | ✓ |
+| audio-lines-ai | 声音克隆 | — | ✓ |
+| playlist-ai | 智能歌单 | — | ✓ |
+
+## 媒体（66）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -828,15 +976,10 @@
 | camera | 相机 | `camera` | ✓ |
 | video | 视频 | `video` | ✓ |
 | film | 胶片 | `film` | ✓ |
-| mic | 麦克风 | `mic` | ✓ |
-| music | 音乐 | `music.note` | ✓ |
-| headphones | 耳机 | `headphones` | ✓ |
-| speaker | 扬声器 | `speaker` | ✓ |
-| volume | 音量 | `speaker.wave.2` | ✓ |
+| film-play | 播放影片 | — | ✓ |
 | play | 播放 | `play` | ✓ |
 | pause | 暂停 | `pause` | ✓ |
 | stop | 停止 | `stop` | ✓ |
-| record | 录制 | `record.circle` | ✓ |
 | fast-forward | 快进 | `forward` | ✓ |
 | rewind | 快退 | `backward` | ✓ |
 | skip-forward | 下一首 | `forward.end` | ✓ |
@@ -844,33 +987,21 @@
 | repeat | 循环播放 | `repeat` | ✓ |
 | shuffle | 随机播放 | `shuffle` | ✓ |
 | eject | 弹出 | `eject` | ✓ |
-| playlist | 播放列表 | `music.note.list` | ✓ |
-| album | 专辑 | `square.stack` | ✓ |
-| radio | 收音机 | `radio` | ✓ |
-| equalizer | 均衡器 | `slider.vertical.3` | ✓ |
-| audio-lines | 音频波形 | `waveform` | ✓ |
 | subtitles | 字幕 | `captions.bubble` | ✓ |
 | picture-in-picture | 画中画 | `pip` | ✓ |
 | aperture | 光圈 | `camera.aperture` | ✓ |
+| shutter | 快门 | — | ✓ |
 | focus | 对焦 | `viewfinder` | ✓ |
 | clapperboard | 场记板 | `movieclapper` | ✓ |
 | live | 直播 | `dot.radiowaves.left.and.right` | ✓ |
 | play-pause | 播放/暂停 | `playpause` | ✓ |
 | repeat-1 | 单曲循环 | `repeat.1` | ✓ |
-| volume-1 | 音量低 | `speaker.wave.1` | ✓ |
-| volume-2 | 音量中 | `speaker.wave.2` | ✓ |
-| volume-x | 静音 | — | ✓ |
-| volume-plus | 音量加 | `speaker.plus` | ✓ |
-| volume-minus | 音量减 | `speaker.minus` | ✓ |
-| music-2 | 音符 | `music.note` | ✓ |
 | list-video | 视频列表 | `list.and.film` | ✓ |
 | video-library | 视频库 | `play.rectangle.on.rectangle` | ✓ |
-| audio-waveform | 声波 | `waveform.path` | ✓ |
 | live-photo | 实况照片 | `livephoto` | ✓ |
 | panorama | 全景照片 | `pano` | ✓ |
 | slideshow | 幻灯片 | — | ✓ |
 | airplay | 无线投放 | `airplayvideo` | ✓ |
-| airplay-audio | 无线投放音频 | `airplayaudio` | ✓ |
 | screen-share | 共享屏幕 | — | ✓ |
 | screen-share-off | 停止共享屏幕 | — | ✓ |
 | circle-pause | 暂停（圆形） | `pause.circle` | ✓ |
@@ -878,8 +1009,6 @@
 | circle-fast-forward | 快进（圆形） | `forward.circle` | ✓ |
 | circle-rewind | 快退（圆形） | `backward.circle` | ✓ |
 | square-play | 播放（方形） | `play.square` | ✓ |
-| music-off | 音乐关闭 | — | ✓ |
-| headphones-off | 耳机关闭 | — | ✓ |
 | video-off | 关闭摄像 | `video.slash` | ✓ |
 | square-pause | 暂停（方形） | `pause.rectangle` | ✓ |
 | camera-off | 关闭相机 | — | ✓ |
@@ -890,8 +1019,6 @@
 | image-up | 上传图片 | — | ✓ |
 | image-down | 下载图片 | `photo.badge.arrow.down` | ✓ |
 | captions-off | 关闭字幕 | — | ✓ |
-| mic-off | 静音 | `mic.slash` | ✓ |
-| speaker-off | 静音 | `speaker.slash` | ✓ |
 | play-circle | 播放（圆形） | `play.circle` | ✓ |
 | step-forward | 下一帧 | `forward.frame` | ✓ |
 | step-back | 上一帧 | `backward.frame` | ✓ |
@@ -899,11 +1026,19 @@
 | hd | 高清 | — | ✓ |
 | image-upscale | 图片放大 | — | ✓ |
 | switch-camera | 切换镜头 | `arrow.triangle.2.circlepath.camera` | ✓ |
+| camera-rotate | 旋转镜头 | — | ✓ |
 | rectangle-horizontal-play | 视频缩略图 | — | ✓ |
 | image-sparkles | 智能修图 | — | ✓ |
 | image-play | 动图 | — | ✓ |
+| image-ai | 智能生图 | — | ✓ |
+| camera-ai | 智能拍照 | — | ✓ |
+| focus-ai | 智能对焦 | — | ✓ |
+| video-ai | 智能视频 | — | ✓ |
+| film-ai | 智能剪辑 | — | ✓ |
+| clapperboard-ai | 智能短片 | — | ✓ |
+| subtitles-ai | 智能字幕 | — | ✓ |
 
-## 图表（47）
+## 图表（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -954,15 +1089,21 @@
 | diagram-flow-vertical | 纵向流程图 | — | ✓ |
 | diagram-sankey | 桑基图 | — | ✓ |
 | graph-hub | 关系图 | `point.3.connected.trianglepath.dotted` | ✓ |
+| presentation-ai | 智能演示 | — | ✓ |
+| chart-bar-ai | 智能分析 | — | ✓ |
+| chart-pie-ai | 智能报表 | — | ✓ |
+| trending-up-ai | 智能预测 | — | ✓ |
+| gauge-ai | 智能评测 | — | ✓ |
+| chart-line-ai | 智能走势 | — | ✓ |
+| chart-area-ai | 智能趋势图 | — | ✓ |
 
-## 商业与金融（61）
+## 商业与金融（67）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
 | shopping-cart | 购物车 | `cart` | ✓ |
 | shopping-bag | 购物袋 | `bag` | ✓ |
 | basket | 购物篮 | `basket` | ✓ |
-| store | 商店 | `storefront` | ✓ |
 | package | 包裹 | `shippingbox` | ✓ |
 | gift | 礼物 | `gift` | ✓ |
 | wallet | 钱包 | `wallet.pass` | ✓ |
@@ -974,6 +1115,7 @@
 | receipt | 小票 | `receipt` | ✓ |
 | invoice | 发票 | `doc.plaintext` | ✓ |
 | tag | 标签 | `tag` | ✓ |
+| hang-tag | 吊牌 | — | ✓ |
 | tags | 多个标签 | `tag.2` | ✓ |
 | badge-percent | 折扣 | `percent` | ✓ |
 | barcode | 条形码 | `barcode` | ✓ |
@@ -982,7 +1124,6 @@
 | currency-yuan | 人民币 | `yensign` | ✓ |
 | calculator | 计算器 | `plus.forwardslash.minus` | ✓ |
 | briefcase | 公文包 | `briefcase` | ✓ |
-| landmark | 银行 | `building.columns` | ✓ |
 | shopping-cart-plus | 加入购物车 | `cart.badge.plus` | ✓ |
 | shopping-cart-minus | 移出购物车 | `cart.badge.minus` | ✓ |
 | shopping-cart-check | 已加入购物车 | — | ✓ |
@@ -1012,16 +1153,48 @@
 | gift-card | 礼品卡 | `giftcard` | ✓ |
 | gift-bag | 礼品袋 | — | ✓ |
 | gem | 宝石 | — | ✓ |
+| gem-emerald | 祖母绿切割 | — | ✓ |
 | scale | 天平 | — | ✓ |
 | wallet-cards | 卡包 | `wallet.pass` | ✓ |
 | ad | 广告 | — | ✓ |
 | briefcase-business | 商务公文包 | — | ✓ |
 | currency-lira | 里拉 | `turkishlirasign` | ✓ |
-| lipstick | 口红 | — | ✓ |
-| nail-polish | 指甲油 | — | ✓ |
-| perfume | 香水 | — | ✓ |
+| receipt-ai | 智能票据 | — | ✓ |
+| calculator-ai | 智能计算 | — | ✓ |
+| briefcase-ai | 智能办公 | — | ✓ |
+| shopping-bag-ai | 智能导购 | — | ✓ |
+| shopping-cart-ai | 智能购物 | — | ✓ |
+| tag-ai | 智能标签 | — | ✓ |
+| credit-card-ai | 智能支付 | — | ✓ |
+| gift-ai | 智能送礼 | — | ✓ |
+| percent-ai | 智能折扣 | — | ✓ |
 
-## 时间（35）
+## 建筑（20）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| store | 商店 | `storefront` | ✓ |
+| landmark | 银行 | `building.columns` | ✓ |
+| home | 首页 | `house` | ✓ |
+| building | 楼房 | `building` | ✓ |
+| building-office | 办公楼 | `building.2` | ✓ |
+| factory | 工厂 | — | ✓ |
+| hospital | 医院 | `cross.case` | ✓ |
+| school | 学校 | `graduationcap` | ✓ |
+| warehouse | 仓库 | — | ✓ |
+| hotel | 酒店 | `bed.double` | ✓ |
+| lighthouse | 灯塔 | `lighthouse` | ✓ |
+| garage | 车库 | `door.garage.closed` | ✓ |
+| bridge | 桥 | — | ✓ |
+| castle | 城堡 | `building.columns` | ✓ |
+| pyramid | 棱锥 | `pyramid` | ✓ |
+| store-ai | 智能店铺 | — | ✓ |
+| home-ai | 智能家居 | — | ✓ |
+| building-ai | 智能楼宇 | — | ✓ |
+| factory-ai | 智能制造 | — | ✓ |
+| landmark-ai | 智能政务 | — | ✓ |
+
+## 时间（39）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1029,13 +1202,13 @@
 | calendar-days | 月历 | — | ✓ |
 | calendar-week | 周历 | — | ✓ |
 | clock | 时间 | `clock` | ✓ |
+| clock-dot | 时钟提醒 | — | ✓ |
 | alarm-clock | 闹钟 | `alarm` | ✓ |
 | wristwatch | 腕表 | `applewatch` | ✓ |
 | history | 历史记录 | `clock.arrow.circlepath` | ✓ |
 | hourglass | 沙漏 | `hourglass` | ✓ |
 | stopwatch | 秒表 | `stopwatch` | ✓ |
 | timer | 计时器 | `timer` | ✓ |
-| metronome | 节拍器 | `metronome` | ✓ |
 | clock-plus | 添加时间 | — | ✓ |
 | clock-check | 准时 | `clock.badge.checkmark` | ✓ |
 | clock-alert | 超时提醒 | `clock.badge.exclamationmark` | ✓ |
@@ -1060,8 +1233,12 @@
 | calendars | 多个日历 | — | ✓ |
 | clock-fading | 等待中 | `clock.badge.questionmark` | ✓ |
 | timer-reset | 计时重置 | — | ✓ |
+| calendar-ai | 智能日程 | — | ✓ |
+| history-ai | 智能记忆 | — | ✓ |
+| clock-ai | 智能定时 | — | ✓ |
+| timer-ai | 智能计时 | — | ✓ |
 
-## 天气（44）
+## 天气（46）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1109,8 +1286,10 @@
 | zap-off | 断电 | `bolt.slash` | ✓ |
 | snowman | 雪人 | — | ✓ |
 | sun-medium | 中等日照 | `sun.min` | ✓ |
+| sun-ai | 智能补光 | — | ✓ |
+| cloud-ai | 智能云 | — | ✓ |
 
-## 自然（32）
+## 自然（20）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1123,12 +1302,6 @@
 | flame | 火焰 | `flame` | ✓ |
 | waves | 海浪 | `water.waves` | ✓ |
 | planet | 行星 | — | ✓ |
-| paw | 爪印 | `pawprint` | ✓ |
-| cat | 猫 | `cat` | ✓ |
-| dog | 狗 | `dog` | ✓ |
-| bird | 鸟 | `bird` | ✓ |
-| fish | 鱼 | `fish` | ✓ |
-| butterfly | 蝴蝶 | — | ✓ |
 | flower-tulip | 郁金香 | — | ✓ |
 | sunflower | 向日葵 | — | ✓ |
 | clover | 四叶草 | — | ✓ |
@@ -1138,6 +1311,19 @@
 | trees | 树林 | — | ✓ |
 | mountain-snow | 雪山 | — | ✓ |
 | volcano | 火山 | — | ✓ |
+| solar-panel | 太阳能板 | — | ✓ |
+| leaf-ai | 植物识别 | — | ✓ |
+
+## 动物（13）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| paw | 爪印 | `pawprint` | ✓ |
+| cat | 猫 | `cat` | ✓ |
+| dog | 狗 | `dog` | ✓ |
+| bird | 鸟 | `bird` | ✓ |
+| fish | 鱼 | `fish` | ✓ |
+| butterfly | 蝴蝶 | — | ✓ |
 | feather | 羽毛 | — | ✓ |
 | snail | 蜗牛 | — | ✓ |
 | turtle | 乌龟 | `tortoise` | ✓ |
@@ -1145,34 +1331,25 @@
 | bee | 蜜蜂 | — | ✓ |
 | ladybug | 瓢虫 | `ladybug` | ✓ |
 | owl | 猫头鹰 | — | ✓ |
-| solar-panel | 太阳能板 | — | ✓ |
 
-## 家居（61）
+## 家居（43）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
-| home | 首页 | `house` | ✓ |
-| building | 楼房 | `building` | ✓ |
-| building-office | 办公楼 | `building.2` | ✓ |
-| factory | 工厂 | — | ✓ |
-| hospital | 医院 | `cross.case` | ✓ |
-| school | 学校 | `graduationcap` | ✓ |
 | door | 门 | `door.left.hand.closed` | ✓ |
 | bed | 床 | `bed.double` | ✓ |
 | sofa | 沙发 | `sofa` | ✓ |
+| chaise-longue | 贵妃椅 | — | ✓ |
 | lamp | 台灯 | `lamp.desk` | ✓ |
 | lightbulb | 灯泡 | `lightbulb` | ✓ |
 | fan | 风扇 | `fan` | ✓ |
 | thermostat | 温控器 | `thermometer.sun` | ✓ |
-| socket | 插座 | `poweroutlet.type.b` | ✓ |
 | plant | 盆栽 | `leaf` | ✓ |
 | bath | 浴缸 | `bathtub` | ✓ |
 | shower | 淋浴 | `shower` | ✓ |
 | window-frame | 窗户 | `window.casement` | ✓ |
 | candle | 蜡烛 | — | ✓ |
-| warehouse | 仓库 | — | ✓ |
 | door-open | 开门 | `door.left.hand.open` | ✓ |
-| garage | 车库 | `door.garage.closed` | ✓ |
 | doorbell | 门铃 | — | ✓ |
 | desk-lamp | 摇臂台灯 | `lamp.desk` | ✓ |
 | floor-lamp | 落地灯 | `lamp.floor` | ✓ |
@@ -1185,17 +1362,8 @@
 | fireplace | 壁炉 | `fireplace` | ✓ |
 | smoke-detector | 烟雾报警器 | — | ✓ |
 | washing-machine | 洗衣机 | `washer` | ✓ |
-| dishwasher | 洗碗机 | `dishwasher` | ✓ |
-| fridge | 冰箱 | `refrigerator` | ✓ |
-| microwave | 微波炉 | `microwave` | ✓ |
-| oven | 烤箱 | `oven` | ✓ |
-| toaster | 烤面包机 | — | ✓ |
-| kettle | 水壶 | — | ✓ |
-| cooking-pot | 汤锅 | — | ✓ |
-| frying-pan | 平底锅 | `frying.pan` | ✓ |
 | robot-vacuum | 扫地机 | — | ✓ |
 | iron | 熨斗 | — | ✓ |
-| hanger | 衣架 | `hanger` | ✓ |
 | armchair | 扶手椅 | `chair.lounge` | ✓ |
 | chair | 椅子 | `chair` | ✓ |
 | bed-double | 双人床 | `bed.double` | ✓ |
@@ -1209,17 +1377,15 @@
 | brush-cleaning | 清洁刷 | — | ✓ |
 | map-pin-house | 家庭地址 | — | ✓ |
 | broom-sparkles | 智能清理 | — | ✓ |
-| hair-dryer | 吹风机 | — | ✓ |
-| comb | 梳子 | — | ✓ |
 | smart-lock | 智能门锁 | — | ✓ |
+| lightbulb-ai | 智能灵感 | — | ✓ |
 
-## 饮食（29）
+## 饮食（25）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
 | coffee | 咖啡 | `cup.and.saucer` | ✓ |
 | mug | 马克杯 | `mug` | ✓ |
-| utensils | 餐具 | `fork.knife` | ✓ |
 | cake | 蛋糕 | `birthday.cake` | ✓ |
 | apple | 苹果 | `apple.logo` | ✓ |
 | wine | 红酒 | `wineglass` | ✓ |
@@ -1227,12 +1393,9 @@
 | cup-soda | 汽水 | `takeoutbag.and.cup.and.straw` | ✓ |
 | pizza | 披萨 | — | ✓ |
 | ice-cream | 冰淇淋 | `snowflake` | ✓ |
-| utensils-crossed | 餐厅 | `fork.knife` | ✓ |
-| chef-hat | 厨师帽 | — | ✓ |
 | glass-water | 水杯 | — | ✓ |
 | cocktail | 鸡尾酒 | — | ✓ |
 | wine-off | 禁酒 | — | ✓ |
-| teapot | 茶壶 | — | ✓ |
 | milk | 牛奶 | — | ✓ |
 | cake-slice | 蛋糕切块 | — | ✓ |
 | cookie | 饼干 | — | ✓ |
@@ -1247,7 +1410,26 @@
 | soup | 汤 | — | ✓ |
 | burger | 汉堡 | — | ✓ |
 
-## 出行与地图（49）
+## 厨房（14）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| utensils | 餐具 | `fork.knife` | ✓ |
+| dishwasher | 洗碗机 | `dishwasher` | ✓ |
+| fridge | 冰箱 | `refrigerator` | ✓ |
+| microwave | 微波炉 | `microwave` | ✓ |
+| oven | 烤箱 | `oven` | ✓ |
+| toaster | 烤面包机 | — | ✓ |
+| kettle | 水壶 | — | ✓ |
+| cooking-pot | 汤锅 | — | ✓ |
+| frying-pan | 平底锅 | `frying.pan` | ✓ |
+| utensils-crossed | 餐厅 | `fork.knife` | ✓ |
+| chef-hat | 厨师帽 | — | ✓ |
+| teapot | 茶壶 | — | ✓ |
+| chef-hat-ai | 智能食谱 | — | ✓ |
+| cooking-pot-ai | 智能烹饪 | — | ✓ |
+
+## 出行与地图（52）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1257,6 +1439,7 @@
 | globe | 地球 | `globe` | ✓ |
 | navigation | 导航 | `location` | ✓ |
 | compass | 指南针 | `safari` | ✓ |
+| pocket-compass | 怀表指南针 | — | ✓ |
 | compass-3 | 探索 | `safari` | ✓ |
 | route | 路线 | `point.topleft.down.to.point.bottomright.curvepath` | ✓ |
 | signpost | 路标 | `signpost.right` | ✓ |
@@ -1264,10 +1447,8 @@
 | ticket | 票 | `ticket` | ✓ |
 | boarding-pass | 登机牌 | `airplane.ticket` | ✓ |
 | passport | 护照 | — | ✓ |
-| hotel | 酒店 | `bed.double` | ✓ |
 | tent | 帐篷 | `tent` | ✓ |
 | anchor | 锚 | `anchor` | ✓ |
-| lighthouse | 灯塔 | `lighthouse` | ✓ |
 | traffic-light | 红绿灯 | `light.beacon.max` | ✓ |
 | parking | 停车场 | `parkingsign` | ✓ |
 | map-pin-plus | 添加位置 | `mappin.and.ellipse` | ✓ |
@@ -1276,6 +1457,7 @@
 | map-pin-x | 删除位置 | — | ✓ |
 | map-pin-off | 位置关闭 | `mappin.slash` | ✓ |
 | locate | 定位 | `scope` | ✓ |
+| locate-2 | 定位（圆环） | — | ✓ |
 | locate-fixed | 已定位 | `location.viewfinder` | ✓ |
 | locate-off | 定位关闭 | `location.slash` | ✓ |
 | location-arrow | 当前位置 | `location` | ✓ |
@@ -1285,8 +1467,6 @@
 | directions | 路线指引 | `arrow.triangle.turn.up.right.diamond` | ✓ |
 | signpost-big | 岔路路标 | `signpost.right.and.left` | ✓ |
 | road | 道路 | `road.lanes` | ✓ |
-| bridge | 桥 | — | ✓ |
-| castle | 城堡 | `building.columns` | ✓ |
 | suitcase-rolling | 拉杆箱 | `suitcase.rolling` | ✓ |
 | tickets | 多张票 | `ticket` | ✓ |
 | map-minus | 移除地图 | — | ✓ |
@@ -1300,8 +1480,13 @@
 | flag-triangle-right | 三角旗 | `flag` | ✓ |
 | beach-umbrella | 遮阳伞 | `beach.umbrella` | ✓ |
 | ferris-wheel | 摩天轮 | `ferris.wheel` | ✓ |
+| globe-ai | 联网搜索 | — | ✓ |
+| map-ai | 智能地图 | — | ✓ |
+| map-pin-ai | 智能定位 | — | ✓ |
+| luggage-ai | 智能旅行 | — | ✓ |
+| route-ai | 智能路线 | — | ✓ |
 
-## 交通（48）
+## 交通（51）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1345,6 +1530,7 @@
 | ship-wheel | 船舵 | `helm` | ✓ |
 | shipping-container | 集装箱 | `shippingbox` | ✓ |
 | steering-wheel | 方向盘 | `steeringwheel` | ✓ |
+| steering-wheel-2 | 方向盘（方毂） | — | ✓ |
 | oil-can | 机油 | `oilcan` | ✓ |
 | car-key | 车钥匙 | `key.car.radiowaves.forward` | ✓ |
 | car-battery | 汽车电瓶 | `minus.plus.batteryblock` | ✓ |
@@ -1353,8 +1539,10 @@
 | ev-charger-check | 充电完成 | `ev.charger` | ✓ |
 | traffic-cone | 路障 | — | ✓ |
 | construction | 施工路栏 | — | ✓ |
+| rocket-ai | 智能部署 | — | ✓ |
+| plane-ai | 智能行程 | — | ✓ |
 
-## 工具（46）
+## 工具（58）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1386,6 +1574,7 @@
 | spray-can | 喷漆 | — | ✓ |
 | swatch-book | 色卡 | `swatchpalette` | ✓ |
 | stamp | 印章 | — | ✓ |
+| rubber-stamp | 橡皮图章 | — | ✓ |
 | pencil-ruler | 铅笔和尺子 | `pencil.and.ruler` | ✓ |
 | triangle-ruler | 三角尺 | `triangle` | ✓ |
 | protractor | 量角器 | — | ✓ |
@@ -1404,8 +1593,19 @@
 | vector-square | 矢量方框 | — | ✓ |
 | vector-polygon | 矢量多边形 | — | ✓ |
 | spline-pointer | 曲线工具 | — | ✓ |
+| crop-ai | 智能裁剪 | — | ✓ |
+| scissors-ai | 智能抠图 | — | ✓ |
+| lasso-ai | 智能选区 | — | ✓ |
+| paintbrush-ai | 智能绘画 | — | ✓ |
+| palette-ai | 智能配色 | — | ✓ |
+| paint-bucket-ai | 智能填充 | — | ✓ |
+| pen-tool-ai | 智能矢量 | — | ✓ |
+| pipette-ai | 智能取色 | — | ✓ |
+| wrench-ai | 智能修复 | — | ✓ |
+| hammer-ai | 智能构建 | — | ✓ |
+| toolbox-ai | 智能工具箱 | — | ✓ |
 
-## 开发（60）
+## 开发（81）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1424,10 +1624,12 @@
 | variable | 变量 | — | ✓ |
 | regex | 正则表达式 | `asterisk` | ✓ |
 | cube | 立方体 | `cube` | ✓ |
+| cube-2 | 立方体（分层） | — | ✓ |
 | layers | 图层 | `square.3.layers.3d` | ✓ |
 | puzzle | 拼图 | `puzzlepiece` | ✓ |
 | component | 组件 | `square.on.square` | ✓ |
 | workflow | 工作流 | `flowchart` | ✓ |
+| workflow-steps | 流程步骤 | — | ✓ |
 | network | 网络 | `network` | ✓ |
 | square-terminal | 终端（方形） | `apple.terminal` | ✓ |
 | square-code | 代码（方形） | `chevron.left.forwardslash.chevron.right` | ✓ |
@@ -1452,6 +1654,7 @@
 | blocks | 积木 | `square.grid.2x2` | ✓ |
 | parentheses | 圆括号 | `parentheses` | ✓ |
 | bot | 机器人 | — | ✓ |
+| bot-visor | 机器人（面罩） | — | ✓ |
 | bot-off | 机器人关闭 | — | ✓ |
 | circuit-board | 电路板 | `cpu` | ✓ |
 | diff | 差异 | `plus.forwardslash.minus` | ✓ |
@@ -1460,6 +1663,7 @@
 | sitemap | 站点地图 | — | ✓ |
 | git-graph | 提交图 | — | ✓ |
 | git-merge-conflict | 合并冲突 | — | ✓ |
+| git-conflict | Git 冲突 | — | ✓ |
 | logs | 日志 | — | ✓ |
 | lambda | Lambda | — | ✓ |
 | axis-3d | 三维坐标轴 | `move.3d` | ✓ |
@@ -1469,8 +1673,25 @@
 | database-backup | 数据库备份 | `cylinder` | ✓ |
 | database-zap | 数据库加速 | `cylinder` | ✓ |
 | globe-code | 网页代码 | — | ✓ |
+| workflow-ai | 智能工作流 | — | ✓ |
+| layers-ai | 智能分层 | — | ✓ |
+| cube-ai | 智能建模 | — | ✓ |
+| database-ai | 智能数据库 | — | ✓ |
+| network-ai | 思维导图 | — | ✓ |
+| code-ai | 智能编程 | — | ✓ |
+| terminal-ai | 智能终端 | — | ✓ |
+| bug-ai | 智能排错 | — | ✓ |
+| git-branch-ai | 智能分支 | — | ✓ |
+| git-pull-request-ai | 智能代码审查 | — | ✓ |
+| blocks-ai | 智能搭建 | — | ✓ |
+| puzzle-ai | 智能插件 | — | ✓ |
+| function-ai | 智能公式 | — | ✓ |
+| webhook-ai | 智能回调 | — | ✓ |
+| braces-ai | 智能代码段 | — | ✓ |
+| variable-ai | 智能变量 | — | ✓ |
+| binary-ai | 智能数据 | — | ✓ |
 
-## 科学（21）
+## 科学（23）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1495,12 +1716,15 @@
 | radiation | 辐射 | — | ✓ |
 | dna-off | DNA 关闭 | — | ✓ |
 | flask-off | 烧瓶关闭 | — | ✓ |
+| telescope-ai | 深度研究 | — | ✓ |
+| atom-ai | 智能科学 | — | ✓ |
 
-## 教育（21）
+## 教育（25）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
 | book | 书本 | `book` | ✓ |
+| book-spine | 精装书 | — | ✓ |
 | book-open | 打开的书 | `book.pages` | ✓ |
 | book-marked | 书签书本 | `book.closed` | ✓ |
 | graduation-cap | 学士帽 | `graduationcap` | ✓ |
@@ -1521,8 +1745,11 @@
 | globe-stand | 地球仪 | `globe.desk` | ✓ |
 | book-open-text | 打开的书本文字 | — | ✓ |
 | book-a | 字典 | — | ✓ |
+| book-open-ai | 智能阅读 | — | ✓ |
+| book-ai | 知识库 | — | ✓ |
+| graduation-cap-ai | 智能学习 | — | ✓ |
 
-## 健康（37）
+## 健康（39）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1563,8 +1790,10 @@
 | hospital-bed | 病床 | `bed.double` | ✓ |
 | sleep | 睡眠 | `zzz` | ✓ |
 | walker | 助行器 | `figure.walk.motion` | ✓ |
+| brain-ai | 深度思考 | — | ✓ |
+| stethoscope-ai | 智能问诊 | — | ✓ |
 
-## 运动与游戏（23）
+## 运动（22）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1572,7 +1801,6 @@
 | medal | 奖牌 | `medal` | ✓ |
 | target | 靶心 | `target` | ✓ |
 | dumbbell | 哑铃 | `dumbbell` | ✓ |
-| dice | 骰子 | `dice` | ✓ |
 | soccer-ball | 足球 | `soccerball` | ✓ |
 | basketball | 篮球 | `basketball` | ✓ |
 | whistle | 口哨 | — | ✓ |
@@ -1588,9 +1816,9 @@
 | skateboard | 滑板 | `skateboard` | ✓ |
 | kettlebell | 壶铃 | `dumbbell` | ✓ |
 | podium | 领奖台 | — | ✓ |
-| dartboard | 飞镖靶 | `target` | ✓ |
 | jump-rope | 跳绳 | `figure.jumprope` | ✓ |
 | running-shoe | 跑鞋 | `shoe` | ✓ |
+| target-ai | 智能投放 | — | ✓ |
 
 ## 形状（28）
 
@@ -1619,8 +1847,22 @@
 | trapezoid | 梯形 | — | ✓ |
 | cylinder | 圆柱 | `cylinder` | ✓ |
 | cone | 圆锥 | `cone` | ✓ |
-| pyramid | 棱锥 | `pyramid` | ✓ |
 | cross | 十字 | `cross` | ✓ |
 | circle-off | 圆形（关闭） | — | ✓ |
 | cuboid | 长方体 | — | ✓ |
 | dot | 圆点 | — | ✓ |
+| shapes-ai | 智能图形 | — | ✓ |
+
+## 服饰与美妆（9）
+
+| 名称 | 中文 | SF Symbols | 已画 |
+| --- | --- | --- | --- |
+| glasses | 眼镜 | `eyeglasses` | ✓ |
+| shirt | 衣服 | `tshirt` | ✓ |
+| lipstick | 口红 | — | ✓ |
+| nail-polish | 指甲油 | — | ✓ |
+| perfume | 香水 | — | ✓ |
+| hanger | 衣架 | `hanger` | ✓ |
+| hair-dryer | 吹风机 | — | ✓ |
+| comb | 梳子 | — | ✓ |
+| shirt-ai | 智能试衣 | — | ✓ |

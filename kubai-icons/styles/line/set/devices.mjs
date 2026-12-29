@@ -53,8 +53,13 @@ function bars(g, lit) {
 const phone = (g) => { const y = 1 + g.s + 2 + g.h + Math.max(0, g.s - 2); return [shell(g.box(4, 1, 16, 22, 4.5), { n: 'phone', role: P }), line(g.seg(10, y, 14, y), { n: 'island', role: D, on: 'phone' })]; };
 // A memory card by its outer edge: x 3..21, the top-right corner cut at 45° (as save's disk).
 const card = (g) => { const { h } = g; return g.polygon([[3 + h, 1 + h], [15.5, 1 + h], [21 - h, 6.5], [21 - h, 23 - h], [3 + h, 23 - h]], [3.5 - h, 1, 1, 3.5 - h, 3.5 - h]); };
-// The bolt of battery-charging, scaled by k about (cx, cy); a solid shape.
-export const bolt = (g, cx, cy, k) => g.polygon([[13, 4], [7, 13], [10.5, 13], [9, 20], [15, 11], [11.5, 11]].map(([x, y]) => [cx + (x - 11) * k, cy + (y - 12) * k]), [0.8 * k, 0.8 * k, 0, 0.8 * k, 0.8 * k, 0]);
+// A lightning bolt in one bent line about (12, cy), reaching r above and below by the centre
+// line. Knocked out of the fill it is slimmer and its middle step slopes down a little, so the sharp
+// turns leave no scrap of ink between the strokes.
+function zigzag(g, ctx, cy, r) {
+  const a = 0.16 * r, fill = ctx?.variant === 'fill', b = 0.75 + (fill ? 0.14 : 0.2) * r, m = fill ? 0.4 + 0.06 * r : 0;
+  return g.pl([[12 + a, cy - r], [12 - b, cy - m], [12 + b, cy + m], [12 - a, cy + r]]);
+}
 // A hard drive laid low (y 11..23), with the light and the read bar of hard-drive.
 const drive = (g) => [
   shell(g.box(1, 11, 22, 12, 3.5), { n: 'case', role: P }),
@@ -288,7 +293,7 @@ const icons = {
     weights: { [P]: 0.9, [D]: 0.1 },
     draw(g) {
       const { s, h } = g, y0 = 1 + s + counterOf(s) + h;
-      return [shell(g.box(4, 1, 16, 22, 8), { n: 'body', role: P }), line(g.seg(12, y0, 12, y0 + 3.5), { n: 'wheel', role: D, on: 'body' })];
+      return [shell(g.box(4, 1, 16, 22, 6.75), { n: 'body', role: P }), line(g.seg(12, y0, 12, y0 + 2), { n: 'wheel', role: D, on: 'body' })];
     },
     // 滚轮向下滚动两下
     fx: { t: 'keys', on: ['wheel'], y: [1.2, 0, 1.2], ms: 560 }
@@ -377,16 +382,16 @@ const icons = {
     fx: [{ t: 'draw', on: ['bar'] }, { t: 'keys', on: ['led'], a: [0.2, 1, 0.2, 1] }]
   },
   cpu: {
-    label: '处理器', key: 'square',
-    plan: '主体：芯片外壳；辅助：四边各两根引脚；细节：中间的核心（小方框）',
-    weights: { [P]: 0.6, [S]: 0.2, [D]: 0.2 },
+    label: '处理器', key: 'live',
+    plan: '主体：芯片外壳；辅助：四边各两根引脚（伸到画布边）；细节：中间的核心（小方框，离外壳内沿 2，内部留空 4）',
+    weights: { [P]: 0.55, [S]: 0.2, [D]: 0.25 },
     draw(g) {
-      const { h } = g, e = Math.max(0, g.s - 2) * 0.5, pins = [9, 15].flatMap((v) => [g.seg(v, 2 + h, v, 5 + h), g.seg(v, 22 - h, v, 19 - h), g.seg(2 + h, v, 5 + h, v), g.seg(22 - h, v, 19 - h, v)]).join('');
+      const { h } = g, e = Math.max(0, g.s - 2) * 0.5, pins = [9, 15].flatMap((v) => [g.seg(v, 1 + h, v, 4 + h), g.seg(v, 23 - h, v, 20 - h), g.seg(1 + h, v, 4 + h, v), g.seg(23 - h, v, 20 - h, v)]).join('');
       return [
         line(pins, { n: 'pins', role: S }),
-        shell(g.box(5, 5, 14, 14, 3.5), { n: 'chip', role: P }),
+        shell(g.box(4, 4, 16, 16, 4), { n: 'chip', role: P }),
         // the core keeps the counter from the chip at heavy strokes
-        shell(g.box(9 + e, 9 + e, 6 - 2 * e, 6 - 2 * e, 1.5), { n: 'core', role: D, on: 'chip' })
+        shell(g.box(8 + e, 8 + e, 8 - 2 * e, 8 - 2 * e, 1.75), { n: 'core', role: D, on: 'chip' })
       ];
     },
     // 核心跳动两下，表示正在运算
@@ -576,12 +581,12 @@ const icons = {
     plan: '主体：圆形机头；辅助：镜头（圆环，与相机相同，随字重缩小）和支架（立杆和底座，与显示器相同）',
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g, ctx) {
-      const { s, h } = g, R = 4 - (s - 2) * 0.5;
+      const { s, h } = g, R = 4.75 - (s - 2) * 0.5;
       return [
         shell(g.ring(12, 10, 9), { n: 'head', role: P }),
         // fill: the ink dot in the middle of the lens stays one stroke across
         line(g.ring(12, 10, ctx?.variant === 'fill' ? Math.max(R, 1.5 * s) : R), { n: 'lens', role: S, on: 'head' }),
-        line(g.seg(12, 19 - h, 12, 23 - h) + g.span(7, 23 - h, 17, 23 - h), { n: 'stand', role: S })
+        line(g.seg(12, 19 - h, 12, 23 - h) + g.span(5, 23 - h, 19, 23 - h), { n: 'stand', role: S })
       ];
     },
     fx: { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55, 1.08], ms: 520 }
@@ -784,13 +789,9 @@ const icons = {
   },
   'smartphone-charging': {
     label: '手机充电', key: 'portrait', fit: 'y',
-    plan: '同手机；细节：机身中间的闪电（实心，缩小到电池充电闪电的六成，在听筒条和下沿之间居中，离两者至少 2）',
-    weights: { [P]: 0.8, [D]: 0.2 },
-    draw(g) {
-      const { s } = g, k = 0.6 - Math.max(0, s - 2) * 0.15, cy = (1 + 2 * s + 2 + Math.max(0, s - 2) + 23 - s) / 2;
-      const pts = [[13, 4], [7, 13], [10.5, 13], [9, 20], [15, 11], [11.5, 11]].map(([x, y]) => [12 + (x - 11) * k, cy + (y - 12) * k]);
-      return [...phone(g), solid(g.polygon(pts, [0.8 * k, 0.8 * k, 0, 0.8 * k, 0.8 * k, 0]), { n: 'bolt', role: D, on: 'phone' })];
-    },
+    plan: '主体：机身（同手机，去掉听筒条，把位置留给闪电）；细节：机身中间的闪电（一笔折线，与充电桩同一画法）',
+    weights: { [P]: 0.78, [D]: 0.22 },
+    draw(g, ctx) { return [phone(g)[0], line(zigzag(g, ctx, 12, 5), { n: 'bolt', role: D, on: 'phone' })]; },
     // 充电中: the bolt blinks
     fx: { t: 'keys', on: ['bolt'], a: [0.2, 1, 0.2, 1], ms: 760 }
   },
@@ -984,15 +985,15 @@ const icons = {
   },
   charger: {
     label: '充电器', key: 'portrait', fit: 'y',
-    plan: '主体：充电头（圆角方块）；辅助：上方两根插脚（与插头相同）；细节：中间的闪电（实心，随字重缩小，离机身内沿留 2，只能画得小）。插脚细、机身重，机身下沿收到 22',
-    weights: { [P]: 0.76, [S]: 0.18, [D]: 0.06 },
+    plan: '主体：充电头（圆角方块）；辅助：上方两根插脚（与插头相同）；细节：中间的闪电（一笔折线，与充电桩同一画法）。插脚细、机身重，机身下沿收到 22',
+    weights: { [P]: 0.67, [S]: 0.16, [D]: 0.17 },
     allow: { keyline: '插脚细、机身重，按光学中心机身下沿收到 22' },
-    draw(g) {
-      const { s, h } = g;
+    draw(g, ctx) {
+      const { h } = g;
       return [
-        line(g.seg(9, 1 + h, 9, 7 + h) + g.seg(15, 1 + h, 15, 7 + h), { n: 'prongs', role: S }),
-        shell(g.box(4, 7, 16, 15, 4), { n: 'body', role: P }),
-        solid(bolt(g, 12, 14.5, (15 - 2 * s - 2 * counterOf(s)) / 16), { n: 'bolt', role: D, on: 'body' })
+        line(g.seg(9, 1 + h, 9, 6 + h) + g.seg(15, 1 + h, 15, 6 + h), { n: 'prongs', role: S }),
+        shell(g.box(4, 6, 16, 16, 4), { n: 'body', role: P }),
+        line(zigzag(g, ctx, 14, 3 - Math.max(0, h - 1) * 2), { n: 'bolt', role: D, on: 'body' })
       ];
     },
     fx: { t: 'keys', on: ['bolt'], a: [0.2, 1, 0.2, 1], ms: 760 }
@@ -1000,10 +1001,10 @@ const icons = {
   'wireless-charger': {
     anchor: 'base',
     label: '无线充电器', key: 'square',
-    plan: '主体：扁平的充电板；辅助：上方的闪电（实心，表示隔空充电）',
-    allow: { keyline: '闪电上端是倒圆的尖角，离方形参考线上沿约 2，不再放大以免贴近充电板', size: '充电板扁平，上方只有一道闪电，凸包是窄的三角形' },
-    weights: { [P]: 0.78, [S]: 0.22 },
-    draw(g) { return [shell(g.box(2, 16, 20, 6, 3), { n: 'pad', role: P }), solid(bolt(g, 12, 8, 0.8), { n: 'bolt', role: S })]; },
+    plan: '主体：扁平的充电板；辅助：上方的闪电（一笔折线，表示隔空充电）',
+    allow: { size: '充电板扁平，上方只有一道闪电，凸包是窄的三角形' },
+    weights: { [P]: 0.68, [S]: 0.32 },
+    draw(g) { return [shell(g.box(2, 16, 20, 6, 3), { n: 'pad', role: P }), line(zigzag(g, null, 8, 5), { n: 'bolt', role: S })]; },
     fx: { t: 'keys', on: ['bolt'], y: [-0.8, 0], a: [0.3, 1], ms: 560 }
   },
   'smart-speaker': {
@@ -1027,12 +1028,12 @@ const icons = {
     light: [], // one object (GUIDE.md §4.2)
     plan: '主体：窄长的表壳；辅助：上下两段表带（与智能手表同一做法，比它窄）',
     weights: { [P]: 0.7, [S]: 0.3 },
-    allow: { size: '手环本身窄长，宽 14，比智能手表窄' },
+    allow: { size: '手环本身窄长，宽 12，比智能手表窄' },
     draw(g) {
       const { h } = g;
-      return [line(strap(g, 4 + h, true, 6), { n: 'top', role: S }), line(strap(g, 20 - h, false, 6), { n: 'bottom', role: S }), shell(g.box(5, 4, 14, 16, 4), { n: 'case', role: P })];
+      return [line(strap(g, 5 + h, true, 6), { n: 'top', role: S }), line(strap(g, 19 - h, false, 6), { n: 'bottom', role: S }), shell(g.box(6, 5, 12, 14, 3.75), { n: 'case', role: P })];
     },
-    area: (g) => [{ n: 'top', d: g.rr(9, 1 + g.h, 6, 3, [1, 1, 0, 0]) }, { n: 'bottom', d: g.rr(9, 20, 6, 3 - g.h, [0, 0, 1, 1]) }],
+    area: (g) => [{ n: 'top', d: g.rr(9, 1 + g.h, 6, 4, [1, 1, 0, 0]) }, { n: 'bottom', d: g.rr(9, 19, 6, 4 - g.h, [0, 0, 1, 1]) }],
     fx: { t: 'shake', on: 'all', x: 0.6, ms: 480 }
   },
   'hard-drive-download': {
@@ -1200,7 +1201,7 @@ const icons = {
     weights: { [P]: 0.75, [D]: 0.25 },
     draw(g) {
       const { h } = g;
-      return [shell(g.box(1, 3, 22, 18, 4.5), { n: 'pad', role: P }), line(g.seg(1 + h, 14, 23 - h, 14), { n: 'bar', role: D, on: 'pad' }), line(g.seg(12, 14, 12, 21 - h), { n: 'split', role: D, on: 'pad' })];
+      return [shell(g.box(1, 3, 22, 18, 5.5), { n: 'pad', role: P }), line(g.seg(1 + h, 15, 23 - h, 15), { n: 'bar', role: D, on: 'pad' }), line(g.seg(12, 15, 12, 21 - h), { n: 'split', role: D, on: 'pad' })];
     },
     // 按下: the pad clicks in
     fx: { t: 'keys', on: 'all', o: [12, 12], s: [0.93], ms: 240 }
@@ -1412,10 +1413,10 @@ const icons = {
     weights: { [P]: 1 },
     draw(g) {
       // the key above, by its outer edge; the others are it turned by quarter turns about the centre
-      const up = [[8, 1], [16, 1], [16, 6.5], [12, 10.5], [8, 6.5]], turn = ([x, y]) => [24 - y, x];
+      const up = [[7, 1], [17, 1], [17, 5.5], [12, 10.5], [7, 5.5]], turn = ([x, y]) => [24 - y, x];
       const keys = [up];
       for (let i = 1; i < 4; i++) keys.push(keys[i - 1].map(turn));
-      return ['up', 'right', 'down', 'left'].map((k, i) => shell(g.polygon(inset(keys[i], g.h), [2.25, 2.25, 0.8, 1, 0.8]), { n: k, role: P }));
+      return ['up', 'right', 'down', 'left'].map((k, i) => shell(g.polygon(inset(keys[i], g.h), [2, 2, 0.8, 1, 0.8]), { n: k, role: P }));
     },
     // The pad is played round: up, right, down and left are pressed in turn, each toward the centre.
     fx: [

@@ -11,7 +11,7 @@ const tilt = (o, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 
 
 // The closed book (book, book-marked): a cover with the page block rolled round its bottom-left
 // corner. The corner and the roll share one centre (6.5, 19.5) at every weight.
-const cover = (g) => shell(g.box(3, 1, 18, 22, [4, 3, 3, 3.5]), { n: 'cover', role: P });
+const cover = (g) => shell(g.box(3, 1, 18, 22, [4, 5, 5, 3.5]), { n: 'cover', role: P });
 // In the fill variant the roll would run along the inside of the cover's edge, so there the
 // line goes straight across and cuts the page block off the cover (out through both sides).
 const pages = (g, ctx) => {
@@ -55,7 +55,7 @@ const SET = {
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g, ctx) {
       const { h, s } = g, top = [[3 + h, 1 + h], [21 - h, 1 + h]];
-      const front = ctx?.variant === 'fill' ? shell(g.polygon([[3 + h, 16 + h - s], ...top, [21 - h, 16 + h - s]], [0, 4 - h, 3 - h, 0]), { n: 'front', role: P, ghost: true, occ: true }) : line(g.polygon([[3 + h, 19.5], ...top, [21 - h, 16 + h], [6.5, 16 + h]], [0, 4 - h, 3 - h, 0, 0]).replace(/Z$/, `A${n(3.5 - h)} ${n(3.5 - h)} 0 0 0 ${n(3 + h)} 19.5Z`), { n: 'front', role: P, ghost: true });
+      const front = ctx?.variant === 'fill' ? shell(g.polygon([[3 + h, 16 + h - s], ...top, [21 - h, 16 + h - s]], [0, 4 - h, 5 - h, 0]), { n: 'front', role: P, ghost: true, occ: true }) : line(g.polygon([[3 + h, 19.5], ...top, [21 - h, 16 + h], [6.5, 16 + h]], [0, 4 - h, 5 - h, 0, 0]).replace(/Z$/, `A${n(3.5 - h)} ${n(3.5 - h)} 0 0 0 ${n(3 + h)} 19.5Z`), { n: 'front', role: P, ghost: true });
       return [cover(g), pages(g, ctx), front];
     },
     // 翻开封面: the cover swings open on the spine and closes, narrowing with the turn, the stroke
@@ -354,7 +354,7 @@ Object.assign(SET, {
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g, ctx) {
       const k = 1 - 0.3 * Math.max(0, g.s - 2), P0 = ([x, y]) => [12 + (x - 12) * k, 10 + (y - 10) * k];
-      const L = [9.25, 13.5], T = [12, 6.5], R = [14.75, 13.5], t = 2.5 / 7, a = [L[0] + (T[0] - L[0]) * t, L[1] + (T[1] - L[1]) * t], c = [R[0] + (T[0] - R[0]) * t, a[1]];
+      const L = [8.75, 13.5], T = [12, 6.5], R = [15.25, 13.5], t = 2.5 / 7, a = [L[0] + (T[0] - L[0]) * t, L[1] + (T[1] - L[1]) * t], c = [R[0] + (T[0] - R[0]) * t, a[1]];
       return [cover(g), { ...pages(g, ctx), role: P }, line(g.pl([L, T, R].map(P0)), { n: 'letter', role: D, on: 'cover', part: 'A' }), line(g.seg(...P0(a), ...P0(c)), { n: 'bar', role: D, on: 'cover', part: 'A' })];
     },
     // 查字典: the letter is written on the cover, its legs and then its bar

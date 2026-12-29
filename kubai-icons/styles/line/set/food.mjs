@@ -217,7 +217,7 @@ const F = {
     plan: '主体：杯身（上宽下窄）；辅助：拱起的杯盖（与杯口同宽，不出头，免得读成垃圾桶）和吸管（从杯盖顶上伸出，向右折）。杯身占六成',
     weights: { [P]: 0.61, [S]: 0.39 },
     draw(g) {
-      const { h } = g, lid = 10, x0 = 3 + h, x1 = 21 - h, sag = 3.3, R = ((x1 - x0) ** 2 / 4 + sag * sag) / (2 * sag);
+      const { h } = g, lid = 10, x0 = 3 + h, x1 = 21 - h, sag = 4, R = ((x1 - x0) ** 2 / 4 + sag * sag) / (2 * sag);
       return [
         shell(g.polygon([[x0, lid], [x1, lid], [18, 22 - h], [6, 22 - h]], [0.6, 0.6, 2.75, 2.75]), { n: 'cup', role: P }),
         line(`M${n(x0)} ${lid}A${n(R)} ${n(R)} 0 0 1 ${n(x1)} ${lid}`, { n: 'lid', role: S }),

@@ -1049,25 +1049,23 @@ Object.assign(more, {
     const c = cubeLines(g, 12, 12, 4.5 + g.h / Math.cos(Math.PI / 6));
     return [solid(c.hex, { n: 'box', role: D, on: 'page', part: 'box' }), line(c.y, { n: 'edges', role: D, on: 'box', part: 'box' })];
   }, 0.3, { t: 'bounce', on: ['box', 'edges'], o: [12, 17], amp: 0.9 }, { allow: { pixel: '等轴的包裹：六边形的竖边按六边形的比例落在半像素上' } }), 0.34, ['box', 'edges']),
-  'file-database': asSymbol(fileWith('数据文件', '一个小数据库（圆柱：顶面椭圆、中间一道弧、两侧和底边；面性里圆柱整块挖空，顶面的下沿和中间的弧画回洞里）', (g, ctx) => {
-    const rx = 4, ry = 2, x0 = 12 - rx, x1 = 12 + rx, top = 8, mid = 12, bot = 16, e = (y, a = rx, b = ry) => `A${n(a)} ${n(b)} 0 0 0 ${n(x1 + a - rx)} ${n(y)}`;
+  'file-database': asSymbol(fileWith('数据文件', '一个小数据库（圆柱：顶面椭圆、两侧和底边，不画中间的弧，内部留空；面性里圆柱整块挖空，顶面的下沿画回洞里）', (g, ctx) => {
+    const rx = 4, ry = 2, x0 = 12 - rx, x1 = 12 + rx, top = 8, bot = 16, e = (y, a = rx, b = ry) => `A${n(a)} ${n(b)} 0 0 0 ${n(x1 + a - rx)} ${n(y)}`;
     if (ctx?.variant === 'fill') {
       const a = rx + g.h, b = ry + g.h;
       // flat ends across the ellipse's upright ends would stand as steps in the hole: there the arcs
       // are flatter curves that run out through its sides
       const arc = (y) => (g.style?.cap === 'flat' ? `M${n(x0 - a / 2)} ${n(y - 0.75)}Q12 ${n(y + 2 * ry + 0.75)} ${n(x1 + a / 2)} ${n(y - 0.75)}` : `M${n(x0)} ${y}` + e(y));
       return [
-        solid(`M${n(x0 - g.h)} ${top}A${n(a)} ${n(b)} 0 0 1 ${n(x1 + g.h)} ${top}V${bot}` + `A${n(a)} ${n(b)} 0 0 1 ${n(x0 - g.h)} ${bot}Z`, { n: 'body', role: D, on: 'page', vc: 2 }),
-        line(arc(top), { n: 'top', role: D, on: 'body', vc: 0 }),
-        line(arc(mid), { n: 'mid', role: D, on: 'body', vc: 1 })
+        solid(`M${n(x0 - g.h)} ${top}A${n(a)} ${n(b)} 0 0 1 ${n(x1 + g.h)} ${top}V${bot}` + `A${n(a)} ${n(b)} 0 0 1 ${n(x0 - g.h)} ${bot}Z`, { n: 'body', role: D, on: 'page', vc: 1 }),
+        line(arc(top), { n: 'top', role: D, on: 'body', vc: 0 })
       ];
     }
     return [
       line(`M${n(x0)} ${top}A${rx} ${ry} 0 1 1 ${n(x1)} ${top}A${rx} ${ry} 0 1 1 ${n(x0)} ${top}Z`, { n: 'top', role: D, on: 'page', vc: 0 }),
-      line(`M${n(x0)} ${mid}` + e(mid), { n: 'mid', role: D, on: 'page', vc: 1 }),
-      line(`M${n(x0)} ${top}V${bot}` + e(bot) + `V${top}`, { n: 'body', role: D, on: 'page', vc: 2 })
+      line(`M${n(x0)} ${top}V${bot}` + e(bot) + `V${top}`, { n: 'body', role: D, on: 'page', vc: 1 })
     ];
-  }, 0.3, { t: 'variable', on: ['top', 'mid', 'body'], mode: 'cumulative', step: 140 }), 0.38, ['top', 'mid', 'body']),
+  }, 0.3, { t: 'variable', on: ['top', 'body'], mode: 'cumulative', step: 180 }), 0.38, ['top', 'body']),
   'file-sliders': fileWith('文件设置', '两条滑轨（横线）和各自的滑块（短竖线，一左一右）', (g) => [
     line(g.seg(3 + g.s + 2 + g.h, 8, 21 - g.s - 2 - g.h, 8) + g.seg(3 + g.s + 2 + g.h, 16, 21 - g.s - 2 - g.h, 16), { n: 'rails', role: D, on: 'page' }),
     line(g.seg(10, 6, 10, 10), { n: 'k0', role: D, on: 'page' }),

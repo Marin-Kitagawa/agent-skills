@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // interface: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: check x plus minus filter sort star-half sparkles pin link-2 unlink paperclip circle-alert circle-help circle-minus triangle-alert ban checkbox toggle menu more-horizontal more-vertical maximize minimize zoom-in zoom-out loader command option cursor pointer mouse-pointer-click hand-grab
-import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, thumbPalm, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid } from '../parts.mjs';
 import { slash, badge, enclose, counterOf, gapOf, circ } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
@@ -33,7 +33,7 @@ const lens = (g) => {
 };
 // a mark inside the lens keeps the counter clear of the lens (2 at regular, 1.75 at the heavier weights)
 // search-ai: the sparkle on the lens's ring at the top right, [cx, cy, R]
-const AI_SPARK = [18, 6, 5];
+export const AI_SPARK = [18, 6, 5];
 // what the sparkle clears out of the lens: a circle about the canvas corner that just holds the
 // sparkle, so it crosses the lens's edge squarely and leaves no thin horn in the fill
 const AI_CUT = 11.2;
@@ -61,7 +61,7 @@ function pointy(g, pts, radii) {
 // Four-point sparkle about (cx, cy): its points reach R (outer edge; for a solid, its own edge),
 // k is the waist. The rounding of a sharp point takes some length back, so the points are
 // drawn out until the rounded outline reaches R.
-function sparkle(g, cx, cy, R, { k = 0.36, tip = 0.9, waist = 0.5, solidForm = false } = {}) {
+export function sparkle(g, cx, cy, R, { k = 0.36, tip = 0.9, waist = 0.5, solidForm = false } = {}) {
   const h = solidForm ? 0 : g.h, radii = Array.from({ length: 8 }, (_, i) => (i % 2 ? waist : tip));
   const path = (Rv) => g.polygon(Array.from({ length: 8 }, (_, i) => {
     const a = ((-90 + i * 45) * Math.PI) / 180, r = i % 2 ? R * k : Rv;
@@ -89,36 +89,32 @@ function least(d, axis) {
 function kite(g, T, L) {
   const u = Math.SQRT1_2, q = (a, b) => [T[0] + (a * u - b * u) * L, T[1] + (a * u + b * u) * L];
   // along the axis a, across b (positive b to the lower left)
-  const pts = [[0, 0], [0.98, -0.42], [0.72, 0], [0.98, 0.42]].map(([a, b]) => q(a, b));
-  return g.polygon(pts, [1.1, 1.1, 0.4, 1.1]);
+  const pts = [[0, 0], [0.98, -0.42], [0.8, 0], [0.98, 0.42]].map(([a, b]) => q(a, b));
+  return g.polygon(pts, [1.4, 1.4, 0.4, 1.4]);
 }
-// A hand seen from the back, as one closed outline: fingers side by side (x edges xs, each
-// topped by a half circle, its top at the outer y of tops), and below them a round palm: as in
-// most hand icons (Tabler, Phosphor, Lucide) a wide heel runs on into the thumb, which leans up
-// and out from the first finger's root to the left margin (people.mjs hand draws the same).
+// A hand seen from the back, as one closed outline: fingers side by side (x edges xs, each topped by
+// a half circle, its top at the outer y of tops) over a palm with a level base, with the thumb
+// leaning out to the left margin (thumbPalm; people.mjs hand draws the same). ty is the height of the
+// thumb's tip.
 // Between two fingers the outline has no gap: a short slit line (a detail) runs down from the
-// lower finger top.
+// lower finger top to the height slit.
 // fill: the ink between the two slits (a finger) stays one stroke wide. At heavy strokes the slits
 // get narrower than a stroke (round-ended slots, same length), as gaps between fingers.
-// o: the palm's lower right radius R, the heel (radius Rh, centre x Cx), where the thumb's tip
-// (height Ty) and its root on the first finger (J) are. A hand with a curled fist (pointer,
-// hand-tap) has a smaller heel set further left, so (as in Tabler) the thumb's lower edge drops
-// steeply (about 55°) into a round, deep palm instead of cutting its corner off at 45°.
-function hand(g, xs, tops, slit, fill = false, { R = 7.7, Rh = 8.25, Cx = 12.5, Ty = 11.5, J = 14 } = {}) {
-  const { h } = g, rt = 1.5, b = 23 - h, xr = xs[xs.length - 1];
-  const ht = heelThumb([Cx, b - Rh], Rh, [1 + h + rt, Ty], rt, [xs[0], J], 0.75);
-  const ys = tops.map((t, i) => t + h + (xs[i + 1] - xs[i]) / 2);
-  let d = `M${n(ht.start[0])} ${n(ht.start[1])}`;
+function hand(g, xs, tops, slit, fill = false, ty = 12.5) {
+  const { h } = g, ys = tops.map((t, i) => t + h + (xs[i + 1] - xs[i]) / 2);
+  const th = thumbPalm(g, xs[0], [xs[xs.length - 1], ys[ys.length - 1]], ty);
+  let d = `M${n(th.start[0])} ${n(th.start[1])}`;
   ys.forEach((y, i) => { const r = n((xs[i + 1] - xs[i]) / 2); d += `V${n(y)}A${r} ${r} 0 0 1 ${n(xs[i + 1])} ${n(y)}`; });
-  d += `V${n(b - R)}A${R} ${R} 0 0 1 ${n(xr - R)} ${n(b)}H${n(Cx)}${ht.d}Z`;
+  d += `${th.d}Z`;
   const w = fill ? Math.min(g.s, xs[2] - xs[1] - g.s) : g.s;
   const slits = ys.slice(1).map((y, i) => (w < g.s
     ? g.area(xs[i + 1] - w / 2, Math.max(y, ys[i]) - h, w, slit - Math.max(y, ys[i]) + g.s, w / 2)
-    : g.seg(xs[i + 1], Math.max(y, ys[i]), xs[i + 1], slit)));
+    : g.seg(xs[i + 1], Math.max(y, ys[i]) - 0.5, xs[i + 1], slit)));
   return { d, slits: slits.join(''), solid: w < g.s };
 }
-// The palm and thumb of pointer and hand-tap (see hand).
-const FIST = { R: 7.5, Rh: 6.6, Cx: 13, Ty: 11, J: 14 };
+// The finger edges of a hand: the first two fingers 4 wide, the last two 3.5, ending on the right
+// margin, which leaves room for the thumb on the left.
+const FINGERS = (g) => [7, 11, 15, 18.5, 23 - g.h];
 // The two halves of the link (icons.mjs link) in local coordinates, mapped by f.
 function linkHalves(g, f, { len = 22, ht = 14, ex = null } = {}) {
   const { h } = g, y0 = -ht / 2 + h, y1 = ht / 2 - h, r = (y1 - y0) / 2, lx = -len / 2 + h + r, e = ex ?? 10.25 - 12 - (g.s - 2) * 0.5;
@@ -388,7 +384,7 @@ const SET = {
       return [
         line(g.seg(12, fb, 12, 23 - h), { n: 'needle', role: S }),
         shell(g.polygon([[cl, t], [cr, t], [cr, cb], [nr, cb], [nr, fy], [fr, fs], [fr, fb], [fl, fb], [fl, fs], [nl, fy], [nl, cb], [cl, cb]],
-          [1.25, 1.25, 0.75, 0, 0, 1.2, 1, 1, 1.2, 0, 0, 0.75]), { n: 'head', role: P })
+          [1.25, 1.25, 0.75, 0, 0, 1.2, 2, 2, 1.2, 0, 0, 0.75]), { n: 'head', role: P })
       ];
     },
     // 固定: the pin is lifted, then pressed in
@@ -676,10 +672,11 @@ const SET = {
   },
   pointer: {
     label: '手型', key: 'live', fit: 'y',
-    plan: '主体：手（竖起的食指、三个蜷起的手指、拇指和手掌，一个闭合形，手指都是 3 宽，蜷起的指节从左到右依次降低）；细节：手指之间的三道短线',
+    plan: '主体：手（竖起的食指、三个蜷起的手指、拇指和手掌，底边是平的，一个闭合形，食指、中指 4 宽，后两指 3.5 宽，蜷起的指节从左到右依次降低）；细节：手指之间的三道短线',
+    allow: { optical: '食指细高，分量在下面的手掌，按外框定位', pixel: '无名指和小指各宽 3.5，给左边的拇指留出位置，两指之间的线在半像素上' },
     weights: { [P]: 0.84, [D]: 0.16 },
     draw(g, ctx) {
-      const H = hand(g, [9, 12, 15, 18, 21], [1, 6.25, 7.25, 8.25], 13, ctx?.variant === 'fill', FIST);
+      const H = hand(g, FINGERS(g), [1, 6.25, 7.5, 9], 12.25, ctx?.variant === 'fill');
       return [shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' })];
     },
     // 点按: the finger taps down and comes back
@@ -694,18 +691,21 @@ const SET = {
     draw(g) {
       const T = 9, r0 = 4.75, r1 = T - 1 - g.h;
       const ray = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return g.seg(T + r0 * c, T + r0 * s0, T + r1 * c, T + r1 * s0); };
-      return [shell(kite(g, [T + 0.25, T + 0.25], 17.1 - g.s), { n: 'arrow', role: P }), line(ray(-90) + ray(-135) + ray(180), { n: 'rays', role: S })];
+      return [shell(kite(g, [T, T], 17.1 - g.s), { n: 'arrow', role: P }), line(ray(-90) + ray(-135) + ray(180), { n: 'rays', role: S })];
     },
     // 点击: the pointer presses in and the rays flash out
     fx: [{ t: 'keys', on: ['arrow'], o: [11, 11], s: [0.88], ms: 180 }, { t: 'keys', on: ['rays'], o: [9, 9], s: [0.75, 1.08], ms: 260 }]
   },
   'hand-grab': {
-    label: '抓取', key: 'live', fit: 'y',
-    plan: '主体：张开的手（三个手指、拇指和手掌，一个闭合形）；细节：手指之间的两道短线（手指伸直，缝更长，占近两成）',
-    weights: { [P]: 0.82, [D]: 0.18 },
+    label: '抓取', key: 'live', fit: 'x',
+    plan: '主体：抓握的手（四个蜷起的手指，左侧弯进来的拇指，底边是平的方圆角手掌，一个闭合形，手指都是 4 宽）；细节：手指之间的三道短线和拇指与食指之间的一道',
+    weights: { [P]: 0.84, [D]: 0.16 },
     draw(g, ctx) {
-      const H = hand(g, [8, 12, 16, 20], [3.2, 1, 3.2], 12.5, ctx?.variant === 'fill');
-      return [shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' })];
+      // the thumb is a fifth, lower knuckle left of the fingers; the palm below is as wide as all five
+      const { h } = g, x = [1 + h, 6, 10, 14, 18, 23 - h], y = [8.5, 4.5, 3, 4, 5.5].map((t, i) => t + h + (x[i + 1] - x[i]) / 2), b = 21 - h;
+      const d = `M${n(x[0])} ${n(y[0])}${y.map((v, i) => { const r = n((x[i + 1] - x[i]) / 2); return `V${n(v)}A${r} ${r} 0 0 1 ${n(x[i + 1])} ${n(v)}`; }).join('')}${g.bent([[x[5], y[4]], [x[5], b, 4.25], [x[0], b, 4.25], [x[0], y[0]]]).replace(/^M[^A-Za-z]*/, '')}Z`;
+      const w = ctx?.variant === 'fill' ? Math.min(g.s, 4 - g.s) : g.s, slits = [[6, y[0], 13.5], [10, y[1], 9.5], [14, y[3], 9.5], [18, y[4], 10]];
+      return [shell(d, { n: 'hand', role: P }), (w < g.s ? solid : line)(slits.map(([u, a, e]) => (w < g.s ? g.area(u - w / 2, a - h, w, e - a + g.s, w / 2) : g.seg(u, a - 0.5, u, e))).join(''), { n: 'slits', role: D, on: 'hand' })];
     },
     // 抓取: the hand closes a little and lets go
     fx: { t: 'keys', on: 'all', o: [12, 22], sy: [0.86], sx: [0.95], ms: 220 }
@@ -882,8 +882,8 @@ const SET = {
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g) {
       return [
-        shell(ngon(g, 6, 10 / Math.cos(Math.PI / 6), 12, 12, -90, 3.75), { n: 'nut', role: P }),
-        shell(g.ring(12, 12, 4.75 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'nut' })
+        shell(ngon(g, 6, 10 / Math.cos(Math.PI / 6), 12, 12, -90, 5), { n: 'nut', role: P }),
+        shell(g.ring(12, 12, 4 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'nut' })
       ];
     },
     // the hexagon turns by one side and lands on itself
@@ -1004,25 +1004,26 @@ const SET = {
     label: '闪光', key: 'live',
     plan: '主体：四角星（与智能生成的大星同形，放大到可用区域）',
     weights: { [P]: 1 },
-    draw(g) { return [shell(sparkle(g, 12, 12, 11), { n: 'spark', role: P })]; },
+    draw(g) { return [shell(sparkle(g, 12, 12, 11, { k: 0.42, tip: 1.2 }), { n: 'spark', role: P })]; },
     // 闪光: the star turns a quarter (landing on itself) as it pops
     fx: [{ t: 'rotate', on: 'all', deg: 90 }, { t: 'keys', on: 'all', o: [12, 12], s: [0.82, 1.06] }]
   },
   'hand-tap': {
     label: '轻点', key: 'live', fit: 'y',
     plan: '主体：竖起食指的手（与手型同形，食指矮一点）；辅助：指尖上方的一道弧，与指尖同心，表示点按；细节：手指之间的三道短线',
+    allow: { optical: '食指细高，分量在下面的手掌，按外框定位', pixel: '无名指和小指各宽 3.5，给左边的拇指留出位置，两指之间的线在半像素上' },
     weights: { [P]: 0.72, [S]: 0.16, [D]: 0.12 },
     draw(g, ctx) {
       // the ripple keeps its gap to the fingertip and its top on the top margin
       const r = 2 + g.s + g.clear, cy = 1 + g.h + r;
-      const H = hand(g, [9, 12, 15, 18, 21], [cy - g.h - 1.5, 7.75, 8.75, 9.75], 14, ctx?.variant === 'fill', FIST);
+      const H = hand(g, FINGERS(g), [cy - g.h - 2, 8.75, 10, 11.25], 14.25, ctx?.variant === 'fill', 14);
       return [
         shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' }),
-        line(g.arc(10.5, cy, r, 215, 325), { n: 'ripple', role: S })
+        line(g.arc(9, cy, r, 215, 325), { n: 'ripple', role: S })
       ];
     },
     // 轻点: the finger taps down and the ripple spreads
-    fx: [{ t: 'keys', on: ['hand', 'slits'], o: [12, 22], s: [0.92], y: [0.4], ms: 200 }, { t: 'keys', on: ['ripple'], o: [10.5, 7.5], s: [0.8, 1.12], a: [0.4, 1], ms: 320 }]
+    fx: [{ t: 'keys', on: ['hand', 'slits'], o: [12, 22], s: [0.92], y: [0.4], ms: 200 }, { t: 'keys', on: ['ripple'], o: [9, 7.5], s: [0.8, 1.12], a: [0.4, 1], ms: 320 }]
   },
   'bookmark-plus': {
     label: '添加书签', key: 'portrait', fit: 'y',
@@ -1094,9 +1095,9 @@ const SET = {
     plan: '主体：键里的叉号；辅助：向左的键形（左端是尖角，与 ⌫ 相同）。叉号放在尖角以右的方形部分中间',
     weights: { [P]: 0.22, [S]: 0.78 },
     draw(g) {
-      const { h } = g, t = 4 + h, b = 20 - h, xr = 23 - h, xs = 8, cx = 14.75, k = 8 - g.s - g.h - counterOf(g.s);
+      const { h } = g, t = 4 + h, b = 20 - h, xr = 23 - h, xs = 7.6, cx = 14.75, k = 7.9 - g.s - g.h - counterOf(g.s);
       // the sharp left point is drawn out until its rounded outline reaches x 1
-      const key = (tip) => g.polygon([[tip, 12], [xs, t], [xr, t], [xr, b], [xs, b]], [1.2, 1, 4 - h, 4 - h, 1]);
+      const key = (tip) => g.polygon([[tip, 12], [xs, t], [xr, t], [xr, b], [xs, b]], [2, 1.4, 4.5 - h, 4.5 - h, 1.4]);
       let tip = 1;
       for (let i = 0; i < 6; i++) tip += 1 - (least(key(tip), 0) - h);
       return [

@@ -15,7 +15,7 @@ function hands(g, cx, cy, R, on = 'face') {
   const L = R - 1.5 * g.s - counterOf(g.s), H = 0.9 * L;
   return [
     line(g.seg(cx, cy, cx, cy - L), { n: 'min', role: D, on }),
-    line(g.seg(cx, cy, cx + H * 0.866, cy + H * 0.5), { n: 'hour', role: D, on })
+    line(g.seg(cx, cy, cx + H, cy), { n: 'hour', role: D, on })
   ];
 }
 
@@ -147,7 +147,7 @@ const TIME = {
     plan: '主体：圆形表盘；辅助：上下两段表带（与智能手表相同）；细节：分针和时针（与时钟相同）',
     weights: { [P]: 0.55, [S]: 0.37, [D]: 0.08 },
     draw(g) {
-      const { h } = g, R = 8.25, dy = Math.sqrt((R - h) ** 2 - 16);
+      const { h } = g, R = 7.5, dy = Math.sqrt((R - h) ** 2 - 16);
       return [
         line(strap(g, 12 - dy, true), { n: 'top', role: S }),
         line(strap(g, 12 + dy, false), { n: 'bottom', role: S }),
@@ -163,7 +163,7 @@ const TIME = {
     weights: { [P]: 0.64, [S]: 0.16, [D]: 0.2 },
     draw(g) {
       // rotate-cw (icons.mjs) mirrored left to right; the hands sit on x 12 so the minute hand is on whole pixels
-      const { h } = g, a1 = -55, R = 9.25, cx = 11.75, cy = 12.75, r = R - h, L = 3.85, k = Math.SQRT1_2;
+      const { h } = g, a1 = -55, R = 9.25, cx = 11.75, cy = 13, r = R - h, L = 3.85, k = Math.SQRT1_2;
       const rad = (a1 * Math.PI) / 180, E = [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
       const turn = (L * k) / (2 * r), dir = rad + Math.PI / 2 - turn, t = [Math.cos(dir), Math.sin(dir)], nrm = [-t[1], t[0]];
       const A1 = [E[0] - L * k * (t[0] + nrm[0]), E[1] - L * k * (t[1] + nrm[1])], A2 = [E[0] - L * k * (t[0] - nrm[0]), E[1] - L * k * (t[1] - nrm[1])];
@@ -175,9 +175,9 @@ const TIME = {
         ...hands(g, 12, cy, R, undefined)
       ];
     },
-    area: (g) => [{ n: 'arc', d: g.circ(12.25, 12.75, 9.25 - g.h) }],
+    area: (g) => [{ n: 'arc', d: g.circ(12.25, 13, 9.25 - g.h) }],
     // 时间倒回：指针逆时针转一圈，箭头向回推一下
-    fx: [{ t: 'rotate', on: ['min', 'hour'], deg: -360, o: [12, 12.75] }, { t: 'keys', on: ['arc', 'head'], o: [12.25, 12.75], r: [-25], s: [0.94] }],
+    fx: [{ t: 'rotate', on: ['min', 'hour'], deg: -360, o: [12, 13] }, { t: 'keys', on: ['arc', 'head'], o: [12.25, 13], r: [-25], s: [0.94] }],
     allow: { keyline: '与刷新相同：箭头头部伸出圆弧，圆直径 18.5' }
   },
   hourglass: {
@@ -435,7 +435,7 @@ export default tidied({
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g, ctx) {
       // the row keeps the counter from the front calendar's sides
-      const { s } = g, c = 3.5, fill = ctx?.variant === 'fill', e = fill ? Math.min(c, 6 - gapOf(s)) : c, band = 12 - (s - 2) * 0.3, y = 17 - Math.max(0, s - 2);
+      const { s } = g, c = 3.5, fill = ctx?.variant === 'fill', e = fill ? Math.min(c, 6 - gapOf(s)) : c, band = 13 - (s - 2) * 0.3, y = 17;
       const x0 = 8 + s + counterOf(s) + g.h, x1 = 22 - s - counterOf(s) - g.h;
       return [
         shell(g.box(2, 2, 14, 14, [c, e, c, e]), { n: 'back', role: S }),
@@ -451,7 +451,7 @@ export default tidied({
   'clock-fading': {
     space: false, // the dashes are the rest of the dial
     label: '等待中', key: 'circle',
-    plan: '主体：表盘（右半圈是实线，左半圈断成三段，像在逐渐淡去）；细节：分针和时针（与时钟相同，时针指向四点）',
+    plan: '主体：表盘（右半圈是实线，左半圈断成三段，像在逐渐淡去）；细节：分针和时针（与时钟相同，时针指向三点）',
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
       const { s, h } = g, r = 11 - h, L = 11 - 1.5 * s - counterOf(s), H = 0.9 * L;
@@ -459,7 +459,7 @@ export default tidied({
         line(g.arc(12, 12, r, -90, 90), { n: 'face', role: P }),
         ...[116.25, 167.5, 218.75].map((a, i) => line(g.arc(12, 12, r, a, a + 25), { n: `f${i}`, role: P, vc: 2 - i })),
         line(g.seg(12, 12, 12, 12 - L), { n: 'min', role: D }),
-        line(g.seg(12, 12, 12 + H * 0.866, 12 + H * 0.5), { n: 'hour', role: D })
+        line(g.seg(12, 12, 12 + H, 12), { n: 'hour', role: D })
       ];
     },
     area: (g) => [{ n: 'face', d: g.circ(12, 12, 11 - g.h) }],

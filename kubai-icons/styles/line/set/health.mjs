@@ -148,7 +148,7 @@ const set = {
     plan: '主体：箱体；辅助：提手；细节：十字（线条加号，臂宽与跨度之比与医疗十字相同，约三分之一）',
     weights: { [P]: 0.7, [S]: 0.14, [D]: 0.16 },
     draw(g) {
-      const { h } = g, d = g.s - 2, t = 2 + h, c = 1.5;
+      const { h } = g, d = g.s - 2, t = 1 + h, c = 1.5;
       return [
         line(g.bent([[8, 5 + h], [8, t, g.arcOf(c)], [16, t, g.arcOf(c)], [16, 5 + h]]), { n: 'handle', role: S }),
         shell(g.box(1, 5, 22, 16, 4), { n: 'case', role: P }),
@@ -157,8 +157,8 @@ const set = {
     },
     light: ['cross'],
     // 急救箱: carried by the handle, it swings and settles
-    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 6, hz: 2.4 },
-    allow: { keyline: '提手高出横向参考线 1，与相机的凸起同理' }
+    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 4, hz: 2.4 },
+    allow: { keyline: '提手高出横向参考线 2，提手与箱顶之间留 2' }
   },
   'hospital-cross': {
     label: '医疗', key: 'square',
@@ -431,10 +431,10 @@ Object.assign(set, {
     weights: { [P]: 0.66, [S]: 0.22, [D]: 0.12 },
     draw(g) {
       // the seam ends on the tube's slanted edges
-      const { h } = g, y = 4 + h + ((5 - 1 - h) * (7.5 - 4 - h)) / (16 - 1 - h);
+      const { h } = g, x = 6, y = 4 + h + ((x - 1 - h) * (7.5 - 4 - h)) / (16 - 1 - h);
       return [
         shell(g.polygon([[1 + h, 4 + h], [16, 7.5], [16, 16.5], [1 + h, 20 - h]], [0.75, 1, 1, 0.75]), { n: 'tube', role: P }),
-        line(g.seg(5, y, 5, 24 - y), { n: 'seam', role: D, on: 'tube' }),
+        line(g.seg(x, y, x, 24 - y), { n: 'seam', role: D, on: 'tube' }),
         shell(g.box(19, 8, 4, 8, 1.75), { n: 'cap', role: S })
       ];
     },
@@ -665,14 +665,15 @@ Object.assign(set, {
   },
   lungs: {
     label: '肺', key: 'square',
-    plan: '主体：左右两片肺叶（圆角形，外侧上角圆得多）；辅助：气管和两条支气管（一笔线条，伸进肺叶）',
-    weights: { [P]: 0.74, [S]: 0.26 },
+    plan: '主体：左右两片肺叶（圆角形，外侧上角圆得多）；辅助：气管和两条支气管（一笔线条，接在肺叶内侧，不伸进去，肺叶内部留空）',
+    weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
-      const { h } = g;
+      // the lobes lean away from the windpipe at the top, so the space beside it stays open
+      const { h } = g, lobe = [[2 + h, 4 + h], [7.5, 4 + h], [10 - h, 13], [10 - h, 22 - h], [2 + h, 22 - h]];
       return [
-        shell(g.box(2, 5, 8, 17, [5, 1.75, 2.25, 3.25]), { n: 'left', role: P, part: 'lungs' }),
-        shell(g.box(14, 5, 8, 17, [1.75, 5, 3.25, 2.25]), { n: 'right', role: P, part: 'lungs' }),
-        line(g.seg(12, 2 + h, 12, 10.5) + g.pl([[6.5, 14], [9.5, 14], [12, 10.5], [14.5, 14], [17.5, 14]]), { n: 'airway', role: S, part: 'lungs' })
+        shell(g.polygon(lobe, [4.5, 1.25, 1, 1.75, 2.75]), { n: 'left', role: P, part: 'lungs' }),
+        shell(g.polygon(lobe.map(([x, y]) => [24 - x, y]), [4.5, 1.25, 1, 1.75, 2.75]), { n: 'right', role: P, part: 'lungs' }),
+        line(g.seg(12, 2 + h, 12, 10.5) + g.pl([[10 - h, 13.5], [12, 10.5], [14 + h, 13.5]]), { n: 'airway', role: S, part: 'lungs' })
       ];
     },
     light: [],

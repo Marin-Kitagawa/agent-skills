@@ -9,6 +9,22 @@ import { bent, arc, drawn } from './smooth.mjs';
 export const n = (v) => +(+v).toFixed(3);
 export const P = 'primary', S = 'secondary', D = 'detail';
 
+// Hover motion of a part that is aligned on one side: it is resized to k times its length along key
+// (gx or gy) and back, smoothly and without a swing past either size. The side it is aligned on, at
+// the point o, never moves. wait holds it back by that many steps, so parts can follow one another.
+const STEP = 60;
+const swell = (from, to, wait) => [...Array(wait + 1).fill(from), ...Array.from({ length: 13 }, (_, i) => n(from + (to - from) * (i < 6 ? (i + 1) / 6 : (12 - i) / 7)))];
+export function resize(on, key, k, o, wait = 0) {
+  const keys = swell(1, k, wait);
+  return { t: 'keys', on, o, ms: keys.length * STEP, [key]: keys };
+}
+// The same for a part hidden at rest: it grows from a dot at o, under another line's end, and back.
+// It shows and hides only as that dot, so give the other line the same wait, 1 or more.
+export function sprout(on, key, o, wait = 1) {
+  const keys = [...swell(0.01, 1, wait), 0.01], end = keys.length - 1;
+  return { t: 'keys', on, o, ghost: true, ms: keys.length * STEP, [key]: keys, a: keys.map((_, i) => (i > 0 && i < end ? 1 : 0)) };
+}
+
 // A circular fillet of radius R at corner Q of the path A → Q → B (centre line): the points where
 // it leaves the edge from A and joins the edge to B, and the SVG arc between them. The arc is
 // tangent to both edges, so the outline turns without a kink (a hand's thumb into its palm).
@@ -21,31 +37,19 @@ export function fillet(A, Q, B, R) {
   return { p0, p1, arc: `A${n(R)} ${n(R)} 0 0 ${sweep} ${n(p1[0])} ${n(p1[1])}` };
 }
 
-// The line tangent to two circles (centre lines, clockwise outline), both circles on its inner
-// side: [point on the first, point on the second]. A radius of 0 is a point.
-export function tangent(C1, r1, C2, r2) {
-  const D = [C2[0] - C1[0], C2[1] - C1[1]], L = Math.hypot(...D), u = [D[0] / L, D[1] / L], th = Math.acos((r1 - r2) / L);
-  for (const s of [1, -1]) {
-    const c = Math.cos(s * th), sn = Math.sin(s * th), nv = [u[0] * c - u[1] * sn, u[0] * sn + u[1] * c];
-    if (-nv[1] * D[0] + nv[0] * D[1] > 0) return [[C1[0] + r1 * nv[0], C1[1] + r1 * nv[1]], [C2[0] + r2 * nv[0], C2[1] + r2 * nv[1]]];
-  }
-}
-
-// The lower left of a hand seen from the back (people hand, interface hand-grab and others): the
-// palm's round heel (circle C, radius R, entered at its lowest point) runs on a tangent into the
-// thumb (tip circle T, radius rt), and the thumb's upper edge into the first finger at J, which
-// goes up from there, with a small fillet. Returns the path from the heel's lowest point and the
-// point the outline starts at on the finger.
-export function heelThumb(C, R, T, rt, J, f = 0.75) {
-  const p = (q) => `${n(q[0])} ${n(q[1])}`;
-  const [h1, t1] = tangent(C, R, T, rt), [t2] = tangent(T, rt, J, 0);
-  const up = fillet(t2, J, [J[0], J[1] - 10], f);
-  // the tip arc turns clockwise from t1 to t2; past half a turn it needs the large-arc flag
-  const ang = (q) => Math.atan2(q[1] - T[1], q[0] - T[0]), turn = (ang(t2) - ang(t1) + 4 * Math.PI) % (2 * Math.PI);
-  return {
-    start: up.p1,
-    d: `A${n(R)} ${n(R)} 0 0 1 ${p(h1)}L${p(t1)}A${n(rt)} ${n(rt)} 0 ${turn > Math.PI ? 1 : 0} 1 ${p(t2)}L${p(up.p0)}${up.arc}`
-  };
+// The palm and thumb of a hand whose first finger has its left side at x and whose last finger ends
+// at `from` ([x, y], its right side): the palm has a level base on the bottom margin and
+// rounded-square corners, which take their shape from the style; a thumb as wide as a finger (tip
+// circle of radius 2, its centre at height ty) leans out at LEAN to the left margin, and a small web
+// joins it to the finger. The hand's outline starts at `start` on the finger; `d` closes it from
+// `from`.
+const LEAN = (56 * Math.PI) / 180;
+export function thumbPalm(g, x, from, ty) {
+  const rt = 2, b = 23 - g.h, tx = 1 + g.h + rt, c = Math.cos(LEAN), s = Math.sin(LEAN);
+  const top = [tx + rt * s, ty - rt * c], low = [tx - rt * s, ty + rt * c], J = [x, top[1] + ((x - top[0]) * s) / c];
+  const web = fillet(top, J, [x, J[1] - 10], 0.75), p = (q) => `${n(q[0])} ${n(q[1])}`;
+  const palm = g.bent([from, [from[0], b, 4.25], [low[0] + ((b - low[1]) * c) / s, b, 5.5], low]).replace(/^M[^A-Za-z]*/, '');
+  return { start: web.p1, d: `${palm}A${rt} ${rt} 0 0 1 ${p(top)}L${p(web.p0)}${web.arc}` };
 }
 
 // Open rounded "U" by centre line: down the left, along the bottom, up the right.
@@ -203,12 +207,12 @@ export function flagCloth(g, { x0 = 4, x1 = 22, y0 = 2, y1 = 15, depth = 4 } = {
 // at 0.6 against 53), so the star is fitted less. Every corner stays a point, and a star drawn
 // at full size keeps its shape at every weight.
 const STAR = { open: 2.6, wide: 0.62 };
-export function star(g, { cy = 12.3, R = 10.2, k = 0.5, tip = 1.1 } = {}) {
+export function star(g, { cx = 12, cy = 12.3, R = 9.25, k = 0.55, tip = 1.6, tilt = 0 } = {}) {
   const Rc = R - g.h + tip * (1 / Math.sin(Math.PI / 10) - 1), pts = [];
   if (g.style?.join === 'miter') k = Math.max(k, Math.min(STAR.wide, (STAR.open / g.sc + 1.1 * g.h) / Rc));
   for (let i = 0; i < 10; i++) {
-    const a = ((-90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
-    pts.push([12 + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+    const a = ((tilt - 90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
+    pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
   }
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 0.9 : tip)));
 }
@@ -240,8 +244,8 @@ export function clipCut(g, x0, x1, yb) {
 export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   const ro = R - g.h, ri = root - g.h, pts = [], rad = [];
   // Neighbouring teeth cross a little at their feet, which the rounding there takes up. The squarer
-  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, that point is the foot.
-  const one = g.style?.join === 'miter', sq = one ? 1 : g.square;
+  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, or with square corners, that point is the foot.
+  const one = g.style?.join === 'miter' || g.square >= 1, sq = one ? 1 : g.square;
   const foot = [ri * Math.cos(base / ri), ri * Math.sin(base / ri)], k = (foot[1] - top) / (ro - foot[0]), T = Math.tan(Math.PI / 8);
   const mx = (top + k * ro) / (T + k), low = [foot[0] + (mx - foot[0]) * sq, foot[1] + (mx * T - foot[1]) * sq];
   for (let i = 0; i < 8; i++) {

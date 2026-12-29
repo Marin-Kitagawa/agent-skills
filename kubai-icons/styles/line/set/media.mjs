@@ -50,11 +50,14 @@ const volMark = (g) => [20, 12, 3 - g.h];
 const subRows = (g) => { const m = g.s + counterOf(g.s); return [1 + m, 23 - m, 16 - Math.max(0, g.s - 2)]; };
 // Screens share monitor's outer corner radius.
 const SCR = 3.5;
-// The screen of monitor open at its top-right corner (screen-share), with monitor's stand.
+// The screen of monitor open at its top-right corner (screen-share), with monitor's stand. What
+// stands in the opening reaches the corner of the frame, SHARE_AT by centre line, and is 4 wide
+// and high; the frame stops 2 short of it.
+const SHARE_AT = (g) => [23 - g.h, 2 + g.h];
 const openScreen = (g) => {
   const { h } = g, c = SCR - h, t = 2 + h, b = 17 - h, r = 23 - h, l = 1 + h;
   return [
-    line(g.bent([[12.5, t], [l, t, g.arcOf(c)], [l, b, g.arcOf(c)], [r, b, g.arcOf(c)], [r, 12.5]]), { n: 'screen', role: P }),
+    line(g.bent([[14, t], [l, t, g.arcOf(c)], [l, b, g.arcOf(c)], [r, b, g.arcOf(c)], [r, 11]]), { n: 'screen', role: P }),
     line(g.seg(12, 17 - h, 12, 21) + g.span(7, 21, 17, 21), { n: 'stand', role: P })
   ];
 };
@@ -147,8 +150,8 @@ const stepTri = (g) => { const W = 17.5, A = 10.5; return triRight(g, 7, W, A); 
 function hdLetters(g, fill) {
   const { s, h } = g, e = Math.max(0, s - 2);
   if (!fill) {
-    const t = 8 + e, b = 24 - t, rx = 3.5 - e, x0 = 6 + e;
-    return g.seg(x0, t, x0, b) + g.seg(11, t, 11, b) + g.seg(x0, 12, 11, 12) + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
+    const t = 8 + e, b = 24 - t, rx = 3.5 - e, x0 = 6 + e, x1 = 10 + e * 0.5;
+    return g.seg(x0, t, x0, b) + g.seg(x1, t, x1, b) + g.seg(x0, 12, x1, 12) + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
   }
   const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 8, rx = s > 2 ? 2.75 : 3.25, rc = 0.8 * s;
   const wH = c + 2 * s, wD = s + rc + rx, x0 = 12 - (wH + gap + wD) / 2;
@@ -212,17 +215,17 @@ const icons = {
   },
   film: {
     label: '胶片', key: 'square',
-    plan: '主体：胶片外框；辅助：两条竖线（分出两侧的齿孔带）；细节：齿孔间的横线（一组，两侧各三条，连着外框和竖线）。齿孔是胶片的标志，横线短但数量多，约占三分之一',
-    weights: { [P]: 0.42, [S]: 0.25, [D]: 0.33 },
+    plan: '主体：胶片外框；辅助：两条竖线（分出两侧的齿孔带）；细节：齿孔间的横线（一组，两侧各两条，连着外框和竖线）。齿孔是胶片的标志，横线短但数量多，约占三分之一',
+    weights: { [P]: 0.49, [S]: 0.29, [D]: 0.22 },
     draw(g, ctx) {
       const { h, s } = g;
-      let t = 2 + h, b = 22 - h, Y = [7, 12, 17], rt = t, rb = b;
+      let t = 2 + h, b = 22 - h, Y = [8, 16], rt = t, rb = b;
       // Fill variant: the ticks cut out through the sides, so the perforations between them
       // stand as blocks, and the rails stop a stroke short of the top and bottom. Past the
       // regular weight three ticks no longer fit between the rounded corners with a stroke of
       // ink between them, and two are drawn.
       if (ctx?.variant === 'fill') {
-        t = 2 - h; b = 22 + h; rt = 2 + 1.5 * s; rb = 22 - 1.5 * s; Y = s > 2 ? [8.5, 15.5] : Y;
+        t = 2 - h; b = 22 + h; rt = 2 + 1.5 * s; rb = 22 - 1.5 * s; Y = s > 2 ? [8.5, 15.5] : [7, 17];
       }
       const ticks = Y.map((y) => g.seg(t, y, 7, y) + g.seg(17, y, b, y)).join('');
       return [
@@ -497,10 +500,10 @@ const icons = {
     plan: '主体：外圈；辅助：六片叶片（每条线沿中间六边形的一边伸到外圈）。六条线加起来比外圈长，占一半多',
     weights: { [P]: 0.43, [S]: 0.57 },
     draw(g, ctx) {
-      // the hexagon's sides are 4 from the centre, so in the outline the level blades sit on whole
+      // the hexagon's sides are 3 from the centre, so in the outline the level blades sit on whole
       // pixels; in the fill they are a little further out, so no blade between two cuts ends in a
       // thin point at the heaviest weight
-      const fill = ctx?.variant === 'fill', { h } = g, RO = 11, r = RO - h, a = fill ? 4.65 : 4, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
+      const fill = ctx?.variant === 'fill', { h } = g, RO = 11, r = RO - h, a = fill ? 4.65 : 3, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
       for (let k = 0; k < 6; k++) {
         const t = (k * 60 * Math.PI) / 180, c = Math.cos(t), si = Math.sin(t);
         const P0 = [-v / 2, -a], P1 = [x1, -a];
@@ -801,10 +804,11 @@ const icons = {
     anchor: 'base',
     label: '共享屏幕', key: 'landscape', fit: 'x',
     light: ['arrow'],
-    plan: '主体：屏幕（右上角断开）和支架（与显示器相同）；辅助：从缺口指向右上的箭头（关键部件）',
+    plan: '主体：屏幕（右上角断开）和支架（与显示器相同）；辅助：从缺口指向右上的箭头（关键部件，箭头尖补上外框的角）',
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
-      return [...openScreen(g), line(g.seg(15, 10, 21, 4) + g.pl([[17, 4], [21, 4], [21, 8]]), { n: 'arrow', role: S })];
+      const [x, y] = SHARE_AT(g);
+      return [...openScreen(g), line(g.seg(x - 6, y + 6, x, y) + g.pl([[x - 4, y], [x, y], [x, y + 4]]), { n: 'arrow', role: S })];
     },
     area: (g) => [{ n: 'screen', d: g.rr(1 + g.h, 2 + g.h, 22 - g.s, 15 - g.s, SCR - g.h) }],
     fx: { t: 'keys', on: ['arrow'], x: [0.75], y: [-0.75], ms: 320 }
@@ -813,11 +817,14 @@ const icons = {
     anchor: 'base',
     label: '停止共享屏幕', key: 'landscape', fit: 'x',
     light: ['mark'],
-    plan: '主体：屏幕（右上角断开）和支架（与共享屏幕相同）；辅助：缺口处的叉号（关键部件）',
+    plan: '主体：屏幕（右上角断开）和支架（与共享屏幕相同）；辅助：缺口处的叉号（关键部件，外侧与外框的上边、右边对齐）',
     weights: { [P]: 0.78, [S]: 0.22 },
-    draw(g) { return [...openScreen(g), line(g.seg(17, 4.5, 21, 8.5) + g.seg(21, 4.5, 17, 8.5), { n: 'mark', role: S })]; },
+    draw(g) {
+      const [x, y] = SHARE_AT(g);
+      return [...openScreen(g), line(g.seg(x - 4, y, x, y + 4) + g.seg(x, y, x - 4, y + 4), { n: 'mark', role: S })];
+    },
     area: (g) => [{ n: 'screen', d: g.rr(1 + g.h, 2 + g.h, 22 - g.s, 15 - g.s, SCR - g.h) }],
-    fx: { t: 'rotate', on: ['mark'], deg: 90, o: [19, 6.5] }
+    fx: { t: 'rotate', on: ['mark'], deg: 90, o: [20, 5] }
   },
   'step-forward': {
     nudge: [1, 0],
@@ -903,7 +910,7 @@ const icons = {
     draw(g) {
       // The halves are the same turned half round; at heavy weights their ends draw back a little
       // so the breaks keep clear.
-      const { h, s } = g, c = 4.25 - h, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
+      const { h, s } = g, c = 6 - h, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
       const half = g.bent([[end, b], [l, b, g.arcOf(c)], [l, t, g.arcOf(c)], [tip, t]]);
       const back = g.bent([[24 - end, t], [r, t, g.arcOf(c)], [r, b, g.arcOf(c)], [24 - tip, b]]);
       return [
@@ -912,7 +919,7 @@ const icons = {
         line(g.ring(12, 12, 4), { n: 'lens', role: D })
       ];
     },
-    area: (g) => [{ n: 'front', d: g.rr(1 + g.h, 4 + g.h, 22 - g.s, 16 - g.s, 4.25 - g.h) }],
+    area: (g) => [{ n: 'front', d: g.rr(1 + g.h, 4 + g.h, 22 - g.s, 16 - g.s, 6 - g.h) }],
     allow: { keyline: '两个箭头头部伸出机身上下沿' },
     // Switching: the two arrows chase each other half way round and land on each other's places.
     fx: { t: 'rotate', on: ['front', 'rear'], deg: 180, o: [12, 12] }

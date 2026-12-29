@@ -39,7 +39,7 @@ export const offFill = (v, { fillCut, trim = {} } = {}) => ({
 // and comes back after it) cuts it into pieces: each stretch of the path outside the disc is
 // closed along the circle and kept as a subpath, so no stretch inside the disc is left to draw a
 // rim thinner than a stroke between the cut and the edge. The set as designed keeps such a path
-// as it is (one icon has one, archive-x at the regular stroke): only a style cuts it. With main
+// as it is (one icon has one, archive-x at the regular stroke): only a style, or main, cuts it. With main
 // only the longest piece is kept: for a part that hides the rest (a lens whose handle runs out
 // over the corner it cuts off, where the handle's band would leave scraps of that corner).
 export function lessDisc(d, cx, cy, r, main = false) {
@@ -95,7 +95,7 @@ export function lessDisc(d, cx, cy, r, main = false) {
     for (let k = (E.k + 1) % S.length; k !== I.k; k = (k + 1) % S.length) path += piece(S[k], 0, 1);
     return path + piece(S[I.k], 0, I.u);
   };
-  if (activeStyle() && X.length > 2 && X.length % 2 === 0 && X.every((q, j) => q.out !== X[(j + 1) % X.length].out) && (d.match(/M/g) || []).length === 1) {
+  if ((activeStyle() || main) && X.length > 2 && X.length % 2 === 0 && X.every((q, j) => q.out !== X[(j + 1) % X.length].out) && (d.match(/M/g) || []).length === 1) {
     // each piece goes back along the circle against the way the path runs round the shape (the
     // disc is a hole in it): with the angle falling where the path runs with it rising
     const ring = S.flatMap((s) => Array.from({ length: 24 }, (_, j) => P(s, j / 24)));

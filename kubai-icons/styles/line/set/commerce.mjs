@@ -34,10 +34,10 @@ function tagShape(g, x0, y0, S) {
     [(K2 - k3) / 2, (k3 + K2) / 2 - q],
     [x0 + h, k3 - q + x0 + h]
   ];
-  return g.polygon(pts, [3.25 - h, 1.3, 3.75 - h, 3.75 - h, 1.3]);
+  return g.polygon(pts, [5 - h, 1.3, 4.25 - h, 4.25 - h, 1.3]);
 }
 // The tag's outer square: its two far corners are rounded, so it is drawn out by what they take.
-const TAG = 23.55;
+const TAG = 23.7;
 // The hole of a tag: a dot that keeps the counter clear of the square corner at every weight.
 const tagHole = (g, x0, y0) => { const o = g.s + counterOf(g.s) + g.dr + 0.5; return g.dot(x0 + o, y0 + o); };
 // Fill variant of two stacked tags: where the clear band round the front tag crosses the back
@@ -141,16 +141,16 @@ function seal(g, Ro = 11.55, Ri = 9) {
 }
 
 // The letters A and D of ad, centre lines, in the box of hd's letters H and D (media.mjs): the A
-// as wide as the H, its crossbar low so the counter stays open, the D as hd's. In the fill they
+// a little wider than the H, its crossbar low so the counter stays open, the D as hd's. In the fill they
 // are knock-outs sized as hd's (the A a little wider below the heaviest weights), the A one solid
 // shape with a straight notch between its legs: a counter above the crossbar would leave a
 // scrap of ink between two knock-outs.
 function adLetters(g, fill) {
   const { s, h } = g, e = Math.max(0, s - 2);
   if (!fill) {
-    const t = 8.5 + e, b = 24 - t, rx = 3 - e, yc = Math.floor(b - Math.max(2, s));
-    const at = (y) => 2 * ((y - t) / (b - t));
-    return `M7 ${n(b)}L9 ${n(t)}L11 ${n(b)}M${n(9 - at(yc))} ${n(yc)}H${n(9 + at(yc))}` + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
+    const t = 8 + e, b = 24 - t, rx = 3.5 - e, yc = Math.floor(b - Math.max(2, s)), w = 2.5 - e * 0.5, m = 8.5 + e * 0.5;
+    const at = (y) => w * ((y - t) / (b - t));
+    return `M${n(m - w)} ${n(b)}L${n(m)} ${n(t)}L${n(m + w)} ${n(b)}M${n(m - at(yc))} ${n(yc)}H${n(m + at(yc))}` + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
   }
   const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 7, rx = s > 2 ? 2.5 : 3, rc = 0.8 * s;
   const ca = c + Math.max(0, 1 - 2 * e), wA = ca + 2 * s, wD = s + rc + rx, x0 = 12 - (wA + gap + wD) / 2;
@@ -584,13 +584,13 @@ const COMMERCE = {
   landmark: {
     anchor: 'base',
     label: '银行', key: 'square',
-    plan: '主体：三角山花和底座；辅助：四根柱子。四根柱子墨量略多于山花和底座，但层级靠后',
-    weights: { [P]: 0.47, [S]: 0.53 },
+    plan: '主体：三角山花和底座，与方块参考线同宽；辅助：四根柱子，上下与山花、底座隔开，柱间留 2',
+    weights: { [P]: 0.64, [S]: 0.36 },
     draw(g) {
-      const { h } = g, yr = 9, yb = 22 - h;
+      const { h } = g, yr = 8, yb = 22 - h, y0 = yr + 2 * h + g.clear, y1 = yb - 2 * h - g.clear;
       return [
-        shell(g.polygon([[2.5 + h, yr], [12, 2 + h * 0.6], [21.5 - h, yr]], [0.9, 1.6, 0.9]), { n: 'roof', role: P }),
-        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, yb, x, yr), { n: `c${i}`, role: S })),
+        shell(g.polygon([[h, yr], [12, 2 + h * 0.6], [24 - h, yr]], [0.6, 1.6, 0.6]), { n: 'roof', role: P }),
+        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, y1, x, y0), { n: `c${i}`, role: S })),
         line(g.span(2, yb, 22, yb), { n: 'base', role: P })
       ];
     },
@@ -733,14 +733,14 @@ const COMMERCE = {
     plan: '主体：宝石外形（上平下尖，斜边是宝石需要的）；细节：腰线，和从台面两端经腰线收到底尖的两条刻面线（常见的明亮式切工）。面性中只留腰线，刻面线在底尖会夹出细角。上宽下尖，整体下移 1',
     weights: { [P]: 0.5, [D]: 0.5 },
     draw(g) {
-      const { h } = g, T = inset([[6, 2], [18, 2], [23.4, 9], [12, 24.5], [0.6, 9]], h), gem = g.polygon(T, [1, 1, 1, 1.5, 1]);
+      const { h } = g, T = inset([[6, 2], [18, 2], [23.4, 8], [12, 24.5], [0.6, 8]], h), gem = g.polygon(T, [1, 1, 1, 1.5, 1]);
       // the girdle ends on the rounded side corners' centre line; each facet line runs from the
       // table down through the girdle into the point, where it joins the outline
-      const [L, R] = [[1, 9], [23, 9]].map((q) => hit(gem, [12, 9], q)), foot = hit(gem, [12, 12], [12, 24]);
+      const [L, R] = [[1, 8], [23, 8]].map((q) => hit(gem, [12, 8], q)), foot = hit(gem, [12, 12], [12, 24]);
       return [
         shell(gem, { n: 'gem', role: P }),
-        line(g.seg(L[0], 9, R[0], 9), { n: 'girdle', role: D, on: 'gem' }),
-        line(g.pl([[10, 2 + h], [8, 9], foot]) + g.pl([[14, 2 + h], [16, 9], foot]), { n: 'facets', role: D, on: 'gem', only: 'outline' })
+        line(g.seg(L[0], 8, R[0], 8), { n: 'girdle', role: D, on: 'gem' }),
+        line(g.pl([[12, 2 + h], [8, 8], foot]) + g.pl([[12, 2 + h], [16, 8], foot]), { n: 'facets', role: D, on: 'gem', only: 'outline' })
       ];
     },
     // 宝石转过一点，闪一下

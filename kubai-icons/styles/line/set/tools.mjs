@@ -278,7 +278,7 @@ const SET = {
     plan: '主体：两个直角（交叉成裁剪框），一个物体',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, a = 6, b = 18, c = 2.25;
+      const { h } = g, a = 6, b = 18, c = 4.5;
       return [
         line(g.bent([[a, 2 + h], [a, b, g.arcOf(c)], [22 - h, b]]), { n: 'c1', role: P }),
         line(g.bent([[2 + h, a], [b, a, g.arcOf(c)], [b, 22 - h]]), { n: 'c2', role: P })
@@ -533,7 +533,7 @@ const SET = {
       return [
         line(g.bent([[11, 8.3], [15.63, 3.67, g.arcOf(g.round(2.64))], [21.13, 9.17, g.arcOf(g.round(2.64))], [11, 19.3]]), { n: 'card2', role: S }),
         line(g.bent([[17.3, 13], [22 - h, 13, g.arcOf(2.25)], [22 - h, 22 - h, g.arcOf(2.25)], [10, 22 - h]]), { n: 'card3', role: S }),
-        shell(g.box(2, 2, 10, 20, [2.75, 2.75, g.round(5), g.round(5)]), { n: 'card1', role: P }),
+        shell(g.box(2, 2, 10, 20, g.round(5)), { n: 'card1', role: P }),
         // the pin shrinks at heavy weights to keep its space from the card's sides
         solid(g.circ(7, 17, 1 - Math.max(0, g.s - 2) * 0.6), { n: 'hole', role: D, on: 'card1' })
       ];
@@ -551,8 +551,8 @@ const SET = {
       const { h } = g;
       return [
         line(g.span(3, 23 - h, 21, 23 - h), { n: 'paper', role: S }),
-        line('M10 12V9.8C10 8.15 8.8 7.65 8.8 5.45A3.2 3.2 0 0 1 15.2 5.45C15.2 7.65 14 8.15 14 9.8V12', { n: 'handle', role: S, part: 'stamp' }),
-        shell(g.box(3, 12, 18, 7, [2.75, 2.75, 1.1, 1.1]), { n: 'pad', role: P, part: 'stamp' })
+        line('M10 12V10.75C10 9.05 8 8.5 8 6.25A4 4 0 0 1 16 6.25C16 8.5 14 9.05 14 10.75V12', { n: 'handle', role: S, part: 'stamp' }),
+        shell(g.box(3, 12, 18, 7, [3.5, 3.5, 1.1, 1.1]), { n: 'pad', role: P, part: 'stamp' })
       ];
     },
     // 盖章: the stamp presses down onto the paper and lifts

@@ -10,6 +10,7 @@
 import { geo, shell, line, solid, slash, badge, enclose, counterOf } from './kit.mjs';
 import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, CLOUD } from './parts.mjs';
 import { CATALOG } from './catalog.mjs';
+import { aiIcons } from './ai.mjs';
 import { SETS } from './set/index.mjs';
 import { off, offFill, notched, farHalf } from './variants.mjs';
 import { tidy } from './tidy.mjs';
@@ -334,7 +335,7 @@ const CORE = {
       return [
         shell(g.ring(12, 12, 11), { n: 'face', role: P }),
         line(g.seg(12, 12, 12, 1.25 + g.s + 2 + g.h), { n: 'min', role: D, on: 'face' }),
-        line(g.seg(12, 12, 16.3, 14.5), { n: 'hour', role: D, on: 'face' })
+        line(g.seg(12, 12, 16.5, 12), { n: 'hour', role: D, on: 'face' })
       ];
     },
     fx: { t: 'rotate', on: ['min'], deg: 360, o: [12, 12] }
@@ -407,12 +408,15 @@ const CORE = {
   },
   speaker: {
     label: '扬声器', key: 'landscape', fit: 'y',
-    plan: '主体：扬声器',
+    plan: '主体：扬声器（与音量图标里的同形，单独出现时放大到高 20、宽 14）',
     weights: { [P]: 1 },
-    draw(g) { return [shell(speaker(g), { n: 'speaker', role: P, tf: 'translate(6 0)' })]; },
+    draw(g) {
+      const { h } = g, q = Math.max(0, 2 * g.square - 1), e = 1.1 - 0.6 * h - 1.2 * q;
+      return [shell(g.polygon([[5 + h, 8], [10, 8], [19 - h, 2 + h - e], [19 - h, 22 - h + e], [10, 16], [5 + h, 16]], [1.9, 0.75, 1.4, 1.4, 0.75, 1.9]), { n: 'speaker', role: P })];
+    },
     // 发声: the speaker thumps twice
     fx: { t: 'beat', on: 'all', o: [12, 12], amp: 0.09 },
-    allow: { keyline: '单独的扬声器本身就窄', size: '单独的扬声器本身就窄，与音量图标里的扬声器同大' }
+    allow: { keyline: '单独的扬声器本身就窄', size: '单独的扬声器本身就窄，左侧的箱体又比锥口矮' }
   },
   wifi: {
     nudge: [0, 0.75],
@@ -457,12 +461,12 @@ const CORE = {
   },
   sun: {
     label: '晴', key: 'circle',
-    plan: '主体：日轮；辅助：八道光芒（短，离日轮 2.75）',
+    plan: '主体：日轮；辅助：八道光芒（短，离日轮 2.5）',
     weights: { [P]: 0.57, [S]: 0.43 },
     draw(g) {
       const rays = [];
-      for (let i = 0; i < 8; i++) { const a = (i * 45 * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); rays.push(g.span(12 + 7.85 * c, 12 + 7.85 * s0, 12 + 11 * c, 12 + 11 * s0)); }
-      return [shell(g.ring(12, 12, 5.1), { n: 'core', role: P }), line(rays.join(''), { n: 'rays', role: S })];
+      for (let i = 0; i < 8; i++) { const a = (i * 45 * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); rays.push(g.span(12 + 8.3 * c, 12 + 8.3 * s0, 12 + 11 * c, 12 + 11 * s0)); }
+      return [shell(g.ring(12, 12, 5.75), { n: 'core', role: P }), line(rays.join(''), { n: 'rays', role: S })];
     },
     fx: [{ t: 'rotate', on: ['rays'], deg: 45 }, { t: 'keys', on: ['core'], o: [12, 12], s: [0.86, 1] }]
   },
@@ -507,12 +511,12 @@ const CORE = {
     draw(g) {
       const { h } = g, tip = 16.2, L = 5.5;
       return [
-        line(cup(2 + h, 14.5, 22 - h, 22 - h, 4 - h), { n: 'tray', role: S }),
+        line(cup(2 + h, 14, 22 - h, 22 - h, 7 - h), { n: 'tray', role: S }),
         line(g.seg(12, 2 + h, 12, tip), { n: 'shaft', role: P }),
         line(g.pl([[12 - L, tip - L], [12, tip], [12 + L, tip - L]]), { n: 'head', role: P })
       ];
     },
-    area: (g) => [{ n: 'tray', d: g.rr(2 + g.h, 14.5, 20 - g.s, 22 - g.h - 14.5, [0, 0, 4 - g.h, 4 - g.h]) }],
+    area: (g) => [{ n: 'tray', d: g.rr(2 + g.h, 14, 20 - g.s, 22 - g.h - 14, [0, 0, 7 - g.h, 7 - g.h]) }],
     light: ['shaft', 'head'],
     fx: { t: 'draw', on: ['shaft', 'head'] }
   },
@@ -524,12 +528,12 @@ const CORE = {
     draw(g) {
       const { h } = g, top = 2 + h, L = 5.5;
       return [
-        line(cup(2 + h, 14.5, 22 - h, 22 - h, 4 - h), { n: 'tray', role: S }),
+        line(cup(2 + h, 14, 22 - h, 22 - h, 7 - h), { n: 'tray', role: S }),
         line(g.seg(12, 16.2, 12, top), { n: 'shaft', role: P }),
         line(g.pl([[12 - L, top + L], [12, top], [12 + L, top + L]]), { n: 'head', role: P })
       ];
     },
-    area: (g) => [{ n: 'tray', d: g.rr(2 + g.h, 14.5, 20 - g.s, 22 - g.h - 14.5, [0, 0, 4 - g.h, 4 - g.h]) }],
+    area: (g) => [{ n: 'tray', d: g.rr(2 + g.h, 14, 20 - g.s, 22 - g.h - 14, [0, 0, 7 - g.h, 7 - g.h]) }],
     light: ['shaft', 'head'],
     fx: { t: 'draw', on: ['shaft', 'head'] }
   },
@@ -575,12 +579,12 @@ const CORE = {
     plan: '主体：斜放的笔杆和笔尖（45°，约定俗成的斜放）；细节：笔尾一道箍',
     weights: { [P]: 0.88, [D]: 0.12 },
     draw(g) {
-      const { h } = g, L = 28.6, W = 7.2, tipL = 5.7, a = -Math.PI / 4, o = [0.75 + h * 0.8, 23.25 - h * 0.8];
+      const { h } = g, L = 28.05, W = 8.4, tipL = 6.6, a = -Math.PI / 4, o = [0.68 + h * 0.8, 23.32 - h * 0.8];
       const Pt = ([u, v]) => [o[0] + u * Math.cos(a) - v * Math.sin(a), o[1] + u * Math.sin(a) + v * Math.cos(a)];
       const body = [[0, 0], [tipL, -W / 2 + h], [L - h * 1.4, -W / 2 + h], [L - h * 1.4, W / 2 - h], [tipL, W / 2 - h]].map(Pt);
       return [
         shell(g.polygon(body, [0.9, 0, 1.8, 1.8, 0]), { n: 'pencil', role: P }),
-        line(g.pl([[L - 5.8, -W / 2 + h], [L - 5.8, W / 2 - h]].map(Pt)), { n: 'band', role: D, on: 'pencil' })
+        line(g.pl([[L - 5.2, -W / 2 + h], [L - 5.2, W / 2 - h]].map(Pt)), { n: 'band', role: D, on: 'pencil' })
       ];
     },
     fx: { t: 'orbit', on: 'all', R: 0.8, turns: 2 },
@@ -697,8 +701,8 @@ const CORE = {
   'map-pin': {
     label: '位置', key: 'portrait',
     plan: '主体：定位针；细节：中心圆环',
-    weights: { [P]: 0.8, [D]: 0.2 },
-    draw(g) { return [shell(pin(g, { tip: 23.2 }), { n: 'pin', role: P }), shell(g.ring(12, 10, 3.6), { n: 'hole', role: D, on: 'pin' })]; },
+    weights: { [P]: 0.72, [D]: 0.28 },
+    draw(g) { return [shell(pin(g, { tip: 23.2 }), { n: 'pin', role: P }), shell(g.ring(12, 10, 4.85 - Math.max(0, g.s - 2) * 0.5), { n: 'hole', role: D, on: 'pin' })]; },
     fx: { t: 'bounce', on: 'all', o: [12, 23], amp: 0.65 }
   },
   smartphone: {
@@ -922,5 +926,7 @@ export const VARIANTS = named({
 
 // The variants ship with the library like every other icon.
 Object.assign(ICONS, VARIANTS);
+// Objects with the AI sparkle (ai.mjs), made from the icons above.
+Object.assign(ICONS, named(aiIcons(ICONS)));
 export const ALL = ICONS;
 export { geo };

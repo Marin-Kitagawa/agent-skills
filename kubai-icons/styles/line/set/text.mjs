@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // text: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: pen eraser highlighter table languages align-left align-center align-right align-justify bold italic underline strikethrough heading type text-size list-ordered list-checks indent outdent quote text-cursor clipboard-paste
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, resize, sprout, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -18,6 +18,10 @@ const tick = (g, y) => g.pl([[3, y + 0.4], [4.8, y + 2.2], [7.5, y - 1.8]]);
 // Letterforms (bold, italic, heading, type, strikethrough) stand on one cap height: centre lines
 // 3..21, outer 2..22; bowls and turns are arcs of radius 4.5.
 const CAP = [3, 21];
+// Two characters side by side (A and B, H and its digit) share the width, so they stand on a lower cap
+// height, outer 5..19, and fill the width 1..23: at the full height each would be drawn narrower than
+// the letter is. Widths, waists and bars follow the proportions of Quicksand Bold.
+const PAIR = [6, 18];
 // A point on an axis turned by deg about o (tilted tools: pen, eraser, highlighter).
 const tilt = (o, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return ([u, v]) => [o[0] + u * c - v * s0, o[1] + u * s0 + v * c]; };
 
@@ -86,7 +90,7 @@ const set = {
         shell(g.box(2, 2, 20, 20, 5), { n: 'frame', role: P }),
         line(g.seg(2 + h, 9, 22 - h, 9), { n: 'r1', role: D, on: 'frame' }),
         line(g.seg(2 + h, 15, 22 - h, 15), { n: 'r2', role: D, on: 'frame' }),
-        line(g.seg(12, 2 + h, 12, 22 - h), { n: 'c1', role: D, on: 'frame' })
+        line(g.seg(12, 9, 12, 22 - h), { n: 'c1', role: D, on: 'frame' })
       ];
     },
     fx: { t: 'draw', on: ['r1', 'r2', 'c1'] }
@@ -120,8 +124,8 @@ const set = {
     plan: '主体：四行字线，长短相间，左端对齐',
     weights: { [P]: 1 },
     draw(g) { return ROWS.map((y, i) => line(row(g, y, LONG[0], i % 2 ? LONG[0] + SHORT : LONG[1]), { n: `l${i}`, role: P })); },
-    // the short lines slide in and settle against the left edge
-    fx: { t: 'from', on: ['l1', 'l3'], x: 5 },
+    // the text is set anew: the left ends stay on the margin, only the right ends move
+    fx: [0.7, 1.8, 0.5, 1.4].map((k, i) => resize([`l${i}`], 'gx', k, [3, 12], i)),
     allow: { optical: '短线靠左是图标的含义，左端贴参考线，重心随之偏左' }
   },
   'align-center': {
@@ -129,23 +133,28 @@ const set = {
     plan: '主体：四行字线，长短相间，居中',
     weights: { [P]: 1 },
     draw(g) { return ROWS.map((y, i) => line(row(g, y, i % 2 ? 12 - SHORT / 2 : LONG[0], i % 2 ? 12 + SHORT / 2 : LONG[1]), { n: `l${i}`, role: P })); },
-    fx: [{ t: 'from', on: ['l1'], x: -4 }, { t: 'from', on: ['l3'], x: 4 }]
+    // the text is set anew: every line stays centred, both its ends move alike
+    fx: [0.7, 1.8, 0.5, 1.4].map((k, i) => resize([`l${i}`], 'gx', k, [12, 12], i))
   },
   'align-right': {
     label: '右对齐', key: 'square',
     plan: '主体：四行字线，长短相间，右端对齐',
     weights: { [P]: 1 },
     draw(g) { return ROWS.map((y, i) => line(row(g, y, i % 2 ? LONG[1] - SHORT : LONG[0], LONG[1]), { n: `l${i}`, role: P })); },
-    fx: { t: 'from', on: ['l1', 'l3'], x: -5 },
+    // the text is set anew: the right ends stay on the margin, only the left ends move
+    fx: [0.7, 1.8, 0.5, 1.4].map((k, i) => resize([`l${i}`], 'gx', k, [21, 12], i)),
     allow: { optical: '短线靠右是图标的含义，右端贴参考线，重心随之偏右' }
   },
   'align-justify': {
     label: '两端对齐', key: 'square',
     plan: '主体：四行等长的字线，两端都对齐（比菜单多一行）',
     weights: { [P]: 1 },
-    draw(g) { return ROWS.map((y, i) => line(row(g, y, LONG[0], LONG[1]), { n: `l${i}`, role: P })); },
-    // the lines stretch out to both edges
-    fx: { t: 'from', on: ['l0', 'l1', 'l2', 'l3'], o: [12, 12], sx: 0.62 }
+    draw(g) {
+      // the second words of the middle lines, shown only while a gap is open before them
+      return [...ROWS.map((y, i) => line(row(g, y, LONG[0], LONG[1]), { n: `l${i}`, role: P })), ...[16, 12].map((x, i) => line(row(g, ROWS[i + 1], x, LONG[1]), { n: `w${i + 1}`, role: P, ghost: true }))];
+    },
+    // a word gap opens in the middle lines and closes again: both ends stay on the margins
+    fx: [resize(['l1'], 'gx', 0.5, [3, 12], 1), sprout(['w1'], 'gx', [21, 12], 1), resize(['l2'], 'gx', 0.28, [3, 12], 3), sprout(['w2'], 'gx', [21, 12], 3)]
   },
   bold: {
     label: '加粗', key: 'square', fit: 'y',
@@ -160,11 +169,12 @@ const set = {
   },
   italic: {
     label: '斜体', key: 'square', fit: 'y',
-    plan: '主体：斜体的 I（一条斜线和上下两条横线）',
+    plan: '主体：斜体的 I（倾斜约 18° 的字干，上下两条等长的横线，各偏向倾斜的一侧），与粗体、标题同宽',
+    allow: { size: '一道斜的字干和两条错开的横线，凸包是平行四边形，缺两个角' },
     weights: { [P]: 1 },
     draw(g) {
       const [t, b] = CAP;
-      return [line(g.seg(9.5, t, 22 - g.h, t) + g.seg(14.5, t, 9.5, b) + g.seg(2 + g.h, b, 14.5, b), { n: 'I', role: P })];
+      return [line(g.seg(10, t, 19, t) + g.seg(15, t, 9, b) + g.seg(5, b, 14, b), { n: 'I', role: P })];
     },
     // the letter leans a little further, then rights itself
     fx: { t: 'keys', on: 'all', o: [12, 21], r: [7], ms: 260 }
@@ -186,12 +196,12 @@ const set = {
   },
   strikethrough: {
     label: '删除线', key: 'square', fit: 'y',
-    plan: '主体：字母 S（直线和两个半径 4.5 的半圆）；辅助：穿过中间的横线（与 S 的中横重合）',
+    plan: '主体：字母 S（两个半径 4.5 的半圆，两端各弯回一段，收成 S 的笔锋）；辅助：穿过中间的横线（与 S 的中横重合）',
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
       const [t, b] = CAP;
       return [
-        line(`M18 ${t}H9.5A4.5 4.5 0 0 0 9.5 12H14.5A4.5 4.5 0 0 1 14.5 ${b}H6`, { n: 'S', role: P }),
+        line(`M18.25 7A4.5 4 0 0 0 13.75 ${t}H9.75A4.5 4.5 0 0 0 9.75 12H14.25A4.5 4.5 0 0 1 14.25 ${b}H10.25A4.5 4 0 0 1 5.75 17`, { n: 'S', role: P }),
         line(g.span(2, 12, 22, 12), { n: 'strike', role: S })
       ];
     },
@@ -294,18 +304,21 @@ const set = {
     fx: { t: 'keys', on: ['chev', 'l1', 'l2'], x: [-1.2], ms: 240 }
   },
   quote: {
-    label: '引用', key: 'square', fit: 'x',
-    plan: '主体：两个前引号（各是一个圆和从圆左侧向上弯的尾巴）',
+    label: '引用', key: 'landscape', fit: 'x',
+    plan: '主体：两个前引号（各是一个闭合的逗点形：下面的圆占大半，短尾沿圆的左侧向上、向右收，尾端是平的，不收成尖），两个之间留 2',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, R = 4.5, cy = 14, Rt = 10, end = 250;
-      const mark = (cx, i) => [
-        shell(g.ring(cx, cy, R), { n: `d${i}`, role: P, part: `q${i}` }),
-        line(g.arc(cx - (R - h) + Rt, cy, Rt, 180, end), { n: `t${i}`, role: P, part: `q${i}` })
-      ];
-      return [...mark(6.5, 0), ...mark(17.5, 1)];
+      // each mark by centre line: a circle of radius 4 about (x + 4, 14.5); the tail's outer side runs
+      // on from the circle's left, its inner side comes back to the circle near the top. A heavy
+      // stroke draws the marks a little smaller, to keep the space between them.
+      const k = 1 - Math.max(0, g.s - 2) / 16, w = 8 * k;
+      const mark = (x, i) => {
+        const q = (u, v) => `${n(x + u * k)} ${n(14.5 + v * k)}`;
+        return shell(`M${q(0, 0)}C${q(0, -4.8)} ${q(2.4, -8.1)} ${q(6.3, -9.5)}L${q(7.3, -7.6)}C${q(5.8, -6.8)} ${q(4.85, -5.6)} ${q(4.6, -3.95)}A${n(4 * k)} ${n(4 * k)} 0 1 1 ${q(0, 0)}Z`, { n: `q${i}`, role: P });
+      };
+      return [mark(1 + g.h, 0), mark(23 - g.h - w, 1)];
     },
-    fx: { t: 'bounce', on: [['d0', 't0'], ['d1', 't1']], by: true, o: [12, 18.5], amp: 1.1 }
+    fx: { t: 'bounce', on: [['q0'], ['q1']], by: true, o: [12, 18.5], amp: 1.1 }
   },
   'text-cursor': {
     label: '文本光标', key: 'square', fit: 'y',
@@ -342,29 +355,29 @@ const set = {
 };
 
 // Letters and digits beside a main letter (headings, super- and subscript, cases), by centre
-// line. A heading's H stands on the cap height (CAP) with its stems at 3 and 11; its digit fills
-// the box x 15..21, y 10..21, so it stands on the same base line.
-const H = (g, dx = 0) => g.seg(3 + dx, CAP[0], 3 + dx, CAP[1]) + g.seg(11 + dx, CAP[0], 11 + dx, CAP[1]) + g.seg(3 + dx, 12, 11 + dx, 12);
+// line. A heading's H stands on the lower cap height (PAIR), its left stem on the left margin and its
+// right one at 11; its digit is 9 high on the same base line, from x 16 to the right margin.
+const H = (g) => g.seg(1 + g.h, PAIR[0], 1 + g.h, PAIR[1]) + g.seg(11, PAIR[0], 11, PAIR[1]) + g.seg(1 + g.h, 12, 11, 12);
+// The figures by centre line, drawn after the skeletons of Quicksand (upright, monoline): x is the left
+// side, y the top, t the height over 9. Only the 2 is drawn at other heights.
 const DIGIT = {
-  1: (g, dx = 0) => `M${16 + dx} 13L${19 + dx} 10V21`,
-  // the bowl runs on into the diagonal along its tangent, so the turn has no corner; a short
-  // figure takes a flatter bowl to leave room for the diagonal
-  2: (g, y0 = 10, y1 = 21) => {
-    const rx = 3, ry = Math.min(3, (y1 - y0) * 0.36), cx = 18, cy = y0 + ry, k = rx / ry;
-    const dx = 15 - cx, dy = (y1 - cy) * k, t = Math.atan2(dy, dx) - Math.acos(rx / Math.hypot(dx, dy));
-    const p = (a) => [cx + rx * Math.cos(a), cy + (rx * Math.sin(a)) / k], [sx, sy] = p((170 * Math.PI) / 180), [ex, ey] = p(t);
-    return `M${n(sx)} ${n(sy)}A${rx} ${n(ry)} 0 1 1 ${n(ex)} ${n(ey)}L15 ${y1}H21`;
+  1: (x, y) => `M${n(x + 1)} ${n(y + 1.75)}L${n(x + 4)} ${n(y)}V${n(y + 9)}`,
+  // the bowl runs on into the diagonal without a corner
+  2: (x, y, t = 1) => {
+    const q = (u, v) => `${n(x + u)} ${n(y + v * t)}`;
+    return `M${q(0.2, 2.1)}C${q(0.6, 0.8)} ${q(1.6, 0)} ${q(2.85, 0)}C${q(4.4, 0)} ${q(5.5, 1.1)} ${q(5.5, 2.6)}C${q(5.5, 3.7)} ${q(5, 4.4)} ${q(4.2, 5.2)}L${q(0, 9)}H${n(x + 5.75)}`;
   },
-  3: () => `M15.42 11.81A2.75 2.75 0 1 1 18 15.5A2.75 2.75 0 1 1 15.42 19.19`,
-  4: () => `M15 10V17H21M21 10V21`,
-  5: () => `M21 10H15V15H18A3 3 0 0 1 18 21H15`,
-  6: (g) => `M20 10A8 8 0 0 0 15 18` + g.circ(18, 18, 3)
+  // a flat top and a diagonal down to the one bowl, which keeps both openings clear
+  3: (x, y) => `M${n(x + 0.25)} ${n(y)}H${n(x + 5.5)}L${n(x + 2.6)} ${n(y + 3.5)}H${n(x + 3.25)}A2.75 2.75 0 0 1 ${n(x + 3.25)} ${n(y + 9)}C${n(x + 1.8)} ${n(y + 9)} ${n(x + 0.7)} ${n(y + 8.55)} ${n(x)} ${n(y + 7.75)}`,
+  4: (x, y) => `M${n(x + 4)} ${n(y + 9)}V${n(y)}L${n(x - 1)} ${n(y + 6)}H${n(x + 6)}`,
+  5: (x, y) => `M${n(x + 5.4)} ${n(y)}H${n(x + 1)}L${n(x + 0.5)} ${n(y + 4)}C${n(x + 1.2)} ${n(y + 3.65)} ${n(x + 2.2)} ${n(y + 3.5)} ${n(x + 3.25)} ${n(y + 3.5)}A2.75 2.75 0 0 1 ${n(x + 3.25)} ${n(y + 9)}C${n(x + 1.8)} ${n(y + 9)} ${n(x + 0.7)} ${n(y + 8.55)} ${n(x)} ${n(y + 7.75)}`,
+  6: (x, y) => `M${n(x + 4.4)} ${n(y)}C${n(x + 1.75)} ${n(y + 1)} ${n(x)} ${n(y + 3.4)} ${n(x)} ${n(y + 6.15)}A2.85 2.85 0 1 0 ${n(x + 0.35)} ${n(y + 4.8)}`
 };
-const heading = (k, label, dx = 0) => ({
-  label, key: 'square', fit: 'y',
-  plan: `主体：字母 H（与标题同一字高，变窄）；辅助：右下的数字 ${k}（与 H 同一基线，高 11）`,
-  weights: { [P]: 0.67, [S]: 0.33 },
-  draw(g) { return [line(H(g, dx), { n: 'H', role: P }), line(k === 1 ? DIGIT[1](g, dx) : DIGIT[k](g), { n: 'num', role: S })]; },
+const heading = (k, label) => ({
+  label, key: 'landscape', fit: 'x',
+  plan: `主体：字母 H（字高 14、宽 11，常规大写的比例）；辅助：右下的数字 ${k}（与 H 同一基线，高 11，单线字形）`,
+  weights: { [P]: 0.6, [S]: 0.4 },
+  draw(g) { return [line(H(g), { n: 'H', role: P }), line(DIGIT[k](17 - g.h, 9), { n: 'num', role: S })]; },
   // the level number is written beside the letter
   fx: { t: 'draw', on: ['num'] }
 });
@@ -376,7 +389,7 @@ const letterA = (g, x0, x1, top, base, barY) => {
     const lean = Math.atan2((x1 - x0) / 2, base - top), e = g.h * (Math.tan(lean) + 1 / Math.cos(lean) - 1), m = (x0 + x1) / 2, w = (x1 - x0) / 2 - e, b = (w * (barY - top)) / (base - top);
     return g.pl([[m - w, base], [m, top], [m + w, base]]) + g.seg(m - b, barY, m + b, barY);
   }
-  const m = (x0 + x1) / 2, at = (y) => ((m - x0) * (base - y)) / (base - top);
+  const m = (x0 + x1) / 2, at = (y) => ((m - x0) * (y - top)) / (base - top);
   return g.pl([[x0, base], [m, top], [x1, base]]) + g.seg(m - at(barY), barY, m + at(barY), barY);
 };
 // Lower-case a: a ring of outer radius R and its stem down the right side.
@@ -404,8 +417,7 @@ const pilcrowDir = (dir, label) => ({
   fx: { t: 'keys', on: ['arrow'], x: [dir * 1.5, 0], ms: 300 }
 });
 const more = {
-  // the narrow 1 leaves the right side light: the whole letter group moves right by 1
-  'heading-1': heading(1, '一级标题', 1),
+  'heading-1': { ...heading(1, '一级标题'), weights: { [P]: 0.7, [S]: 0.3 }, allow: { keyline: '数字 1 窄，H 的位置与其他标题相同，切换级别时不移动', optical: '数字 1 窄，H 的位置与其他标题相同' } },
   'heading-2': { ...heading(2, '二级标题'), trim: ['num'] },
   'heading-3': heading(3, '三级标题'),
   'heading-4': heading(4, '四级标题'),
@@ -419,7 +431,7 @@ const more = {
     draw(g) {
       return [
         line(g.seg(3, 12.5, 11.5, 21) + g.seg(11.5, 12.5, 3, 21), { n: 'x', role: P }),
-        line(DIGIT[2](g, 3, 10), { n: 'num', role: S })
+        line(DIGIT[2](15.25, 3, 7 / 9), { n: 'num', role: S })
       ];
     },
     // the small figure rises into place above the line
@@ -433,7 +445,7 @@ const more = {
     draw(g) {
       return [
         line(g.seg(3, 3, 11.5, 11.5) + g.seg(11.5, 3, 3, 11.5), { n: 'x', role: P }),
-        line(DIGIT[2](g, 14, 21), { n: 'num', role: S })
+        line(DIGIT[2](15.25, 14, 7 / 9), { n: 'num', role: S })
       ];
     },
     // the small figure drops into place below the line
@@ -441,13 +453,14 @@ const more = {
   },
   'case-sensitive': {
     level: ['A'],
-    label: '区分大小写', key: 'square', fit: 'x',
+    label: '区分大小写', key: 'landscape', fit: 'x',
     plan: '主体：大写 A；辅助：小写 a（圆环和右侧竖线，与 A 同一基线）',
+    allow: { optical: 'a 与 A 同一基线，比 A 矮，分量在下', size: '小写 a 只占 x 高，右上角空着' },
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       return [
-        line(letterA(g, 2.75, 11, 3, 19.25, 14), { n: 'A', role: P }),
-        line(letterLowA(g, 17.5, 15.5, 4.5), { n: 'a', role: S })
+        line(letterA(g, 1 + g.h, 12.5 - g.h, PAIR[0], PAIR[1], 14), { n: 'A', role: P }),
+        line(letterLowA(g, 18.25, 14.25, 4.75), { n: 'a', role: S })
       ];
     },
     // the small letter grows toward the size of the capital and back
@@ -470,27 +483,28 @@ more['pilcrow-right'] = pilcrowDir(1, '从左到右');
 for (const n of ['pilcrow-left', 'pilcrow-right']) more[n].space = false;
 more['case-upper'] = {
   level: ['A'],
-  label: '大写', key: 'square', fit: 'x',
+  label: '大写', key: 'landscape', fit: 'x',
   plan: '主体：大写 A 和 B，同一字高和基线',
+  allow: { optical: 'A 上方两侧是空的，B 是满的，分量偏右，按外框定位' },
   weights: { [P]: 1 },
   draw(g) {
     return [
-      line(letterA(g, 3, 10.25, 3, 21, 16), { n: 'A', role: P }),
-      line(`M14 11H16A4 4 0 0 0 16 3H14V21H16A5 5 0 0 0 16 11H14`, { n: 'B', role: P })
+      line(letterA(g, 1 + g.h, 12.5 - g.h, PAIR[0], PAIR[1], 14), { n: 'A', role: P }),
+      line(`M15 12H${n(19 - g.h)}A3 3 0 0 0 ${n(19 - g.h)} 6H15V18H${n(20 - g.h)}A3 3 0 0 0 ${n(20 - g.h)} 12H15`, { n: 'B', role: P })
     ];
   },
   fx: { t: 'bounce', on: [['A'], ['B']], by: true, o: [12, 22], amp: 0.8 }
 };
 more['case-lower'] = {
-  label: '小写', key: 'square', fit: 'x',
-  plan: '主体：小写 a 和 b（圆环加竖线；b 的竖线高出到字高）。小写只占 x 高，比大写图标矮一截',
-  allow: { size: '小写字母只占 x 高，放大到与大写同高就看不出是小写' },
+  label: '小写', key: 'landscape', fit: 'x',
+  plan: '主体：小写 a 和 b（圆环加竖线；b 的竖线高出到字高）。字高和基线与大写图标相同，小写的圆环只占 x 高',
+  allow: { size: '小写字母只占 x 高，放大到与大写同高就看不出是小写', optical: '与大写同一基线，a 没有上伸部分，分量在下' },
   weights: { [P]: 1 },
   draw(g) {
-    const { h } = g, R = 4.5, cy = 15;
+    const { h } = g, R = 5, cy = 14;
     return [
-      line(letterLowA(g, 6.5, cy, R), { n: 'a', role: P }),
-      line(g.circ(17.5, cy, R - h) + g.seg(17.5 - R + h, 2 + h, 17.5 - R + h, cy + R - h), { n: 'b', role: P })
+      line(letterLowA(g, 6, cy, R), { n: 'a', role: P }),
+      line(g.circ(18, cy, R - h) + g.seg(18 - R + h, 4 + h, 18 - R + h, cy + R - h), { n: 'b', role: P })
     ];
   },
   fx: { t: 'bounce', on: [['a'], ['b']], by: true, o: [12, 20], amp: 0.8 }
@@ -502,11 +516,11 @@ Object.assign(more, {
   'spell-check': {
     level: ['A'],
     label: '拼写检查', key: 'square',
-    plan: '主体：字母 A（占左上，宽满方框的三分之二）；辅助：右下的对勾（从 A 的右脚下方起笔，长臂伸到右边）',
-    allow: { size: '字母 A 的尖顶和对勾都是斜边，凸包缺两个角；两者已撑满方框' },
+    plan: '主体：字母 A（占左上，宽高比与其他大写 A 接近）；辅助：右下的对勾（从 A 的右脚下方起笔，长臂伸到右边）',
+    allow: { size: '字母 A 的尖顶和对勾都是斜边，凸包缺两个角；两者已撑满方框', optical: '对勾比 A 轻，分量略偏左上，按外框定位' },
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
-      return [line(letterA(g, 3, 15, 3, 14, 10), { n: 'A', role: P }), line(g.pl([[11, 18], [14, 21], [21.25, 13.75]]), { n: 'check', role: S })];
+      return [line(letterA(g, 3.25, 14 - Math.max(0, g.s - 2) * 0.5, 3, 14.5, 11), { n: 'A', role: P }), line(g.pl([[12.25, 18.25], [15, 21], [20.75, 15.25]]), { n: 'check', role: S })];
     },
     fx: { t: 'draw', on: ['check'] }
   },
@@ -555,11 +569,12 @@ Object.assign(more, {
     level: ['A'],
     anchor: 'base',
     label: '文字颜色', key: 'square', fit: 'y',
-    plan: '主体：字母 A；辅助：下面的色条（与下划线的横线同长同位置）',
+    plan: '主体：字母 A（宽 12、高 13，横杠接到两条斜边）；辅助：下面的色条（与下划线的横线同长同位置）',
+    allow: { size: '字母 A 的尖顶两侧是空的，凸包缺两个角；字高和色条与下划线相同' },
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g) {
       const { h } = g;
-      return [line(letterA(g, 3, 21, 3, 17, 13), { n: 'A', role: P }), line(g.span(2, 22 - h, 22, 22 - h), { n: 'rule', role: S })];
+      return [line(letterA(g, 6, 18, 3, 16, 12), { n: 'A', role: P }), line(g.span(3, 22 - h, 21, 22 - h), { n: 'rule', role: S })];
     },
     light: ['rule'],
     fx: { t: 'draw', on: ['rule'] }
@@ -593,30 +608,31 @@ Object.assign(more, {
   'letter-spacing': {
     level: ['A'],
     label: '字间距', key: 'square',
-    plan: '主体：字母 A（居中，与其他字母同高）；辅助：两侧向外的短箭头（表示字与字的距离）',
-    weights: { [P]: 0.66, [S]: 0.34 },
+    plan: '主体：居中的字母 A（宽 9、高 12）；辅助：两侧通高的竖线（字的左右边界，表示字与字的距离），离 A 的两脚 2.5',
+    weights: { [P]: 0.47, [S]: 0.53 },
     draw(g) {
-      const { h } = g, l = 2 + h, r = 22 - h, y = 12, d = Math.max(0, g.s - 2) * 0.5;
+      const { h } = g;
       return [
-        line(letterA(g, 7, 17, CAP[0], CAP[1], 15), { n: 'A', role: P }),
-        line(g.seg(l, y, 5.5 - d, y) + head(g, l, y, -1, 0, 2 - d), { n: 'left', role: S }),
-        line(g.seg(18.5 + d, y, r, y) + head(g, r, y, 1, 0, 2 - d), { n: 'right', role: S })
+        line(letterA(g, 7.5, 16.5, 6, 18, 14), { n: 'A', role: P }),
+        line(g.span(2 + h, 2, 2 + h, 22), { n: 'left', role: S }),
+        line(g.span(22 - h, 2, 22 - h, 22), { n: 'right', role: S })
       ];
     },
     light: ['left', 'right'],
-    // the arrows push outward, opening the space round the letter
+    // the two sides move outward, opening the space round the letter
     fx: [{ t: 'keys', on: ['left'], x: [-0.8, 0], ms: 300 }, { t: 'keys', on: ['right'], x: [0.8, 0], ms: 300 }]
   },
   'a-arrow-up': {
     level: ['A'],
-    label: '增大字号', key: 'landscape',
-    plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向上的箭头，与 A 同高',
+    label: '增大字号', key: 'landscape', fit: 'x',
+    allow: { size: '与其他并排的字母同一字高 14' },
+    plan: '主体：字母 A（宽 12、高 14 的常规大写）；辅助：右侧向上的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       const { h } = g;
       return [
-        line(letterA(g, 1 + h, 13, 4, 20, 15), { n: 'A', role: P }),
-        line(g.seg(19, 21 - h, 19, 3 + h) + head(g, 19, 3 + h, 0, -1, 4 - h), { n: 'arrow', role: S })
+        line(letterA(g, 1 + h, 12.5, PAIR[0], PAIR[1], 14), { n: 'A', role: P }),
+        line(g.seg(19, 19 - h, 19, 5 + h) + head(g, 19, 5 + h, 0, -1, 4 - h), { n: 'arrow', role: S })
       ];
     },
     light: ['arrow'],
@@ -624,14 +640,15 @@ Object.assign(more, {
   },
   'a-arrow-down': {
     level: ['A'],
-    label: '减小字号', key: 'landscape',
-    plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向下的箭头，与 A 同高',
+    label: '减小字号', key: 'landscape', fit: 'x',
+    allow: { size: '与其他并排的字母同一字高 14' },
+    plan: '主体：字母 A（宽 12、高 14 的常规大写）；辅助：右侧向下的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       const { h } = g;
       return [
-        line(letterA(g, 1 + h, 13, 4, 20, 15), { n: 'A', role: P }),
-        line(g.seg(19, 3 + h, 19, 21 - h) + head(g, 19, 21 - h, 0, 1, 4 - h), { n: 'arrow', role: S })
+        line(letterA(g, 1 + h, 12.5, PAIR[0], PAIR[1], 14), { n: 'A', role: P }),
+        line(g.seg(19, 5 + h, 19, 19 - h) + head(g, 19, 19 - h, 0, 1, 4 - h), { n: 'arrow', role: S })
       ];
     },
     light: ['arrow'],
@@ -925,10 +942,10 @@ Object.assign(more, {
   },
   'line-squiggle': {
     label: '波浪线', key: 'square', fit: 'x',
-    plan: '主体：一条横向的波浪线（两个整波，起伏 ±2.75）',
+    plan: '主体：一条横向的波浪线（一个半波，起伏 ±4.5）',
     weights: { [P]: 1 },
     allow: { size: '波浪线本身是一条线' },
-    draw() { return [line('M3 12Q5.25 6.5 7.5 12T12 12T16.5 12T21 12', { n: 'wave', role: P })]; },
+    draw() { return [line('M3 12Q6 3 9 12T15 12T21 12', { n: 'wave', role: P })]; },
     // 波浪线: the wavy line is drawn from left to right
     fx: { t: 'draw', on: ['wave'] }
   },
@@ -965,12 +982,13 @@ Object.assign(more, {
   },
   section: {
     label: '章节符', key: 'square', fit: 'y',
-    plan: '主体：章节符 §（上下两个 S 形，中间交叠成一个椭圆圈），与其他字母同一字高',
+    allow: { size: '章节符本来就窄，拉宽后上下两个弯变扁，读作弹簧' },
+    plan: '主体：章节符 §（上下两个 S 形，互为旋转 180°，中间交叠成一个圈，宽约为高的六成），与其他字母同一字高',
     weights: { [P]: 1 },
     draw() {
       return [
-        line('M18 5.7A6 2.7 0 0 0 6 5.7C6 9.3 18 8.4 18 12A6 2.7 0 1 1 6 12', { n: 'upper', role: P }),
-        line('M6 18.3A6 2.7 0 0 0 18 18.3C18 14.7 6 15.6 6 12A6 2.7 0 1 1 18 12', { n: 'lower', role: P })
+        line('M16.75 5.75A4.75 2.75 0 0 0 7.25 5.75C7.25 9.25 16.75 8.5 16.75 12A4.75 2.75 0 1 1 7.25 12', { n: 'upper', role: P }),
+        line('M7.25 18.25A4.75 2.75 0 0 0 16.75 18.25C16.75 14.75 7.25 15.5 7.25 12A4.75 2.75 0 1 1 16.75 12', { n: 'lower', role: P })
       ];
     },
     // 章节符: the mark is written, the upper S and then the lower one
@@ -992,13 +1010,13 @@ Object.assign(more, {
   letters: {
     trim: ['Z'],
     level: ['A'],
-    label: '字母', key: 'square', fit: 'x',
+    label: '字母', key: 'landscape', fit: 'x',
     plan: '主体：大写 A 和 Z（字母表的首尾两个字母，同一字高和基线），表示字母',
     weights: { [P]: 1 },
     draw(g) {
       return [
-        line(letterA(g, 3, 10.25, 3, 21, 16), { n: 'A', role: P }),
-        line(letterZ(g, 14, 21, 3, 21), { n: 'Z', role: P })
+        line(letterA(g, 1 + g.h, 12.5 - g.h, PAIR[0], PAIR[1], 14), { n: 'A', role: P }),
+        line(letterZ(g, 15, 23 - g.h, PAIR[0], PAIR[1]), { n: 'Z', role: P })
       ];
     },
     // 字母: the letters hop one after the other

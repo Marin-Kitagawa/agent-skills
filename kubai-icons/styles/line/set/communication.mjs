@@ -104,7 +104,7 @@ function roundBubble(g, cx, cy, R, side = -1) {
 // outline. By default it fills the live area: the pads' flat ends lie on the lines through O, so O
 // sits half a stroke inside the corner. The arc is sampled into straight pieces so the corners
 // can be rounded.
-function handset(g, { O = [23 - g.h, 1 + g.h], Ro = 22 - g.h, th = 5, tp = 8.25, da = 26, a0 = 90, a1 = 180 } = {}) {
+function handset(g, { O = [23 - g.h, 1 + g.h], Ro = 22 - g.h, th = 5.5, tp = 8.75, da = 26, a0 = 90, a1 = 180 } = {}) {
   const { h } = g, ro = Ro - h, rh = Ro - th + h, rp = Ro - tp + h;
   const P0 = (r, a) => [O[0] + r * Math.cos((a * Math.PI) / 180), O[1] + r * Math.sin((a * Math.PI) / 180)];
   const run = (r, from, to) => { const k = Math.max(2, Math.ceil(Math.abs(to - from) / 4)); return Array.from({ length: k + 1 }, (_, i) => P0(r, from + ((to - from) * i) / k)); };
@@ -603,7 +603,7 @@ const SET = {
     plan: '主体：听筒（与电话相同的画法，转成横放、弧线朝上，两端的听筒和话筒朝下）',
     allow: { size: '横放的听筒本身扁，高不到宽的一半' },
     weights: { [P]: 1 },
-    draw(g) { return [shell(handset(g, { O: [12, 19.4], Ro: 12.65, th: 5, tp: 8.25, da: 32, a0: 210, a1: 330 }), { n: 'handset', role: P })]; },
+    draw(g) { return [shell(handset(g, { O: [12, 19.4], Ro: 12.65, th: 5.5, tp: 8.75, da: 32, a0: 210, a1: 330 }), { n: 'handset', role: P })]; },
     // 挂断: the handset is put down and settles
     fx: { t: 'keys', on: 'all', y: [1.5, -0.2], ms: 300 }
   },
@@ -936,7 +936,7 @@ Object.assign(SET, {
     fx: { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1, 1, 0.1], ms: 420 }
   },
   'phone-log': {
-    ...phoneWith('通话记录', '三行记录（短横线，落在听筒弧线以内的空处）', (g) => g.seg(13.5, 3, 21, 3) + g.seg(15, 7, 21, 7) + g.seg(17.5, 11, 21, 11), { t: 'draw', on: ['mark'] })
+    ...phoneWith('通话记录', '三行记录（短横线，落在听筒弧线以内的空处）', (g) => [[13.5, 0], [15, 4], [17, 8]].map(([x, y]) => g.seg(x, 1 + g.h + y, 21, 1 + g.h + y)).join(''), { t: 'draw', on: ['mark'] })
   },
   'message-square-diff': {
     label: '变更消息', key: 'landscape',

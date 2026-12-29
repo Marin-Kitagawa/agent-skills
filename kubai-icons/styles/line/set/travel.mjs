@@ -61,12 +61,19 @@ function planeSmall(g, cx, cy, k, t = 0) {
   return g.polygon(pts, pts.map((_, i) => (i === 0 ? 1 : 0.3)));
 }
 
+// Mitered corners run out to their points: the arrow is drawn smaller and its notch deeper, so it stays centred.
+const mitered = (g) => g.style?.join === 'miter';
 // The navigation arrow's points (centre lines): pointing up, its tail notched, scaled about
 // (12, 12.4) by kx and ky and moved so that point lands on (12, cy).
-function navPts(g, kx = 1.14, ky = 1.072, cy = 13) {
-  const { h } = g, top = 1.5 - pull(1.2, 41) + h, by = 22.8 - h;
-  return [[12, top], [21.1 - h, by], [12, 16.9], [2.9 + h, by]].map(([x, y]) => [12 + (x - 12) * kx, cy + (y - 12.4) * ky]);
+function navPts(g, kx = 1.12, ky = 1.075, cy = 13.035, notch = mitered(g) ? 17 : 17.6) {
+  const { h } = g, top = 1.5 - pull(1.2, 41) + h, by = 22.3 - h;
+  return [[12, top], [21.1 - h, by], [12, notch], [2.9 + h, by]].map(([x, y]) => [12 + (x - 12) * kx, cy + (y - 12.4) * ky]);
 }
+// The fold down the middle of the arrow: from inside its tip, share t (and more) of the way, to the notch.
+const fold = ([tip, , notch], s, more = 0) => { const t = 0.44 + more + Math.max(0, s - 2) * 0.2; return [[tip[0] + (notch[0] - tip[0]) * t, tip[1] + (notch[1] - tip[1]) * t], notch]; };
+
+// Without the fold, which a slash would cut to a scrap.
+const unfolded = (v) => ({ ...v, weights: { [P]: 1 }, draw: (g, ctx) => v.draw(g, ctx).filter((l) => l.n !== 'fold') });
 
 const set = {
   map: {
@@ -120,10 +127,11 @@ const set = {
   navigation: {
     nudge: [0, -0.35],
     label: '导航', key: 'portrait',
-    plan: '主体：朝上的导航箭头（尾部内凹），一个闭合形。与“发送”的纸飞机同样的尖角圆角，但竖直朝前、没有折线，表示行进方向',
-    weights: { [P]: 1 },
+    ends: 'out',
+    plan: '主体：朝上的导航箭头（尾部内凹），一个闭合形；细节：沿中线的一道折痕，接到尾部的凹口',
+    weights: { [P]: 0.84, [D]: 0.16 },
     allow: { size: '箭头是尾部内凹的三角形，凸包只有竖长方形的一半' },
-    draw(g) { return [shell(g.polygon(navPts(g), [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P })]; },
+    draw(g) { const p = mitered(g) ? navPts(g, 0.991, 0.935, 12.2, 15.3) : navPts(g); return [shell(g.polygon(p, [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P }), line(g.pl(fold(p, g.s, mitered(g) ? 0.06 : 0)), { n: 'fold', role: D, on: 'arrow' })]; },
     // 导航: the arrow moves ahead, then settles back
     fx: { t: 'keys', on: 'all', y: [-0.8, 0.3], ms: 320 }
   },
@@ -132,10 +140,10 @@ const set = {
     plan: '主体：表盘圆；辅助：菱形指针（斜放指向右上，随字重缩短，离表盘内沿至少 2）',
     weights: { [P]: 0.7, [S]: 0.3 },
     draw(g) {
-      const L = Math.min(7, 11.15 - 1.5 * g.s - counterOf(g.s)), a = L / Math.SQRT2, b = (L * 2.8 / 6.3) / Math.SQRT2;
+      const L = Math.min(7, 11.15 - 1.5 * g.s - counterOf(g.s)), t = (-64 * Math.PI) / 180, [ax, ay] = [L * Math.cos(t), L * Math.sin(t)], w = 2.8 / 6.3;
       return [
         shell(g.ring(12, 12, 11), { n: 'face', role: P }),
-        shell(g.polygon([[12 + a, 12 - a], [12 + b, 12 + b], [12 - a, 12 + a], [12 - b, 12 - b]], [0.9, 0.8, 0.9, 0.8]), { n: 'needle', role: S, on: 'face' })
+        shell(g.polygon([[12 + ax, 12 + ay], [12 - ay * w, 12 + ax * w], [12 - ax, 12 - ay], [12 + ay * w, 12 - ax * w]], [0.9, 0.8, 0.9, 0.8]), { n: 'needle', role: S, on: 'face' })
       ];
     },
     // 找方向: the needle swings and settles
@@ -362,9 +370,9 @@ const set = {
 
 // The locator: a ring of outer radius 8 and four ticks out to the circle keyline.
 const locator = (g) => {
-  const { h } = g, r = 8 - h, e = 1.25 + h, f = 22.75 - h;
+  const { h } = g, r = 7 - h, e = 1.25 + h, f = 22.75 - h;
   return [
-    shell(g.ring(12, 12, 8), { n: 'ring', role: P }),
+    shell(g.ring(12, 12, 7), { n: 'ring', role: P }),
     line(g.seg(12, e, 12, 12 - r) + g.seg(12, 12 + r, 12, f) + g.seg(e, 12, 12 - r, 12) + g.seg(12 + r, 12, f, 12), { n: 'ticks', role: S })
   ];
 };
@@ -393,17 +401,18 @@ Object.assign(set, {
   'location-arrow': {
     nudge: [-0.2, 0.2],
     label: '当前位置', key: 'live',
-    plan: '主体：定位箭头（与“导航”同一形状，转 45° 指向右上），一个闭合形',
-    weights: { [P]: 1 },
+    ends: 'out',
+    plan: '主体：定位箭头（与“导航”同一形状，转 45° 指向右上），一个闭合形；细节：沿中线的一道折痕',
+    weights: { [P]: 0.84, [D]: 0.16 },
     allow: { size: '箭头是尾部内凹的三角形，斜放时凸包只有方形的一半' },
     draw(g) {
       // the navigation arrow's points (centre lines), turned 45° about its centre and moved to c
-      const c = [13.33, 10.66];
-      const pts = navPts(g, 1.1, 1.1, 12.4).map(([x, y]) => {
+      const c = [13.47, 10.54];
+      const pts = navPts(g, 1.11, 1.11, 12.4).map(([x, y]) => {
         const u = x - 12, v = y - 12.4;
         return [c[0] + (u - v) * Math.SQRT1_2, c[1] + (u + v) * Math.SQRT1_2];
       });
-      return [shell(g.polygon(pts, [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P })];
+      return [shell(g.polygon(pts, [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P }), line(g.pl(fold(pts, g.s)), { n: 'fold', role: D, on: 'arrow' })];
     },
     // 当前位置: the arrow heads off to the top right and settles back
     fx: { t: 'keys', on: 'all', x: [1, -0.25], y: [-1, 0.25], ms: 320 }
@@ -591,11 +600,11 @@ Object.assign(set, {
     plan: '主体：外圈；辅助：内圈和四道斜向的色带（连接内外圈；面性中切开外圈，分成四块）',
     weights: { [P]: 0.56, [S]: 0.44 },
     draw(g) {
-      const { h } = g, a = 5.5 - h, b = 11 - h;
+      const { h } = g, a = 6 - h, b = 11 - h;
       const band = [45, 135, 225, 315].map((d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); });
       return [
         shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
-        shell(g.ring(12, 12, 5.5), { n: 'inner', role: S, on: 'outer' }),
+        shell(g.ring(12, 12, 6), { n: 'inner', role: S, on: 'outer' }),
         ...band.map((d, i) => line(d, { n: i ? `band${i}` : 'band', role: S, on: 'outer' }))
       ];
     },
@@ -730,15 +739,15 @@ const base = (k) => ({ ...set[k], name: k });
 const mapPin = {
   name: 'map-pin', label: '位置', key: 'portrait',
   weights: { [P]: 0.8, [D]: 0.2 },
-  draw(g) { return [shell(pin(g, { tip: 23.2 }), { n: 'pin', role: P }), shell(g.ring(12, 10, 3.6), { n: 'hole', role: D, on: 'pin' })]; }
+  draw(g) { return [shell(pin(g, { tip: 23.2 }), { n: 'pin', role: P }), shell(g.ring(12, 10, 4.85 - Math.max(0, g.s - 2) * 0.5), { n: 'hole', role: D, on: 'pin' })]; }
 };
 const PB = [10, 9.5];
 const mapPinSmall = {
   ...mapPin, key: 'live', fit: 'y',
-  draw(g) { return [shell(pin(g, { cx: PB[0], cy: PB[1], R: 8, tip: 22 }), { n: 'pin', role: P }), shell(g.ring(PB[0], PB[1], 3.25), { n: 'hole', role: D, on: 'pin' })]; }
+  draw(g) { return [shell(pin(g, { cx: PB[0], cy: PB[1], R: 8, tip: 22 }), { n: 'pin', role: P }), shell(g.ring(PB[0], PB[1], 3.9), { n: 'hole', role: D, on: 'pin' })]; }
 };
 // Fill: the hole shrinks to keep a stroke of ink between it and the badge's notch.
-const pinHole = (L, g, { x, y, R }) => L.map((l) => (l.n === 'hole' ? { ...l, d: g.ring(PB[0], PB[1], Math.min(3.25, Math.hypot(x - PB[0], y - PB[1]) - R - g.s)) } : l));
+const pinHole = (L, g, { x, y, R }) => L.map((l) => (l.n === 'hole' ? { ...l, d: g.ring(PB[0], PB[1], Math.min(3.9, Math.hypot(x - PB[0], y - PB[1]) - R - g.s)) } : l));
 const PIN_KEY = { keyline: '与 Lucide 的做法相同，定位针缩小并移到左上给角标让位，不贴横向参考线' };
 const pinBadge = (mark, label) => ({ ...notched(badge(mapPinSmall, mark, { label }), pinHole), allow: PIN_KEY });
 const spinIn = { t: 'rotate', on: ['badge'], deg: 90, oBadge: true }, drawIn = { t: 'draw', on: ['badge'] };
@@ -755,7 +764,7 @@ Object.assign(set, {
   'map-plus': { ...tidy(notched(badge(base('map'), 'plus', { label: '添加地图' }))), swap: 'map', fx: spinIn },
   'map-minus': { ...tidy(notched(badge(base('map'), 'minus', { label: '移除地图' }))), swap: 'map', fx: drawIn },
   'parking-off': { ...off(slash(base('parking'), { label: '停车场关闭' }), 'parking', { t: 'keys', on: ['p'], o: [12, 12], s: [0.85], ms: 240 }), allow: SLASH_OK },
-  'navigation-off': { ...off(slash(base('navigation'), { label: '导航关闭' }), 'navigation', { t: 'keys', on: ['arrow'], y: [1], ms: 240 }), allow: SLASH_OK },
+  'navigation-off': { ...off(slash(unfolded(base('navigation')), { label: '导航关闭' }), 'navigation', { t: 'keys', on: ['arrow'], y: [1], ms: 240 }), allow: SLASH_OK },
   'locate-off': { ...off(slash(base('locate'), { label: '定位关闭' }), 'locate', { t: 'keys', on: ['ticks'], o: [12, 12], s: [0.84], ms: 240 }), allow: SLASH_OK }
 });
 

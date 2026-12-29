@@ -154,13 +154,12 @@ const CHARTS = {
   'chart-donut': {
     space: false, // the slices stay round one centre
     label: '环形图', key: 'circle',
-    plan: '主体：两段大的环；辅助：右上角四分之一的环。各段隔开 2，环宽 6.25',
+    plan: '主体：四分之三的环；辅助：右上角四分之一的环（与饼图同一构图）。两段隔开 2，环宽 6.25',
     weights: { [P]: 0.75, [S]: 0.25 },
     draw(g) {
       const f = Math.max(0.25, 1.5 - g.h);
       return [
-        shell(sector(g, { r: 4.5, a0: 0, a1: 135, f }), { n: 's1', role: P }),
-        shell(sector(g, { r: 4.5, a0: 135, a1: 270, f }), { n: 's2', role: P }),
+        shell(sector(g, { r: 4.5, a0: 0, a1: 270, f }), { n: 's1', role: P }),
         shell(sector(g, { r: 4.5, a0: -90, a1: 0, f }), { n: 's0', role: S })
       ];
     },
@@ -473,25 +472,25 @@ const CHARTS = {
   },
   heatmap: {
     label: '热力图', key: 'square',
-    plan: '主体：方框和三个高亮的格子（实心，连成一块，说明热度）；细节：横竖各两条格线。面性中其余六格镂空，高亮的格子留着',
-    weights: { [P]: 0.5, [D]: 0.5 },
+    plan: '主体：方框和两个高亮的格子（格子中间的实心方块，四周留 2，说明热度）；细节：横竖各一条格线。面性中其余两格镂空，高亮的格子留着',
+    weights: { [P]: 0.71, [D]: 0.29 },
     draw(g, ctx) {
-      // fill: the cold cells are holes, a stroke in from the outer edge; outline: the hot cells run into the frame
-      const { s, h } = g, fill = ctx?.variant === 'fill', o = fill ? s : h, e = [2 + o, 9 - h, 9 + h, 15 - h, 15 + h, 22 - o], hot = ['0,1', '1,1', '1,2'];
+      // fill: the cold cells are holes, a stroke in from the outer edge; outline: a hot cell holds a solid square
+      const { s, h } = g, fill = ctx?.variant === 'fill', o = fill ? s : h, e = [2 + o, 12 - h, 12 + h, 22 - o], hot = ['0,1', '1,0'];
       const cell = (i, j) => [e[2 * j], e[2 * i], e[2 * j + 1] - e[2 * j], e[2 * i + 1] - e[2 * i]];
       // the outer corner of a corner cell follows the inside of the frame
-      const round = (i, j) => { const c = Math.max(0, 5 - o); return [i === 0 && j === 0 ? c : 0, i === 0 && j === 2 ? c : 0, i === 2 && j === 2 ? c : 0, i === 2 && j === 0 ? c : 0]; };
+      const round = (i, j) => { const c = Math.max(0, 5 - o); return [i === 0 && j === 0 ? c : 0, i === 0 && j === 1 ? c : 0, i === 1 && j === 1 ? c : 0, i === 1 && j === 0 ? c : 0]; };
       const cells = [];
-      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cells.push([i, j]);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) cells.push([i, j]);
       const frame = shell(g.box(2, 2, 20, 20, 5), { n: 'frame', role: P });
       if (fill) return [frame, ...cells.filter(([i, j]) => !hot.includes(`${i},${j}`)).map(([i, j]) => solid(g.area(...cell(i, j), round(i, j)), { n: `c${i}${j}`, role: D, on: 'frame' }))];
       return [
         frame,
-        line(g.seg(9, 2 + h, 9, 22 - h) + g.seg(15, 2 + h, 15, 22 - h) + g.seg(2 + h, 9, 22 - h, 9) + g.seg(2 + h, 15, 22 - h, 15), { n: 'grid', role: D, on: 'frame' }),
-        ...hot.map((k, i) => { const [a, b] = k.split(',').map(Number); return solid(g.area(...cell(a, b), round(a, b)), { n: `h${i}`, role: P, on: 'frame', vc: i }); })
+        line(g.seg(12, 2 + h, 12, 22 - h) + g.seg(2 + h, 12, 22 - h, 12), { n: 'grid', role: D, on: 'frame' }),
+        ...hot.map((k, i) => { const [a, b] = k.split(',').map(Number), q = 3 - Math.max(0, s - 2), at = (v) => 12 + (v ? 1 : -1) * (g.square ? 4.5 : 4.4) - q / 2; return solid(g.area(at(b), at(a), q, q, q / 2), { n: `h${i}`, role: P, on: 'frame', vc: i }); })
       ];
     },
-    fx: { t: 'variable', on: ['h0', 'h1', 'h2'], mode: 'iterative', step: 140 }
+    fx: { t: 'variable', on: ['h0', 'h1'], mode: 'iterative', step: 200 }
   },
   treemap: {
     label: '矩形树图', key: 'square',
@@ -623,13 +622,13 @@ const CHARTS = {
 function flow(g, down) {
   const { h } = g, T = ([x, y]) => (down ? [y, x] : [x, y]), node = (x, y, nm) => {
     const [a, b] = T([x, y]);
-    return shell(g.box(a, b, 6, 6, 1.75), { n: nm, role: P });
+    return shell(g.box(a, b, 8, 8, 2.25), { n: nm, role: P });
   };
-  const path = (pts) => 'M' + pts.map((q) => T(q).map(n).join(' ')).join('L');
+  const path = (pts) => g.bent(pts.map(([x, y, r]) => [...T([x, y]), ...(r === undefined ? [] : [r])]));
   return [
-    line(path([[7 - h, 12], [11, 12]]), { n: 'trunk', role: S }),
-    line(path([[15 + h, 5], [11, 5], [11, 19], [15 + h, 19]]), { n: 'fork', role: S }),
-    node(1, 9, 'n0'), node(15, 2, 'n1'), node(15, 16, 'n2')
+    line(path([[9 - h, 12], [12, 12]]), { n: 'trunk', role: S }),
+    line(path([[15 + h, 6], [12, 6, g.arcOf(1.5)], [12, 18, g.arcOf(1.5)], [15 + h, 18]]), { n: 'fork', role: S }),
+    node(1, 8, 'n0'), node(15, 2, 'n1'), node(15, 14, 'n2')
   ];
 }
 Object.assign(CHARTS, {
@@ -682,20 +681,20 @@ Object.assign(CHARTS, {
     allow: { reach: '最长的条是直线端点，墨迹到 23 为止；自检按圆头多算了半个线宽' }
   },
   'diagram-flow-horizontal': {
-    nudge: [-1, 0],
-    label: '横向流程图', key: 'square',
-    plan: '主体：三个节点（小圆角方框：左边一个起点，右边上下两个分支）；辅助：连线（从起点引出，分成上下两支接到两个节点）。分支的两个节点在右，整体左移 1 让重心居中',
-    weights: { [P]: 0.66, [S]: 0.34 },
+    label: '横向流程图', key: 'live', fit: 'x',
+    plan: '主体：三个节点（小圆角方框：左边一个起点，右边上下两个分支）；辅助：连线（从起点引出，分成上下两支接到两个节点）。节点 8×8，内部留空 4',
+    weights: { [P]: 0.77, [S]: 0.23 },
+    allow: { optical: '分支的两个节点在右，分量偏向一侧，按外框定位' },
     draw(g) { return flow(g, false); },
     light: ['trunk', 'fork'],
     // 流程: the connector is drawn from the start node out to both branches, which then light up
     fx: [{ t: 'draw', on: ['trunk', 'fork'], stagger: 200 }, { t: 'keys', on: [['n1'], ['n2']], by: true, stagger: 60, o: [18, 12], s: [1, 1, 1.12], ms: 520 }]
   },
   'diagram-flow-vertical': {
-    nudge: [0, -1],
-    label: '纵向流程图', key: 'square',
-    plan: '主体：三个节点（上面一个起点，下面左右两个分支）；辅助：连线（从起点引出，分成左右两支接到两个节点）。即横向流程图转过来，整体上移 1',
-    weights: { [P]: 0.66, [S]: 0.34 },
+    label: '纵向流程图', key: 'live', fit: 'y',
+    plan: '主体：三个节点（上面一个起点，下面左右两个分支）；辅助：连线（从起点引出，分成左右两支接到两个节点）。即横向流程图转过来',
+    weights: { [P]: 0.77, [S]: 0.23 },
+    allow: { optical: '分支的两个节点在下，分量偏向一侧，按外框定位' },
     draw(g) { return flow(g, true); },
     light: ['trunk', 'fork'],
     fx: [{ t: 'draw', on: ['trunk', 'fork'], stagger: 200 }, { t: 'keys', on: [['n1'], ['n2']], by: true, stagger: 60, o: [12, 18], s: [1, 1, 1.12], ms: 520 }]
