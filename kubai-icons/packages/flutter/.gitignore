@@ -1,0 +1,17 @@
+# Dart and Flutter
+.dart_tool/
+build/
+pubspec.lock
+
+# Written by tools/build.mjs --only flutter
+*.g.dart
+/CHANGELOG.md
+
+# The web runtime's motion, recorded by tools/flutter-reference.mjs
+/.reference/
+
+# The example's platform folders, made by flutter create
+/example/*
+!/example/lib/
+!/example/pubspec.yaml
+!/example/README.md

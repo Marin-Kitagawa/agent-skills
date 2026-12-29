@@ -1,0 +1,15 @@
+# Takes the place of .gitignore when the package is published, so that the files tools/build.mjs
+# writes go with it.
+.dart_tool/
+build/
+pubspec.lock
+/.reference/
+/test/
+/example/*
+!/example/lib/
+!/example/pubspec.yaml
+!/example/README.md
+
+# The repository's own .gitignore leaves these out
+!/LICENSE
+!/THIRD-PARTY-NOTICES.txt

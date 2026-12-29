@@ -1,0 +1,16 @@
+name: kubai_icons_example
+description: Every style of Kubai Icons, and a gallery to search.
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kubai_icons:
+    path: ..
+
+flutter:
+  uses-material-design: false
