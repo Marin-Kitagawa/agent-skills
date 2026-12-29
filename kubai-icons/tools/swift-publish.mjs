@@ -24,7 +24,7 @@ const version = JSON.parse(fs.readFileSync(path.join(root, 'packages/core/packag
 
 // The generated files must be there and of this version.
 const names = path.join(src, 'Sources/KubaiIcons/Names.swift');
-for (const f of [names, path.join(src, 'Sources/KubaiIcons/Resources/layered.json.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/layered-motion.js.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/duotone.json.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/line.json.deflate'), path.join(src, 'LICENSE')]) {
+for (const f of [names, path.join(src, 'Sources/KubaiIcons/Resources/layered.json.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/layered-motion.js.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/duotone.json.deflate'), path.join(src, 'Sources/KubaiIcons/Resources/line.json.deflate'), path.join(src, 'LICENSE'), path.join(src, 'THIRD-PARTY-NOTICES.txt')]) {
   if (!fs.existsSync(f)) throw new Error(`${path.relative(root, f)} is missing: run node tools/build.mjs --only swift`);
 }
 if (!fs.readFileSync(names, 'utf8').includes(`version = "${version}"`)) throw new Error(`packages/swift was built for another version than ${version}`);

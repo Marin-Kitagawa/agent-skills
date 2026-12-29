@@ -79,5 +79,6 @@ public enum KubaiIcons {
 `);
   fs.rmSync(path.join(pkg, 'Sources/KubaiIcons/KubaiDuotoneName.swift'), { force: true });
   fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(pkg, 'LICENSE'));
+  fs.cpSync(path.join(root, 'licenses', 'THIRD-PARTY-NOTICES.txt'), path.join(pkg, 'THIRD-PARTY-NOTICES.txt'));
   return { layered: layered.length, duotone: duo.length, line: line.length };
 }

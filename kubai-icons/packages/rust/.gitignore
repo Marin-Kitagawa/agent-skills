@@ -1,0 +1,4 @@
+/target
+/Cargo.lock
+/THIRD-PARTY-NOTICES.txt
+icons_gen.rs

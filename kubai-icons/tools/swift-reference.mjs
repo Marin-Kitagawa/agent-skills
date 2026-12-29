@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// The web runtime's motion, frame by frame, for the Swift and Go parity tests.
+// The web runtime's motion, frame by frame, for the Swift, Go and Rust parity tests.
 // Two-tone: each icon is rendered with duoMarkup() and played by the real controller
 // (animateDuotone) under a fake clock, in three scenarios. Line: each icon is rendered with
 // lineMarkup() in the outline and fill variants and posed by the real engine (attach().at(t))
 // through its motion. Every frame records the attributes of each moving group. The tests in
 // packages/swift/Tests/KubaiIconsTests replay the same in Swift and check each value.
-// For Go, each line icon's stroke widths and colours at rest are also recorded in every variant
+// For Go and Rust, each line icon's stroke widths and colours at rest are also recorded in every variant
 // at several stroke widths (line-width-reference.json).
 //
 //   node tools/swift-reference.mjs [dir]           (default packages/swift/.build)

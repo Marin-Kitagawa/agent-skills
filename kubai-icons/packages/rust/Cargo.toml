@@ -1,0 +1,19 @@
+[package]
+name = "kubai-icons"
+version = "0.36.1"
+edition = "2021"
+rust-version = "1.82"
+description = "Kubai Icons in every style, with their hover motion, as SVG for any Rust renderer"
+license = "MIT"
+homepage = "https://icons.kubai.design/"
+repository = "https://github.com/kubai087/kubai-icons"
+documentation = "https://docs.rs/kubai-icons"
+keywords = ["icons", "svg", "animation", "ui", "gui"]
+categories = ["gui", "multimedia::images"]
+# The icon data is not in git, so what goes into the crate is named here.
+include = ["/src/**/*.rs", "/README.md", "/LICENSE", "/THIRD-PARTY-NOTICES.txt"]
+
+[dependencies]
+miniz_oxide = { version = "0.8", features = ["with-alloc"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
