@@ -200,12 +200,18 @@ export const bump = (o) => wave(o, (t) => Math.sin(Math.PI * settle(t)));
  * - off: true if a slashed "-off" variant makes sense.
  * - svg(u), target(hover, state), draw(p, E): the layers and the motion.
  * - tap: true when a click toggles `state.active`.
+ * - fit: [scale, x, y], the optical correction: the drawing is scaled about the canvas centre,
+ *   then moved, so it looks as large and as centred as its neighbours. Lines keep the widths they are drawn
+ *   at; outlines grow by a tenth at most.
  * - by: contributor GitHub handle.
  * - allow: findings of tools/audit.mjs kept on purpose, each with its reason, e.g.
  *   { leaves: 'the lid lifts clear of the bin' }. Reported apart; they cost no points.
  */
 export function defineIcon(def) {
-  return def;
+  if (!def.fit) return def;
+  const [s, x = 0, y = 0] = def.fit;
+  const move = `translate(${f(15.5 * (1 - s) + x)} ${f(12.5 * (1 - s) + y)}) scale(${s})`;
+  return { ...def, svg: (u) => `<g data-fit="${s}" transform="${move}">${def.svg(u)}</g>` };
 }
 /** Declares a badge: a small supporting mark composed onto a base icon's corner. */
 export function defineBadge(def) {

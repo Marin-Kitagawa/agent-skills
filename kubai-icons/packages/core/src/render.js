@@ -56,14 +56,19 @@ export function serialize(node) {
   if (!node.children.length) return `<${node.tag}${attrs}/>`;
   return `<${node.tag}${attrs}>${node.children.map(serialize).join('')}</${node.tag}>`;
 }
+/** How much of a fitted icon's scale its outlines take on. */
+const OUTLINE_GROWTH = 1.1;
+/** The widest stroke that is a line rather than a body (PROMPT.md, section 7). */
+const WIDEST_LINE = 2.8;
 const walk = (node, fn) => { for (const c of node.children) if (typeof c !== 'string') { fn(c); walk(c, fn); } };
-// Like walk, and passes the tone of the badge an element sits in, if any.
-const walkTone = (node, fn, tone) => {
+// Like walk, and passes the tone of the badge an element sits in, if any, and the scale its
+// icon's `fit` draws it at.
+const walkTone = (node, fn, tone, fit = 1) => {
   for (const c of node.children) {
     if (typeof c === 'string') continue;
-    const t = c.getAttribute('data-badge') || tone;
-    fn(c, t);
-    walkTone(c, fn, t);
+    const t = c.getAttribute('data-badge') || tone, s = Number(c.getAttribute('data-fit')) || fit;
+    fn(c, t, s);
+    walkTone(c, fn, t, s);
   }
 };
 
@@ -415,7 +420,7 @@ export function renderInner(def, { k = 'k', hover = false, progress, state = {},
   const skip = innerOutlines(def, state);
   let outlineIndex = 0;
   const masks = [], outlined = [];
-  walkTone(tree, (el, tone) => {
+  walkTone(tree, (el, tone, fit) => {
     if (hasClass(el, 'ol') && skip.has(outlineIndex++)) {
       el.removeAttribute('class');
       el.removeAttribute('data-t');
@@ -429,7 +434,8 @@ export function renderInner(def, { k = 'k', hover = false, progress, state = {},
         masks.push(`<mask id="${id}" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="${esc(el.getAttribute('d') || '')}" fill="#000"${el.getAttribute('fill-rule') ? ` fill-rule="${el.getAttribute('fill-rule')}"` : ''}/></mask>`);
         el.setAttribute('mask', `url(#${id})`);
         el.setAttribute('fill', 'none');
-        el.setAttribute('stroke-width', '2');
+        // Outlines grow with a fitted icon, so ones that touch stay closed, but by a tenth at most.
+        el.setAttribute('stroke-width', f(2 * Math.min(Math.max(fit, 1), OUTLINE_GROWTH)));
         outlined.push(el);
       } else if (list.includes('ln')) {
         el.setAttribute('fill', 'none');
@@ -438,6 +444,10 @@ export function renderInner(def, { k = 'k', hover = false, progress, state = {},
       }
       el.removeAttribute('class');
     }
+    // A fitted icon is scaled as a whole; dividing by the scale gives lines the width meant.
+    // Anything wider is a body drawn as a stroke (a tube, a strand) and grows with the rest.
+    const width = fit !== 1 && Number(el.getAttribute('stroke-width'));
+    if (width && width <= WIDEST_LINE) el.setAttribute('stroke-width', f(width / fit));
     if (el.tag === 'text' && !el.getAttribute('font-family')) el.setAttribute('font-family', FONT);
     const t = el.getAttribute('data-t');
     if (t) {

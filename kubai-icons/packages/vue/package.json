@@ -1,6 +1,6 @@
 {
   "name": "kubai-icons-vue",
-  "version": "0.33.1",
+  "version": "0.36.1",
   "description": "Kubai Icons as Vue 3 components: tree-shakable, SSR-friendly, animated on hover.",
   "license": "MIT",
   "type": "module",
@@ -20,9 +20,9 @@
     "./line/dynamic": { "types": "./dist/line/dynamic.d.ts", "default": "./dist/line/dynamic.js" },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],
   "peerDependencies": { "vue": ">=3.3" },
-  "dependencies": { "kubai-icons": "0.33.1" },
+  "dependencies": { "kubai-icons": "0.36.1" },
   "keywords": ["icons", "vue", "svg", "animated-icons", "kubai"],
   "homepage": "https://icons.kubai.design/",
   "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/vue" },

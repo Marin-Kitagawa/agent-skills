@@ -1,6 +1,6 @@
 {
   "name": "kubai-icons",
-  "version": "0.33.1",
+  "version": "0.36.1",
   "description": "Layered, colour-derived icons that move on hover. Framework-free core, web component and per-icon ES modules.",
   "license": "MIT",
   "type": "module",
@@ -28,7 +28,7 @@
     "./line/icons.json": "./dist/line/icons.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],
   "keywords": ["icons", "svg", "animated-icons", "icon-library", "web-component", "kubai"],
   "homepage": "https://icons.kubai.design/",
   "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/core" },
