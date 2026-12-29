@@ -40,6 +40,10 @@ Each skill folder is independent: it can be copied, installed, versioned, or che
     assets/                               # Optional templates, fonts, fixtures, examples
     ...                                   # Any other supporting files the skill needs
   docs/diagrams/                          # README architecture, update-lifecycle, and Anatomy diagrams
+  .claude-plugin/
+    plugin.json                           # Plugin manifest listing every skill folder
+    marketplace.json                      # Single-plugin marketplace manifest with the same list
+  scripts/plugin-manifests.mjs            # Regenerates and checks the manifests after skill changes
   README.adoc                             # This guide and the complete catalog
   .skill-lock.backup.json                 # Backup of the global ~/.agents/.skill-lock.json
 ----
@@ -126,8 +130,15 @@ Typical commands:
 
 [source,bash]
 ----
-# Install one skill globally from a GitHub repository
-bunx skills add <owner>/<repo> --skill <name> -g --copy
+# Install every skill in this collection (non-interactive, all agents)
+bunx skills add Marin-Kitagawa/agent-skills --all
+
+# Install every skill globally for the detected agent, copying files
+bunx skills add Marin-Kitagawa/agent-skills -g -y --copy
+
+# Install just one skill
+bunx skills add Marin-Kitagawa/agent-skills --skill fframes-video
+bunx skills add Marin-Kitagawa/agent-skills@fframes-video
 
 # Inspect installed skills and their tracking status
 bunx skills ls -g
@@ -137,7 +148,8 @@ bunx skills ls -g --json
 bunx skills update -g -y --bypass-audit
 ----
 
-* `skills add` resolves the repository, downloads the package, records the source in the global lock, and copies the package into `~/.agents/skills/`. Use the repository URL followed by `--skill <name>` when a repository contains several skills.
+* `bunx skills add Marin-Kitagawa/agent-skills` reads the plugin manifests at `.claude-plugin/` and discovers every skill folder as one *Agent Skills* plugin group. In an agent session (OpenCode, Claude Code, Codex, and others) the CLI detects the agent and installs every discovery-selected skill non-interactively; in an interactive terminal, select the *Agent Skills* group or *Select all*. Use `--all` to install every skill to all agents without prompts, or `--skill <name>` / `@<name>` to install one specific skill. The same manifests make the repository usable as a single Claude Code plugin and marketplace.
+* `skills add` resolves the repository, downloads the package, records the source in the global lock, and copies the package into `~/.agents/skills/`.
 * `skills update` only acts on skills already recorded in the lock. New skills published upstream are reported as available under `--discover`, but are not installed automatically; add them explicitly or run `bunx skills update -g --discover`.
 * With `-y`, the CLI accepts audit findings and proceeds non-interactively. `--bypass-audit` skips the skills.sh security-audit checks when you do not want to wait on them.
 * The backup of the lock lives in `.skill-lock.backup.json`. After updating the global lock, refresh it with `cp ~/.agents/.skill-lock.json .skill-lock.backup.json` (or `Copy-Item` on Windows) and commit it with the related skill changes.
@@ -787,6 +799,8 @@ A new skill should:
 . Put long documentation in `references/`, executable helpers in `scripts/`, and templates or fixtures in `assets/`.
 . Be self-contained: avoid absolute paths and machine-specific assumptions.
 . Be tested from a clean environment when it includes runnable code.
+
+After adding, renaming, or removing a skill folder, regenerate the plugin manifests with `node scripts/plugin-manifests.mjs` (or verify them in CI with `node scripts/plugin-manifests.mjs --check`) so `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` list every skill.
 
 This repository follows a one-skill-per-commit convention, splitting larger updates by subsystem:
 
