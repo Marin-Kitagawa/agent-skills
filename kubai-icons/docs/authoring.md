@@ -43,6 +43,11 @@ export default defineIcon({
   and move both together, and `flameTongues` in `icons/_weather-nature.js` is the flame
   icon's outline, to scale down wherever a small flame is needed. `nudge(defineIcon({...}), dx, dy)`
   in `icons/_place.js` moves a whole icon, to centre one drawn off the canvas centre.
+- `fit: [scale, x, y]` corrects how large and how centred the icon looks. The drawing is scaled
+  about the canvas centre, then moved; lines keep the widths they were drawn at, and outlines grow by a tenth at most.
+  Slim, slanted and pointed objects look smaller than the standard disc and tile, so they are
+  scaled up, to at most 27.5 units along the longer side. Leave `fit` out for an icon that fills
+  a keyline. If an object still looks light at that size, make its body wider instead.
 - Do not change `packages/core/src/kit.js` or the badges to suit one icon.
 
 ## Keywords

@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>An agent skill that draws animated icons in one consistent style.</strong><br />
-  Plus 5,400+ open-source icons drawn with it, for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript.
+  It comes with more than 5,600 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
 </p>
 
 <p align="center">
@@ -20,17 +20,50 @@
   <img src="assets/hover.webp" alt="Sixteen icons opening one after another on hover: a folder opens, an envelope unseals, a calendar turns a page, a lock springs open, a gear turns" />
 </p>
 
+<p align="center"><strong>Sponsors</strong></p>
+
+<p align="center">
+  <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-airfoil-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-airfoil-light.png">
+      <img src="assets/readme/sponsor-airfoil-light.png" alt="Airfoil" width="196">
+    </picture>
+  </a>
+  <a href="https://lody.ai/?utm_source=kubaiicons" rel="sponsored">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-lody-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-lody-light.png">
+      <img src="assets/readme/sponsor-lody-light.png" alt="Lody" width="196">
+    </picture>
+  </a>
+  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
+      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
+    </picture>
+  </a>
+  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
+      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
+    </picture>
+  </a>
+</p>
+
 ## What's included
 
 | Part | What you get |
 | --- | --- |
-| **Agent skill** | The rules, engine and self-check that draw every icon in one hand. Give Claude Code, Codex or another coding agent a product, and it draws the icons that product needs. |
-| **Icon library** | 5,400+ icons in three styles: over 1,550 objects, plus badged and slashed "off" versions. For React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. |
-| **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Search every icon by name, shape or meaning, recolor or reshape it, copy its code or a prompt for your agent, download it as SVG or PNG, and save a collection as a ZIP. |
+| **Agent skill** | The rules, engine and self-check behind every icon in the library. With the skill installed, Claude Code, Codex or another coding agent can draw the icons a product needs in the same style. |
+| **Icon library** | More than 5,600 icons in three styles, covering over 1,550 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Icons can be searched by name, shape or meaning, recolored and reshaped, copied as code or as a prompt for an agent, downloaded as SVG or PNG, and saved as a collection in a ZIP file. |
 
 ## Install the skill
 
-Copy this into your agent and send it:
+Send the following prompt to your agent:
 
 ```text
 Install the Kubai Icons skill for me:
@@ -40,13 +73,13 @@ if it's already there, pull the latest version instead),
 make sure SKILL.md exists in that folder, and tell me when it's ready.
 ```
 
-Restart your agent, and the skill is ready. An agent without skill support can read `SKILL.md` from the cloned folder and follow it.
+Restart the agent to load the skill. An agent without skill support can read `SKILL.md` from the cloned folder and follow it.
 
 > [!TIP]
-> The skill asks for careful geometry and several rounds of looking at its own screenshots, so use a capable model that can read images. It was developed and blind-tested with **Claude Opus 5.5**, which we recommend. Other models, such as GPT in Codex, can use the same skill. In Claude Code, run `claude --model claude-opus-5-5`.
+> The skill requires careful geometry and several rounds of reviewing its own screenshots, so it needs a capable model that can read images. We recommend **Claude Opus 5.6** or **Claude Opus 5.5**; the skill was developed and blind-tested with Opus 5.5. Other models, such as GPT in Codex, can use the same skill. In Claude Code, run `claude --model claude-opus-5-6` or `claude --model claude-opus-5-5`.
 
 <details>
-<summary><strong>Install it yourself</strong></summary>
+<summary><strong>Manual installation</strong></summary>
 
 <br />
 
@@ -56,21 +89,21 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
 git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
 ```
 
-Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it there:
+Alternatively, download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it there:
 
 ```bash
 unzip kubai-icons-v*.zip -d ~/.claude/skills/
 ```
 
-The agent picks the skill up the next time it starts.
+The agent loads the skill the next time it starts.
 
-Publishing to a skill marketplace that asks for a version and display names in `SKILL.md`? Upload `kubai-icons-v*-platform.zip` from the same release. It carries those fields at the top of the frontmatter.
+For a skill marketplace that requires a version and display names in `SKILL.md`, upload `kubai-icons-v*-platform.zip` from the same release. It includes those fields at the top of the frontmatter.
 
 </details>
 
 ## Ask for icons
 
-Describe what you need in plain words. The skill triggers on requests about icons, so you don't need to name it.
+Describe the icons you need in plain language. The skill responds to any request about icons and does not have to be named. For example:
 
 - "Read this repository and draw dynamic icons for its main features."
 - "Add a scissors icon and a map icon to this set."
@@ -85,35 +118,43 @@ The agent then:
 2. Draws each icon after the closest existing one, reusing the engine.
 3. Runs the self-check beside existing icons, compares sizes, outlines, layers and colors, and repeats until every item on the checklist passes.
 
-To start a set for your own product, the skill copies the engine, gallery and self-check into your project and works there.
+To start an icon set for your own product, the skill copies the engine, gallery and self-check into your project and works there.
 
 ### Three styles
 
-The skill draws in any of three styles and asks when your request doesn't make it clear.
+The skill draws in any of three styles and asks which one to use when the request does not make it clear.
 
 | Style | Looks | Delivers | Rules |
 | --- | --- | --- | --- |
 | Layered (default) | Folder-like back and front pieces, outside outlines, shadows, hover motion | Animated SVG + JS, or static SVG | [`PROMPT.md`](PROMPT.md) |
-| Two-tone solid | Solid shapes on a 16 grid: a light body with accents in the brand colour; lively hover motion that acts out what the icon means | Static SVG, or SVG + JS for the motion | [`styles/duotone/`](styles/duotone), also released on its own as the `kubai-duotone` skill |
+| Two-tone solid | Solid shapes on a 16 grid: a light body with accents in the brand colour; hover motion that acts out what the icon means | Static SVG, or SVG + JS for the motion | [`styles/duotone/`](styles/duotone), also released on its own as the `kubai-duotone` skill |
 | Line | Strokes on a 24 grid whose width follows the text weight (0.5 to 3) and whose corners reshape anywhere from round to sharp; four variants from one drawing (line, line two-tone, solid, solid tint); hover motion that acts out what the icon means | Static SVG, or SVG + JS for the motion | [`styles/line/`](styles/line), also released on its own as the `kubai-line` skill |
 
 <p align="center">
-  <img src="assets/duotone.png" alt="Five hundred and two two-tone solid icons, from a folder, a calendar and a camera to home, search, settings, a star, a paper plane, a map, a crown, a plane, line and funnel charts, status marks in circles, a database, wifi and a store, and variants with a plus, a check, a sparkle or an off slash" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/duotone-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/duotone-light.png">
+    <img src="assets/readme/duotone-light.png" alt="Sixty-four two-tone solid icons in four rows, from a folder, a calendar and a camera to a rocket, a flask and a planet, and variants with a plus, a check, a sparkle or an off slash" width="720">
+  </picture>
 </p>
 
-Ask for "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface, and the skill uses the two-tone style.
+The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 822 icons, of which the image shows a selection.
 
 <p align="center">
-  <img src="assets/line.png" alt="Five hundred line icons in blue, from a check, a cross, search, settings and a star to arrows, text formatting, files and folders, mail, chat, people, locks, devices, media controls, charts, money, clocks, weather, nature, home, food, maps, transport, tools, code, science, health and basic shapes" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/line-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/line-light.png">
+    <img src="assets/readme/line-light.png" alt="Sixteen line icons, among them a house, a gear, a calendar, a map pin and a rocket, each in four variants: line, line two-tone, solid and solid tint" width="720">
+  </picture>
 </p>
 
-Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches your text, and the skill uses the line style.
+The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,663 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
   <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north" />
 </p>
 
-<p align="center"><sub>Drawn by a fresh Claude session that had nothing but <code>SKILL.md</code> and <code>PROMPT.md</code>. Each blind test closes the gaps it finds in the rules.</sub></p>
+<p align="center"><sub>Drawn in a blind test by a new Claude session given only <code>SKILL.md</code> and <code>PROMPT.md</code>. Gaps found in each blind test are then closed in the rules.</sub></p>
 
 ## Use the icons
 
@@ -126,6 +167,9 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
+| [`kubai_icons`](packages/flutter) (pub.dev) | Flutter 3.32+ on every platform it runs on: every style, drawn and animated natively |
+| [`kubai-icons`](packages/rust) (crates.io, by [@ahonn](https://github.com/ahonn)) | Any Rust program that draws SVG: every style and its hover motion, frame by frame |
+| [`kubai-icons-nsh`](packages/nsh) (crates.io) | [Native Shell](https://github.com/longbridge/nsh) (NSH) apps in Rust and TSX: every style and its hover motion, drawn by NSH with no web view |
 | [Kubai Icons for MyGo](packages/mygo) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: every style and its hover motion, drawn by MyGo with no web view |
 | [Kubai Icons for NSGo](packages/nsgo) (Go module) | [NSGo](https://github.com/nsgo-dev/nsgo) native UI on desktop, mobile and the web: every style and its hover motion, drawn by the platform with no web view |
 
@@ -153,16 +197,16 @@ import { Folder, CalendarCheck } from "kubai-icons-react";
 </a>
 ```
 
-No build step? One script tag loads any icon on demand:
+Without a build step, one script tag loads any icon on demand:
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>
 <kubai-icon name="folder-plus" size="32" color="#6366F1"></kubai-icon>
 ```
 
-- **Moves like the object.** A folder opens, an envelope unseals, a calendar turns to the next day. Hover, focus, a tap, a parent element or your own state can play it.
-- **One accent, every color.** Gradients, outlines, marks and shadows derive from one color through CSS, so icons follow `currentColor` and recolor without script.
-- **Pay for what you use.** One side-effect-free ES module per icon, pre-rendered markup, server rendering, and a tiny runtime that only runs while an icon moves.
+- **Meaningful motion.** Each icon moves like the object it shows: a folder opens, an envelope unseals, a calendar turns to the next day. Hover, focus, a tap, a parent element or your own state can start the motion.
+- **One accent color.** Gradients, outlines, marks and shadows derive from a single color through CSS, so icons follow `currentColor` and can be recolored without script.
+- **Small bundles.** Each icon is a side-effect-free ES module with pre-rendered markup and support for server rendering. The small runtime works only while an icon is moving.
 
 ### Sharp on 1x screens
 
@@ -172,13 +216,15 @@ High-density screens show every size sharply. On 1x screens, where one CSS pixel
 - **Layered icons at 20px and up.** Icons with many small parts, such as dashed routes, lose their detail at 16px.
 - **No fractional transforms on the icon or its parents.** Layout (flexbox, grid, margins) is snapped to whole pixels, but transforms are not: `translate(-50%)` on an odd-sized box, `scale()`, or a transition that stops between pixels leaves the icon on a half pixel. A 24px line icon moved half a pixel this way loses about a third of its fully solid pixels. Center icons with flexbox, grid or margins instead.
 
-Find an icon and copy its code on the [website](https://icons.kubai.design/icons/). Guides for every package are in the [documentation](https://icons.kubai.design/docs/).
+Icons and their code can be found on the [website](https://icons.kubai.design/icons/). Guides for every package are in the [documentation](https://icons.kubai.design/docs/).
 
-Using the line style (`kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line` or `kubai-icons/line`)? The [style engine](https://icons.kubai.design/docs/guides/style-engine/) reshapes the line set anywhere from `round` (0) through `neutral` and `crisp` to `sharp` (100). Pick a look in the [icon browser](https://icons.kubai.design/icons/?style=line) and run `npx kubai-icons-style@latest sharp` in your project root to redraw the icons you import.
+**Line style.** For the line icons (`kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line` and `kubai-icons/line`), the [style engine](https://icons.kubai.design/docs/guides/style-engine/) reshapes the set anywhere from `round` (0) through `neutral` and `crisp` to `sharp` (100). Choose a look in the [icon browser](https://icons.kubai.design/icons/?style=line) and run `npx kubai-icons-style@latest sharp` in your project root to redraw the icons you import.
 
-Using Iconify? The line and two-tone icons are on Iconify as [`kubai-line`](https://icon-sets.iconify.design/kubai-line/) and [`kubai-duotone`](https://icon-sets.iconify.design/kubai-duotone/), updated after each release, and in Iconify's plugin for Figma. They are static; the packages above add the motion. The [Iconify guide](https://icons.kubai.design/docs/guides/iconify/) covers the components, Tailwind CSS, UnoCSS, the Iconify API and the Figma plugin.
+**Iconify.** The line and two-tone icons are available on Iconify as [`kubai-line`](https://icon-sets.iconify.design/kubai-line/) and [`kubai-duotone`](https://icon-sets.iconify.design/kubai-duotone/), updated after each release, and in Iconify's plugin for Figma. They are static; the packages above add the motion. The [Iconify guide](https://icons.kubai.design/docs/guides/iconify/) covers the components, Tailwind CSS, UnoCSS, the Iconify API and the Figma plugin.
 
-Building a native app in Go? [Kubai Icons for MyGo](packages/mygo) and [Kubai Icons for NSGo](packages/nsgo) are Go modules with the layered, two-tone and line icons and their hover motion, drawn natively. The MyGo port was written by [@houko](https://github.com/houko), and the NSGo package is built on its generator; [@Peek-A-Booo](https://github.com/Peek-A-Booo) added the two-tone and line icons to both.
+**Go.** [Kubai Icons for MyGo](packages/mygo) and [Kubai Icons for NSGo](packages/nsgo) are Go modules with the layered, two-tone and line icons and their hover motion, drawn natively. The MyGo port was written by [@houko](https://github.com/houko), and the NSGo package is built on its generator; [@Peek-A-Booo](https://github.com/Peek-A-Booo) added the two-tone and line icons to both.
+
+**Rust.** The [`kubai-icons`](packages/rust) crate writes any icon, at rest or at any moment of its motion, as an SVG string for a renderer such as `resvg`. It was written by [@ahonn](https://github.com/ahonn). For [Native Shell](https://github.com/longbridge/nsh) apps, [`kubai-icons-nsh`](packages/nsh) has components for Rust and TSX that are built on it.
 
 ## How an icon is built
 
@@ -225,7 +271,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 | `--accent #hex` | Paints every icon in one accent color. |
 | `--state hover` | Exports the end of the hover instead of the rest pose. |
 | `--size 96` | Width and height in pixels. |
-| `--pad 2.5` | Room around the canvas, in icon units, so the shadow isn't cut off. |
+| `--pad 2.5` | Room around the canvas, in icon units, so the shadow is not cut off. |
 | `--out dir` | Where the files go; `export/` by default. |
 
 </details>
@@ -237,13 +283,13 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-duotone`. To install this style alone, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-duotone-v*.zip -d ~/.claude/skills/
 ```
 
-With the whole repository installed as `kubai-icons`, you don't need it: that skill sends two-tone requests to the same files.
+It is not needed when the whole repository is installed as `kubai-icons`, because that skill sends two-tone requests to the same files.
 
 ```bash
 node styles/duotone/check.mjs --only mail --with folder,lock     # sheets and findings.md in styles/duotone/check-out/
@@ -260,15 +306,15 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,463 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,663 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-line`. To install this style alone, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-line-v*.zip -d ~/.claude/skills/
 ```
 
-With the whole repository installed as `kubai-icons`, you don't need it: that skill sends line requests to the same files.
+It is not needed when the whole repository is installed as `kubai-icons`, because that skill sends line requests to the same files.
 
 ```bash
 node styles/line/check.mjs --only lock --out check-out/lock    # sheets and findings.md
@@ -286,7 +332,7 @@ The self-check draws every icon at each stroke width from 1.5 to 2.5 and measure
 
 <br />
 
-Needs Node.js 18 or later and Chrome. Everything runs headless.
+Needs Node.js 18 or later. The self-checks also need Chrome, Chromium or Edge, run headless; the exports work without a browser (the layered style then needs `npm install jsdom`).
 
 ```bash
 node scripts/check.mjs --only 剪刀,地图 --with 文件夹,邮件,下载
@@ -302,7 +348,7 @@ node scripts/check.mjs --only 剪刀,地图 --with 文件夹,邮件,下载
 
 Besides the screenshots it writes `findings.md`: each icon measured against the rules that can be measured, such as motion that stops dead or jumps, size and centring, line widths, thin gaps, outlines that peek out or meet in a spike, and edges with no outline. Each finding points at a likely problem to confirm on the screenshots.
 
-`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`.
+`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`, and the still images from `node tools/readme-images.mjs`.
 
 </details>
 
@@ -323,13 +369,13 @@ npm run audit        # scores every icon against the rules, in check-out/audit
 npm run site:dev     # the website
 ```
 
-Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site). The Swift package in [`packages/swift`](packages/swift) has its own tests, which need Xcode; [CONTRIBUTING.md](CONTRIBUTING.md#the-swift-package) shows how to run them. The Go packages in [`packages/mygo`](packages/mygo) and [`packages/nsgo`](packages/nsgo) are generated by [`packages/go/generate.mjs`](packages/go/generate.mjs) and tested with Go; [CONTRIBUTING.md](CONTRIBUTING.md#the-go-packages) shows how.
+Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site). The Swift package in [`packages/swift`](packages/swift) has its own tests, which need Xcode; [CONTRIBUTING.md](CONTRIBUTING.md#the-swift-package) shows how to run them. The Flutter package in [`packages/flutter`](packages/flutter) has tests of its own too; [CONTRIBUTING.md](CONTRIBUTING.md#the-flutter-package) shows how to run them. So does the Rust package in [`packages/rust`](packages/rust), which needs Rust; see [CONTRIBUTING.md](CONTRIBUTING.md#the-rust-package). The Go packages in [`packages/mygo`](packages/mygo) and [`packages/nsgo`](packages/nsgo) are generated by [`packages/go/generate.mjs`](packages/go/generate.mjs) and tested with Go; [CONTRIBUTING.md](CONTRIBUTING.md#the-go-packages) shows how.
 
 </details>
 
 ## Contributing
 
-- **Improve the skill.** Report a rule that left you guessing, run a blind test with a fresh session, or fix a script. Rule changes start from an issue.
+- **Improve the skill.** Report an unclear rule, run a blind test in a new session, or fix a script. Rule changes start from an issue.
 - **Add an icon.** Draw it with the skill or by hand as a module in `icons/`, check it with `tools/check.mjs`, and open a pull request. Merged icons are credited to you on the website.
 - **Submit an icon without a pull request.** The [submission page](https://icons.kubai.design/icons/submit/) checks your files and prepares an issue.
 - **Request an icon.** Open an [icon request](https://github.com/kubai087/kubai-icons/issues/new?template=icon-request.yml) with the object and what it should do on hover.
@@ -340,32 +386,39 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT
 
 Special thanks to [@houko](https://github.com/houko) (小莫) for [Kubai Icons for MyGo](packages/mygo), first published as [yldm-tech/mygo-kubai-icons](https://github.com/yldm-tech/mygo-kubai-icons), the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively, as close to the web as a native toolkit allows.
 
-Thanks to everyone who has contributed code:
+Thanks to everyone who has contributed code and icons:
 
 - [@houko](https://github.com/houko): Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package ([packages/mygo](packages/mygo))
 - [@Peek-A-Booo](https://github.com/Peek-A-Booo): the two-tone and line icons for MyGo and NSGo, with the library's motion code ported to Go ([#243](https://github.com/kubai087/kubai-icons/pull/243))
+- [@ahonn](https://github.com/ahonn): Kubai Icons for Rust, the `kubai-icons` crate, on which the NSH package is built ([#325](https://github.com/kubai087/kubai-icons/pull/325))
 - [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
 - [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
+- [@yuyinws](https://github.com/yuyinws): search by sketch on the website ([#297](https://github.com/kubai087/kubai-icons/pull/297), merged in [#333](https://github.com/kubai087/kubai-icons/pull/333))
+- [@oneo-me](https://github.com/oneo-me): support for NSGo 0.7 ([#267](https://github.com/kubai087/kubai-icons/pull/267))
+- [@Visualizeit](https://github.com/Visualizeit): `trigger="auto"` for the options of a list box ([#228](https://github.com/kubai087/kubai-icons/pull/228))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))
 - [@GptsApp](https://github.com/GptsApp): finding Chrome on Windows in the skill scripts ([#46](https://github.com/kubai087/kubai-icons/pull/46))
+- [@xiaokunshi5-lang](https://github.com/xiaokunshi5-lang): the `vernier-caliper` icon ([#331](https://github.com/kubai087/kubai-icons/pull/331))
+- [@hissincn](https://github.com/hissincn): the `file-pdf` icon ([#213](https://github.com/kubai087/kubai-icons/pull/213))
+- [@LukiPrince](https://github.com/LukiPrince): the shipping label, cars, car crash, control unit and crash sensor icons ([#61](https://github.com/kubai087/kubai-icons/pull/61), merged in [#62](https://github.com/kubai087/kubai-icons/pull/62))
 
 ## License
 
-| Part | License | In short |
+| Part | License | Summary |
 | --- | --- | --- |
 | Icons (`icons/`, `badges/`) and the icon packages | [MIT](licenses/LICENSE-ICONS) | Use, change and redistribute them in any project, commercial or not. |
 | The style engine (`kubai-icons-style`) | [Kubai Style Engine License](licenses/LICENSE-ENGINE) | Free to use in any product, but not in another icon library or icon tool. |
 | The skill | [Kubai Icons License](LICENSE) | Source-available. See below. |
 | Website (`site/`, `tools/`, `tests/`, `docs/`) | [All rights reserved](licenses/LICENSE-SITE) | You may read the source and run it to prepare a contribution, but not copy or host it. |
 
-**Credit is welcome, never required.** If Kubai Icons is part of your product, or your own icon set took ideas from it, a link to [icons.kubai.design](https://icons.kubai.design/) is appreciated. A line like `Icons by Kubai Icons (icons.kubai.design)` is enough.
+**Credit is welcome, never required.** If Kubai Icons is part of your product, or your own icon set took ideas from it, a link to [icons.kubai.design](https://icons.kubai.design/) is appreciated. A line such as `Icons by Kubai Icons (icons.kubai.design)` is enough.
 
 Under the Kubai Icons License:
 
-- **Your icons are yours.** Icons you make with the skill belong to you, for any use including commercial, with no credit required.
-- **No competing icon libraries.** Don't publish or sell icons made with the skill as a general-purpose icon set, pack or library, paid or free. Icons inside your app or site, work for clients, and an icon set for your own product, brand or design system, published or not, are fine.
+- **You own your icons.** Icons you make with the skill belong to you, for any use including commercial, with no credit required.
+- **No competing icon libraries.** Do not publish or sell icons made with the skill as a general-purpose icon set, pack or library, paid or free. Icons inside your app or site, work for clients, and an icon set for your own product, brand or design system, published or not, are fine.
 - **Ship the engine with them.** You may copy the engine, the gallery, the example icons and the self-check into your own icon set's project, change them, and ship that project within the rule above, as long as the copyright notice at the top of each file stays.
 - **Use and share the skill freely.** You may run it for any work, change it for your own use, and share exact, unmodified copies for free.
-- **Don't republish it as something else.** Don't distribute a modified or translated version of the rules (`PROMPT.md`, `SKILL.md`), sell the skill, remove its notices, or present it under another name or as your own work.
+- **No republishing as another work.** Do not distribute a modified or translated version of the rules (`PROMPT.md`, `SKILL.md`), sell the skill, remove its notices, or present it under another name or as your own work.
 
-[LICENSING.md](LICENSING.md) lists which file falls under which license. The Kubai and Lumno names and logos are not licensed for reuse. The construction comes from the bookmark folder icon in [Lumno](https://github.com/kubai087/lumno-extension).
+[LICENSING.md](LICENSING.md) lists which file falls under which license. See also the [third-party notices](licenses/THIRD-PARTY-NOTICES.txt). The Kubai and Lumno names and logos are not licensed for reuse. The construction comes from the bookmark folder icon in [Lumno](https://github.com/kubai087/lumno-extension).

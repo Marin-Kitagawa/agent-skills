@@ -39,6 +39,18 @@ cd packages/swift && KUBAI_MOTION_REFERENCE=$PWD/.build swift test
 
 Open `packages/swift/Package.swift` in Xcode to try the icons in its previews.
 
+### The Flutter package
+
+`packages/flutter` draws the same icons with Flutter's canvas. The build writes its icon data and constants; the layered icons' motion, which is JavaScript, is written as keyframes by `tools/flutter-layered.mjs`. Its tests hold the motion of every icon against the web runtime's, so a change to an icon or to the motion code can break them. To run them you need Flutter 3.32 or newer and Chrome:
+
+```bash
+node tools/build.mjs --only flutter                # the package's icon data and constants
+node tools/flutter-reference.mjs                   # the web motion, in packages/flutter/.reference
+cd packages/flutter && KUBAI_MOTION_REFERENCE=$PWD/.reference flutter test
+```
+
+`packages/flutter/example` is a gallery of every icon to try them in.
+
 ### The Go packages
 
 `packages/mygo` (for [MyGo](https://github.com/egoist/mygo)) and `packages/nsgo` (for [NSGo](https://github.com/nsgo-dev/nsgo)) are Go modules. Their icon data is generated from the icons here by `packages/go/generate.mjs`, which also holds the runtime code both share (`packages/go/shared`) and turns masks into clip paths for NSGo (`packages/go/masks.mjs`). A pull request that only changes icons does not need to touch them: CI generates the data afresh and runs both packages' tests, and each release's version pull request commits the data. To run them yourself you need Node and Go 1.27.5:
@@ -62,13 +74,42 @@ If an icon uses a character the MyGo glyph table lacks, the generator stops; add
 
 Changes to the Go packages come as pull requests from forks, like any other, and are reviewed before they are merged.
 
+### The Rust package
+
+`packages/rust` draws every style and its motion as SVG strings for any Rust renderer. Its icon data is not in git, so generate it before you build. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours; without `KUBAI_MOTION_REFERENCE` they skip that part:
+
+```bash
+export KUBAI_MOTION_REFERENCE="$(mktemp -d)"
+node packages/rust/generate.mjs --numbers "$KUBAI_MOTION_REFERENCE"
+node tools/flutter-reference.mjs "$KUBAI_MOTION_REFERENCE"
+(cd packages/rust && cargo test)
+```
+
+The line and two-tone runtime is ported from `packages/go/flat`, and its data comes from `packages/go/flat.mjs`, so a change to either motion there needs the same change here. The layered icons come from the same drawings and keyframes as the Flutter package's (`tools/flutter-layered.mjs`), which `packages/rust/layered.mjs` writes as SVG; `src/layered` plays them as `packages/flutter/lib/src/layered` does.
+
+CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises.
+
+### The NSH package
+
+`packages/nsh` shows the icons of the Rust package in [Native Shell](https://github.com/longbridge/nsh) (NSH) apps, in Rust and TSX. `src/draw.rs` turns the SVG of a frame into drawing on NSH's canvas, which has no masks and no filters, and `src/motion.rs` holds the view and its clock. Generate the data first; the tests run the components in an app without a window:
+
+```bash
+node packages/rust/generate.mjs && node packages/nsh/generate.mjs
+(cd packages/nsh && cargo test)
+node packages/nsh/compare.mjs     # what is drawn against the SVG, for every icon; needs Chrome, takes a few minutes
+```
+
+After a change to `src/draw.rs`, or to an icon that uses something new in SVG, run the comparison with `--keep <folder> --sheet` and look at the pictures of the largest differences.
+
+NSH has a new version about every week. `.github/workflows/nsh-release.yml` looks for it once a day, runs the tests with it and opens an issue that says whether they pass and what to do. `node tools/nsh-release.mjs pin <version>` builds the package with a certain version. It changes `Cargo.toml`; do not commit that.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
 
 ### Setup
 
-Nothing to install. Open `index.html` in a browser to see the gallery. The scripts need Node.js 18 or later and Chrome (set `CHROME` if it isn't found):
+Nothing to install. Open `index.html` in a browser to see the gallery. The scripts need Node.js 18 or later, and the self-checks Chrome, Chromium or Edge (set `CHROME` if it isn't found):
 
 ```bash
 node scripts/check.mjs --only 文件夹,邮件     # self-check, screenshots in check-out/
@@ -125,7 +166,7 @@ node styles/duotone/check.mjs                   # two-tone style changes; findin
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
 
-For a change to `packages/swift`, also run its tests (see [The Swift package](#the-swift-package)).
+For a change to `packages/swift`, `packages/flutter`, `packages/rust` or `packages/nsh`, also run its tests (see [The Swift package](#the-swift-package), [The Flutter package](#the-flutter-package), [The Rust package](#the-rust-package) and [The NSH package](#the-nsh-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 

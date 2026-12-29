@@ -1,14 +1,15 @@
 # Releasing
 
-Kubai Icons ships two kinds of release from this repository, plus the Swift package and Go
-modules, which follow the npm packages. They are versioned separately and their notes are
-written for different readers.
+Kubai Icons ships two kinds of release from this repository, plus the Swift package, the
+Flutter package and the Go modules, which follow the npm packages. They are versioned
+separately and their notes are written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
 | npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`, `kubai-icons-style`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
 | The skill (`kubai-icons`, `kubai-duotone`, `kubai-line`) | `v<version>` | `metadata.version` in each `SKILL.md` | People who draw icons with the skill |
 | The Swift package (`KubaiIcons`) | `<version>` in [kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift) | The npm packages' version | Developers of Apple apps |
+| The Flutter package (`kubai_icons`) | `kubai_icons-v<version>` | The npm packages' version | Developers of Flutter apps |
 | The Go modules (`packages/mygo`, `packages/nsgo`) | `packages/mygo/v<version>`, `packages/nsgo/v<version>` | The npm packages' version | Developers of MyGo and NSGo apps |
 
 ## Release notes, both kinds
@@ -117,6 +118,59 @@ done there by hand.
   `SWIFT_DEPLOY_KEY="$(cat key)" node tools/swift-publish.mjs` with a key that can write
   to the repository. `node tools/swift-publish.mjs --dry-run --into <dir>` writes the tree
   without pushing.
+
+## The Flutter package
+
+[`kubai_icons`](https://pub.dev/packages/kubai_icons) on pub.dev is published from
+`packages/flutter`, with the icon data the build writes, which is not in git.
+
+- **When.** Right after Changesets publishes to npm, the release workflow tags the commit
+  `kubai_icons-v<version>` and starts `flutter-publish.yml` on that tag, which builds the
+  package and publishes it. The version pull request sets the version in `pubspec.yaml`.
+- **Access.** pub.dev trusts the workflow through a token GitHub signs for it, so there is no
+  secret to keep. This is set once, on the package's Admin page, under **Automated
+  publishing**: repository `kubai087/kubai-icons`, tag pattern `kubai_icons-v{{version}}`, and
+  publishing from `workflow_dispatch` events turned on.
+- **The first version** has to be published by hand, since the Admin page comes with it; until
+  then the release workflow leaves the package out with a notice. Run
+  `node tools/build.mjs --only flutter`, then `dart pub publish` in `packages/flutter`.
+- **Release notes** are the changelog of `kubai-icons`, which the build copies into the package.
+  A change to the Flutter package alone ships with the next npm release, or sooner with a
+  patch changeset that says what changed for Flutter users.
+- **Publishing again,** if the workflow failed: run `flutter-publish.yml` on the version's tag
+  from the Actions page. A published version cannot be replaced or removed.
+
+## The Rust crates
+
+[`kubai-icons`](https://crates.io/crates/kubai-icons) on crates.io is published from
+`packages/rust`, with the icon data its generator writes, which is not in git.
+
+- **When.** Right after Changesets publishes to npm, the release workflow starts
+  `rust-publish.yml` on the tag of the npm release, `kubai-icons@<version>`. The version pull
+  request sets the version in `Cargo.toml`.
+- **Access.** crates.io trusts the workflow through a token GitHub signs for it, so there is no
+  secret to keep. This is set once, in the crate's settings under **Trusted Publishing**:
+  repository `kubai087/kubai-icons`, workflow `rust-publish.yml`, no environment.
+- **The first version** has to be published by hand, since the settings come with it; until then
+  the release workflow leaves the crate out with a notice. Log in with `cargo login`, run
+  `node packages/rust/generate.mjs`, then `cargo publish --allow-dirty` in `packages/rust`: the
+  generated files are not in git, which cargo takes for uncommitted changes.
+- **A change to the crate alone** ships with the next npm release, or sooner with a patch
+  changeset that says what changed for Rust users.
+- **Publishing again,** if the workflow failed: run `rust-publish.yml` on the version's tag from
+  the Actions page. It leaves out what is on crates.io already. A published version cannot be
+  replaced, only yanked.
+
+`kubai-icons-nsh`, the package for NSH apps in `packages/nsh`, is built on it and published by the
+same workflow right after it, at the same version. What is said above holds for it too:
+
+- **Access** is set in its own settings on crates.io, with the same workflow.
+- **The first version** is published by hand, once the version of `kubai-icons` it needs is out:
+  run `node packages/rust/generate.mjs` and `node packages/nsh/generate.mjs`, then
+  `cargo publish --allow-dirty` in `packages/nsh`.
+- **New versions of NSH** need no release as long as the package works with them.
+  `nsh-release.yml` opens an issue about each. Where the package needs a change, make it, set
+  `tested` in its `Cargo.toml`, and add a patch changeset.
 
 ## The skill
 
