@@ -1,0 +1,28 @@
+[package]
+name = "kubai-icons-nsh"
+version = "0.36.1"
+edition = "2024"
+rust-version = "1.97"
+description = "Kubai Icons for Native Shell (NSH) apps, in Rust and TSX: every style, drawn as vectors, with its hover motion"
+license = "MIT"
+homepage = "https://icons.kubai.design/"
+repository = "https://github.com/kubai087/kubai-icons"
+documentation = "https://docs.rs/kubai-icons-nsh"
+keywords = ["nsh", "nshm", "icons", "animation", "ui"]
+categories = ["gui"]
+# The icon data for TSX is not in git, so what goes into the crate is named here.
+include = ["/src/**/*.rs", "/tsx/*.ts", "/nsh.json", "/README.md", "/LICENSE", "/THIRD-PARTY-NOTICES.txt"]
+
+# The version of NSH the tests last passed with. CI uses it, and nsh-release.yml looks for newer ones.
+[package.metadata.nsh]
+tested = "0.11.1"
+
+[dependencies]
+kubai-icons = { path = "../rust", version = "0.36.1" }
+# Open, so that an app can take a new version of NSH before this package says it was tested with it.
+nsh-core = ">=0.11"
+roxmltree = "0.21"
+
+[dev-dependencies]
+nsh-engine = { version = ">=0.11", default-features = false }
+nsh-testing = { version = ">=0.11", features = ["bundle"] }
