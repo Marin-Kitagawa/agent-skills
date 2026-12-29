@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: translated(locale, "Search animated SVG icons"),
     path: localize("/icons/", locale),
-    description: translated(locale, "Search animated SVG icons by name or meaning. Recolor, switch styles, and copy for React, Vue, Svelte, SwiftUI, Go, or download SVG/PNG."),
+    description: translated(locale, "Search animated SVG icons by name or meaning. Recolor, switch styles, and copy for React, Vue, Svelte, SwiftUI, Flutter, Rust, Go, or download SVG/PNG."),
   });
 }
 

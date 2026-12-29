@@ -1,0 +1,9 @@
+# Settings of the Cloudflare Pages project that serves the site and functions/.
+name = "kubai-icons"
+compatibility_date = "2026-11-08"
+pages_build_output_dir = "site/out"
+
+# The films of the updates page, read by functions/media.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "kubai-icons-media"

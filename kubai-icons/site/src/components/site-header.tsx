@@ -8,10 +8,8 @@ import { Logo } from "./logo";
 import { Container } from "./kit/layout";
 import { quietLink } from "./kit/styles";
 import { GitHubStars } from "./github-stars";
-import { AuthorLink } from "./author-link";
 import { HeaderMenu } from "./header-menu";
-import { XBrandIcon } from "@/components/kit/ui-icons";
-import { MessageCircle } from "kubai-icons-react";
+import { MessageCircle } from "kubai-icons-react/line";
 import { Glide } from "./kit/glide";
 import { DocumentLanguage, LanguageSwitch } from "./language-switch";
 import { localize } from "@/lib/i18n";
@@ -69,12 +67,9 @@ export function SiteHeader() {
         </nav>
         <div className="ms-auto flex items-center gap-1">
           <FeedbackLink label={tr("Feedback", "反馈")} className={cn("tap relative hidden h-8 items-center justify-center gap-1.5 rounded-control pe-2.5 ps-2 text-control hover:bg-muted lg:flex", quietLink)}>
-            <MessageCircle size={18} color="#5393FF" trigger="parent" />
+            <MessageCircle size={18} color="currentColor" trigger="parent" />
             <span>{tr("Feedback", "反馈")}</span>
           </FeedbackLink>
-          <AuthorLink place="header" label={tr("Kubai087 on X", "枯白 Kubai 的 X 主页")} className={cn("tap relative hidden size-8 place-items-center rounded-control hover:bg-muted lg:grid", quietLink)}>
-            <XBrandIcon className="size-4" />
-          </AuthorLink>
           <LanguageSwitch className={cn("tap relative hidden size-8 place-items-center rounded-control hover:bg-muted lg:grid", quietLink)} iconOnly />
           <SoundToggle className="max-lg:hidden" />
           <ThemeToggle className="max-lg:hidden" />

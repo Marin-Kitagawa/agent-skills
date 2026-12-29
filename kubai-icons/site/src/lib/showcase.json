@@ -29,6 +29,36 @@
     }
   },
   {
+    "slug": "ccgui",
+    "name": "CC GUI",
+    "logo": "ccgui.webp",
+    "site": "https://github.com/zhukunpenglinyutong/jetbrains-cc-gui",
+    "category": "opensource",
+    "featured": true,
+    "badge": "8.1k ★",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 88,
+    "icons": [
+      "settings",
+      "laptop",
+      "bot",
+      "history",
+      "server",
+      "git-branch",
+      "message-square",
+      "sparkles",
+      "brain",
+      "shield-check",
+      "book-open",
+      "cube"
+    ],
+    "summary": {
+      "en": "Open-source JetBrains plugin with a visual interface for AI coding CLIs, using Kubai line icons across its settings.",
+      "zh": "开源的 JetBrains 插件，为多种 AI 编程命令行工具提供图形界面，设置页使用 Kubai 线性图标。"
+    }
+  },
+  {
     "slug": "ecopaste",
     "name": "EcoPaste",
     "logo": "ecopaste.webp",
@@ -55,6 +85,36 @@
     "summary": {
       "en": "Cross-platform open-source clipboard manager with offline OCR and native Go UI.",
       "zh": "跨平台开源剪贴板管理工具，Go/NSGo 重构版直接接入 Kubai 图标。"
+    }
+  },
+  {
+    "slug": "kun",
+    "name": "Kun",
+    "logo": "kun.webp",
+    "site": "https://github.com/KunAgent/Kun",
+    "category": "commercial",
+    "featured": true,
+    "badge": "6.4k ★",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 91,
+    "icons": [
+      "bot",
+      "folder",
+      "settings",
+      "puzzle",
+      "workflow",
+      "terminal",
+      "sparkles",
+      "code",
+      "layers",
+      "globe",
+      "message-circle",
+      "git-branch"
+    ],
+    "summary": {
+      "en": "Local-first AI workbench for coding, design and documents, with Kubai icons in its main workbench and Settings.",
+      "zh": "本地优先的 AI 工作台，用于编程、设计和文档，主工作台与设置使用 Kubai 图标。"
     }
   },
   {
@@ -137,6 +197,216 @@
     "summary": {
       "en": "Extensible AI Agent desktop client with browser automation and WebUI.",
       "zh": "支持 WebUI 与浏览器自动化的开源桌面端 AI Agent 客户端。"
+    }
+  },
+  {
+    "slug": "artideck",
+    "name": "Artideck",
+    "logo": "artideck.svg",
+    "site": "https://artideck.dev",
+    "category": "commercial",
+    "featured": true,
+    "badge": "1.3k ★",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 219,
+    "icons": [
+      "pen-tool",
+      "presentation",
+      "kanban",
+      "table",
+      "file-text",
+      "git-compare",
+      "shapes",
+      "message-square",
+      "clipboard-check",
+      "image",
+      "clapperboard",
+      "columns"
+    ],
+    "summary": {
+      "en": "Interactive artboards, documents and whiteboards for coding agents, with Kubai line icons across its interface.",
+      "zh": "为编程智能体提供可交互的画板、文档和白板，整个界面使用 Kubai 线性图标。"
+    }
+  },
+  {
+    "slug": "homelab-os",
+    "name": "HomeLab OS",
+    "logo": "homelab-os.webp",
+    "site": "https://github.com/imetn/homelab-os",
+    "category": "opensource",
+    "featured": true,
+    "badge": "1.1k ★",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 95,
+    "icons": [
+      "home",
+      "network",
+      "laptop",
+      "cpu",
+      "history",
+      "globe",
+      "shield-check",
+      "container",
+      "hard-drive",
+      "sliders",
+      "wifi",
+      "radar"
+    ],
+    "summary": {
+      "en": "Self-hosted console for OpenWrt home gateways, with Kubai line icons across its interface.",
+      "zh": "OpenWrt 家用网关的自托管控制台，整套界面使用 Kubai 线性图标。"
+    }
+  },
+  {
+    "slug": "tomoru",
+    "name": "Tomoru",
+    "logo": "tomoru.webp",
+    "site": "https://github.com/ACAne0320/Tomoru",
+    "category": "opensource",
+    "featured": true,
+    "badge": "726 ★",
+    "via": "kubai-icons/packages/mygo",
+    "style": "line",
+    "iconCount": 49,
+    "icons": [
+      "home",
+      "languages",
+      "subtitles",
+      "cloud",
+      "sliders",
+      "history",
+      "audio-lines",
+      "book",
+      "info",
+      "chart-bar",
+      "pencil",
+      "cursor"
+    ],
+    "summary": {
+      "en": "Open-source live bilingual subtitles for whatever your computer plays, with Kubai icons through the MyGo package.",
+      "zh": "开源的实时双语字幕工具，为电脑播放的内容生成字幕，通过 MyGo 包使用 Kubai 图标。"
+    }
+  },
+  {
+    "slug": "pulse",
+    "name": "Pulse",
+    "logo": "pulse.webp",
+    "site": "https://github.com/qunqin24/Pulse",
+    "category": "opensource",
+    "featured": true,
+    "badge": "713 ★",
+    "via": "kubai-icons-swift",
+    "style": "line",
+    "iconCount": 100,
+    "icons": [
+      "palette",
+      "bell",
+      "sliders",
+      "network",
+      "chart-bar",
+      "layers",
+      "terminal",
+      "puzzle",
+      "flask",
+      "info",
+      "gauge",
+      "clock"
+    ],
+    "summary": {
+      "en": "Open-source macOS monitor for AI coding limits, with Kubai line icons and hover motion across its interface.",
+      "zh": "开源的 macOS AI 编程额度监视工具，界面使用 Kubai 线性图标和悬停动效。"
+    }
+  },
+  {
+    "slug": "eta",
+    "name": "Eta",
+    "logo": "eta.webp",
+    "site": "https://github.com/0xfe-project/eta",
+    "category": "opensource",
+    "featured": true,
+    "badge": "675 ★",
+    "via": "kubai-icons",
+    "style": "duotone",
+    "iconCount": 53,
+    "icons": [
+      "workflow",
+      "share",
+      "search",
+      "folder",
+      "settings",
+      "terminal",
+      "message-circle",
+      "sparkles",
+      "list-checks",
+      "users",
+      "globe",
+      "zap"
+    ],
+    "summary": {
+      "en": "Open-source control plane for running coding agents together, with Kubai duotone and line icons.",
+      "zh": "开源的编程智能体协作控制台，使用 Kubai 双色与线性图标。"
+    }
+  },
+  {
+    "slug": "akproxy",
+    "name": "akproxy",
+    "logo": "akproxy.webp",
+    "site": "https://github.com/aghub-app/akproxy",
+    "category": "opensource",
+    "featured": true,
+    "badge": "105 ★",
+    "via": "kubai-icons-react",
+    "style": "duotone",
+    "iconCount": 39,
+    "icons": [
+      "plug",
+      "user-round",
+      "cube",
+      "settings",
+      "play",
+      "stop",
+      "terminal",
+      "code",
+      "cpu",
+      "gauge",
+      "server",
+      "key-round"
+    ],
+    "summary": {
+      "en": "Open-source desktop app that connects your existing AI subscriptions to OpenAI-compatible coding tools, with Kubai duotone icons across its interface.",
+      "zh": "开源桌面应用，把已有的 AI 订阅接到兼容 OpenAI 接口的编程工具上，界面使用 Kubai 双色图标。"
+    }
+  },
+  {
+    "slug": "kairo",
+    "name": "Kairo",
+    "logo": "kairo.webp",
+    "site": "https://kairo-records.vercel.app/",
+    "category": "opensource",
+    "featured": true,
+    "badge": "macOS",
+    "via": "kubai-icons-swift",
+    "style": "line",
+    "iconCount": 71,
+    "icons": [
+      "record",
+      "crop",
+      "camera",
+      "mic",
+      "cursor",
+      "mouse-pointer-click",
+      "zoom-in",
+      "film",
+      "scissors",
+      "play",
+      "music",
+      "sparkles"
+    ],
+    "summary": {
+      "en": "Open-source screen recorder and studio editor for macOS, with Kubai line icons across its interface.",
+      "zh": "开源的 macOS 录屏与视频编辑工具，界面使用 Kubai 线性图标。"
     }
   },
   {
@@ -542,6 +812,95 @@
     "summary": {
       "en": "Free browser block puzzle where you fill a wooden frame, cut blocks and bin the leftovers, with Kubai duotone icons across its interface.",
       "zh": "免费的网页方块拼图游戏：填满木框、切割方块、丢弃多余的部分，界面使用 Kubai 双色图标。"
+    }
+  },
+  {
+    "slug": "myplayergo",
+    "name": "MyPlayerGO",
+    "logo": "myplayergo.webp",
+    "site": "https://github.com/WhiteBr1ck/MyPlayerGO",
+    "category": "opensource",
+    "featured": true,
+    "badge": "366 ★",
+    "via": "kubai-icons-react",
+    "iconCount": 148,
+    "icons": [
+      "home",
+      "server",
+      "film",
+      "clapperboard",
+      "tv",
+      "history",
+      "heart",
+      "subtitles",
+      "appearance",
+      "images",
+      "database",
+      "sparkles"
+    ],
+    "summary": {
+      "en": "Open-source media player and library for desktop and iOS, using all three Kubai styles.",
+      "zh": "开源的播放器与媒体库，支持桌面端和 iOS，同时使用 Kubai 的三种风格。"
+    }
+  },
+  {
+    "slug": "gotero",
+    "name": "Gotero",
+    "logo": "gotero.webp",
+    "site": "https://github.com/Gabyran/Gotero",
+    "category": "opensource",
+    "featured": true,
+    "badge": "34 ★",
+    "via": "kubai-icons/packages/mygo",
+    "style": "line",
+    "iconCount": 110,
+    "icons": [
+      "book-open",
+      "notebook-pen",
+      "file-text",
+      "search",
+      "paperclip",
+      "tag",
+      "quote",
+      "library",
+      "globe",
+      "graduation-cap",
+      "highlighter",
+      "palette"
+    ],
+    "summary": {
+      "en": "Open-source native reference manager written in Go, with Kubai line icons across its interface.",
+      "zh": "用 Go 编写的开源原生文献管理工具，界面使用 Kubai 线性图标。"
+    }
+  },
+  {
+    "slug": "biliscript",
+    "name": "BiliScript",
+    "logo": "biliscript.webp",
+    "site": "https://github.com/Edmund724/BiliScript",
+    "category": "opensource",
+    "featured": true,
+    "badge": "33 ★",
+    "via": "kubai-icons-static",
+    "style": "line",
+    "iconCount": 61,
+    "icons": [
+      "video",
+      "message-square",
+      "search",
+      "settings",
+      "notebook-pen",
+      "mic",
+      "history",
+      "lightbulb",
+      "compass",
+      "palette",
+      "file-text",
+      "image"
+    ],
+    "summary": {
+      "en": "Browser extension and Android app for Bilibili and YouTube with bilingual subtitles, AI chapters and notes, using Kubai line icons.",
+      "zh": "用于 B 站和 YouTube 的浏览器扩展与 Android 应用，提供双语字幕、AI 章节和笔记，界面使用 Kubai 线性图标。"
     }
   },
   {

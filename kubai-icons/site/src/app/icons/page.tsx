@@ -9,7 +9,7 @@ import { browserSets } from "@/learn/style-sets";
 export const metadata: Metadata = pageMeta({
   title: "Search animated SVG icons",
   path: "/icons/",
-  description: "Search animated SVG icons by name or meaning. Recolor, switch styles, and copy for React, Vue, Svelte, SwiftUI, Go, or download SVG/PNG.",
+  description: "Search animated SVG icons by name or meaning. Recolor, switch styles, and copy for React, Vue, Svelte, SwiftUI, Flutter, Rust, Go, or download SVG/PNG.",
 });
 
 export default function IconsPage() {

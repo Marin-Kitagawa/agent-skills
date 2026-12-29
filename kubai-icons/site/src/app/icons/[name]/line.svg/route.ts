@@ -3,11 +3,14 @@ import type { KubaiIconData } from "kubai-icons";
 import { styleIcons } from "@/lib/catalog";
 import { pascal } from "@/lib/icons";
 import { LINE_SITE_STROKE } from "@/lib/line";
+import { setsOf } from "@/learn/style-sets";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 const icons = line as unknown as Record<string, KubaiIconData>;
-export const generateStaticParams = () => styleIcons("line").filter((i) => icons[pascal(i.name)]).map((i) => ({ name: i.name }));
+// Every object, and the badged icons an icon set shows.
+const names = () => [...new Set([...styleIcons("line").map((i) => i.name), ...setsOf("line").flatMap((c) => c.icons)])];
+export const generateStaticParams = () => names().filter((name) => icons[pascal(name)]).map((name) => ({ name }));
 
 // Browsers keep it a day and refresh it in the background for a week after, like the layered preview.
 const PREVIEW_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
