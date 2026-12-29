@@ -61,9 +61,11 @@ export async function loadIcons({ composites = true, strict = true } = {}) {
  * Icons not listed there have not been released yet.
  */
 export const releases = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'versions.json'), 'utf8'));
-export function sinceMap() {
+/** The same for every two-tone and line icon, badged ones included, from icons/versions-<style>.json. */
+export const styleReleases = Object.fromEntries(['duotone', 'line'].map((style) => [style, JSON.parse(fs.readFileSync(path.join(root, 'icons', `versions-${style}.json`), 'utf8'))]));
+export function sinceMap(from = releases) {
   const since = new Map();
-  for (const [version, names] of Object.entries(releases)) for (const n of names) since.set(n, version);
+  for (const [version, names] of Object.entries(from)) for (const n of names) since.set(n, version);
   return since;
 }
 /** Compares two x.y.z versions. */
@@ -72,3 +74,16 @@ export const compareVersions = (a, b) => {
   for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
   return 0;
 };
+/**
+ * The icons to mark as new: those not released yet, then whole releases from the latest back until
+ * there are at least `enough`. The first release added every icon there was, so it never counts.
+ */
+export function latestNames(from, names, enough = 12) {
+  const since = sinceMap(from);
+  const latest = new Set(names.filter((n) => !since.has(n)));
+  for (const version of Object.keys(from).sort(compareVersions).slice(1).reverse()) {
+    if (latest.size >= enough) break;
+    for (const n of from[version]) latest.add(n);
+  }
+  return latest;
+}

@@ -90,6 +90,9 @@ jobs:
       line_names: ${{ steps.diff.outputs.line_names }}
       swift: ${{ steps.diff.outputs.swift }}
       go: ${{ steps.diff.outputs.go }}
+      flutter: ${{ steps.diff.outputs.flutter }}
+      rust: ${{ steps.diff.outputs.rust }}
+      nsh: ${{ steps.diff.outputs.nsh }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -102,7 +105,7 @@ jobs:
         run: |
           out() { printf '%s\n' "$@" | tee -a "$GITHUB_OUTPUT"; }
           everything() {
-            out gallery=true duotone=true skill=true swift=true go=true line=all line_names= \
+            out gallery=true duotone=true skill=true swift=true go=true flutter=true rust=true nsh=true line=all line_names= \
               "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
             exit 0
           }
@@ -136,6 +139,12 @@ jobs:
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
           # the Go packages: their generator and runtime, their source, and the icons they are generated from
           out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Flutter package: its source and generator, and the icons and motion it draws
+          out "flutter=$(has '^(packages/flutter/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/(flutter.*|swift-reference|build|registry|chrome)\.mjs$)')"
+          # the Rust package: its source, the generators it shares with the Go and Flutter packages, and the icons and motion it draws
+          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-.*|swift-reference|registry|chrome)\.mjs$)')"
+          # the NSH package: its source, and all that the Rust package it draws is made of
+          out "nsh=$(has '^(packages/nsh/|packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-layered|nsh-release|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -302,16 +311,176 @@ jobs:
           go vet ./...
           go test -count=1 ./...
 
+  # The Flutter package (packages/flutter), on the oldest Flutter it supports and on a recent one:
+  # its tests, including the frames of every icon's motion against the web runtime, and what
+  # pub.dev checks before it takes a package.
+  flutter:
+    name: Flutter package (${{ matrix.flutter }})
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.32.0', '3.50.1']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch '${{ matrix.flutter }}' https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Generate the package's icons
+        run: node tools/build.mjs --only flutter
+      - name: Record the web runtime's motion
+        run: node tools/flutter-reference.mjs "$RUNNER_TEMP/motion"
+      - name: Test
+        working-directory: packages/flutter
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/motion
+        run: flutter test
+      - name: Analyze, and check what would be published
+        if: matrix.flutter != '3.32.0'
+        working-directory: packages/flutter
+        run: |
+          dart format --output none --set-exit-if-changed lib test
+          flutter analyze
+          flutter pub publish --dry-run
+      - name: The example builds for the web
+        if: matrix.flutter != '3.32.0'
+        working-directory: packages/flutter/example
+        run: |
+          flutter create --platforms=web .
+          flutter build web
+
+  # The Rust package (packages/rust): its tests, including the frames of every icon's motion against
+  # the web runtime, and what crates.io checks before it takes a crate. rustfmt and clippy are
+  # pinned, so a new Rust release cannot fail a change that did not cause it. The tests run on that
+  # release and on the oldest one Cargo.toml promises.
+  rust:
+    name: Rust package
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RUST_PINNED: 1.99.1
+      # Cargo.lock is not in git. This picks dependencies that the oldest release can build.
+      CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Rust
+        working-directory: packages/rust
+        run: |
+          oldest=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          test -n "$oldest"
+          echo "RUST_OLDEST=$oldest" >> "$GITHUB_ENV"
+          rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
+          rustup toolchain install "$oldest" --profile minimal
+      - name: Generate the icon data
+        run: |
+          mkdir "$RUNNER_TEMP/rust-motion"
+          node packages/rust/generate.mjs --numbers "$RUNNER_TEMP/rust-motion"
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Uses Chrome for the boxes of line parts that turn about their own centre.
+      - name: Record the web runtime's motion
+        run: |
+          node tools/flutter-reference.mjs "$RUNNER_TEMP/rust-motion"
+          echo "KUBAI_MOTION_REFERENCE=$RUNNER_TEMP/rust-motion" >> "$GITHUB_ENV"
+      - name: rustfmt and clippy
+        working-directory: packages/rust
+        run: |
+          cargo "+$RUST_PINNED" fmt --check
+          cargo "+$RUST_PINNED" clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test
+      # Another crate in an app can turn this on for all of them, and numbers then read differently.
+      - name: Test with serde_json's arbitrary_precision
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test --features serde_json/arbitrary_precision
+      - name: Test on the oldest supported Rust
+        working-directory: packages/rust
+        run: cargo "+$RUST_OLDEST" test --locked
+      # The generated files are not in git, which cargo takes for uncommitted changes.
+      - name: Check what would be published
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" publish --dry-run --allow-dirty
+
+  # The NSH package (packages/nsh): its components in an app without a window, in Rust and TSX, and what
+  # it draws against the SVG of the same frame, for every icon. It builds with the version of NSH that
+  # Cargo.toml says it was tested with; nsh-release.yml tries newer ones.
+  nsh:
+    name: NSH package
+    needs: changes
+    if: needs.changes.outputs.nsh == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RUST_PINNED: 1.99.1
+      # Most of the time goes into compiling NSH and its bundler. The tests and the comparison share
+      # one build, which is fast enough for every icon and quick to make.
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the icon data
+        run: |
+          node packages/rust/generate.mjs
+          node packages/nsh/generate.mjs
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
+          rustup default "$RUST_PINNED"
+      - name: Check what would be in the crate
+        working-directory: packages/nsh
+        run: cargo package --list --allow-dirty | grep -q '^tsx/line.ts$'
+      - name: Take the tested version of NSH
+        run: node tools/nsh-release.mjs pin
+      - name: rustfmt and clippy
+        working-directory: packages/nsh
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: packages/nsh
+        run: cargo test --release
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare every icon with its SVG
+        run: node packages/nsh/compare.mjs --keep "$RUNNER_TEMP/nsh-pictures" --sheet
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: nsh-pictures
+          path: ${{ runner.temp }}/nsh-pictures/*.png
+          if-no-files-found: ignore
+
   # The status check required by the branch rule. A job skipped after a failed dependency
   # counts as passing, so this one always runs and reads the results itself. The skill, line,
-  # Swift and Go jobs may be skipped only when the parts they check didn't change.
+  # Swift, Go, Flutter, Rust and NSH jobs may be skipped only when the parts they check didn't change.
   check:
     name: check
-    needs: [library, changes, skill, line, swift, go]
+    needs: [library, changes, skill, line, swift, go, flutter, rust, nsh]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require the library, skill, line, Swift and Go jobs to pass
+      - name: Require the library, skill, line, Swift, Go, Flutter, Rust and NSH jobs to pass
         run: |
           test "${{ needs.library.result }}" = success
           test "${{ needs.changes.result }}" = success
@@ -319,3 +488,6 @@ jobs:
           if [ "${{ needs.changes.outputs.line }}" != none ]; then test "${{ needs.line.result }}" = success; fi
           if [ "${{ needs.changes.outputs.swift }}" = true ]; then test "${{ needs.swift.result }}" = success; fi
           if [ "${{ needs.changes.outputs.go }}" = true ]; then test "${{ needs.go.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.flutter }}" = true ]; then test "${{ needs.flutter.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.rust }}" = true ]; then test "${{ needs.rust.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.nsh }}" = true ]; then test "${{ needs.nsh.result }}" = success; fi

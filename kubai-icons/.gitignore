@@ -15,15 +15,22 @@ packages/static/line.json
 packages/static/icons.json
 packages/static/categories.json
 packages/*/LICENSE
+packages/*/THIRD-PARTY-NOTICES.txt
 # The Go modules keep their licences in git: Go publishes a module from its directory in the repository.
 !packages/go/LICENSE
 !packages/mygo/LICENSE
+!packages/nsgo/THIRD-PARTY-NOTICES.txt
 !packages/nsgo/LICENSE
+# So do the Rust crates.
+!packages/rust/LICENSE
+!packages/nsh/LICENSE
 site/.next/
 site/out/
 site/next-env.d.ts
 site/*.tsbuildinfo
 site/public/data/
+# Films, served from R2 (functions/media); a local copy here lets the dev server play them
+site/public/media/
 site/public/assets/
 site/src/generated/
 .claude/

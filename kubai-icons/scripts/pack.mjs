@@ -27,12 +27,12 @@ const ref = opt('--ref', 'HEAD');
 const out = path.resolve(opt('--out', path.join(root, 'dist')));
 
 // What the skill needs at run time; the README media, history and repository tooling stay out.
-const FILES = ['SKILL.md', 'PROMPT.md', 'LICENSE', 'README.md', 'index.html', 'src', 'scripts/check.mjs', 'scripts/measure.js', 'scripts/export.mjs', 'styles'];
+const FILES = ['SKILL.md', 'PROMPT.md', 'LICENSE', 'README.md', 'index.html', 'src', 'scripts/check.mjs', 'scripts/chrome.mjs', 'scripts/measure.js', 'scripts/export.mjs', 'styles'];
 
 // The files of the two styles that are also skills of their own. Maintainer tools in those
 // folders are not listed, so they stay out.
 const DUOTONE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'kit.mjs', 'icons.mjs', 'motion.mjs', 'motions.mjs', 'check.mjs', 'export.mjs', 'chrome.mjs'];
-const LINE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'CATALOG.md', 'kit.mjs', 'smooth.mjs', 'styles.mjs', 'spacing.mjs', 'parts.mjs', 'variants.mjs', 'icons.mjs', 'set', 'catalog.mjs', 'catalog-md.mjs', 'motion.mjs', 'check.mjs', 'optical.mjs', 'pixel.mjs', 'sliver.mjs', 'stub.mjs', 'bite.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs', 'bends.mjs', 'tint.mjs', 'tidy.mjs', 'ends.mjs', 'sheet.mjs', 'frames.html', 'frames.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs', 'build.mjs', 'page.html', 'page.css', 'page.mjs'];
+const LINE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'CATALOG.md', 'kit.mjs', 'smooth.mjs', 'styles.mjs', 'spacing.mjs', 'parts.mjs', 'variants.mjs', 'icons.mjs', 'ai.mjs', 'set', 'catalog.mjs', 'catalog-md.mjs', 'motion.mjs', 'check.mjs', 'optical.mjs', 'pixel.mjs', 'sliver.mjs', 'stub.mjs', 'bite.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs', 'bends.mjs', 'tint.mjs', 'tidy.mjs', 'ends.mjs', 'sheet.mjs', 'frames.html', 'frames.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs', 'build.mjs', 'page.html', 'page.css', 'page.mjs'];
 
 // What WorkBuddy shows on the listing and asks for in the frontmatter, besides the metadata fields.
 const WORKBUDDY = `examples_zh:
@@ -89,7 +89,7 @@ function workbuddy(from, to) {
       change(/^(---\n[\s\S]*?\n)---\n/, (all, front) => `${front}${WORKBUDDY}---\n`);
       change(/（单独的 skill `kubai-(?:duotone|line)`）/g, '');
       change(/双色面性风格是独立的 skill（`kubai-duotone`），文件位于 `duotone\/`；线性风格也是独立的 skill（`kubai-line`），文件位于 `line\/`。/, '双色面性风格的文件位于 `duotone/`，线性风格的文件位于 `line/`。');
-      change(/各自目录中的 `SKILL\.md`/, '各自目录中的 `STYLE.md`');
+      change(/各自目录中的 `SKILL\.md`/g, '各自目录中的 `STYLE.md`');
       change(/(duotone|line)\/SKILL\.md/g, '$1/STYLE.md');
     }
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -155,8 +155,11 @@ function pack(name, dir, files, { extra = {}, listed = false } = {}) {
   }
 }
 
-pack('kubai-icons', '', FILES, { listed: true });
+// The notices of the projects some line icons follow, for the skills that hold them.
+const NOTICES = { 'THIRD-PARTY-NOTICES.txt': 'licenses/THIRD-PARTY-NOTICES.txt' };
+
+pack('kubai-icons', '', FILES, { extra: NOTICES, listed: true });
 // The two-tone style as its own skill: the folder as it is in the repository, plus the license.
 pack('kubai-duotone', 'styles/duotone', DUOTONE_FILES, { extra: { LICENSE: 'LICENSE' } });
 // The line style as its own skill, the same way.
-pack('kubai-line', 'styles/line', LINE_FILES, { extra: { LICENSE: 'LICENSE' } });
+pack('kubai-line', 'styles/line', LINE_FILES, { extra: { LICENSE: 'LICENSE', ...NOTICES } });

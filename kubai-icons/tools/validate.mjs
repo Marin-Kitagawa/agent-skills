@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadIcons, categories, root, releases } from './registry.mjs';
+import { loadIcons, categories, root, releases, styleReleases } from './registry.mjs';
 import { renderInner } from '../packages/core/src/render.js';
 
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -45,16 +45,22 @@ export function validate(icons, badges) {
       bad(`fails to render: ${e.message}`);
     }
   }
-  // icons/versions.json may only list existing base icons, each once, under x.y.z versions.
-  const bases = new Set(icons.filter((ic) => !ic.base).map((ic) => ic.name)), listed = new Set();
-  for (const [version, names] of Object.entries(releases)) {
-    if (!/^\d+\.\d+\.\d+$/.test(version)) out.push(`icons/versions.json: "${version}" is not an x.y.z version`);
-    for (const n of names) {
-      if (!bases.has(n)) out.push(`icons/versions.json: "${n}" (${version}) is not an icon`);
-      if (listed.has(n)) out.push(`icons/versions.json: "${n}" is listed twice`);
-      listed.add(n);
+  // The version files may only list existing icons (base icons, for the layered style), each once, under x.y.z versions.
+  const namesIn = (dir) => fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+  const checkVersions = (file, from, names) => {
+    const known = new Set(names), listed = new Set();
+    for (const [version, list] of Object.entries(from)) {
+      if (!/^\d+\.\d+\.\d+$/.test(version)) out.push(`${file}: "${version}" is not an x.y.z version`);
+      for (const n of list) {
+        if (!known.has(n)) out.push(`${file}: "${n}" (${version}) is not an icon`);
+        if (listed.has(n)) out.push(`${file}: "${n}" is listed twice`);
+        listed.add(n);
+      }
     }
-  }
+  };
+  checkVersions('icons/versions.json', releases, icons.filter((ic) => !ic.base).map((ic) => ic.name));
+  checkVersions('icons/versions-duotone.json', styleReleases.duotone, namesIn('icons-duotone'));
+  checkVersions('icons/versions-line.json', styleReleases.line, namesIn('icons-line'));
   if (missing) console.warn(`${missing} icons have no keywords yet; CI will require them.`);
   return out;
 }

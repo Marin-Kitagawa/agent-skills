@@ -13,6 +13,7 @@ permissions:
   contents: write
   pull-requests: write
   id-token: write
+  actions: write # starts flutter-publish.yml and rust-publish.yml
 
 concurrency:
   group: release
@@ -43,7 +44,7 @@ jobs:
         id: changesets
         uses: changesets/action@v2
         with:
-          # Records the icons this release adds in icons/versions.json, and regenerates the Go
+          # Records the icons this release adds in icons/versions*.json, and regenerates the Go
           # packages' icon data at the new version.
           version-script: npm run version-packages
           publish-script: npm run release
@@ -75,3 +76,30 @@ jobs:
             git push origin "refs/tags/$tag"
             curl -fsS "https://proxy.golang.org/github.com/kubai087/kubai-icons/packages/$m/@v/v$version.info" || true
           done
+      # The Flutter package goes to pub.dev from a workflow of its own, which has to run on the
+      # version's tag. A tag pushed with this token starts no workflow, so it is started here.
+      - name: Publish the Flutter package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! curl -fsS -o /dev/null https://pub.dev/api/packages/kubai_icons; then
+            echo "::notice::kubai_icons is not on pub.dev yet; its first version is published by hand (docs/releasing.md)."
+            exit 0
+          fi
+          tag="kubai_icons-v$(node -p "require('./packages/core/package.json').version")"
+          git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag "$tag"
+          git push origin "refs/tags/$tag"
+          gh workflow run flutter-publish.yml --ref "$tag"
+      # The Rust crate goes to crates.io from a workflow of its own too, so that it can be run again
+      # alone. It runs on the tag Changesets gives the npm release.
+      - name: Publish the Rust package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! curl -fsS -o /dev/null https://index.crates.io/ku/ba/kubai-icons; then
+            echo "::notice::kubai-icons is not on crates.io yet; its first version is published by hand (docs/releasing.md)."
+            exit 0
+          fi
+          gh workflow run rust-publish.yml --ref "kubai-icons@$(node -p "require('./packages/core/package.json').version")"
