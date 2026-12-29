@@ -1,8 +1,14 @@
 "use client";
 // The hover hint of every control and tile that names itself with `data-tip`, in place of the browser's own
-// `title` box. There is one tooltip for the whole page, so a grid of icons costs nothing more than its attributes.
+// `title` box, and of text links that open a new tab, to say so. Links that stay in the tab get none.
+// There is one tooltip for the whole page, so a grid of icons costs nothing more than its attributes.
 import { useEffect, useState } from "react";
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
+import { useTr } from "@/lib/use-locale";
+
+/** Text links that open a new tab: those in the docs' text, and those with a link recipe from kit/styles. */
+const NEW_TAB = 'a[target="_blank"]:is(.hinted, .prose-table a)';
+const HINTED = `[data-tip], ${NEW_TAB}`;
 
 /** How long the pointer rests on something before its hint shows. With one already open, the next follows at once. */
 const REST = 350;
@@ -10,6 +16,8 @@ const REST = 350;
 const LINGER = 150;
 
 export function Hints() {
+  const tr = useTr();
+  const newTab = tr("Opens in a new tab", "在新标签页打开");
   const [open, setOpen] = useState(false);
   // Kept while the hint closes, so it fades where it was.
   const [at, setAt] = useState<{ el: Element; text: string } | null>(null);
@@ -17,7 +25,7 @@ export function Hints() {
     let over: Element | null = null, shown = false, timer = 0;
     const hide = () => { window.clearTimeout(timer); if (shown) { shown = false; setOpen(false); } };
     const show = () => {
-      const text = over instanceof HTMLElement ? over.dataset.tip : undefined;
+      const text = over instanceof HTMLElement ? over.dataset.tip ?? (over.matches(NEW_TAB) ? newTab : undefined) : undefined;
       // The panel a control has open says more than its hint.
       if (!over || !text || !over.isConnected || over.getAttribute("aria-expanded") === "true") return hide();
       // A label that can be read in full needs no hint that repeats it.
@@ -35,9 +43,9 @@ export function Hints() {
       else if (shown) show();
       else timer = window.setTimeout(show, wait);
     };
-    const find = (t: EventTarget | null) => (t instanceof Element ? t.closest("[data-tip]") : null);
+    const find = (t: EventTarget | null) => (t instanceof Element ? t.closest(HINTED) : null);
     const move = (e: PointerEvent) => { if (e.pointerType !== "touch") enter(find(e.target), REST); };
-    const focus = (e: FocusEvent) => { if (e.target instanceof Element && e.target.matches(":focus-visible")) enter(e.target.matches("[data-tip]") ? e.target : null, REST); };
+    const focus = (e: FocusEvent) => { if (e.target instanceof Element && e.target.matches(":focus-visible")) enter(e.target.matches(HINTED) ? e.target : null, REST); };
     const leave = () => enter(null, 0);
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") hide(); };
     document.addEventListener("pointerover", move);
@@ -58,7 +66,7 @@ export function Hints() {
       document.removeEventListener("keydown", key);
       window.removeEventListener("scroll", hide, { capture: true });
     };
-  }, []);
+  }, [newTab]);
   return (
     <Tooltip open={open}>
       {at && <TooltipContent anchor={at.el} className="pointer-events-none">{at.text}</TooltipContent>}

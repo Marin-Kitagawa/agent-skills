@@ -5,12 +5,12 @@ import { SITE_URL } from "./site";
 export const SITE_NAME = "Kubai Icons";
 export const HOME_TITLE = msg("Kubai Icons — Animated SVG Icons for React, Vue & SwiftUI");
 export const HOME_TITLE_ZH = "Kubai Icons — 开源动态 SVG 图标库（React / Vue / SwiftUI）";
-export const HOME_DESCRIPTION_ZH = "开源动态 SVG 图标库，提供分层、双色、线性三种风格，每个图标都有专属动效。MIT 免费商用，支持 React、Vue、Svelte、Solid、SwiftUI 与 Go。";
-export const HOME_DESCRIPTION = msg("Open-source animated SVG icons across 3 styles, each with its own motion. MIT licensed for React, Vue, Svelte, Solid, SwiftUI & Go.");
+export const HOME_DESCRIPTION_ZH = "开源动态 SVG 图标库，提供分层、双色、线性三种风格，每个图标都有专属动效。MIT 免费商用，支持 React、Vue、Svelte、Solid、SwiftUI、Flutter、Rust 与 Go。";
+export const HOME_DESCRIPTION = msg("Open-source animated SVG icons across 3 styles, each with its own motion. MIT licensed for React, Vue, Svelte, Solid, SwiftUI, Flutter, Rust & Go.");
 /** The full address of a page, given its path with the trailing slash. */
 export const absolute = (path: string) => `${SITE_URL}${path}`;
 
-const IMAGE = { url: absolute("/assets/og.png"), width: 1200, height: 630, alt: "Kubai Icons — Animated open-source SVG icons in 3 styles for React, Vue, Svelte, Solid, SwiftUI, Go, and JavaScript" };
+const IMAGE = { url: absolute("/assets/og.png"), width: 1200, height: 630, alt: "Kubai Icons — Animated open-source SVG icons in 3 styles for React, Vue, Svelte, Solid, SwiftUI, Flutter, Rust, Go, and JavaScript" };
 
 /** Title, description, canonical address and social cards for one page. */
 export function pageMeta({ title, description, path, fullTitle }: { title?: string; description: string; path: string; fullTitle?: string }): Metadata {

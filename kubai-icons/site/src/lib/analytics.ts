@@ -50,7 +50,9 @@ export type EventName =
   | "icon_submit"
   | "feedback_open"
   | "author_x_open"
-  | "sponsor_open";
+  | "sponsor_open"
+  | "sponsor_contact"
+  | "sponsor_checkout";
 
 /** The global name of the Umami before-send hook (see sendableUrl). */
 export const UMAMI_BEFORE_SEND = "kubaiUmamiBeforeSend";

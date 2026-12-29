@@ -72,7 +72,7 @@ export function LanguageSwitch({ className, iconOnly }: { className?: string; ic
       <DropdownMenuTrigger aria-label={label} data-tip={label} className={className}>
         {iconOnly ? <LanguagesIcon className="size-4" /> : current}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-44 p-1.5 [--radius-in-4:calc(var(--radius)-6px*var(--nest))] [--scrollbar-inset:6px]">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-44 [--menu-pad:6px] [--radius-in-4:calc(var(--radius)-6px*var(--nest))]">
         <LanguageItems links={links} />
       </DropdownMenuContent>
     </DropdownMenu>

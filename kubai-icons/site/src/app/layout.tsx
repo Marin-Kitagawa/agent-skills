@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Wix_Madefor_Text } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -15,8 +15,9 @@ import { HOME_DESCRIPTION } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-face-sans", subsets: ["latin", "latin-ext", "cyrillic"] });
-const mono = Geist_Mono({ variable: "--font-face-mono", subsets: ["latin", "latin-ext", "cyrillic"] });
+// `subsets` names the files to preload. The browser loads those of other scripts on the pages that use them.
+const sans = Wix_Madefor_Text({ variable: "--font-face-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-face-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),

@@ -65,7 +65,7 @@
   /* Type scale. Every text size on the site is one of these. */
   --text-display: clamp(2.25rem, 1.77rem + 1.92vw, 3.5rem);
   --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.03em;
   --text-title: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.015em;
@@ -74,14 +74,19 @@
   --text-heading--letter-spacing: -0.01em;
   --text-subheading: 1rem;
   --text-subheading--line-height: 1.45;
+  --text-subheading--letter-spacing: var(--text-tracking);
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
+  --text-lead--letter-spacing: calc(var(--text-tracking) * 1.5);
   --text-body: 0.9375rem;
   --text-body--line-height: 1.7;
+  --text-body--letter-spacing: var(--text-tracking);
   --text-field: 1rem;
   --text-field--line-height: 1.5;
+  --text-field--letter-spacing: var(--text-tracking);
   --text-control: 0.875rem;
   --text-control--line-height: 1.25rem;
+  --text-control--letter-spacing: var(--text-tracking);
   --text-code: 0.8125rem;
   --text-code--line-height: 1.65;
   --text-caption: 0.8125rem;
@@ -92,6 +97,11 @@
   --color-brand: var(--brand);
   --color-positive: var(--positive);
   --color-skeleton: var(--skeleton);
+  --color-box: var(--box);
+  --color-box-edge: var(--box-edge);
+  --color-input-fill: var(--input-fill);
+  --color-input-edge: var(--input-edge);
+  --color-float-edge: var(--float-edge);
 }
 
 /* Spacing scale: page gutter, vertical rhythm between sections, header height, the gap
@@ -105,6 +115,15 @@
   --panel: 1.25rem;
   --card-pad: 1rem;
   --grid-gap: 0.625rem;
+}
+
+/* Spacing of running text and controls, in the Latin and Cyrillic scripts. The sans face has
+   a narrow space, so words get a little more room. Code keeps its own even columns. */
+:root { --text-tracking: -0.008em; --word-gap: 0.05em; }
+:root:is([lang="zh-CN"], [lang="zh-Hant"], [lang="ja"], [lang="ko"], [lang="ar"], [lang="hi"]),
+:is(pre, code, kbd, .font-mono) { --text-tracking: 0em; --word-gap: 0em; }
+@layer base {
+  *, ::before, ::after { word-spacing: var(--word-gap); }
 }
 @media (min-width: 40rem) {
   :root { --gutter: 1.5rem; --panel: 1.75rem; }
@@ -137,6 +156,9 @@
   --button-raised-border: oklch(0.88 0 0);
   --button-raised-shadow: 0 1px 2px rgb(0 0 0 / 0.07);
   --button-raised-pressed: inset 0 1px 2px rgb(0 0 0 / 0.1);
+  --knob: var(--button-raised);
+  --knob-border: var(--button-raised-border);
+  --knob-shadow: var(--button-raised-shadow);
   --control-well: oklch(0.955 0 0);
   --control-well-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.03);
   --control-field-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.05);
@@ -172,6 +194,23 @@
   --surface-hover: var(--muted);
 }
 
+/* Boxes, text fields and floating layers. The light theme outlines them. The dark one sets them off with a
+   lighter fill instead: fields and other controls have no line, boxes and floating layers a faint one. */
+:root {
+  --box: transparent;
+  --box-edge: var(--border);
+  --input-fill: transparent;
+  --input-edge: var(--input);
+  --float-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.dark {
+  --box: oklch(0.215 0 0);
+  --box-edge: oklch(1 0 0 / 5%);
+  --input-fill: var(--control-well);
+  --input-edge: transparent;
+  --float-edge: oklch(1 0 0 / 8%);
+}
+
 /* Placeholders for what is still loading (.skeleton below). */
 :root { --skeleton: oklch(0.93 0 0); }
 .dark { --skeleton: oklch(0.31 0 0); }
@@ -181,30 +220,36 @@
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.25 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  /* See-through white, so a hover or a tag shows on the page, a panel and a field alike. */
+  --muted: oklch(1 0 0 / 11%);
+  --muted-foreground: oklch(0.74 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --button-solid: linear-gradient(to bottom, oklch(0.97 0 0), oklch(0.9 0 0));
-  --button-solid-border: oklch(0.78 0 0);
-  --button-solid-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+  --button-solid-border: transparent;
+  --button-solid-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   --button-solid-pressed: inset 0 1px 2px rgb(0 0 0 / 0.3);
-  --button-raised: linear-gradient(to bottom, oklch(0.29 0 0), oklch(0.245 0 0));
-  --button-raised-border: oklch(0.36 0 0);
-  --button-raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.45);
+  --button-raised: linear-gradient(to bottom, oklch(0.43 0 0), oklch(0.4 0 0));
+  --button-raised-border: transparent;
+  --button-raised-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   --button-raised-pressed: inset 0 1px 2px rgb(0 0 0 / 0.4);
-  --control-well: oklch(0.115 0 0);
-  --control-well-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.05);
-  --control-field-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  /* Light, as a thumb no brighter than the filled part of its track is lost in it. */
+  --knob: linear-gradient(to bottom, oklch(0.97 0 0), oklch(0.88 0 0));
+  --knob-border: transparent;
+  --knob-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  /* See-through white, so tracks and fields are a step lighter than the page, a panel or a tile alike. */
+  --control-well: oklch(1 0 0 / 9%);
+  --control-well-shadow: 0 0 transparent;
+  --control-field-shadow: 0 0 transparent;
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 19%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -258,24 +303,23 @@
   --focus: color-mix(in oklab, var(--foreground) 55%, var(--background));
 }
 
-/* After a click or tap, a modifier key on its own doesn't bring the ring up (see PointerMode).
-   Text fields keep theirs, as a clicked field still needs to show where typing goes. Outside any
-   layer, so it also covers the focus utilities below. */
+/* No ring after a click or tap (see PointerMode). Text fields are left out here only to keep their
+   clear outline below. Outside any layer, so it also covers the focus utilities below. */
 [data-pointer] :focus-visible:not(input, textarea, select, [contenteditable]),
 [data-pointer] .focus-area:focus-visible::after,
-[data-pointer] .focus-area:has(:focus-visible:not(input, textarea, select, [contenteditable]))::after {
+[data-pointer] .focus-area:has(:focus-visible)::after {
   outline: none;
 }
 
-/* A focused text field darkens its own edge. A second line inside the edge would come out thicker round the
-   bends: a browser takes only the line's width off the radius, too little for a squircle. The clear outline
-   shows in Windows high contrast. */
+/* A text field reached with Tab darkens its own edge; in a clicked one the caret alone shows where typing
+   goes. A second line inside the edge would come out thicker round the bends: a browser takes only the
+   line's width off the radius, too little for a squircle. The clear outline shows in Windows high contrast. */
 :is(input, textarea, select):focus-visible {
   outline: 2px solid transparent;
   outline-offset: -2px;
 }
-:is(input, textarea, select):focus-visible:not([aria-invalid="true"]),
-.field:has(> input:focus-visible) {
+:root:not([data-pointer]) :is(input, textarea, select):focus-visible:not([aria-invalid="true"]),
+:root:not([data-pointer]) .field:has(> input:focus-visible) {
   border-color: var(--focus);
 }
 
@@ -339,7 +383,7 @@
      the inset is the popup's own padding, in px, so the thumb sits as far from the edge as
      the rows do. */
   [data-scrollbar~="menu"] {
-    --scrollbar-inset: 4px;
+    --scrollbar-inset: var(--menu-pad, 4px);
     --scrollbar-ends: 8px;
   }
   button:not(:disabled),
@@ -377,11 +421,6 @@
 
 /* Whole pages fade only: a filter over that much content is expensive, and it would take
    the backdrop blur away from anything sticky inside. */
-/* The home page's rows of project logos: three copies side by side, moved by one copy's width on the GPU. */
-@keyframes showcase-marquee {
-  to { transform: translate3d(calc(-100% / 3), 0, 0); }
-}
-
 @keyframes page-in {
   from { opacity: 0; }
 }
@@ -422,6 +461,11 @@
     animation-timeline: view();
     animation-range: entry 0% entry 70%;
   }
+}
+
+/* The home page's row of project logos: two copies side by side, moved by one copy's width. */
+@keyframes showcase-marquee {
+  to { transform: translateX(-50%); }
 }
 
 /* The header's rule appears once the page has moved under it. */
@@ -515,25 +559,76 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
 .kubai-icon { transition: color 0.3s ease; }
 /* A line icon's light tone and fill mix toward the page, so they hold in the dark theme. */
 .kubai-line { --kl-bg: var(--background); }
+/* A dark page swallows more of the light tone and the fill, so they keep more of the ink there. */
+.dark .kubai-line {
+  --kl-light: color-mix(in srgb, currentColor 56%, var(--kl-bg));
+  --kl-fill: color-mix(in srgb, currentColor 30%, var(--kl-bg));
+}
 @media (prefers-reduced-motion: reduce) { .kubai-icon { transition: none; } }
 
-/* Docs tables of three columns, on phones: each row's first cell gets a line of its own, and
-   the other two sit side by side below it, so names stay whole and the last column has room.
-   The rows share one grid, so the columns still line up from row to row. */
+/* A link to GitHub in running text carries the GitHub mark (GithubIcon) before its name, in every
+   language. The mark is what sets it apart, so the dashed line of other links only shows on hover.
+   The mark sits in the link's own padding, so it never parts from the name at a line end. */
+.prose-table a[href^="https://github.com/"]:not([data-slot]) { position: relative; margin-inline-start: 0.15em; padding-inline-start: 1.3em; font-weight: 500; }
+.prose-table a[href^="https://github.com/"]:not([data-slot]):not(:hover) { text-decoration-color: transparent; }
+/* At the start of a table cell or a list item the mark lines up with the edge. */
+.prose-table :is(td, li) > a[href^="https://github.com/"]:not([data-slot]):first-child { margin-inline-start: 0; }
+.prose-table a[href^="https://github.com/"]:not([data-slot])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.16em; /* centres the mark on the capitals, 0.35em above the baseline */
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Docs tables on phones. Three columns side by side leave each one too narrow, so a row takes
+   one of these shapes:
+   - by default, the first cell gets a line of its own and the other two share the line below,
+     in columns that line up from row to row. This suits comparisons and short values.
+   - stack-phone: every cell gets a line of its own, without headings. This suits cells that
+     read well by themselves.
+   - props-phone: a name with its default value at the end of the line, and the description
+     below at full width. */
 @media (width < 40rem) {
-  .prose-table table:has(th:nth-child(3):last-child) { display: grid; grid-template-columns: fit-content(45%) 1fr; }
-  .prose-table table:has(th:nth-child(3):last-child) :is(thead, tbody, tr) { display: contents; }
-  .prose-table table:has(th:nth-child(3):last-child) :is(th, td):first-child { grid-column: 1 / -1; }
-  .prose-table table:has(th:nth-child(3):last-child) th:first-child:empty { display: none; }
-  .prose-table table:has(th:nth-child(3):last-child) td:first-child { padding-bottom: 0.25rem; }
-  .prose-table table:has(th:nth-child(3):last-child) td:not(:first-child) { border-top: 0; padding-top: 0; }
+  .prose-table :is(th, td):last-child { padding-inline-end: 0; }
+  /* Lets a list of names in the first column wrap between them where the text has no spaces. */
+  .prose-table td:first-child { overflow-wrap: anywhere; }
+  .prose-table table:not(.stack-phone, .props-phone):has(th:nth-child(3):last-child) {
+    display: grid;
+    grid-template-columns: fit-content(50%) 1fr;
+    :is(thead, tbody, tr) { display: contents; }
+    :is(th, td):first-child { grid-column: 1 / -1; }
+    th:first-child:empty { display: none; }
+    td:first-child { padding-bottom: 0.25rem; }
+    td:not(:first-child) { border-top: 0; padding-top: 0; }
+  }
+  .prose-table table.stack-phone {
+    &, :is(tbody, tr, td) { display: block; }
+    thead { display: none; }
+    td { padding-inline-end: 0; }
+    td:first-child { padding-bottom: 0.25rem; font-weight: 500; }
+    td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
+    td:last-child { padding-bottom: 0.625rem; }
+  }
+  .prose-table table.props-phone {
+    &, :is(thead, tbody) { display: block; }
+    tr { display: grid; grid-template-columns: fit-content(75%) 1fr; align-items: baseline; }
+    th:nth-child(3) { display: none; }
+    td:first-child { padding-bottom: 0.25rem; }
+    :is(th, td):nth-child(2) { padding-inline-end: 0; text-align: end; }
+    td:nth-child(2) { padding-bottom: 0.25rem; color: var(--muted-foreground); }
+    td:nth-child(3) { grid-column: 1 / -1; border-top: 0; padding-block: 0 0.625rem; }
+  }
 }
 
 /* ---------- Scroll bars (lib/scrollbars.ts) ----------
    Each bar is a hit zone 16px deep along its box's edge, holding a track (shown while the
-   pointer is on it) and a thumb: 4px thick at rest, 8px while pointed at or dragged. With the
-   system set to show bars always they stay; set to show them when scrolling, they show while
-   the box scrolls and fade out after. */
+   pointer is on it) and a thumb: 4px thick at rest, 8px while pointed at or dragged. A box's bar
+   shows while the pointer is over the box or it scrolls. The page's stays with the system set to
+   show bars always; set to show them when scrolling, it shows while the page scrolls. */
 .sb-layer {
   position: fixed;
   inset: 0;
@@ -612,10 +707,11 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
 .sb-bar[data-drag] .sb-thumb {
   background: color-mix(in oklab, var(--foreground) 60%, transparent);
 }
-/* "When scrolling": hidden at rest, still taking the pointer, a little lighter while shown. */
-:root[data-scrollbars="scrolling"] .sb-bar:not([data-shown]) {
+/* Hidden at rest, still taking the pointer. */
+.sb-bar:not([data-shown]) {
   opacity: 0;
 }
+/* "When scrolling": a little lighter while shown. */
 :root[data-scrollbars="scrolling"] .sb-bar:not(:hover, [data-hover], [data-drag]) .sb-thumb {
   background: color-mix(in oklab, var(--foreground) 30%, transparent);
 }
@@ -655,4 +751,10 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
   .sb-layer {
     display: none;
   }
+}
+
+/* The fade between the light and the dark theme. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
 }

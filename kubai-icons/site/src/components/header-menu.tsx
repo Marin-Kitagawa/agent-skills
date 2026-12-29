@@ -7,6 +7,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { ChevronDownIcon, ExternalLinkIcon, GithubIcon, LanguagesIcon, LayoutGridIcon, MessageIcon, MoreIcon, UploadIcon, Link2Icon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { absolute } from "@/lib/seo";
 import { AUTHOR, authorName, feedbackUrl, REPO } from "@/lib/site";
@@ -50,46 +51,47 @@ function HeaderMenuPanel({ className }: { className?: string }) {
         <MenuPrimitive.Positioner anchor={header} side="bottom" align="end" sideOffset={6} collisionPadding={0} className="isolate z-50 outline-none">
           <MenuPrimitive.Popup
             data-slot="dropdown-menu-content"
-            data-scrollbar="menu stable"
             className={cn(
-              "mx-2 max-h-[calc(var(--available-height)-0.5rem)] w-[calc(var(--anchor-width)-1rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl bg-popover p-2 text-popover-foreground [--scrollbar-ends:14px] [--scrollbar-inset:8px] shadow-xl ring-1 ring-foreground/10 outline-none sm:w-80",
+              "mx-2 flex max-h-[calc(var(--available-height)-0.5rem)] w-[calc(var(--anchor-width)-1rem)] origin-top flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground [--menu-pad:8px] shadow-xl ring-1 ring-float-edge outline-none sm:w-80",
               // Drops in from just under the header and leaves the same way.
               "transition-[opacity,translate,scale] duration-200 ease-out data-ending-style:-translate-y-2 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:-translate-y-2 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
             )}
           >
-            <DropdownMenuItem className={ITEM} render={<Link href={loc("/icons/submit/")} />}>
-              <UploadIcon />{tr("Submit an icon", "提交图标")}
-            </DropdownMenuItem>
-            <DropdownMenuItem className={ITEM} render={<a href={feedbackUrl(absolute(path))} target="_blank" rel="noreferrer" />} onClick={() => track("feedback_open")}>
-              <MessageIcon />{tr("Feedback", "反馈")}<Away />
-            </DropdownMenuItem>
-            <DropdownMenuItem className={ITEM} render={<a href={REPO} target="_blank" rel="noreferrer" />}>
-              <GithubIcon />GitHub<Away />
-            </DropdownMenuItem>
-            <DropdownMenuItem className={ITEM} render={<a href={AUTHOR.x} target="_blank" rel="noreferrer" />} onClick={() => track("author_x_open", { place: "header_menu" })}>
-              <XBrandIcon />{tr("{name} on X", "{name} 的 X 主页", { name: authorName(locale) })}<Away />
-            </DropdownMenuItem>
-            <DropdownMenuSeparator className="mx-1 my-1.5" />
-            <ThemeMenuItem className={ITEM} />
-            <SoundMenuItem className={ITEM} />
-            <Collapsible.Root open={languagesOpen} onOpenChange={setLanguagesOpen}>
-              {/* The list opens downward and the rows above stay where they are; the panel scrolls once it is full. */}
-              <DropdownMenuItem className={ITEM} closeOnClick={false} aria-expanded={languagesOpen} onClick={() => setLanguagesOpen((o) => !o)}>
-                <LanguagesIcon />{tr("Language", "语言")}
-                <span className="ms-auto text-muted-foreground">{current}</span>
-                <ChevronDownIcon className={cn("text-muted-foreground transition-transform duration-200", languagesOpen && "rotate-180")} />
+            <ScrollArea variant="menu stable" viewClassName="overscroll-contain p-(--menu-pad) [--scrollbar-ends:14px]">
+              <DropdownMenuItem className={ITEM} render={<Link href={loc("/icons/submit/")} />}>
+                <UploadIcon />{tr("Submit an icon", "提交图标")}
               </DropdownMenuItem>
-              <Collapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0">
-                <LanguageItems links={links} className="min-h-10 rounded-lg ps-9.5 pe-3" marked />
-              </Collapsible.Panel>
-            </Collapsible.Root>
-            <DropdownMenuSeparator className="mx-1 my-1.5" />
-            <DropdownMenuItem className={ITEM} render={<Link href={loc("/showcase/")} />}>
-              <LayoutGridIcon />{tr("Showcase", "项目墙")}
-            </DropdownMenuItem>
-            <DropdownMenuItem className={ITEM} render={<Link href={loc("/links/")} />}>
-              <Link2Icon />{tr("Partners", "合作伙伴")}
-            </DropdownMenuItem>
+              <DropdownMenuItem className={ITEM} render={<a href={feedbackUrl(absolute(path))} target="_blank" rel="noreferrer" />} onClick={() => track("feedback_open")}>
+                <MessageIcon />{tr("Feedback", "反馈")}<Away />
+              </DropdownMenuItem>
+              <DropdownMenuItem className={ITEM} render={<a href={REPO} target="_blank" rel="noreferrer" />}>
+                <GithubIcon />GitHub<Away />
+              </DropdownMenuItem>
+              <DropdownMenuItem className={ITEM} render={<a href={AUTHOR.x} target="_blank" rel="noreferrer" />} onClick={() => track("author_x_open", { place: "header_menu" })}>
+                <XBrandIcon />{tr("{name} on X", "{name} 的 X 主页", { name: authorName(locale) })}<Away />
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="mx-1 my-1.5" />
+              <ThemeMenuItem className={ITEM} />
+              <SoundMenuItem className={ITEM} />
+              <Collapsible.Root open={languagesOpen} onOpenChange={setLanguagesOpen}>
+                {/* The list opens downward and the rows above stay where they are; the panel scrolls once it is full. */}
+                <DropdownMenuItem className={ITEM} closeOnClick={false} aria-expanded={languagesOpen} onClick={() => setLanguagesOpen((o) => !o)}>
+                  <LanguagesIcon />{tr("Language", "语言")}
+                  <span className="ms-auto text-muted-foreground">{current}</span>
+                  <ChevronDownIcon className={cn("text-muted-foreground transition-transform duration-200", languagesOpen && "rotate-180")} />
+                </DropdownMenuItem>
+                <Collapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0">
+                  <LanguageItems links={links} className="min-h-10 rounded-lg ps-9.5 pe-3" marked />
+                </Collapsible.Panel>
+              </Collapsible.Root>
+              <DropdownMenuSeparator className="mx-1 my-1.5" />
+              <DropdownMenuItem className={ITEM} render={<Link href={loc("/showcase/")} />}>
+                <LayoutGridIcon />{tr("Showcase", "项目墙")}
+              </DropdownMenuItem>
+              <DropdownMenuItem className={ITEM} render={<Link href={loc("/links/")} />}>
+                <Link2Icon />{tr("Partners", "合作伙伴")}
+              </DropdownMenuItem>
+            </ScrollArea>
           </MenuPrimitive.Popup>
         </MenuPrimitive.Positioner>
       </MenuPrimitive.Portal>

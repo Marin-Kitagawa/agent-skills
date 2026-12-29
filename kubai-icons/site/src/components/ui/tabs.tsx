@@ -49,9 +49,9 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-[1_0_auto] items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-control font-medium whitespace-nowrap text-foreground/60 transition-all hover:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "data-active:bg-background data-active:text-foreground data-active:shadow-sm dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
-        "in-[[data-glide]]:data-active:bg-transparent! in-[[data-glide]]:data-active:shadow-none! dark:in-[[data-glide]]:data-active:border-transparent!",
+        "relative inline-flex h-full flex-[1_0_auto] items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-control font-medium whitespace-nowrap text-foreground/60 transition-[color,background-color,border-color,box-shadow] hover:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-active:bg-background data-active:text-foreground data-active:shadow-sm dark:data-active:bg-input/30 dark:data-active:text-foreground",
+        "in-[[data-glide]]:data-active:bg-transparent! in-[[data-glide]]:data-active:shadow-none!",
         className
       )}
       {...props}

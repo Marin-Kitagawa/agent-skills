@@ -1,5 +1,5 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
-import { raised, well } from "@/components/kit/styles"
+import { knob, well } from "@/components/kit/styles"
 import { cn } from "@/lib/utils"
 
 function Slider({
@@ -34,14 +34,14 @@ function Slider({
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
-            className="bg-muted-foreground/45 select-none data-horizontal:h-full data-vertical:w-full"
+            className="bg-muted-foreground/45 select-none dark:bg-muted-foreground/60 data-horizontal:h-full data-vertical:w-full"
           />
         </SliderPrimitive.Track>
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
-            className={cn("relative block h-[22px] w-2.5 shrink-0 cursor-grab rounded-[3px] ring-ring/50 transition-[box-shadow,filter] select-none after:absolute after:-inset-2 hover:brightness-[.98] active:cursor-grabbing active:shadow-(--button-raised-pressed) disabled:pointer-events-none disabled:opacity-50 pointer-coarse:after:-inset-3 dark:hover:brightness-[1.2]", raised)}
+            className={cn("relative block h-[22px] w-2.5 shrink-0 cursor-grab rounded-[3px] ring-ring/50 transition-[box-shadow,filter] select-none after:absolute after:-inset-2 hover:brightness-[.98] active:cursor-grabbing active:shadow-(--button-raised-pressed) disabled:pointer-events-none disabled:opacity-50 pointer-coarse:after:-inset-3 dark:hover:brightness-[1.06]", knob)}
           />
         ))}
       </SliderPrimitive.Control>

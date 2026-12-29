@@ -13,10 +13,13 @@
 //   its language list; where bars stay shown it keeps the lane from the start.
 // While a box can scroll, it carries data-scrollable ("y", "x" or "x y") for styles of its own.
 //
-// When bars show follows the system, as the browser reports it: where it draws classic bars
-// (macOS set to "Always", a mouse plugged in, most of Windows) ours stay shown; where it
-// draws overlay bars ("When scrolling", phones and tablets) ours show while the box scrolls,
-// while the pointer is over the bar and while it is dragged, and fade out shortly after.
+// A box's bar shows while the pointer is over the box (its whole <ScrollArea>, arrows included),
+// while it scrolls and while the bar is dragged, and fades out after.
+//
+// The page's own bar follows the system, as the browser reports it: where it draws classic bars
+// (macOS set to "Always", a mouse plugged in, most of Windows) ours stays shown; where it
+// draws overlay bars ("When scrolling", phones and tablets) ours shows while the page scrolls,
+// while the pointer is over the bar and while it is dragged, and fades out shortly after.
 // <html data-scrollbars="always | scrolling"> says which, for globals.css.
 //
 // Sizes per box, in CSS: --scrollbar-inset (the gap between the thumb and the box's edge) and
@@ -27,7 +30,7 @@ const HIT = 16;
 /** A thumb's shortest length, and its longest as a share of the track. */
 const MIN_LEN = 32;
 const CAP = 0.4;
-/** How long a bar stays after the last scroll, hover or drag ("When scrolling"). */
+/** How long a bar stays after the last scroll, hover or drag. */
 const IDLE_MS = 800;
 /** Pressing the track pages by this share of the view, over this long. */
 const PAGE = 0.9;
@@ -48,6 +51,9 @@ type Bar = {
   ends: number;
   size: string;
   last: number;
+  /** The pointer is over the box. */
+  over: boolean;
+  /** The pointer is over the bar. */
   hover: boolean;
   drag: boolean;
   shown: boolean;
@@ -134,7 +140,7 @@ export function startScrollbars(): () => void {
     clip.className = "sb-clip";
     const bar: Bar = {
       el, page: el === page, clip, can: { x: false, y: false, rtl: false }, clippers: [], inset: 3, ends: 3,
-      size: "", last: -Infinity, hover: false, drag: false, shown: false, timer: 0,
+      size: "", last: -Infinity, over: false, hover: false, drag: false, shown: false, timer: 0,
       rails: {} as Record<Axis, Rail>,
     };
     bar.rails = { y: makeRail(bar, "y"), x: makeRail(bar, "x") };
@@ -290,7 +296,7 @@ export function startScrollbars(): () => void {
   // ---------- Showing ----------
 
   function setShown(bar: Bar) {
-    const shown = always || bar.hover || bar.drag || performance.now() - bar.last < IDLE_MS;
+    const shown = (always && bar.page) || bar.over || bar.hover || bar.drag || performance.now() - bar.last < IDLE_MS;
     if (shown === bar.shown) return;
     bar.shown = shown;
     for (const axis of ["y", "x"] as const) bar.rails[axis].bar.toggleAttribute("data-shown", shown);
@@ -429,6 +435,19 @@ export function startScrollbars(): () => void {
     for (const b of bars.values()) moved.add(b);
     animate();
   }, { capture: true, passive: true });
+
+  const point = (target: EventTarget | null) => {
+    for (const bar of bars.values()) {
+      if (bar.page) continue;
+      const frame = bar.el.closest("[data-slot=scroll-area]") ?? bar.el;
+      const over = target instanceof Node && (frame.contains(target) || bar.clip.contains(target));
+      if (over === bar.over) continue;
+      bar.over = over;
+      setShown(bar);
+    }
+  };
+  on(document, "pointerover", (e: PointerEvent) => point(e.pointerType === "touch" ? null : e.target), { passive: true });
+  on(root, "pointerleave", () => point(null), { passive: true });
 
   // Measured again whenever the window, a box or what is directly in it changes size, a web
   // font arrives, or a box changes size with a transition (a fold, a dialog sliding in).
