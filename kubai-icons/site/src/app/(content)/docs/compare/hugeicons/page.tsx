@@ -11,10 +11,10 @@ const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Line icons; the free set is drawn in one style, Stroke Rounded"],
   ["Grid & stroke", "Line: 24 grid, rounded strokes, any width above 0 (default 2). Two-tone: 16 grid, solid", "24 grid, rounded strokes, 1.5 wide by default and adjustable"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; icons are static SVG"],
-  ["Icons", "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
+  ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, all free", "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color; the two-color Pro styles take a primary and a secondary color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI and Go", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
   ["License", "MIT", "Free set MIT; Pro under Hugeicons' paid license"],
 ];
 

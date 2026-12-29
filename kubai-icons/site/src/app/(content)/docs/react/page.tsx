@@ -26,7 +26,7 @@ export function Example() {
 }`} />
       <div className="my-5 space-y-5">
           <h2 id="props">Props</h2>
-          <table>
+          <table className="props-phone">
             <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>size</code></td><td>24</td><td>Width and height in pixels.</td></tr>

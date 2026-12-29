@@ -10,7 +10,7 @@ export function SkillPrompt({ className }: { className?: string }) {
   const tr = useTr();
   const loc = useLocalize();
   return (
-    <aside data-kubai-trigger className={cn("flex flex-col gap-4 rounded-card border px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5 sm:gap-y-3", className)}>
+    <aside data-kubai-trigger className={cn("flex flex-col gap-4 rounded-card border border-box-edge bg-box px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5 sm:gap-y-3", className)}>
       <div className="flex min-w-0 flex-col items-start gap-2.5 sm:flex-1 sm:basis-64 sm:flex-row sm:items-center sm:gap-3.5">
         <Wand size={28} color="#8B5CF6" trigger="parent" className="shrink-0" />
         <div className="min-w-0">

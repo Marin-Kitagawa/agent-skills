@@ -11,10 +11,10 @@ const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标，部分图标另有填充版本"],
   ["网格与描边", "线性：24 网格，圆角描边，粗细可取大于 0 的任意值（默认 2）。双色：16 网格，实心", "24 网格，圆角描边，默认粗细 2，可调整"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,463 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "线性图标 5,000 个以上，其中约 1,000 个另有填充版本"],
+  ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "线性图标 5,000 个以上，其中约 1,000 个另有填充版本"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，每个图标都有", "线性，以及部分图标单独提供的填充版本"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "描边或填充使用一种颜色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter、Rust 和 Go", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
   ["许可证", "MIT", "MIT"],
 ];
 

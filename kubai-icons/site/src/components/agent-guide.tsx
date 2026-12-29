@@ -7,6 +7,7 @@ import { card } from "@/components/kit/styles";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { productPrompt, slidesPrompt } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
@@ -78,13 +79,15 @@ export function AgentGuide({ className }: { className?: string }) {
   return (
     <Dialog>
       <DialogTrigger render={button}>{name}</DialogTrigger>
-      <DialogContent data-scrollbar className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto [--scrollbar-ends:12px] p-panel sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle className="text-subheading font-semibold">{name}</DialogTitle>
-          <DialogDescription>{lead}</DialogDescription>
-        </DialogHeader>
-        {choice}
-        {copyButton}
+      <DialogContent className="gap-0 p-0 sm:max-w-xl">
+        <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="grid gap-4 p-panel [--scrollbar-ends:12px]">
+          <DialogHeader>
+            <DialogTitle className="text-subheading font-semibold">{name}</DialogTitle>
+            <DialogDescription>{lead}</DialogDescription>
+          </DialogHeader>
+          {choice}
+          {copyButton}
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

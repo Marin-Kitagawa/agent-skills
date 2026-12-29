@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <Prose>
       <Title lead={<>Kubai Icons for MyGo is a Go module for <a href="https://github.com/egoist/mygo">MyGo</a> native UI. MyGo draws the layered, two-tone and line icons itself, each with the same hover motion as on the web. It uses no web view.</>}>MyGo</Title>
-      <p>It was written by <a href="https://github.com/houko">@houko</a> (小莫) and first published as <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>, the first port of the icons to Go. It is now part of the Kubai Icons repository. See <a href="#credits">Credits</a>.</p>
+      <p>It was written by <a href="https://github.com/houko">houko</a> (小莫) and first published as <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>, the first port of the icons to Go. It is now part of the Kubai Icons repository. See <a href="#credits">Credits</a>.</p>
       <h2>Install</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest" />
       <p>It requires Go 1.27.3 and MyGo v0.8.3 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>
@@ -97,8 +97,8 @@ line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidt
       <p>New icons come out in new releases. To update, run <code>go get</code> on the module with <code>@latest</code> again.</p>
       <p>The module is in <a href={`${REPO}/tree/master/packages/mygo`}>packages/mygo</a> in the main repository and is tagged on each release. Report issues there.</p>
       <h2 id="credits">Credits</h2>
-      <p>Kubai Icons for MyGo was written by <a href="https://github.com/houko">@houko</a> (小莫): the generator, the runtime, the shadow, the glyph table and the gallery. Its history is kept in the Kubai Icons repository, and the <Link href="/docs/nsgo/">NSGo package</Link> is built on its generator. You can <a href="https://github.com/sponsors/houko">sponsor houko</a> on GitHub.</p>
-      <p>The two-tone and line packages of both Go modules were written by <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a> (Ethan), who ported the library&apos;s motion code to Go.</p>
+      <p>Kubai Icons for MyGo was written by <a href="https://github.com/houko">houko</a> (小莫): the generator, the runtime, the shadow, the glyph table and the gallery. Its history is kept in the Kubai Icons repository, and the <Link href="/docs/nsgo/">NSGo package</Link> is built on its generator. You can <a href="https://github.com/sponsors/houko">sponsor houko</a> on GitHub.</p>
+      <p>The two-tone and line packages of both Go modules were written by <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a> (Ethan), who ported the library&apos;s motion code to Go.</p>
     </Prose>
   );
 }

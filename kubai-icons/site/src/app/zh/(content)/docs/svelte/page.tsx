@@ -70,7 +70,7 @@ export default function Page() {
       <p>在任意风格路径后添加 <code>/icons/&lt;name&gt;</code>，以默认导出形式导入单个图标：</p>
       <Code lang="js" code={`import Folder from "kubai-icons-svelte/icons/folder";
 import LineFolder from "kubai-icons-svelte/line/icons/folder";`} />
-      <p>Svelte 软件包由 <a href="https://github.com/smile-alive">@smile-alive</a> 贡献。</p>
+      <p>Svelte 软件包由 <a href="https://github.com/smile-alive">smile-alive</a> 贡献。</p>
     </Prose>
   );
 }

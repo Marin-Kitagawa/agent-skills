@@ -64,11 +64,11 @@ dark.addEventListener("change", apply);`} />
       <table>
         <thead><tr><th>属性</th><th>控制的内容</th></tr></thead>
         <tbody>
-          <tr><td><code>--ki-c</code></td><td>渐变和浅色内部图形的基础色。默认值：<code>currentColor</code>。</td></tr>
-          <tr><td><code>--ki-e</code></td><td>轮廓和深色内部图形的基础色。默认值：<code>--ki-c</code>。</td></tr>
-          <tr><td><code>--ki-w</code></td><td>默认为白色的内部图形的颜色。</td></tr>
-          <tr><td><code>--ki-b</code></td><td>角标圆底的颜色。默认值：中性深灰色。</td></tr>
-          <tr><td><code>--ki-l</code></td><td>大面积实色填充向顶部淡化为白色的程度，从 0% 到 100%。</td></tr>
+          <tr><td className="whitespace-nowrap"><code>--ki-c</code></td><td>渐变和浅色内部图形的基础色。默认值：<code>currentColor</code>。</td></tr>
+          <tr><td className="whitespace-nowrap"><code>--ki-e</code></td><td>轮廓和深色内部图形的基础色。默认值：<code>--ki-c</code>。</td></tr>
+          <tr><td className="whitespace-nowrap"><code>--ki-w</code></td><td>默认为白色的内部图形的颜色。</td></tr>
+          <tr><td className="whitespace-nowrap"><code>--ki-b</code></td><td>角标圆底的颜色。默认值：中性深灰色。</td></tr>
+          <tr><td className="whitespace-nowrap"><code>--ki-l</code></td><td>大面积实色填充向顶部淡化为白色的程度，从 0% 到 100%。</td></tr>
         </tbody>
       </table>
       <p>soft 样式会设置除 <code>--ki-b</code> 以外的所有属性。</p>

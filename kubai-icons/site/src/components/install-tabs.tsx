@@ -2,13 +2,13 @@
 import { useState } from "react";
 import { CopyButton } from "./copy-button";
 import { track } from "@/lib/analytics";
-import { REPO, SWIFT_REPO } from "@/lib/site";
+import { FLUTTER_PACKAGE, NSH_PACKAGE, REPO, RUST_PACKAGE, SWIFT_REPO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { scrollRow, useScrollRow } from "./kit/scroll-row";
 import { card } from "./kit/styles";
 import { Glide } from "./kit/glide";
 
-type Id = "react" | "vue" | "svelte" | "swift" | "solid" | "mygo" | "nsgo" | "js" | "svg";
+type Id = "react" | "vue" | "svelte" | "swift" | "flutter" | "rust" | "nsh" | "solid" | "mygo" | "nsgo" | "js" | "svg";
 
 /** The Go modules' common path: github.com/kubai087/kubai-icons/packages. */
 const GO_MODULE = `${REPO.replace(/^https:\/\//, "")}/packages`;
@@ -22,6 +22,9 @@ const PKGS: { id: Id; label: string; cmd: string; shown?: string }[] = [
   { id: "js", label: "JS", cmd: "npm i kubai-icons" },
   { id: "svg", label: "SVG", cmd: "npm i kubai-icons-static" },
   { id: "swift", label: "SwiftUI", cmd: SWIFT_REPO, shown: SWIFT_REPO.replace(/^https:\/\//, "") },
+  { id: "flutter", label: "Flutter", cmd: `flutter pub add ${FLUTTER_PACKAGE}` },
+  { id: "rust", label: "Rust", cmd: `cargo add ${RUST_PACKAGE}` },
+  { id: "nsh", label: "NSH", cmd: `nsh add ${NSH_PACKAGE}` },
   { id: "mygo", label: "MyGo", cmd: `go get ${GO_MODULE}/mygo/kubai` },
   { id: "nsgo", label: "NSGo", cmd: `go get ${GO_MODULE}/nsgo/kubai` },
 ];

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
-import { Faq } from "@/learn/faq";
 import { LineWall } from "@/learn/style-walls";
 import { learnMeta, learnPage } from "@/learn/pages";
 
@@ -16,31 +15,17 @@ export default function Page() {
       </Title>
       <LineWall />
       <p>图标会依次播放动效，鼠标悬停时停在悬停姿态。如需搜索、换色、切换变体或粗细并复制代码，在<Link href="/zh/icons/?style=line">图标库</Link>中选择<strong>线性</strong>。</p>
-      <h2>通过 import 路径切换风格</h2>
-      <p>同一物体在两种风格中都有时，线性图标与分层图标同名，切换风格只需修改一行 import。每个软件包都提供 <code>line</code> 路径：</p>
-      <Code lang="tsx" code={`// 分层
-import { Lock, Camera } from "kubai-icons-react";
-// 线性
-import { Lock, Camera } from "kubai-icons-react/line";
+      <h2>在项目中使用</h2>
+      <p>从 <code>line</code> 路径导入线性图标：</p>
+      <Code lang="tsx" code={`import { Lock, Camera } from "kubai-icons-react/line";
 
 <Lock size={24} strokeWidth={2} variant="line-duo" />`} />
-      <table>
-        <thead><tr><th>软件包</th><th>线性</th></tr></thead>
-        <tbody>
-          <tr><td>React</td><td><code>kubai-icons-react/line</code></td></tr>
-          <tr><td>Vue</td><td><code>kubai-icons-vue/line</code></td></tr>
-          <tr><td>Svelte</td><td><code>kubai-icons-svelte/line</code></td></tr>
-          <tr><td>Solid</td><td><code>kubai-icons-solid/line</code></td></tr>
-          <tr><td>JavaScript</td><td><code>kubai-icons/line</code></td></tr>
-          <tr><td>Web Component</td><td><code>&lt;kubai-icon name=&quot;lock&quot; icon-style=&quot;line&quot; stroke-width=&quot;2&quot;&gt;</code></td></tr>
-          <tr><td>静态 SVG</td><td><code>kubai-icons-static/svg-line/lock.svg</code></td></tr>
-        </tbody>
-      </table>
-      <p>大部分线性图标都有同名的分层图标，少数只在线性风格中提供。完整列表见 <code>kubai-icons/line/icons.json</code>，其中只有线性版的图标带有 <code>only: true</code>。</p>
+      <p>同一个图标在各风格中的名称相同。各软件包的导入路径，以及 Swift、Flutter、Rust 和 Go 中的写法，见<Link href="/zh/docs/guides/styles/">选择风格</Link>。</p>
       <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制线性图标，线条粗细和变体与网页版相同：<code>KubaiLineIcon(.lock, strokeWidth: 1.5, variant: .lineDuo)</code>。</p>
       <p>在 Go 中，<Link href="/zh/docs/mygo/">MyGo</Link> 和 <Link href="/zh/docs/nsgo/">NSGo</Link> 模块的 <code>line</code> 包会原生绘制线性图标，支持全部四种变体和任意描边宽度：<code>{"line.Lock().View(line.Options{Variant: line.SolidTint, StrokeWidth: 1.5})"}</code>。</p>
       <h2>粗细</h2>
       <p><code>strokeWidth</code> 可取大于 0 的任意值，默认为 2；本站的图标库提供 0.25 到 3，初始为 1.75。建议与旁边文字的字重对应：细体用 1.5，常规用 2，中等用 2.25，粗体用 2.5。在 Vue 中写作 <code>:stroke-width</code>，在 Web Component 上写作 <code>stroke-width</code>。</p>
+      <p>24 像素时从 2 开始。旁边是细体文字或图标在 32 像素以上时用 1.5；旁边是粗体文字或图标只有 16 像素时用 2.5，避免细线显得太淡。</p>
       <p>在 24 像素、粗细为 2 时，所有边缘都落在整像素上。外轮廓按外边缘定位，所以图标在任何粗细下都保持同样的尺寸，内部细节会随粗细调整位置以保持间距。1.5 到 2.5 之间的粗细逐个图标检查过，其他粗细按最接近的已校验粗细绘制。</p>
       <h2>从圆润到锐利</h2>
       <p>在<Link href="/zh/icons/?style=line">图标库</Link>中拖动<strong>风格引擎</strong>滑块，线性图标可从默认的圆润造型平滑过渡到中性、利落直至锐利，圆角半径、曲率衔接、部件间距与线条端点会随之协同调整；点击滑块旁的<strong>分项微调</strong>按钮则可单独控制每一项参数。</p>
@@ -81,15 +66,6 @@ import { Lock, Camera } from "kubai-icons-react/line";
       <p>每个图标在悬停时播放动效，<code>trigger</code>、<code>hover</code> 和 <code>title</code> 参数与其他风格相同。动效尽量表现状态变化：锁的锁梁抬起打开，书签丝带向下伸长，垃圾桶的盖子抬起，斜线沿着要关闭的图标画出。有些动效让部件在空间里运动，外轮廓保持不动：地球仪的经线绕球面转动，打开的书一页页翻过，笔记本电脑的屏幕绕铰链合上；整个过程中线宽不变。开启“减弱动态效果”后，图标保持静止。</p>
       <h2>绘制更多图标</h2>
       <p>线性图标使用 <Link href="/zh/skill/">kubai-line Skill</Link> 绘制，它遵循同样的网格、描边和布局规则，每个图标在加入图标库前都会在各个粗细下检查。用它为你自己的产品绘制的图标归你所有。</p>
-      <Faq
-        heading="常见问题"
-        items={[
-          { q: "线性风格可以和其他风格混用吗？", a: "可以，但建议每个区域只用一种风格，例如工具栏用线性图标、宣传页用分层图标。同一物体在两种风格中名称相同，把某个区域换成另一种风格只需修改一行 import。" },
-          { q: "粗细应该选多少？", a: "24 像素时从 2 开始。旁边是细体文字或图标在 32 像素以上时用 1.5；旁边是粗体文字或图标只有 16 像素时用 2.5，避免细线显得太淡。" },
-          { q: "为什么线性图标里没有我要的图标？", a: "线性图标优先覆盖常用的界面功能。暂时可以使用分层或双色图标，或用 kubai-line Skill 自己绘制。" },
-          { q: "没有 JavaScript 时线性图标能用吗？", a: "可以。标记会按选定的粗细和变体在服务端渲染，`svg-line/` 中也有每个图标的独立文件。只有悬停动效需要脚本。" },
-        ]}
-      />
     </Prose>
   );
 }

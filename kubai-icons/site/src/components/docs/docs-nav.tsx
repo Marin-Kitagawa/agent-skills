@@ -1,10 +1,12 @@
 "use client";
+import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItem } from "@/components/kit/styles";
 import { ClipTip } from "@/components/kit/clip-tip";
 import { Glide } from "@/components/kit/glide";
 import { BottomNav, useReadingProgress } from "@/components/kit/bottom-nav";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { useLocalize, useTr } from "@/lib/use-locale";
 import { withLearnPages } from "@/learn/pages";
@@ -21,8 +23,12 @@ export const DOCS = [
     { href: "/docs/javascript/", label: "JavaScript", zh: "JavaScript" },
     { href: "/docs/static/", label: "Static SVG", zh: "静态 SVG" },
     { href: "/docs/swift/", label: "Swift", zh: "Swift" },
+    { href: "/docs/flutter/", label: "Flutter", zh: "Flutter" },
+    { href: "/docs/rust/", label: "Rust", zh: "Rust" },
+    { href: "/docs/nsh/", label: "NSH", zh: "NSH" },
     { href: "/docs/mygo/", label: "MyGo", zh: "MyGo" },
     { href: "/docs/nsgo/", label: "NSGo", zh: "NSGo" },
+    { href: "/docs/community/", label: "Community packages", zh: "社区软件包" },
   ] },
   { group: "Guides", zh: "指南", items: [
     { href: "/docs/customize/", label: "Customization", zh: "自定义" },
@@ -75,6 +81,24 @@ export function DocsNav({ sheet = false }: { sheet?: boolean }) {
       <Glide still selector="[aria-current=page]" className="rounded-control bg-muted" />
     </nav>
   );
+}
+
+/**
+ * The wide layout's list beside the article. Both scroll, so only the page has a bar: the list
+ * shows its fades and arrows. It keeps its place from page to page, and moves only to bring in a
+ * current page that is out of view, such as after a direct link or the pager.
+ */
+export function DocsSidebar({ className, viewClassName }: { className?: string; viewClassName?: string }) {
+  const path = usePathname();
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const view = box.current, item = view?.querySelector("[aria-current=page]");
+    if (!view || !item) return;
+    const v = view.getBoundingClientRect(), i = item.getBoundingClientRect();
+    if (i.top >= v.top && i.bottom <= v.bottom) return;
+    view.scrollTop += i.top + i.height / 2 - (v.top + v.height / 2);
+  }, [path]);
+  return <ScrollArea ref={box} bar={false} arrows="plain" className={className} viewClassName={viewClassName}><DocsNav /></ScrollArea>;
 }
 
 /** The phone layout's docs navigation: the current page and how far through it the reader is. */

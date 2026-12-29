@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <Prose>
       <Title lead={<>Kubai Icons for NSGo is a Go module for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> native UI. The platform draws the layered, two-tone and line icons through NSGo, each with the same hover motion as on the web, on every target NSGo builds for. It uses no web view.</>}>NSGo</Title>
-      <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">@houko</a> (小莫). The two-tone and line packages were written by <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a> (Ethan).</p>
+      <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">houko</a> (小莫). The two-tone and line packages were written by <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a> (Ethan).</p>
       <h2>Install</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
       <p>It requires Go 1.27.5 and NSGo v0.7.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>

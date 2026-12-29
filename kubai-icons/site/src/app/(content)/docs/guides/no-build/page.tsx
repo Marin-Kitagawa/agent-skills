@@ -23,7 +23,7 @@ export default function Page() {
 <kubai-icon name="bell-off" size="32" color="#F97316" variant="soft" label="Muted"></kubai-icon>`} />
       <p>The script loads each icon&apos;s file from the same CDN the first time that icon is used, so a page downloads only the icons it shows. The element reserves its size before the icon arrives, so the layout doesn&apos;t shift.</p>
       <h2>Attributes</h2>
-      <table>
+      <table className="props-phone">
         <thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>name</code></td><td>None</td><td>The icon&apos;s kebab-case name, such as <code>folder-plus</code>. An unknown name renders nothing.</td></tr>

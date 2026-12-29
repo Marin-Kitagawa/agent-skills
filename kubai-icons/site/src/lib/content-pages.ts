@@ -17,6 +17,10 @@ import * as page12 from "@/app/(content)/skill/page";
 import * as page15 from "@/app/(content)/docs/solid/page";
 import * as page16 from "@/app/(content)/docs/mygo/page";
 import * as page17 from "@/app/(content)/docs/nsgo/page";
+import * as page18 from "@/app/(content)/docs/flutter/page";
+import * as page19 from "@/app/(content)/docs/rust/page";
+import * as page21 from "@/app/(content)/docs/nsh/page";
+import * as page20 from "@/app/(content)/docs/community/page";
 import * as guide0 from "@/app/(content)/docs/guides/nextjs/page";
 import * as guide1 from "@/app/(content)/docs/guides/button-hover/page";
 import * as guide2 from "@/app/(content)/docs/guides/tailwind/page";
@@ -29,6 +33,7 @@ import * as guide8 from "@/app/(content)/docs/guides/duotone/page";
 import * as guide9 from "@/app/(content)/docs/guides/line/page";
 import * as guide10 from "@/app/(content)/docs/guides/iconify/page";
 import * as guide11 from "@/app/(content)/docs/guides/style-engine/page";
+import * as guide12 from "@/app/(content)/docs/guides/styles/page";
 import * as compare0 from "@/app/(content)/docs/compare/lucide/page";
 import * as compare1 from "@/app/(content)/docs/compare/heroicons/page";
 import * as compare2 from "@/app/(content)/docs/compare/phosphor/page";
@@ -57,6 +62,10 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/solid": page15,
   "docs/mygo": page16,
   "docs/nsgo": page17,
+  "docs/flutter": page18,
+  "docs/rust": page19,
+  "docs/nsh": page21,
+  "docs/community": page20,
   "license": page11,
   "skill": page12,
   "docs/guides/nextjs": guide0,
@@ -67,6 +76,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/guides/no-build": guide5,
   "docs/guides/colors-dark-mode": guide6,
   "docs/guides/figma": guide7,
+  "docs/guides/styles": guide12,
   "docs/guides/duotone": guide8,
   "docs/guides/line": guide9,
   "docs/guides/iconify": guide10,

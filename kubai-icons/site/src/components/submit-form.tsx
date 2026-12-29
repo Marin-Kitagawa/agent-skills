@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { loadIndex } from "@/lib/icons";
 import { submitUrl } from "@/lib/site";
 import { MAX_BYTES, nameProblem, submissionFiles, svgProblems } from "@/lib/submission";
+import { textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
@@ -78,7 +79,7 @@ export function SubmitForm() {
 
   return (
     <div
-      className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel border sm:grid-cols-[17rem_minmax(0,1fr)]"
+      className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel border border-box-edge bg-box sm:grid-cols-[17rem_minmax(0,1fr)]"
       onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
       onDragLeave={(e) => { if (e.currentTarget === e.target) setDragging(false); }}
       onDrop={(e) => { e.preventDefault(); setDragging(false); take([...e.dataTransfer.files]); }}
@@ -127,7 +128,7 @@ export function SubmitForm() {
               <Button variant="ghost" size="icon-sm" className="ms-auto text-muted-foreground" onClick={() => setSource(null)} aria-label={tr("Remove motion source", "移除动效源码")}><XIcon /></Button>
             </div>
           ) : (
-            <label className={cn(buttonVariants({ variant: "outline" }), "w-fit cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-(--focus)")}>
+            <label className={cn(buttonVariants({ variant: "outline" }), "w-fit cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-(--focus) in-data-pointer:outline-none")}>
               <input type="file" accept=".js,.mjs" className="sr-only" onChange={fromInput} aria-label={tr("Choose motion source", "选择动效源码")} />
               <PlusIcon data-icon="inline-start" />{tr("Add .js file", "添加 .js 文件")}
             </label>
@@ -150,7 +151,7 @@ export function SubmitForm() {
           {sent ? (
             <p className="text-control text-muted-foreground">
               {tr("Your files are on the clipboard. Paste them into the Files field on GitHub.", "文件已复制到剪贴板，请粘贴到 GitHub 的 Files 字段")}{" "}
-              <button type="button" onClick={() => copyText(files())} className="tap relative text-foreground underline underline-offset-3">{tr("Copy again", "再次复制")}</button>
+              <button type="button" onClick={() => copyText(files())} className={cn("tap relative", textLink)}>{tr("Copy again", "再次复制")}</button>
             </p>
           ) : (
             <p className="text-caption text-muted-foreground">{tr("Posting needs a GitHub account.", "提交需要 GitHub 账号")}</p>

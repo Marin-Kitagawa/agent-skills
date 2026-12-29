@@ -70,7 +70,7 @@ export default function Page() {
       <p>Append <code>/icons/&lt;name&gt;</code> to any style path to import one icon as a default export:</p>
       <Code lang="js" code={`import Folder from "kubai-icons-svelte/icons/folder";
 import LineFolder from "kubai-icons-svelte/line/icons/folder";`} />
-      <p>The Svelte package was contributed by <a href="https://github.com/smile-alive">@smile-alive</a>.</p>
+      <p>The Svelte package was contributed by <a href="https://github.com/smile-alive">smile-alive</a>.</p>
     </Prose>
   );
 }

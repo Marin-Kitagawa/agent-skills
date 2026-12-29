@@ -1,5 +1,5 @@
 import { DocsFooter } from "@/components/docs/docs-footer";
-import { DocsBottomNav, DocsNav } from "@/components/docs/docs-nav";
+import { DocsBottomNav, DocsSidebar } from "@/components/docs/docs-nav";
 import { Container } from "@/components/kit/layout";
 import { PageFade } from "@/components/kit/page-fade";
 
@@ -9,8 +9,9 @@ import { PageFade } from "@/components/kit/page-fade";
 export default function ContentLayout({ children }: { children: React.ReactNode }) {
   return (
     <Container className="min-h-[calc(100dvh-var(--header))] pt-8 md:grid md:grid-cols-[200px_1fr] md:content-start md:gap-10 md:pt-10">
-      <aside data-scrollbar className="sticky top-[calc(var(--header)+2.5rem)] min-w-0 self-start max-md:hidden md:max-h-[calc(100dvh-var(--header)-3.5rem)] md:overflow-y-auto">
-        <DocsNav />
+      {/* The list scrolls from the header to just above the bottom of the window; its padding lines the first group up with the title. */}
+      <aside className="sticky top-header -mt-10 min-w-0 self-start max-md:hidden">
+        <DocsSidebar className="max-h-[calc(100dvh-var(--header)-0.75rem)]" viewClassName="py-10" />
       </aside>
       <div id="docs-content" className="min-w-0"><PageFade>{children}<DocsFooter /></PageFade></div>
       <DocsBottomNav />

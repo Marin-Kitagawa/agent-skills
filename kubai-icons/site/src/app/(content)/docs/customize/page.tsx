@@ -34,11 +34,11 @@ export default function Page() {
           <table>
             <thead><tr><th>Property</th><th>Controls</th></tr></thead>
             <tbody>
-              <tr><td><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
-              <tr><td><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
-              <tr><td><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
-              <tr><td><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
-              <tr><td><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
             </tbody>
           </table>
           <p><code>variant=&quot;soft&quot;</code> sets all of these except <code>--ki-b</code>.</p>

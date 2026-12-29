@@ -44,7 +44,7 @@ KubaiIcon(.bell, trigger: unreadCount)          // plays in and back once per ch
 KubaiIcon(.bookmark, isOn: saved)               // tap icons: the saved state
 KubaiIcon(.folderPlus, color: .green, variant: .soft, badge: .semantic)
 KubaiIcon(.folder, progress: 0.5)               // a still, halfway into its motion`} />
-      <table>
+      <table className="props-phone">
         <thead><tr><th>参数</th><th>默认值</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>size</code></td><td><code>24</code></td><td>宽度和高度，单位为 pt。设为 <code>nil</code> 时填满给定的 frame。</td></tr>
@@ -66,7 +66,7 @@ KubaiDuotoneIcon(.bell, trigger: unreadCount)              // plays in and back 
 KubaiDuotoneIcon(.calendarCheck, size: 32, badge: .semantic)
 KubaiDuotoneIcon(.heart, color: .pink, label: "Favorite")
 KubaiDuotoneIcon(.download, progress: 0.5)                 // held halfway into its motion`} />
-      <table>
+      <table className="props-phone">
         <thead><tr><th>参数</th><th>默认值</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>size</code></td><td><code>24</code></td><td>宽度和高度，单位为 pt。设为 <code>nil</code> 时填满给定的 frame。</td></tr>
@@ -85,7 +85,7 @@ KubaiLineIcon(.wifi, isActive: searching)                  // a looping motion r
 KubaiLineIcon(.bell, trigger: unreadCount)                 // plays once per change
 KubaiLineIcon(.bell, strokeWidth: 1.5, variant: .lineDuo, color: .indigo)
 KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into its motion`} />
-      <table>
+      <table className="props-phone">
         <thead><tr><th>参数</th><th>默认值</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>size</code></td><td><code>24</code></td><td>宽度和高度，单位为 pt。设为 <code>nil</code> 时填满给定的 frame。</td></tr>

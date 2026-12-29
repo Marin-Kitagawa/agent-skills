@@ -34,7 +34,7 @@ export default function Page() {
 + import { Folder, Lock } from "./kubai-line.js";`} />
       <p>Component names, props and hover motion stay identical, so no other application code needs to change. Commit the generated file alongside your source code and avoid editing it by hand — subsequent runs regenerate it cleanly.</p>
       <h2>CLI reference</h2>
-      <table>
+      <table className="stack-phone">
         <thead><tr><th>Goal</th><th>Command</th></tr></thead>
         <tbody>
           <tr><td>Preview which files would change without writing to disk</td><td><code>npx kubai-icons-style@latest sharp --dry-run</code></td></tr>
@@ -46,7 +46,7 @@ export default function Page() {
       </table>
       <p>In a monorepo, pass <code>--dir packages/web</code> to target a specific workspace package. Use <code>--out src/icons/kubai-line</code> to customize where the generated module lives (keeping the file name <code>kubai-line</code>).</p>
       <h2>Supported environments</h2>
-      <p>Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid and plain JavaScript. In the <Link href="/icons/?style=line">icon browser</Link>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <code>&lt;kubai-icon&gt;</code> web component, <code>kubai-icons-static</code>, and the Swift and Go packages keep their default geometry.</p>
+      <p>Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid and plain JavaScript. In the <Link href="/icons/?style=line">icon browser</Link>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <code>&lt;kubai-icon&gt;</code> web component, <code>kubai-icons-static</code>, and the Swift, Flutter, Rust, NSH and Go packages keep their default geometry.</p>
       <p>Because the CLI collects icons from static named imports, icons loaded via <code>import * as</code>, dynamic <code>import()</code> or <code>line/dynamic</code> cannot be rewritten ahead of time and remain round; the command lists any files using those patterns so nothing goes unnoticed.</p>
       <h2>Versioning &amp; feedback</h2>
       <p>The style engine is currently in alpha. As corner fitting and optical compensation continue to be refined, the same numeric values may produce subtly improved drawings in future releases. The engine carries its own version number — shown when you hover over or click the alpha label in the icon browser and recorded at the top of the generated file — so you can always tell which engine version drew your icons. If an icon looks off at a given setting, please <a href="https://github.com/kubai087/kubai-icons/issues">open an issue on GitHub</a>.</p>

@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <Prose>
       <Title lead={<>Kubai Icons for MyGo 是用于 <a href="https://github.com/egoist/mygo">MyGo</a> 原生界面的 Go 模块。分层、双色和线性图标都由 MyGo 自己绘制，悬停动效与网页版相同，不使用 Web View。</>}>MyGo</Title>
-      <p>它由 <a href="https://github.com/houko">@houko</a>（小莫）开发，最早以 <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a> 发布，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库。见<a href="#credits">致谢</a>。</p>
+      <p>它由 <a href="https://github.com/houko">houko</a>（小莫）开发，最早以 <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a> 发布，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库。见<a href="#credits">致谢</a>。</p>
       <h2>安装</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest" />
       <p>需要 Go 1.27.3 和 MyGo v0.8.3 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
@@ -97,8 +97,8 @@ line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidt
       <p>新图标会随新版本发布。更新时，再次对模块运行带 <code>@latest</code> 的 <code>go get</code>。</p>
       <p>模块位于主仓库的 <a href={`${REPO}/tree/master/packages/mygo`}>packages/mygo</a>，每次发布时打标签。问题请在那里反馈。</p>
       <h2 id="credits">致谢</h2>
-      <p>Kubai Icons for MyGo 由 <a href="https://github.com/houko">@houko</a>（小莫）开发，包括生成器、运行时、投影、字形表和图库。它的提交历史保留在 Kubai Icons 仓库中，<Link href="/zh/docs/nsgo/">NSGo 软件包</Link>也基于它的生成器。你可以在 GitHub 上<a href="https://github.com/sponsors/houko">赞助 houko</a>。</p>
-      <p>两个 Go 模块里的双色和线性包由 <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>（Ethan） 开发，他把本库的动效代码移植到了 Go。</p>
+      <p>Kubai Icons for MyGo 由 <a href="https://github.com/houko">houko</a>（小莫）开发，包括生成器、运行时、投影、字形表和图库。它的提交历史保留在 Kubai Icons 仓库中，<Link href="/zh/docs/nsgo/">NSGo 软件包</Link>也基于它的生成器。你可以在 GitHub 上 <a href="https://github.com/sponsors/houko">赞助 houko</a>。</p>
+      <p>两个 Go 模块里的双色和线性包由 <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a>（Ethan） 开发，他把本库的动效代码移植到了 Go。</p>
     </Prose>
   );
 }

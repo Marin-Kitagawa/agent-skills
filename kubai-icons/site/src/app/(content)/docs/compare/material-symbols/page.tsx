@@ -12,8 +12,8 @@ const FACTS: [string, string, string][] = [
   ["Grid", "Line: 24 grid, rounded strokes. Two-tone: 16 grid, solid", "24 grid at the default size, with optical sizes from 20 to 48"],
   ["Adjusting", "Line: any stroke width above 0 and four variants, set with props", "Variable font axes: fill, weight (100 to 700), grade and optical size"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; changes between axis values can be animated with CSS"],
-  ["Icons", "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 3,000, each in all three styles"],
-  ["Delivery", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI and Go", "A variable icon font from Google Fonts and SVG files; community packages wrap them for frameworks"],
+  ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 3,000, each in all three styles"],
+  ["Delivery", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "A variable icon font from Google Fonts and SVG files; community packages wrap them for frameworks"],
   ["License", "MIT", "Apache 2.0"],
 ];
 

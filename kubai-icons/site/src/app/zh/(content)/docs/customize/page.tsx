@@ -34,11 +34,11 @@ export default function Page() {
           <table>
             <thead><tr><th>属性</th><th>控制内容</th></tr></thead>
             <tbody>
-              <tr><td><code>--ki-c</code></td><td>渐变和浅色内部图形的基础色。默认值：<code>currentColor</code>。</td></tr>
-              <tr><td><code>--ki-e</code></td><td>轮廓和深色内部图形的基础色。默认值：<code>--ki-c</code>。</td></tr>
-              <tr><td><code>--ki-w</code></td><td>默认呈白色的内部图形所用的颜色。</td></tr>
-              <tr><td><code>--ki-b</code></td><td>角标圆底的颜色。默认值：中性深灰色。</td></tr>
-              <tr><td><code>--ki-l</code></td><td>大面积纯色填充向顶部渐变为白色的程度，取值范围为 0% 到 100%。</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-c</code></td><td>渐变和浅色内部图形的基础色。默认值：<code>currentColor</code>。</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-e</code></td><td>轮廓和深色内部图形的基础色。默认值：<code>--ki-c</code>。</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-w</code></td><td>默认呈白色的内部图形所用的颜色。</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-b</code></td><td>角标圆底的颜色。默认值：中性深灰色。</td></tr>
+              <tr><td className="whitespace-nowrap"><code>--ki-l</code></td><td>大面积纯色填充向顶部渐变为白色的程度，取值范围为 0% 到 100%。</td></tr>
             </tbody>
           </table>
           <p><code>variant=&quot;soft&quot;</code> 会设置除 <code>--ki-b</code> 以外的所有属性。</p>

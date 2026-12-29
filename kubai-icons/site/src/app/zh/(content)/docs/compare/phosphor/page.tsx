@@ -10,10 +10,10 @@ export const metadata = learnMeta(HREF, "zh");
 const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "扁平图标，有六种字重"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，文件夹会打开", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,463 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "1,500 个以上，每个都有全部字重"],
+  ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "1,500 个以上，每个都有全部字重"],
   ["变体", "线性：粗细可调，并提供 outline、line-duo、fill 和 solid-tint。分层：color 和 soft", "thin、light、regular、bold、fill 和 duotone"],
   ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "一种颜色；duotone 会加一层同色的浅色填充"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter、Rust 和 Go", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
   ["许可证", "MIT", "MIT"],
 ];
 
@@ -51,7 +51,7 @@ export default function Page() {
       <ul>
         <li>希望图标的粗细和字体搭配，从 thin 到 bold 可选，选中状态可以换成 fill。</li>
         <li>需要在大量不同物件上保持同一种扁平风格。</li>
-        <li>所用平台没有 Kubai Icons 的软件包，例如 Flutter。</li>
+        <li>所用平台没有 Kubai Icons 的软件包。</li>
         <li>在纯 HTML 中更习惯使用图标字体。</li>
       </ul>
       <h2>适合选择 Kubai Icons 的情况</h2>

@@ -52,7 +52,7 @@ export default function Page() {
         heading="常见问题"
         items={[
           { q: "有 Figma 插件吗？", a: "Kubai Icons 没有自己的插件，但线性图标和双色图标收录在 Iconify 的 Figma 插件中。分层图标可以在图标库中复制 SVG 后粘贴到 Figma，或者导入下载的 SVG 文件。" },
-          { q: "导出的文件保留动效吗？", a: "不保留。SVG 和 PNG 导出的是图标的静止状态。动效只在 React、Vue、Svelte、Solid、JavaScript、Swift、Go 软件包和 Web Component 中运行。" },
+          { q: "导出的文件保留动效吗？", a: "不保留。SVG 和 PNG 导出的是图标的静止状态。动效只在 React、Vue、Svelte、Solid、JavaScript、Swift、Flutter、Rust、Go 软件包和 Web Component 中运行。" },
           { q: "可以修改图标，并用于商业项目吗？", a: "可以。图标采用 MIT 许可证，无论是否商用，都可以使用、修改和再分发。请在源文件中保留版权声明。" },
           { q: "为什么同样尺寸下，下载的图标看起来比动态图标小？", a: "文件为投影留出了边距。以 28px 显示的文件与 24px 的动态图标大小一致。" },
         ]}

@@ -23,7 +23,7 @@ export default function Page() {
 <kubai-icon name="bell-off" size="32" color="#F97316" variant="soft" label="Muted"></kubai-icon>`} />
       <p>脚本会在某个图标第一次使用时，从同一个 CDN 加载该图标的文件，所以页面只下载实际显示的图标。图标加载完成前，元素已经占好了尺寸，页面布局不会跳动。</p>
       <h2>属性</h2>
-      <table>
+      <table className="props-phone">
         <thead><tr><th>属性</th><th>默认值</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>name</code></td><td>无</td><td>图标的 kebab-case 名称，例如 <code>folder-plus</code>。名称不存在时不显示任何内容。</td></tr>

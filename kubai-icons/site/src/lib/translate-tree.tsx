@@ -10,7 +10,7 @@ type Element = ReactElement<{ children?: ReactNode; href?: string; lead?: ReactN
 type Tools = { text: (english: string) => string; href: (path: string) => string };
 
 const BLOCKS = new Set<unknown>(["h1", "h2", "h3", "h4", "p", "li", "th", "td", "dt", "dd", "caption", "figcaption", "summary", Title]);
-const INLINE = new Set<unknown>(["a", "code", "strong", "em", "b", "i", "kbd", "span", "br", Link]);
+const INLINE = new Set<unknown>(["a", "code", "strong", "em", "b", "i", "kbd", "span", "br", "time", Link]);
 
 /** The children, with fragments opened up. */
 function flat(children: ReactNode): ReactNode[] {
@@ -27,6 +27,8 @@ function serialize(children: ReactNode, parts: Element[]): string {
       if (!isValidElement(c)) return String(c);
       const i = parts.length;
       parts.push(c as Element);
+      // A date is already in the page's language, so it stays out of the text to translate.
+      if (c.type === "time") return `<${i}></${i}>`;
       return `<${i}>${serialize((c as Element).props.children, parts)}</${i}>`;
     })
     .join("");
@@ -35,7 +37,7 @@ function serialize(children: ReactNode, parts: Element[]): string {
 /** The words outside code. Text with none is left as it is. */
 const prose = (children: ReactNode): string =>
   flat(children)
-    .map((c) => (!isValidElement(c) ? String(c) : c.type === "code" ? "" : prose((c as Element).props.children)))
+    .map((c) => (!isValidElement(c) ? String(c) : c.type === "code" || c.type === "time" ? "" : prose((c as Element).props.children)))
     .join("");
 
 /** Rebuilds inline content from translated text, putting the original elements back. */

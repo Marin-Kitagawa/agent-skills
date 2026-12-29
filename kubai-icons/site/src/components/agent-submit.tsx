@@ -16,7 +16,7 @@ export function AgentSubmit() {
   const tr = useTr();
   const loc = useLocalize();
   return (
-    <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+    <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border border-box-edge bg-box px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <p className="text-body">
         {tr("Hand it to an AI agent", "交给 AI / Agent")}
         <DocLink href="/docs/contributing/#submit-an-icon" about={tr("Hand it to an AI agent", "交给 AI / Agent")} className="ms-3" />
