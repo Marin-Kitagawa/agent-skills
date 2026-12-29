@@ -136,9 +136,9 @@ function shapeD(el) {
 
 // MyGo and NSGo ignore pathLength, so a drawn stroke's dashes are given in
 // its own length. The web restarts the dashes at each subpath, each drawing
-// the same share of the whole length; a stroke-only path is split into one
-// path for each subpath so that every renderer does the same.
-function measureDraws(tree, slotted) {
+// the same share of the whole length; with split, a stroke-only path becomes
+// one path for each subpath so that a renderer that does not does the same.
+function measureDraws(tree, slotted, split) {
   function visit(el, keys) {
     if (typeof el === 'string') return [el];
     const layer = el.getAttribute('data-l');
@@ -148,7 +148,7 @@ function measureDraws(tree, slotted) {
     const sps = subpaths(el.getAttribute('d'));
     const total = sps.reduce((s, sp) => s + length(flatten(sp, true).pts), 0);
     const slot = (node) => node.setAttribute('pathLength', keys.length ? '@d:' + keys.join('|') + ';' + r3(total) : '');
-    if (sps.length < 2 || (el.getAttribute('fill') || 'none') !== 'none') {
+    if (!split || sps.length < 2 || (el.getAttribute('fill') || 'none') !== 'none') {
       slot(el);
       return [el];
     }
@@ -310,6 +310,82 @@ function widthMarkup(def, g, variant, colors, lineMarkup) {
   return out;
 }
 
+// The scenes of one icon definition, as each runtime reads them: one for each
+// look of a line icon, or a two-tone icon's only one.
+export function flatScenes(def, style, { split, clipMasks, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize }) {
+  const line = style === 'line';
+  // Line scenes in the web's order of geometries, which picks the first of two as near.
+  const looks = line ? Object.keys(def.w).flatMap((g) => LINE_VARIANTS.map((variant) => ({ g: +g, variant }))) : [{ variant: 'duotone' }];
+  const variants = looks.map(({ g, variant }) => {
+    const markup = line
+      ? widthMarkup(def, g, variant, { dark: '@ink', light: '@light', fill: '@fill', badge: '@badge' }, lineMarkup)
+      : duoMarkup(def)
+          .replace(/(fill|stroke)="#000" style="\1:var\(--kd-b,[^"]+"/g, '$1="@light"')
+          .replaceAll('var(--ki-b, currentColor)', '@badge')
+          .replaceAll('currentColor', '@ink');
+    const tree = parse(markup);
+    const fx = [].concat(def.fx || []).map((p) => (variant === 'fill' ? { ...p, ...p.fill } : { ...p }));
+    for (const p of fx) {
+      delete p.fill;
+      if (p.oBadge) {
+        const tag = 'data-l="' + [p.on].flat(2)[0] + '"';
+        const shape = markup.split(tag).at(-1).split('</g>')[0];
+        p.o = centre(shape.match(/ d="([^"]+)"/)[1]);
+      }
+    }
+    const ghost = [...markup.matchAll(/<g data-l="([^"]+)" opacity="0"/g)].map((m) => m[1]);
+    const slotted = (key) => line || Boolean(def.moves?.[key]);
+    measureDraws(tree, slotted, split);
+    // Carry the nearest bending layer down to each path. Scale the
+    // path coordinates rather than scaling the stroke with the group.
+    const bend = new Set(
+      fx
+        .filter((p) => p.gx != null || p.gy != null || ['turn', 'leaf'].includes(p.t))
+        .flatMap((p) => [p.on || 'all'].flat(2))
+    );
+    function mark(el, key) {
+      if (typeof el === 'string') return;
+      const layer = el.getAttribute('data-l');
+      if (bend.has(layer)) key = layer;
+      if (key && el.tag === 'path') el.setAttribute('d', '@[' + key + ']' + el.getAttribute('d'));
+      for (const child of el.children) mark(child, key);
+    }
+    if (bend.size) for (const el of tree.children) mark(el);
+    const cuts = [];
+    // The layers an effect can fade: their cuts are grey at times.
+    const fading = new Set(ghost);
+    if (line) {
+      for (const p of fx)
+        if ('a' in p || ['variable', 'turn', 'leaf', 'scan'].includes(p.t) || (p.t === 'draw' && variant === 'fill'))
+          for (const k of [p.on || 'all'].flat(2)) fading.add(k);
+    } else for (const [k, p] of Object.entries(def.moves || {})) if ('a' in p) fading.add(k);
+    if (clipMasks) clipCuts(tree, slotted, (k) => fading.has(k), cuts);
+    const svg = tree.children
+      .map(serialize)
+      .join('')
+      .replaceAll('__K__', 'ki-' + def.name)
+      .replace(/ pathLength="(@d:)?([^"]*)"/g, (_, slot, v) => (slot ? '@d{' + v + '}' : ''))
+      .replace(/<g data-l="([^"]+)"([^>]*)>/g, (tag, key, attrs) => {
+        if (!line && !def.moves?.[key]) return tag;
+        return (
+          '<g data-l="' +
+          key +
+          '"' +
+          attrs.replace(/ (?:transform|opacity|stroke-dasharray|stroke-opacity)="[^"]*"/g, '') +
+          '@{' +
+          key +
+          '}>'
+        );
+      });
+    const scene = line ? { svg, fx, ghost, v: variant, g } : { svg, moves: def.moves, ms: def.ms };
+    if (cuts.length) scene.cuts = cuts;
+    return scene;
+  });
+  // The badge's semantic colour, which SemanticBadge picks, rides on the first scene.
+  if (def.tone) variants[0].tone = def.tone;
+  return variants;
+}
+
 export function flatFiles(
   { dir, module, clipMasks },
   { upstream, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob, header, shared }
@@ -329,8 +405,7 @@ export function flatFiles(
     files.set(path.join(dir, 'internal/flat', f), header + '\n' + fs.readFileSync(path.join(shared, f), 'utf8'));
   }
   for (const style of ['line', 'duotone']) {
-    const line = style === 'line',
-      root = path.join(upstream, 'icons-' + style);
+    const root = path.join(upstream, 'icons-' + style);
     const chunks = [],
       names = new Map();
     const head = header + '\npackage ' + style + '\n\n';
@@ -342,75 +417,7 @@ export function flatFiles(
       const name = goName(def.name);
       if (names.has(name)) throw Error('Duplicate Go name ' + name);
       names.set(name, def.name);
-      // Line scenes in the web's order of geometries, which picks the first of two as near.
-      const looks = line ? Object.keys(def.w).flatMap((g) => LINE_VARIANTS.map((variant) => ({ g: +g, variant }))) : [{ variant: 'duotone' }];
-      const variants = looks.map(({ g, variant }) => {
-        const markup = line
-          ? widthMarkup(def, g, variant, { dark: '@ink', light: '@light', fill: '@fill', badge: '@badge' }, lineMarkup)
-          : duoMarkup(def)
-              .replace(/(fill|stroke)="#000" style="\1:var\(--kd-b,[^"]+"/g, '$1="@light"')
-              .replaceAll('var(--ki-b, currentColor)', '@badge')
-              .replaceAll('currentColor', '@ink');
-        const tree = parse(markup);
-        const fx = [].concat(def.fx || []).map((p) => (variant === 'fill' ? { ...p, ...p.fill } : { ...p }));
-        for (const p of fx) {
-          delete p.fill;
-          if (p.oBadge) {
-            const tag = 'data-l="' + [p.on].flat(2)[0] + '"';
-            const shape = markup.split(tag).at(-1).split('</g>')[0];
-            p.o = centre(shape.match(/ d="([^"]+)"/)[1]);
-          }
-        }
-        const ghost = [...markup.matchAll(/<g data-l="([^"]+)" opacity="0"/g)].map((m) => m[1]);
-        const slotted = (key) => line || Boolean(def.moves?.[key]);
-        measureDraws(tree, slotted);
-        // Carry the nearest bending layer down to each path. Scale the
-        // path coordinates rather than scaling the stroke with the group.
-        const bend = new Set(
-          fx
-            .filter((p) => p.gx != null || p.gy != null || ['turn', 'leaf'].includes(p.t))
-            .flatMap((p) => [p.on || 'all'].flat(2))
-        );
-        function mark(el, key) {
-          if (typeof el === 'string') return;
-          const layer = el.getAttribute('data-l');
-          if (bend.has(layer)) key = layer;
-          if (key && el.tag === 'path') el.setAttribute('d', '@[' + key + ']' + el.getAttribute('d'));
-          for (const child of el.children) mark(child, key);
-        }
-        if (bend.size) for (const el of tree.children) mark(el);
-        const cuts = [];
-        // The layers an effect can fade: their cuts are grey at times.
-        const fading = new Set(ghost);
-        if (line) {
-          for (const p of fx)
-            if ('a' in p || ['variable', 'turn', 'leaf', 'scan'].includes(p.t) || (p.t === 'draw' && variant === 'fill'))
-              for (const k of [p.on || 'all'].flat(2)) fading.add(k);
-        } else for (const [k, p] of Object.entries(def.moves || {})) if ('a' in p) fading.add(k);
-        if (clipMasks) clipCuts(tree, slotted, (k) => fading.has(k), cuts);
-        const svg = tree.children
-          .map(serialize)
-          .join('')
-          .replaceAll('__K__', 'ki-' + def.name)
-          .replace(/ pathLength="(@d:)?([^"]*)"/g, (_, slot, v) => (slot ? '@d{' + v + '}' : ''))
-          .replace(/<g data-l="([^"]+)"([^>]*)>/g, (tag, key, attrs) => {
-            if (!line && !def.moves?.[key]) return tag;
-            return (
-              '<g data-l="' +
-              key +
-              '"' +
-              attrs.replace(/ (?:transform|opacity|stroke-dasharray|stroke-opacity)="[^"]*"/g, '') +
-              '@{' +
-              key +
-              '}>'
-            );
-          });
-        const scene = line ? { svg, fx, ghost, v: variant, g } : { svg, moves: def.moves, ms: def.ms };
-        if (cuts.length) scene.cuts = cuts;
-        return scene;
-      });
-      // The badge's semantic colour, which SemanticBadge picks, rides on the first scene.
-      if (def.tone) variants[0].tone = def.tone;
+      const variants = flatScenes(def, style, { split: true, clipMasks, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize });
       const blob = zlib.deflateRawSync(Buffer.from(JSON.stringify(variants)), { level: 9 });
       chunks.push(`// ${name} returns the ${def.name} icon.
 func ${name}() *Icon {

@@ -7,7 +7,7 @@
 
 [English](README.md) · 简体中文
 
-把 [Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,168 个分层图标、1,463 个线性图标和 822 个双色图标）带到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
+把 [Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,168 个分层图标、1,663 个线性图标和 822 个双色图标）带到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
 
 ![MyGo 绘制的图标在播放悬停动画](assets/motion.gif)
 
@@ -65,7 +65,7 @@ func sidebar(c *ui.Context) {
 
 ## 线性和双色图标
 
-`line` 和 `duotone` 两个包分别提供 1,463 个线性图标和 822 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
+`line` 和 `duotone` 两个包分别提供 1,663 个线性图标和 822 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
 
 ```go
 import (
@@ -144,7 +144,7 @@ node packages/go/generate.mjs --target mygo
 
 ## 许可
 
-本模块代码采用 MIT 协议（[LICENSE](LICENSE)）。图标来自 Kubai Icons，由 Kubai087 及 Kubai Icons 贡献者以 MIT 协议发布（[licenses/kubai-icons.txt](licenses/kubai-icons.txt)）。字形轮廓来自 Bigelow & Holmes 设计的 Go 字体（[licenses/go-fonts.txt](licenses/go-fonts.txt)）。
+本模块代码采用 MIT 协议（[LICENSE](LICENSE)）。图标来自 Kubai Icons，由 Kubai087 及 Kubai Icons 贡献者以 MIT 协议发布（[licenses/kubai-icons.txt](licenses/kubai-icons.txt)）。字形轮廓来自 Bigelow & Holmes 设计的 Go 字体（[licenses/go-fonts.txt](licenses/go-fonts.txt)）。部分线性图标参考了 Lucide 和 Feather，相关声明见 [licenses/third-party-notices.txt](licenses/third-party-notices.txt)。
 
 ## 致谢
 

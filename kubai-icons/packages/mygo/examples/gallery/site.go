@@ -54,6 +54,8 @@ var categoryIcons = map[string]func() *kubai.Icon{
 	"food": kubai.Burger, "travel": kubai.Compass, "transport": kubai.Car, "tools": kubai.Hammer,
 	"development": kubai.Code, "science": kubai.Atom, "education": kubai.GraduationCap, "health": kubai.HeartPulse,
 	"sports": kubai.Basketball, "shapes": kubai.Shapes,
+	"clothing": kubai.Shirt, "power": kubai.Plug, "music": kubai.Music, "animals": kubai.Cat,
+	"kitchen": kubai.CookingPot, "buildings": kubai.Building, "games": kubai.Gamepad,
 }
 
 type gallery struct {
