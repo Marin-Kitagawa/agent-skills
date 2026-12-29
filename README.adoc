@@ -5,7 +5,7 @@
 :icons: font
 :experimental:
 
-A curated, versioned collection of *276 agent skills* spanning scientific research, engineering, data analysis, design, software development, game development, platform reading, and media production. Every skill is a self-contained package with its own `SKILL.md` instructions, supporting references, scripts, and assets. Each skill is committed and released with signed Git commits and signed annotated tags, and every installed package is tracked in a global lock file with its upstream source, commit, path, and folder-tree hash.
+A curated, versioned collection of *282 agent skills* spanning scientific research, engineering, data analysis, design, software development, game development, platform reading, and media production. Every skill is a self-contained package with its own `SKILL.md` instructions, supporting references, scripts, and assets. Each skill is committed and released with signed Git commits and signed annotated tags, and every installed package is tracked in a global lock file with its upstream source, commit, path, and folder-tree hash.
 
 The collection is designed to be cloned directly into an agent skill directory (for example `~/.agents/skills`), where compatible agents discover skills by reading each package frontmatter.
 
@@ -15,15 +15,15 @@ The collection is designed to be cloned directly into an agent skill directory (
 |===
 | Property | Value
 
-| Skills | 276
+| Skills | 282
 | Categories | 22
-| Tracked skill files | 14,619
-| Skill content size | about 333 MB on disk (driven by media- and icon-heavy packages such as `design-taste-frontend`, `kubai-icons`, and the video skills)
+| Tracked skill files | 15,511
+| Skill content size | about 347 MB on disk (driven by media- and icon-heavy packages such as `design-taste-frontend`, `kubai-icons`, and the video skills)
 | Default branch | `main`
 | Origin | `https://github.com/Marin-Kitagawa/agent-skills`
 | Release model | Signed commits and signed annotated tags per skill; first release uses the skill name, re-releases use `_1`-style tags
 | Package format | Folder per skill with a YAML-frontmatter `SKILL.md`
-| Tracking | 276 skills tracked in `~/.agents/.skill-lock.json` (0 untracked at last sync); backup in `.skill-lock.backup.json`
+| Tracking | 279 skills tracked in `~/.agents/.skill-lock.json` plus 3 local packages outside the lock (282 installed); backup in `.skill-lock.backup.json`
 |===
 
 Each skill folder is independent: it can be copied, installed, versioned, or checked out from its tag without pulling unrelated skills.
@@ -111,7 +111,7 @@ link:docs/diagrams/anatomy/skill-cartridge-bench-light.html[Open the light inter
 
 _Anatomy figure built with the `anatomy` skill kit from `docs/diagrams/anatomy/build.mjs`. The carriage slides along two rails and its lit probe reads whichever cartridge it is aligned with; the interactive page responds to pointer, touch, and arrow keys. The Anatomy line-end audit reports zero floating ends._
 
-The bench makes the collection's shape concrete: the row of cartridges stands for the 276 independent skill packages (six sample domains are shown so the rack stays legible), and the sliding carriage with its lit probe stands in for skill discovery. An agent reads the index of descriptions, then brings one complete package to the task while every other cartridge stays where it is.
+The bench makes the collection's shape concrete: the row of cartridges stands for the 282 independent skill packages (six sample domains are shown so the rack stays legible), and the sliding carriage with its lit probe stands in for skill discovery. An agent reads the index of descriptions, then brings one complete package to the task while every other cartridge stays where it is.
 
 == Installation, Tracking and Updates
 
@@ -158,8 +158,8 @@ bunx skills update -g -y --bypass-audit
 
 === Lock coverage at a glance
 
-* 276 installed skills, 276 tracked, 0 untracked.
-* 38 upstream source repositories.
+* 282 installed skills, 279 tracked in the Skills CLI lock, 3 untracked local packages (`awesome-design-md`, `cli-anything`, `everything-tui`).
+* 41 upstream source repositories.
 * 14 skills pinned to the last commit where those upstream workflow skills existed because the source repository later retired them (see <<Provenance>>).
 * A current count can be checked at any time with `bunx skills ls -g --json`.
 
@@ -512,12 +512,12 @@ Document parsing and conversion, Office authoring, reverse engineering of native
 | `liteparse` | link:liteparse/[liteparse] | Local document and PDF parsing that returns spatial text with bounding boxes. Use for extracting text from PDFs, DOCX, Office files, and images; running OCR on scans; producing layout-preserved...
 | `markitdown` | link:markitdown/[markitdown] | Converts heterogeneous documents and selected URIs to Markdown with Microsoft MarkItDown for text analysis, search, and LLM/RAG ingestion. Covers safe local conversion, streams, Office/PDF/data...
 | `officeCLI` | link:officeCLI/[officeCLI] | Create, analyze, proofread, and modify Office documents (.docx, .xlsx, .pptx) using the officecli CLI tool. Use when the user wants to create, inspect, check formatting, find issues, add charts,...
-| `reverse-engineer-anything` | link:reverse-engineer-anything/[reverse-engineer-anything] | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance...
+| `reverse-engineer-anything` | link:reverse-engineer-anything/[reverse-engineer-anything] | Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live...
 | `rust-anything` | link:rust-anything/[rust-anything] | Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app...
 |===
 
 [[media]]
-=== Video, Motion & Media Production (25 skills)
+=== Video, Motion & Media Production (26 skills)
 
 HyperFrames compositions and runtime skills, motion graphics, music-driven video, explainers, captions, overlays, decks, interactive books, Figma-to-video workflows, and media sourcing.
 
@@ -527,6 +527,7 @@ HyperFrames compositions and runtime skills, motion graphics, music-driven video
 
 | `embedded-captions` | link:embedded-captions/[embedded-captions] | Add captions or subtitles to an existing single-subject talking-head video without editing the footage. Use for plain verbatim captions, cinematic captions embedded behind the subject, VFX...
 | `faceless-explainer` | link:faceless-explainer/[faceless-explainer] | Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract...
+| `fframes-video` | link:fframes-video/[fframes-video] | Create, edit, preview, debug and export programmatic videos with fframes in Rust. Use for motion graphics, explainers, promos, 3D animation, footage, captions, audio mixing and live review...
 | `figma` | link:figma/[figma] | Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted...
 | `general-video` | link:general-video/[general-video] | Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages,...
 | `generate-image` | link:generate-image/[generate-image] | Generates or edits images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos, illustrations, artwork, concept art, visual assets,...
@@ -553,7 +554,7 @@ HyperFrames compositions and runtime skills, motion graphics, music-driven video
 |===
 
 [[agent-tooling]]
-=== Agent Tooling, Infrastructure & Public Data (14 skills)
+=== Agent Tooling, Infrastructure & Public Data (16 skills)
 
 Skill discovery and creation, research harnesses, resource detection, context-mode diagnostics, Agent Reach platform reading, serverless compute, agent harness configuration, database APIs, and Treasury data.
 
@@ -564,10 +565,12 @@ Skill discovery and creation, research harnesses, resource detection, context-mo
 | `agent-reach` | link:agent-reach/[agent-reach] | Read-only access to search, posts, comments, subtitles, quotes and jobs across Xiaohongshu, Bilibili, Twitter/X, Reddit, YouTube, GitHub, V2EX, Xueqiu, LinkedIn, BOSS Zhipin, Instagram, Facebook...
 | `arbor` | link:arbor/[arbor] | Applies Arbor Hypothesis Tree Refinement to research artifacts with repeatable evaluators, including model training, agent harnesses, data synthesis and benchmark optimization. Uses persistent...
 | `autoskill` | link:autoskill/[autoskill] | Analyzes user-requested Screenpipe history windows to detect repeated research workflows, match existing scientific skills, and stage new skill drafts or composition recipes for review. Requires...
+| `cli-anything` | link:cli-anything/[cli-anything] | Use when the user wants Codex to build, refine, test, validate, or list CLI-Anything harnesses for GUI applications or source repositories. Adapts the full CLI-Anything methodology to Codex...
 | `ctx-doctor` | link:ctx-doctor/[ctx-doctor] | Check that context-mode is installed and working, as a table.
 | `ctx-stats` | link:ctx-stats/[ctx-stats] | Show how much context context-mode saved, as a detailed report.
 | `ctx-upgrade` | link:ctx-upgrade/[ctx-upgrade] | Update context-mode to the latest release.
 | `database-lookup` | link:database-lookup/[database-lookup] | Queries documented public database APIs with explicit endpoints, filters, pagination, and provenance. Used when a scientific, regulatory, financial, or other database-backed fact must be...
+| `everything-tui` | link:everything-tui/[everything-tui] | Search Windows files instantly through a native reader for voidtools Everything's index (Everything.db). Use when the user wants to find, list, filter, sort, open or reveal files by name...
 | `find-skills` | link:find-skills/[find-skills] | Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new...
 | `get-available-resources` | link:get-available-resources/[get-available-resources] | Detects host inventory and effective CPU, memory, disk, scheduler, container, and accelerator limits when a user asks for resource-aware planning or before a clearly resource-sensitive local...
 | `modal` | link:modal/[modal] | Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs. Use when deploying or serving AI/ML models, running GPU-accelerated workloads (training, fine-tuning,...
@@ -578,7 +581,7 @@ Skill discovery and creation, research harnesses, resource detection, context-mo
 |===
 
 [[agent-workflows]]
-=== Agent Workflows, Planning & Memory (22 skills)
+=== Agent Workflows, Planning & Memory (23 skills)
 
 Planning, specification, execution and verification of engineering work; subagent orchestration, code review, worktrees, debugging and TDD; adversarial brainstorming, design interviews, learning-first VibeWise modes, and MemPalace memory and task handoff.
 
@@ -593,6 +596,7 @@ Planning, specification, execution and verification of engineering work; subagen
 | `finishing-a-development-branch` | link:finishing-a-development-branch/[finishing-a-development-branch] | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 | `grill-me` | link:grill-me/[grill-me] | A relentless interview to sharpen a plan or design.
 | `grilling` | link:grilling/[grilling] | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+| `icm-architect` | link:icm-architect/[icm-architect] | Design a process, idea or body of knowledge into an ICM (Interpretable Context Methodology) workspace, where folder structure is the agent architecture, or restructure an existing folder...
 | `learn` | link:learn/[learn] | Activate or resume learning-first development. You lead the design; Claude gives feedback, explains concepts, asks follow-ups, and writes the agreed code.
 | `mempalace` | link:mempalace/[mempalace] | Install, configure, and operate MemPalace, including a private local palace, a shared-brain hub, or a client joining an existing hub. Use for first-time setup, MCP wiring, mining, status, palace...
 | `mempalace-recall` | link:mempalace-recall/[mempalace-recall] | Recall protocol for MemPalace — search the palace before answering about past work, people, projects, or prior decisions. Apply when the user asks what was decided, what happened before, who...
@@ -611,7 +615,7 @@ Planning, specification, execution and verification of engineering work; subagen
 |===
 
 [[design]]
-=== Design, Frontend & Visual Craft (32 skills)
+=== Design, Frontend & Visual Craft (34 skills)
 
 Art direction, frontend craft, design systems, UI/UX reviews and audits, icons and illustration, 3D scene setup and lighting, mobile and desktop UI, and modern web platform guidance.
 
@@ -620,6 +624,7 @@ Art direction, frontend craft, design systems, UI/UX reviews and audits, icons a
 | Skill | Package | Summary
 
 | `algorithmic-art` | link:algorithmic-art/[algorithmic-art] | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow...
+| `awesome-design-md` | link:awesome-design-md/[awesome-design-md] | Curated library of 134 ready-to-use DESIGN.md brand design studies (Anthropic, Apple, Airbnb, Stripe, Vercel, Notion, Figma, GitHub, and more). Use when the user wants a page, app, or UI to...
 | `awwwards` | link:awwwards/[awwwards] | Build award-caliber websites from a one-line prompt such as "make me a portfolio, my name is Ana". Uses the bar of sites that win Awwwards Site of the Day as a quality standard. Covers concept,...
 | `banner-design` | link:banner-design/[banner-design] | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate...
 | `brand` | link:brand/[brand] | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.
@@ -636,6 +641,7 @@ Art direction, frontend craft, design systems, UI/UX reviews and audits, icons a
 | `hallmark` | link:hallmark/[hallmark] | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless...
 | `high-end-visual-design` | link:high-end-visual-design/[high-end-visual-design] | Classic style skill, opt-in: it runs only when called by name. A calm, polished look with soft contrast, generous whitespace and spring motion.
 | `html-anything` | link:html-anything/[html-anything] | Turn rich agent answers and any file, folder, URL, or export into a polished single-file HTML page. Auto-picks a default route plus 17 concrete design systems (teaching, dashboard, atlas,...
+| `icon-design` | link:icon-design/[icon-design] | Work with existing icon systems or create and deliver a custom family. Use for requests like “add a custom icon matching Lucide,” “fix misaligned toolbar icons,” “audit inconsistent SVGs,”...
 | `impeccable` | link:impeccable/[impeccable] | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product...
 | `infographics` | link:infographics/[infographics] | Creates and reviews infographics with Nano Banana 2 via OpenRouter. Use for statistical summaries, timelines, comparisons, processes, and visual explanations with supplied data or optional Sonar...
 | `jury` | link:jury/[jury] | Score any website the way an Awwwards jury would, from evidence alone. Screenshots every page type on desktop, a throttled phone and reduced motion, measures LCP, CLS, FPS, axe, keyboard focus...
@@ -645,8 +651,8 @@ Art direction, frontend craft, design systems, UI/UX reviews and audits, icons a
 | `sleek-design-mobile-apps` | link:sleek-design-mobile-apps/[sleek-design-mobile-apps] | Design mobile app screens with Sleek, edit Sleek projects, and implement their designs in React Native or HTML.
 | `slides` | link:slides/[slides] | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.
 | `theme-factory` | link:theme-factory/[theme-factory] | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any...
-| `threejs-materials-lighting` | link:threejs-materials-lighting/[threejs-materials-lighting] | Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows...
-| `threejs-scene-setup` | link:threejs-scene-setup/[threejs-scene-setup] | Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on...
+| `threejs-materials-lighting` | link:threejs-materials-lighting/[threejs-materials-lighting] | Lights and shades three.js r188 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out...
+| `threejs-scene-setup` | link:threejs-scene-setup/[threejs-scene-setup] | Sets up and debugs a plain three.js r188 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer...
 | `ui-styling` | link:ui-styling/[ui-styling] | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user...
 | `ui-ux-pro-max` | link:ui-ux-pro-max/[ui-ux-pro-max] | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems,...
 | `web-artifacts-builder` | link:web-artifacts-builder/[web-artifacts-builder] | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state...
@@ -694,7 +700,7 @@ There is no single runtime for the whole repository. Compatibility is declared p
 * *Hosted and credentialed skills* require API keys or accounts for services such as Benchling, DNAnexus, Latch, Tamarind, Rowan, Adaptyv, Ginkgo, Figma, OpenRouter, or OpenGame Studio.
 * *Cloud and infrastructure skills* may require provider CLIs, containers, GPUs, or platform-specific utilities.
 * *Data-access skills* often need network access; several also require citations or license compliance for the underlying datasets.
-* *Large packages.* A handful of skills carry substantial media or generated assets (for example `design-taste-frontend` is roughly 112 MB and `kubai-icons` roughly 60 MB). A full clone downloads all packages; copy only the folders you need when disk or bandwidth is constrained.
+* *Large packages.* A handful of skills carry substantial media or generated assets (for example `design-taste-frontend` is roughly 112 MB, `html-anything` roughly 55 MB, and `kubai-icons` roughly 48 MB). A full clone downloads all packages; copy only the folders you need when disk or bandwidth is constrained.
 
 Always read the `compatibility` field and the "Requirements" or "Setup" section of the specific `SKILL.md` before running a skill.
 
@@ -705,7 +711,7 @@ Each skill has its own history:
 * The initial import stages and adds one skill folder in one signed commit and marks it with one signed annotated tag named after the folder.
 * Updates and fixes use focused conventional commits and may split a large skill update into several signed commits (for example by subsystem, docs, tests, or assets).
 * Re-releases receive signed annotated `_1`, `_2`, … tags while the folder name stays the same. Current history includes `diagram-design_1`, `hyperframes_1`, `hyperframes-cli_1`, `papermorph_1`, and `reverse-engineer-anything_1`; newer skills such as `archify`, `archify-pr`, `kubai-icons`, and `flawless-ui-ux` carry their first-release tag under the plain skill name.
-* The repository history currently holds more than 350 signed commits and 251 signed annotated tags.
+* The repository history currently holds 509 signed commits and 319 signed annotated tags.
 
 Inspect or verify releases:
 
@@ -749,21 +755,22 @@ The diagram HTML files are self-contained apart from the approved Google Fonts s
 
 == Licensing
 
-There is no single license at the repository root. Each skill declares its own terms in frontmatter; some packages include an additional `LICENSE` file. The normalized distribution across the 276 packages is:
+There is no single license at the repository root. Each skill declares its own terms in frontmatter; some packages include an additional `LICENSE` file. The normalized distribution across the 282 packages is:
 
 [cols="4,2",options="header"]
 |===
 | License family | Skills
 
-| MIT | 126
-| Apache-2.0 | 23
+| MIT | 128
+| Apache-2.0 | 22
 | BSD (2/3-clause) | 20
-| Unknown / unspecified | 88
+| Unknown / unspecified | 93
 | Other / see package license | 12
 | GPL | 3
 | Creative Commons | 3
 | PolyForm Noncommercial | 1
-| *Total* | *276*
+
+| *Total* | *282*
 |===
 
 The "Unknown / unspecified" group includes packages whose frontmatter has no `license` field. "Other / see package license" includes custom or per-package terms (for example the Biopython License Agreement, the source-available Kubai Icons License, and packages that point to a bundled or upstream LICENSE file). Before redistributing or using a skill commercially, read its `SKILL.md` and any bundled license text; when terms are unclear, contact the original author. The presence of a permissive license in one skill does not license the repository as a whole.
@@ -805,11 +812,12 @@ Install the skill through the Skills CLI so `~/.agents/.skill-lock.json` records
 
 Skills were assembled from a working agent skill library and preserve their original frontmatter, references, scripts, and license notices. Many packages identify their author or upstream project in `metadata`. Where a skill wraps an upstream library or service, the authoritative documentation remains the upstream project; this repository provides agent-facing integration guidance.
 
-The global lock records *38 upstream source repositories* for the 276 installed skills. The complete source breakdown is below; the per-skill mapping (source, commit, path, and folder-tree hash) lives in `.skill-lock.backup.json`.
+The global lock records *41 upstream source repositories* for 279 tracked skills; the three local packages outside the lock (`awesome-design-md`, `cli-anything`, `everything-tui`) have no upstream source entry. The complete source breakdown is below; the per-skill mapping (source, commit, path, and folder-tree hash) lives in `.skill-lock.backup.json`.
 
 [cols="1,5",options="header"]
 |===
 | Skills | Upstream source repository
+
 
 | 177 | `k-dense-ai/scientific-agent-skills`
 | 23 | `heygen-com/hyperframes`
@@ -830,6 +838,8 @@ The global lock records *38 upstream source repositories* for the 276 installed 
 | 1 | `clockless-org/html-anything`
 | 1 | `dozentwelve/papermorph`
 | 1 | `erkamyaman/rust-anything`
+| 1 | `fframes.studio`
+| 1 | `Jaksenc/icon-design`
 | 1 | `Jeffallan/claude-skills`
 | 1 | `kubai087/kubai-icons`
 | 1 | `Leonxlnx/taste-skill`
@@ -841,6 +851,7 @@ The global lock records *38 upstream source repositories* for the 276 installed 
 | 1 | `nutlope/hallmark`
 | 1 | `Panniantong/Agent-Reach`
 | 1 | `pbakaus/impeccable`
+| 1 | `RinDig/icm-architect`
 | 1 | `samber/cc-skills`
 | 1 | `sergiobanhos/generate-icons`
 | 1 | `shadcn-ui/ui`
