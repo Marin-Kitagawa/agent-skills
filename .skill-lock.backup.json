@@ -20,6 +20,7 @@
     "zed",
     "zencoder"
   ],
+  "lastSelectedScope": "global",
   "skills": {
     "13c-metabolic-flux": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -125,26 +126,26 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "archify": {
-      "commit": "7c60afd49a38c8b3475acd426df907494669e956",
+      "commit": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
-      "skillFolderHash": "d30c4c1501229edfcdd598c1d9f96044c2c4e65e",
+      "skillFolderHash": "773b39bc84f300ccfeed319abd138aac99f6ac64",
       "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-19T04:50:31.514Z"
+      "updatedAt": "2026-12-29T03:18:04.329Z"
     },
     "archify-pr": {
-      "commit": "7c60afd49a38c8b3475acd426df907494669e956",
+      "commit": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
-      "skillFolderHash": "f8c4377250c6461f7c0fa82dcead7c27031357d2",
+      "skillFolderHash": "c61ed953709d7a2ee4334925cba581f20d243eb7",
       "skillPath": "archify-pr/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-19T04:50:32.597Z"
+      "updatedAt": "2026-12-29T03:18:05.159Z"
     },
     "astropy": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -286,13 +287,14 @@
       "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "card-game": {
+      "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:26.828Z",
-      "skillFolderHash": "be0f6a25cd6d1ed2d6e367a5f229a80d4f9471fe",
+      "skillFolderHash": "f65d0d04c665310eeec771960d7be876bd1d0836",
       "skillPath": "skills/genres/card-game/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-02T11:20:26.828Z"
+      "updatedAt": "2026-12-29T03:18:05.336Z"
     },
     "cellprofiler": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -550,15 +552,15 @@
       "updatedAt": "2026-12-12T01:51:13.214Z"
     },
     "diagram-design": {
-      "commit": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "b32b57aa678c3a2b081fc47b78582cf8e7211333",
+      "skillFolderHash": "f231ab0d76ce51704a9695b2935cccc5deb75f4d",
       "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-24T03:48:17.139Z"
+      "updatedAt": "2026-12-29T03:18:07.464Z"
     },
     "diffdock": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -666,6 +668,16 @@
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
       "updatedAt": "2026-12-16T12:48:56.003Z"
     },
+    "fframes-video": {
+      "installedAt": "2026-12-29T03:17:50.888Z",
+      "skillFolderHash": "",
+      "source": "fframes.studio",
+      "sourceBaseUrl": "https://fframes.studio",
+      "sourceType": "well-known",
+      "sourceUrl": "https://fframes.studio/.well-known/agent-skills/fframes-video/SKILL.md",
+      "updatedAt": "2026-12-29T03:17:50.888Z",
+      "wellKnownDigest": "sha256:9ef6763efa853284cd896d0b2f57731cf6e12e41f6275e79fb4023f70a4a5e36"
+    },
     "fictiv": {
       "installedAt": "2026-11-26T03:36:45.925Z",
       "skillFolderHash": "86ad95ddc6fffc3e675f60f7fc42ba05caeb3d2e",
@@ -686,14 +698,14 @@
       "updatedAt": "2026-12-22T01:55:13.793Z"
     },
     "find-skills": {
-      "commit": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+      "commit": "453c86879262c11330751db558240efc0ecf2867",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillFolderHash": "63e2824d113ce6d6a6a0786200260a30d23aada8",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-12-22T12:39:11.983Z"
+      "updatedAt": "2026-12-29T03:18:13.720Z"
     },
     "finishing-a-development-branch": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -771,14 +783,14 @@
       "updatedAt": "2026-12-02T11:20:04.566Z"
     },
     "game-feel": {
-      "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
+      "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:43.038Z",
-      "skillFolderHash": "d13821c17c80f3e0fb0332dab51617a2ce13a9b7",
+      "skillFolderHash": "adb5ddb750c8bc2897c5e00dd716ea711a0bb801",
       "skillPath": "skills/disciplines/game-feel/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-16T12:32:35.041Z"
+      "updatedAt": "2026-12-29T03:18:05.348Z"
     },
     "general-video": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -973,15 +985,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hyperframes": {
-      "commit": "3d8598f5de9c9db6e2a878e04d5c8af2186edf0f",
+      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "8a30f06ce4fb6218e9283490df1d8093fe2ba275",
+      "skillFolderHash": "2297565d930e1d9184e2a42571e37eae313d9f3d",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-26T02:14:50.782Z"
+      "updatedAt": "2026-12-29T03:18:08.165Z"
     },
     "hyperframes-animation": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -1008,15 +1020,15 @@
       "updatedAt": "2026-12-16T12:48:56.003Z"
     },
     "hyperframes-cli": {
-      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
+      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "4cfc2374d67f21da30a62217c2f16ee33adb9270",
+      "skillFolderHash": "101f9579e27fbbc2ab59e08b54538408c19b8263",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-25T02:43:52.925Z"
+      "updatedAt": "2026-12-29T03:18:08.976Z"
     },
     "hyperframes-core": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -1125,15 +1137,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "impeccable": {
-      "commit": "db524262c0fb5816e768eb54929d5ff7bcd0b143",
+      "commit": "627cccb231eb9d83bd38ef8bcdbbae0fca7d3048",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "171fcb5b5820d64f5a49209d53bd1d24d062788d",
+      "skillFolderHash": "fe1b22891578774781b095d8efe097dd0562662f",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "updatedAt": "2026-12-26T02:14:53.178Z"
+      "updatedAt": "2026-12-29T03:18:14.478Z"
     },
     "infographics": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1174,15 +1186,15 @@
       "updatedAt": "2026-12-24T03:48:15.063Z"
     },
     "kubai-icons": {
-      "commit": "269a5d1e70007228256cb1f5bad71e8080bc4ef3",
+      "commit": "f4626906cb39d9cf68f9c6803480968450e79387",
       "installMode": "copy",
       "installedAt": "2026-12-19T03:06:59.283Z",
-      "skillFolderHash": "269a5d1e70007228256cb1f5bad71e8080bc4ef3",
+      "skillFolderHash": "f4626906cb39d9cf68f9c6803480968450e79387",
       "skillPath": "SKILL.md",
       "source": "kubai087/kubai-icons",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kubai087/kubai-icons.git",
-      "updatedAt": "2026-12-26T02:14:56.721Z"
+      "updatedAt": "2026-12-29T03:18:17.984Z"
     },
     "lab-hardware-cad": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1340,15 +1352,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "media-use": {
-      "commit": "3d8598f5de9c9db6e2a878e04d5c8af2186edf0f",
+      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "98ddd84aa2356f9a17d1f5ae8a6014e155e62747",
+      "skillFolderHash": "9162600e586ed07ca2fa0a1ad2dfee0444219943",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-26T02:14:51.525Z"
+      "updatedAt": "2026-12-29T03:18:09.756Z"
     },
     "mempalace": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1989,14 +2001,14 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "remotion-to-hyperframes": {
-      "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
+      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installedAt": "2026-11-26T03:36:45.925Z",
-      "skillFolderHash": "ea3b2461ef1942cd7d049fe31f032793eb09f184",
+      "skillFolderHash": "10737f8ddd37452b52e25ba24cfba130ade59aa8",
       "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-25T02:43:54.366Z"
+      "updatedAt": "2026-12-29T03:18:12.273Z"
     },
     "requesting-code-review": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -2058,25 +2070,25 @@
       "updatedAt": "2026-12-22T01:55:14.055Z"
     },
     "reverse-engineer-anything": {
-      "commit": "b1b3473852f18203b3d3b18b7893a2a7ec71a4ad",
+      "commit": "be0fa3bdab7a9db490bc1abb3423768e30b725c7",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "0846c0e496ee60c1979fddace1c8bbe1853c31bb",
+      "skillFolderHash": "bd0a91119ab4764cac33e9e18252b887284fc473",
       "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
       "source": "morluto/rea",
       "sourceType": "github",
       "sourceUrl": "https://github.com/morluto/rea.git",
-      "updatedAt": "2026-12-26T02:14:58.077Z"
+      "updatedAt": "2026-12-29T03:18:19.008Z"
     },
     "router": {
-      "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
+      "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:11.107Z",
-      "skillFolderHash": "0cf1287e4d71547f6ae0d6550891934e9bd45334",
+      "skillFolderHash": "104050cc77118fc14058989a0a54acebd6fef069",
       "skillPath": "router/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-16T12:32:35.063Z"
+      "updatedAt": "2026-12-29T03:18:05.364Z"
     },
     "rowan": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2088,15 +2100,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "rust-anything": {
-      "commit": "a672eed77f7cd54e8f068d0a4cc2d10125f7da2c",
+      "commit": "c4ad38a26e3771751c878139c6ba3a62e093d43b",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:50:18.093Z",
-      "skillFolderHash": "cf72c72cc7a1b258a60885ff8559222acb85bb99",
+      "skillFolderHash": "e3d7df4b7cf3226be50606745ecca256a261e67f",
       "skillPath": "skills/rust-anything/SKILL.md",
       "source": "erkamyaman/rust-anything",
       "sourceType": "github",
       "sourceUrl": "https://github.com/erkamyaman/rust-anything.git",
-      "updatedAt": "2026-12-24T03:48:21.563Z"
+      "updatedAt": "2026-12-29T03:18:19.785Z"
     },
     "sap-extension-creator": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2429,24 +2441,24 @@
       "updatedAt": "2026-11-26T04:23:39.477Z"
     },
     "threejs-materials-lighting": {
-      "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
+      "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:38.081Z",
-      "skillFolderHash": "34aa250b221d7764ebd8c3d875db3d048bb5b694",
+      "skillFolderHash": "7fbe76ea409296e11e5cddfef22762e397636857",
       "skillPath": "skills/web-engines/threejs-materials-lighting/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-16T12:32:35.085Z"
+      "updatedAt": "2026-12-29T03:18:05.380Z"
     },
     "threejs-scene-setup": {
-      "commit": "d929391f9a12682101db3dc0e1bb4284d3cc6fc5",
+      "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:32.599Z",
-      "skillFolderHash": "0d3196e88e7236673a77c1ba9f16ba19957c8b86",
+      "skillFolderHash": "783acf98f3042f562c78da95848e24f197e0464f",
       "skillPath": "skills/web-engines/threejs-scene-setup/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-16T12:32:35.152Z"
+      "updatedAt": "2026-12-29T03:18:06.479Z"
     },
     "tiledbvcf": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2503,25 +2515,25 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "ui-styling": {
-      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "commit": "990fab94e83bd0d1d1e7815bbfd1a0599dca398b",
       "installedAt": "2026-12-05T12:12:36Z",
-      "skillFolderHash": "fca2f147fac261c1457f39c6de20e4d82019299b",
+      "skillFolderHash": "49f1bc7704304783050b616123f4c3f10ed76364",
       "skillPath": "cli/assets/skills/ui-styling/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-22T01:55:13.679Z"
+      "updatedAt": "2026-12-26T14:17:15.831Z"
     },
     "ui-ux-pro-max": {
-      "commit": "90e9891cddb678badb49465bb1ebf26bdb868f07",
+      "commit": "336a501bafa5d34c3d91f39b45d35636d410252b",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "d333c62c28ffdbddaf2034fe8b2f4bf4c42ef818",
+      "skillFolderHash": "147717ae16b39ba2c3d8ccd84310604b125769ae",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "updatedAt": "2026-12-26T02:14:50.023Z"
+      "updatedAt": "2026-12-29T03:18:05.310Z"
     },
     "umap-learn": {
       "installedAt": "2026-11-26T03:36:45.925Z",
