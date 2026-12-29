@@ -4,13 +4,14 @@ import { band, cwCirc } from './_tools-dev.js';
 
 const CX = 11.8, CY = 9.4, R = 8, HOLE = 3;
 const BODY = rp([[3.2, 15.6], [20.4, 15.6], [20.4, 12], [27.2, 12], [27.8, 23.8], [3.2, 23.8]], [1.4, 1.4, 1.4, 1.2, 2, 2]);
-const TEETH = rp([[21.6, 12.4], [23.4, 8.2], [25.2, 12.4], [27, 8.2], [28.8, 12.4]], [0.2, 0.3, 0.2, 0.3, 0.2]);
+const TEETH = rp([[20.6, 12.4], [22.2, 8.4], [23.8, 12.4], [25.4, 8.4], [27, 12.4]], [0.2, 0.3, 0.2, 0.3, 0.2]);
 
 export default defineIcon({
   name: 'tape-dispenser',
   zh: '胶带座',
   category: 'tools',
   tags: ['sellotape', 'scotch tape holder', 'desk', 'office', 'stationery', '胶带切割器', '办公'],
+  fit: [0.92],
   // A weighted desk dispenser with a roll on its hub; on hover more tape is pulled over the cutter and droops.
   svg: (u) => `<path d="${TEETH}" ${DEEP}/>
     <g filter="${u.hi}"><path data-n="t" fill="${u.upS}"/></g><path data-n="tO" ${OL}/>

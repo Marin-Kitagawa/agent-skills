@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '多人',
   category: 'people',
   tags: ['people', 'group', 'team', 'members', 'friends', 'contacts', '团队'],
+  fit: [1.02, 0, -1],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'clock', 'sync', 'alert', 'info', 'right'],
   // Two people, one behind the other; on hover both lift, the one behind a beat later, each
   // head only a little more than its body so it stays on the shoulders.

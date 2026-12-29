@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '洗衣篮',
   category: 'home',
   tags: ['laundry', 'hamper', 'washing', 'clothes', 'basket', 'chores', '脏衣篮', '洗衣'],
+  fit: [1.06, 0, -1.1],
   variants: ['check'],
   // A laundry basket heaped with clothes; the heap bounces on hover as the basket is set down.
   svg: (u) => {

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '魔法棒',
   category: 'tools',
   tags: ['magic', 'auto', 'enhance', 'ai', 'sparkle', '魔棒'],
+  fit: [1.08, 0.4],
   // A magic wand with a star on its tip; on hover it flicks, the star turns and sparks twinkle.
   svg: (u) => rig(u, 'w', [{ d: STICK, fill: u.loS }]) + rig(u, 's', [{ d: star(6, 2.8), fill: u.upS }])
     + SPARKS.map((s, i) => `<path data-n="k${i}" d="${star(s[2], s[2] * 0.36, 4)}" ${DEEP}/>`).join(''),

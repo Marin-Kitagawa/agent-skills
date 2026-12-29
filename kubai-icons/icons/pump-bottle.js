@@ -17,6 +17,7 @@ export default nudge(defineIcon({
   zh: '按压瓶',
   category: 'home',
   tags: ['lotion', 'shampoo', 'conditioner', 'body wash', 'soap dispenser', 'hand wash', 'pump', 'bottle', 'salon', 'beauty', '洗发水', '乳液', '洗手液', '沐浴露'],
+  fit: [1.09, -0.2],
   variants: ['plus', 'check'],
   // A pump bottle; on hover the head is pressed down and a drop comes out of the spout.
   svg: (u) => `${layer(u, 's', STEM, u.upS, { sh: false })}${layer(u, 'h', HEAD, u.upS)}

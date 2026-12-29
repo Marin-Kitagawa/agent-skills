@@ -5,7 +5,7 @@ const WIN = [8.8, 13.8, 18.8].flatMap((x) => [4.2, 9.2].map((y) => rr(x, y, 3.4,
 export default defineIcon({
   name: 'hotel',
   zh: '酒店',
-  category: 'travel',
+  category: 'buildings',
   tags: ['hotel', 'lodging', 'stay', 'accommodation', 'building', '住宿'],
   variants: ['plus', 'check', 'x', 'search', 'heart', 'star'],
   // A hotel with a canopy over its glass doors; on hover the doors slide fully apart.

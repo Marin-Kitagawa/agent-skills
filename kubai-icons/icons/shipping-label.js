@@ -18,6 +18,7 @@ export default defineIcon({
   zh: '快递面单',
   category: 'commerce',
   tags: ['waybill', 'parcel', 'label', 'barcode', 'address', 'shipping', 'delivery', 'package', '运单', '快递单'],
+  fit: [1.05],
   variants: ['check', 'x', 'alert', 'search'],
   // A parcel label with a barcode and an address line; on hover its peeled corner curls back
   // further.

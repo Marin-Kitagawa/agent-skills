@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '耙子',
   category: 'tools',
   tags: ['garden rake', 'leaves', 'gardening', 'yard work', 'autumn', 'tool', '钉耙', '园艺', '落叶'],
+  fit: [1.06, 0, -0.9],
   // A rake; on hover it is drawn back and forth across the ground and comes to rest.
   svg: (u) => `${layer(u, 'h', HANDLE, u.loS)}${layer(u, 't', TINES, u.upS)}${layer(u, 'hd', HEAD, u.upS)}`,
   target: (h) => ({ o: h ? 1 : 0 }),

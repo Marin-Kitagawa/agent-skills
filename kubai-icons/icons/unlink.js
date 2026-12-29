@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '取消链接',
   category: 'interface',
   tags: ['unlink', 'break link', 'remove link', 'disconnect', 'chain', '断开链接'],
+  fit: [1.05],
   // Two links of a chain broken apart, with marks at the break; on hover they pull further apart.
   svg: (u) => `<g transform="rotate(-45 15.5 12.5)">${ring(u, 'a', u.loS)}${ring(u, 'b', u.upS)}
     <path data-n="k" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/></g>`,

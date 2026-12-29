@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '护照',
   category: 'travel',
   tags: ['id', 'identity', 'visa', 'border', 'document', '证件'],
+  fit: [1.04],
   variants: ['check', 'x', 'clock'],
   // A passport with a globe on its cover; on hover the cover swings open on its spine,
   // showing the photo page.

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '创可贴',
   category: 'health',
   tags: ['plaster', 'band aid', 'wound', 'injury', 'first aid', '绷带'],
+  fit: [1.19],
   // An adhesive bandage laid at an angle; on hover it is pulled taut, ready to stick.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="s"><path d="${STRIP}" fill="${u.loS}"/></g></g></g>

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '滴眼液',
   category: 'health',
   tags: ['eyedrop', 'eye care', 'optometry', 'dropper', 'eye medicine', '眼药水', '滴眼'],
+  fit: [1.01],
   // A drop above an open eye; on hover the drop falls in, the eye blinks and a new drop forms.
   svg: (u) => `${live(u, 'ey', u.loS)}
     <g data-n="ir"><path d="${circ(15.5, EY, 4.4)}" fill="#fff"/><path d="${circ(15.5, EY, 2.5)}" ${DEEP}/></g>

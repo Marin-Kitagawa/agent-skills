@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '已解锁',
   category: 'security',
   tags: ['unlock', 'unlocked', 'open', 'padlock', '解锁'],
+  fit: [1.02],
   variants: ['check'],
   // An open padlock, its free shackle raised; on hover the shackle swivels round on its leg.
   svg: (u) => `

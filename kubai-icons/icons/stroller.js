@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '婴儿车',
   category: 'people',
   tags: ['pram', 'baby carriage', 'pushchair', 'buggy', 'baby', 'parenting', '童车'],
+  fit: [1.1],
   // A baby stroller with a hood; on hover it is pushed forward a little and rolled back, the
   // basket rocking back on its springs as it starts and swaying as it stops.
   svg: (u) => `<g data-n="all"><path d="M21.8 11.2L25 4.4H27" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/>

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '方括号',
   category: 'development',
   tags: ['square brackets', 'array', 'list', 'code', 'syntax', '数组', '括号'],
+  fit: [1.08],
   // A pair of square brackets; on hover they open wider apart.
   svg: (u) => rig(u, 'l', [{ d: BRACKET, fill: u.loS }]) + rig(u, 'r', [{ d: BRACKET, fill: u.upS }]),
   target: (h) => ({ x: h ? 1.4 : 0 }),

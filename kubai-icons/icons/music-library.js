@@ -6,8 +6,9 @@ const NOTE = rp([[11.6, 8.2], [17.2, 7], [17.2, 9.6], [13.4, 10.4], [13.4, 15.6]
 export default defineIcon({
   name: 'music-library',
   zh: '音乐库',
-  category: 'media',
+  category: 'music',
   tags: ['collection', 'albums', 'songs', 'library', 'records', '曲库'],
+  fit: [1, 0, 0.5],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'down', 'up', 'sync', 'search', 'lock', 'clock'],
   // A stack of albums with a note on the top one; on hover the back album is pulled up out of the stack.
   svg: (u) => {

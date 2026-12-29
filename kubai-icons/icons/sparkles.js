@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '智能生成',
   category: 'interface',
   tags: ['ai', 'sparkles', 'magic', 'generate', 'smart', 'assistant', 'new', '人工智能', '闪光'],
+  fit: [1.05],
   // A large and a small four-point sparkle; on hover the large one turns a quarter and the small one twinkles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BIG}" fill="${u.loS}"/></g></g></g>
     <g data-n="bO"><path d="${BIG}" ${OL}/></g>

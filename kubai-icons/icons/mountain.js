@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '山',
   category: 'nature',
   tags: ['mountain', 'peak', 'hiking', 'landscape', 'outdoor', 'summit', '山峰'],
+  fit: [1, 0, -1.4],
   // A snow-capped peak with a lighter hill in front; on hover fresh snow spreads far down the peak.
   svg: (u) => `<clipPath id="${u.id('pk')}"><path d="${BIG}"/></clipPath>
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BIG}" fill="${u.loS}"/></g></g>

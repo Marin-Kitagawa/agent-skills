@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '笔筒',
   category: 'education',
   tags: ['pencils', 'pen holder', 'stationery', 'desk', 'school supplies', 'art', '铅笔', '文具'],
+  fit: [1.18, 0, -1.5],
   // A cup of pencils; on hover the middle pencil is drawn up out of it and the other two
   // lean out to make room.
   svg: (u) => `${pen(u, 'a', SIDE)}${pen(u, 'b', SIDE)}${pen(u, 'm', MID)}

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '蒸汽火车',
   category: 'transport',
   tags: ['steam train', 'locomotive', 'railway', 'engine', 'vintage', 'train', '火车头'],
+  fit: [1.04, 0, -0.4],
   variants: ['check', 'clock'],
   // A steam locomotive side on; on hover puffs of steam rise from its chimney.
   svg: (u) => `${PUFF.map((_, i) => `<g data-n="p${i}"><g filter="${u.hi}"><path data-n="q${i}" fill="${u.upS}"/></g><path data-n="q${i}O" ${OL}/></g>`).join('')}

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '水龙头',
   category: 'home',
   tags: ['tap', 'water', 'sink', 'kitchen', 'bathroom', 'plumbing', '龙头', '水管', '洗手'],
+  fit: [1, 0.6],
   // A tap with a drop at its mouth; on hover the lever lifts and the drop becomes a stream.
   svg: (u) => {
     const body = rp([[7.4, 8.2], [25.8, 8.2], [25.8, 16.2], [20, 16.2], [20, 13.4], [12.8, 13.4], [12.8, 22], [7.4, 22]], [2.2, 3.2, 0.8, 0.8, 1, 1, 0, 0]);

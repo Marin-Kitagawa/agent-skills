@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '树',
   category: 'nature',
   tags: ['tree', 'park', 'forest', 'nature', 'garden', '树木'],
+  fit: [1.05, 0, 0.6],
   // A leafy crown with a lighter trunk standing in front of it; on hover the crown sways
   // in the wind and settles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="c"><path d="${CROWN}" fill="${u.loS}"/></g></g></g><g data-n="cO"><path d="${CROWN}" ${OL}/></g>

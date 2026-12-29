@@ -11,7 +11,7 @@ const GATE = 'M13.2 22.6V19.1A2.3 2.3 0 0 1 17.8 19.1V22.6Z';
 export default defineIcon({
   name: 'castle',
   zh: '城堡',
-  category: 'travel',
+  category: 'buildings',
   tags: ['fortress', 'palace', 'kingdom', 'landmark', 'sightseeing', 'medieval', '古堡'],
   // A castle keep behind two towers and a gate; on hover the flag on the keep swings right
   // round its pole in the wind and back, rippling as it goes.

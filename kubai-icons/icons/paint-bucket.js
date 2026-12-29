@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '油漆桶',
   category: 'tools',
   tags: ['paint can', 'pail', 'fill', 'colour', 'decorate', '刷漆', '填充'],
+  fit: [1.07, 0, -0.6],
   // A can of paint with a wire handle; on hover the handle sways and the drips run down.
   svg: (u) => `<g data-n="bail"><path d="M7.8 9.4A7.7 7.7 0 0 1 23.2 9.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/></g>
     ${solid(u, CAN, u.loS)}

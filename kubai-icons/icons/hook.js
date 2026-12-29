@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '吊钩',
   category: 'tools',
   tags: ['crane hook', 'cargo', 'hang', 'lift', 'hoist', '挂钩', '起重'],
+  fit: [1.05],
   // A lifting hook on its eye; on hover it rises a little and swings before settling.
   svg: (u) => rig(u, 'h', [{ d: BODY, fill: u.loS }, { d: EYE, fill: u.upS, sh: false }]),
   target: (h) => ({ o: h ? 1 : 0 }),

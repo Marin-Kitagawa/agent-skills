@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '新芽',
   category: 'nature',
   tags: ['seedling', 'grow', 'plant', 'eco', 'start', 'growth', '成长'],
+  fit: [1.23, -1.1, -0.6],
   // A seedling with two leaves on its stem; on hover it grows taller and its leaves open.
   svg: (u) => `<path data-n="st" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="l"><path d="${LEFT}" fill="${u.loS}"/></g></g></g><g data-n="lO"><path d="${LEFT}" stroke-linejoin="round" ${OL}/></g>

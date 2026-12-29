@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '吊扇',
   category: 'home',
   tags: ['fan', 'ceiling', 'cooling', 'air', 'blades', 'ventilation', '风扇', '电扇'],
+  fit: [1.02],
   // A ceiling fan seen from just below, four long blades spread round the motor on its rod; they make a full turn on hover.
   svg: (u) => `${liveBack(u, 'b0')}${liveBack(u, 'b1')}${liveBack(u, 'b2')}${liveBack(u, 'b3')}
       <path d="M15.5 5.6V13" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

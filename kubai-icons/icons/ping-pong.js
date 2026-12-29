@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '乒乓球',
   category: 'sports',
   tags: ['table tennis', 'ping pong', 'paddle', 'bat', 'racket', 'sport', '乒乓'],
+  fit: [1.1, -0.7, 0.8],
   // A table-tennis bat and ball; on hover the bat swings at the ball and sends it flying.
   svg: (u) => `${layer(u, 'g', GRIP, u.upS)}${layer(u, 'h', HEAD, u.loS)}
     ${layer(u, 'b', circ(0, 0, 2.4), u.upS)}`,

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '网络',
   category: 'development',
   tags: ['network', 'graph', 'nodes', 'connections', 'topology', 'hub', '节点', '拓扑'],
+  fit: [1.07],
   variants: ['plus', 'check', 'x', 'cog', 'search'],
   badgeAt: [24.2, 19.6],
   // A hub node linked to three others; on hover the outer nodes reach further out.

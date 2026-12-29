@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '雨伞',
   category: 'weather',
   tags: ['rain', 'protection', 'insurance', 'cover', 'parasol', '保险'],
+  fit: [1.1, 0, 0.8],
   // An umbrella with a lighter middle panel on a hooked handle; on hover it opens wider.
   svg: (u) => `<path d="M15.5 ${YB}V21.4A2.2 2.2 0 0 1 11.1 21.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path data-n="cn" fill="${u.loS}"/></g></g><path data-n="cnO" stroke-linejoin="round" ${OL}/>

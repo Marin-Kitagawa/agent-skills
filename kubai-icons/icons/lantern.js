@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '营地灯',
   category: 'travel',
   tags: ['camping lantern', 'lamp', 'light', 'camping', 'outdoor', 'night', '露营', '提灯', '马灯'],
+  fit: [1.04, 0, -0.4],
   // A camping lantern with a small flame; on hover it sways on its bail and the flame
   // flares up, flickering, and burns tall.
   svg: (u) => `<g data-n="g">

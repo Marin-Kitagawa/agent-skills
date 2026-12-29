@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '独木舟',
   category: 'transport',
   tags: ['paddle', 'paddling', 'boat', 'river', 'rowing', 'lake', '皮划艇', '划船'],
+  fit: [1, 0, 0.8],
   // A long canoe with its long paddle leaning out over the side; on hover the paddle pulls a stroke and the canoe glides on.
   svg: (u) => `<g data-n="t">
     <path data-n="s" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

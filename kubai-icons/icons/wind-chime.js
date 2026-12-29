@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '风铃',
   category: 'home',
   tags: ['wind chime', 'chimes', 'garden', 'porch', 'breeze', 'decor', 'sound', '风', '门廊', '院子'],
+  fit: [1, 0, 1.1],
   // A wind chime; on hover a breeze sets its tubes swinging, out of step, until they hang
   // still again.
   svg: (u) => `<path d="M15.5 -0.6V2.2" fill="none" stroke-width="1.6" stroke-linecap="round" ${ACC}/>

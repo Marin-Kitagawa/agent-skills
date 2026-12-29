@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '上课铃',
   category: 'education',
   tags: ['bell', 'school', 'class', 'ring', 'handbell', '铃铛', '下课'],
+  fit: [1.08, 0, -0.4],
   // A hand bell held by its grip; on hover it is rung, swinging to and fro until it settles.
   svg: (u) => `<g data-n="g">
     <circle data-n="clap" cx="15.5" cy="22.4" r="2.2" ${DEEP}/>

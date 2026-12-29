@@ -25,6 +25,7 @@ export default defineIcon({
   zh: 'DNA 双螺旋',
   category: 'science',
   tags: ['genetics', 'helix', 'biology', 'gene', '基因', '双螺旋'],
+  fit: [1.05],
   // A right-handed double helix with base pairs between its strands; on hover it twists half a turn.
   svg: (u) => `${RUNGS.map((_, i) => `<path data-n="r${i}" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>`).join('')}
     ${band(u, strand(-1, 0), 3.2, u.upS, 'b')}${band(u, strand(1, 0), 3.2, u.loS, 'a')}

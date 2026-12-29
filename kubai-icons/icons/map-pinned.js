@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '地图标记',
   category: 'travel',
   tags: ['map', 'pin', 'location', 'place', 'destination', '目的地'],
+  fit: [1.03, 0, -0.6],
   variants: ['plus', 'check', 'x', 'search', 'star'],
   // A folded map with a pin standing on it; on hover the pin hops up off the map.
   svg: (u) => {

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '心率',
   category: 'health',
   tags: ['heart rate', 'pulse', 'ecg', 'cardio', 'health', 'vital', '心跳'],
+  fit: [1.1],
   variants: ['plus', 'alert'],
   // A heart crossed by a pulse trace; on hover it beats and the trace is written again.
   svg: (u) => `<g data-n="g">

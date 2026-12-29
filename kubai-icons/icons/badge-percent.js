@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '折扣',
   category: 'commerce',
   tags: ['discount', 'sale', 'offer', 'coupon', 'promotion', 'percent', '优惠', '促销'],
+  fit: [1.05],
   variants: ['plus', 'check', 'x', 'clock'],
   // A discount seal with a percent sign; on hover the seal turns one point.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="r1"><path d="${ROSETTE}" fill="${u.loS}"/></g></g></g>

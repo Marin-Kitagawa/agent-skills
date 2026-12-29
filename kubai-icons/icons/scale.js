@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '天平',
   category: 'commerce',
   tags: ['balance', 'justice', 'law', 'weigh', 'compare', 'legal', '公平', '法律'],
+  fit: [1, 0, -0.8],
   variants: [],
   // A balance scale; on hover the beam tips under a weight, rocks and settles tilted.
   svg: (u) => `${back(u, rr(14.2, 5, 2.6, 15.8, 0.6), u.loS)}

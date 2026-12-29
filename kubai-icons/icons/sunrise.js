@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '日出',
   category: 'weather',
   tags: ['dawn', 'morning', 'sun up', 'daybreak', '早晨'],
+  fit: [1.05, 0, -1.2],
   // The sun half above the horizon with an up arrow for its top ray; on hover it rises.
   svg: (u) => `<clipPath id="${u.id('sky')}"><path d="M0 -3H31V20H0Z"/></clipPath><g clip-path="url(#${u.id('sky')})"><g data-n="sun">
       <path d="${RAYS}${AR.shaft}" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/><path d="${AR.head}" ${DEEP}/>

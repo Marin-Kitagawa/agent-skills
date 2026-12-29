@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '四叶草',
   category: 'nature',
   tags: ['clover', 'luck', 'lucky', 'shamrock', "st patrick's", '幸运'],
+  fit: [1.06, 0, 0.4],
   // A four-leaf clover, two leaves lighter and in front, on a curved stem; on hover the
   // leaves turn a quarter round the stem.
   svg: (u) => `<path d="M15.5 12.5C17 17 19.4 20.6 22.6 23.2" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

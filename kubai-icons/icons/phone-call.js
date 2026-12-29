@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '来电',
   category: 'communication',
   tags: ['call', 'ringing', 'incoming', 'telephone', '通话'],
+  fit: [1.09],
   allow: { oneLayer: 'a handset is one moulded piece, drawn whole as in phone' },
   // A ringing handset with sound arcs in the corner it curls round; on hover it rattles and
   // the arcs spread out.

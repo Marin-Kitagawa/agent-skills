@@ -3,7 +3,7 @@ import { back, front, place } from './_b1-home.js';
 import { nudge } from './_place.js';
 
 const DEG = -35, CX = 15.5, CY = 13.4;
-const handle = [[-13.7, 0.8], [3, 1], [5.6, 0], [13.7, 0], [13.7, 4.4], [5.6, 4.4], [3, 3.6], [-13.7, 4.6]];
+const handle = [[-13.7, 0.2], [3, 0.6], [5.6, -0.4], [13.7, -0.4], [13.7, 5], [5.6, 5], [3, 4.4], [-13.7, 5.6]];
 const TUFTS = [3, 6.3, 9.6];
 const on = (pts) => place(pts, DEG, CX, CY);
 
@@ -15,7 +15,7 @@ export default nudge(defineIcon({
   tags: ['teeth', 'dental', 'brush', 'hygiene', 'bathroom', 'morning', '刷牙', '洗漱', '口腔'],
   // A toothbrush held at an angle; it scrubs back and forth along its length on hover.
   svg: (u) => `<g data-n="g">
-      ${TUFTS.map((x) => front(u, rp(on(R(x, -5.8, 3.3, 7)), [1.3, 1.3, 0, 0]))).join('')}
+      ${TUFTS.map((x) => front(u, rp(on(R(x, -6.8, 3.3, 8)), [1.3, 1.3, 0, 0]))).join('')}
       ${back(u, rp(on(handle), [2, 0.5, 0.5, 2, 2, 0.5, 0.5, 2]))}
     </g>`,
   target: (h) => ({ o: h ? 1 : 0 }),

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '苹果',
   category: 'food',
   tags: ['fruit', 'healthy', 'diet', 'snack', 'nutrition', '水果'],
+  fit: [1.12, 0, -0.5],
   variants: ['heart', 'plus', 'check'],
   // An apple with a leaf on its stem; it rocks on hover and its leaf flutters.
   svg: (u) => {

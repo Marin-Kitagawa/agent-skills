@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '更多',
   category: 'interface',
   tags: ['more', 'ellipsis', 'dots', 'options', 'overflow', '省略号'],
+  fit: [1.09],
   // A pill-shaped "more" button; on hover its three dots hop one after another.
   svg: (u) => `${back(u, rr(4, 6.5, 23, 12, 6))}
     ${[0, 1, 2].map((i) => `<circle data-n="d${i}" cx="${9.8 + 5.7 * i}" r="2" fill="#fff" data-w="fill"/>`).join('')}`,

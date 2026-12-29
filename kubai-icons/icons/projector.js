@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '投影仪',
   category: 'devices',
   tags: ['beamer', 'presentation', 'present', 'slides', 'cinema', '投影'],
+  fit: [1.04, 0, -1.4],
   variants: ['plus', 'check', 'x', 'cog'],
   // A projector on two feet with a lens and vents; on hover the lens lights up and extends as it
   // focuses.

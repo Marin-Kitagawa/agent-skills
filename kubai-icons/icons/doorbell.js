@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '门铃',
   category: 'home',
   tags: ['doorbell', 'ring', 'bell button', 'visitor', 'door', '按门铃'],
+  fit: [1.12],
   variants: ['check', 'x'],
   off: true,
   // A doorbell push on its plate; on hover the button is pressed and the chime rings out.

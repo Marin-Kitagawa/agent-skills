@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '反光背心',
   category: 'tools',
   tags: ['hi-vis', 'high visibility', 'reflective', 'construction', 'worker', '工作服', '马甲'],
+  fit: [1, 0, -0.4],
   // A reflective site vest; on hover its two front panels swing open.
   svg: (u) => `${solid(u, BACK, u.upS, { sh: false })}
     <g data-n="l">${solid(u, LEFT, u.loS)}${stripes(5.6)}</g>

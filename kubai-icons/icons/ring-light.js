@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '补光灯',
   category: 'devices',
   tags: ['led ring', 'selfie light', 'fill light', 'streaming', 'vlog', 'video call', '环形灯', '直播'],
+  fit: [1.07],
   variants: ['check', 'x', 'bolt'],
   off: true,
   // A ring light on its stand; on hover it switches on: the ring brightens and light shines out.

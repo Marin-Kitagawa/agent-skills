@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '外部链接',
   category: 'arrows',
   tags: ['external', 'open', 'new window', 'new tab', 'link', 'outside', '新窗口'],
+  fit: [1, 1.2, -1],
   // A box with an arrow leaving its upper right corner; on hover the arrow darts out as
   // the box's face gives a little the other way, then settles a little further out.
   svg: (u) => `${back(u, BOX)}<g filter="${u.hi}"><path data-n="fc" d="${front(0, 0)}" fill="${u.upS}"/></g><path data-n="fcO" d="${front(0, 0)}" ${OL}/>

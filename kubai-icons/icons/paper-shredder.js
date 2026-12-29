@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '碎纸机',
   category: 'devices',
   tags: ['shredder', 'shred', 'destroy', 'delete', 'privacy', 'paper', 'office', '粉碎', '销毁'],
+  fit: [1.03, 0, 0.9],
   variants: [],
   // A paper shredder with a page in its slot; on hover its light comes on, the page is drawn
   // all the way in and the strips below grow longer and flutter to a stop.

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '消防栓',
   category: 'travel',
   tags: ['hydrant', 'water', 'fire', 'street', 'emergency', 'plug', '消火栓'],
+  fit: [1.07, 0, -1],
   // A street hydrant with outlets on both sides; on hover water gushes from the right one.
   svg: (u) => `<g data-n="t">
     <path d="${rr(13.3, 1, 4.4, 4.4, 1)}" fill="${u.pure('#2F6FE0')}"/>

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '窗帘',
   category: 'home',
   tags: ['drapes', 'window', 'blinds', 'privacy', 'living room', '帘子', '窗户'],
+  fit: [0.93],
   // Two curtains tied back on a rail; they draw further apart on hover.
   svg: (u) => `${back(u, rr(7.6, 3, 15.8, 20.8, 1.2))}
       ${liveFront(u, 'l')}${liveFront(u, 'r')}

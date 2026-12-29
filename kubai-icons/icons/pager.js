@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '寻呼机',
   category: 'devices',
   tags: ['beeper', 'bleeper', 'on call', 'alert', 'message', 'BP 机', '传呼机'],
+  fit: [1, 0, 0.4],
   variants: ['check', 'x', 'alert'],
   off: true,
   // A pager with a belt clip, a number on its display and two buttons; on hover it buzzes and

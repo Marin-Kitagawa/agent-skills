@@ -3,8 +3,9 @@ import { defineIcon, f, OL, DEEPS, rr, at } from '../packages/core/src/kit.js';
 export default defineIcon({
   name: 'mic',
   zh: '麦克风',
-  category: 'media',
+  category: 'music',
   tags: ['microphone', 'record', 'voice', 'audio', 'speak'],
+  fit: [1.12],
   variants: ['plus', 'check', 'x', 'sparkle', 'lock'],
   off: true,
   // A microphone on its stand; sound waves appear on either side on hover.

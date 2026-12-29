@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, DEEP, DEEPS, SOFT, rr, circ, at, clamp01, ra
 export default defineIcon({
   name: 'radio',
   zh: '收音机',
-  category: 'media',
+  category: 'music',
   tags: ['fm', 'broadcast', 'tuner', 'station', 'podcast', '电台'],
   off: true,
   // A radio with a speaker and a tuning window; on hover the needle sweeps to another station,

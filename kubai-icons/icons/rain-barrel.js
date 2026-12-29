@@ -9,8 +9,8 @@ const HOOPS = 'M11.2 9.6H19.8M11.2 20.4H19.8';
 // The drop of the droplet icon, scaled to stand 2 clear of both hoops.
 const MARK = `<path d="M15.5 1.2L22.152 11.156A8 8 0 1 1 8.848 11.156Z" transform="translate(15.5 12.4) scale(0.228) translate(-15.5 -1.2)" ${WHITE}/>`;
 const TAP = rr(21.2, 15.2, 5.4, 2.4, 1.2);
-// A drop gathers under the tap's mouth, touching it.
-const DROP = [25.2, 17.6];
+// A drop hangs from the tap's mouth; full grown, the two share one outline.
+const DROP = [25.8, 18.6];
 
 // Centred on the canvas by its outer bounds.
 export default nudge(defineIcon({
@@ -18,6 +18,7 @@ export default nudge(defineIcon({
   zh: '集雨桶',
   category: 'nature',
   tags: ['rain barrel', 'water butt', 'rainwater', 'garden', 'water', 'collect', 'eco', '雨水', '储水', '环保'],
+  fit: [1.09, -0.1],
   // A rain barrel; on hover a drop gathers under its tap.
   svg: (u) => `<g filter="${u.sh}"><path data-n="dp" fill="${u.loS}"/></g><path data-n="dpO" ${OL}/>
     ${layer(u, 'l', LID, u.upS)}

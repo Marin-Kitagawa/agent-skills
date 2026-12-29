@@ -19,6 +19,7 @@ export default nudge(defineIcon({
   zh: '药膏',
   category: 'health',
   tags: ['cream', 'tube', 'salve', 'balm', 'topical', 'medicine', '软膏', '乳膏'],
+  fit: [1.05, 0.6, 0.1],
   variants: ['plus'],
   // A tube of ointment with a flattened end and a cap; on hover the tube is squeezed and the cap comes loose.
   svg: (u) => `<g data-n="c">${solid(u, rp(CAP.map(place), [0.8, 0.8, 1.3, 1.3]), u.upS)}</g>

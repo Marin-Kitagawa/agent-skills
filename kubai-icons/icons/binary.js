@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '二进制',
   category: 'development',
   tags: ['bits', 'digital', 'data', 'zero one', 'machine code', '比特'],
+  fit: [1.1, -1.2],
   // The digits 1 and 0; on hover each flips over in turn, like a bit being toggled.
   svg: (u) => rig(u, 'a', [{ d: ONE, fill: u.loS }]) + rig(u, 'b', [{ d: ZERO, fill: u.upS, rule: 'evenodd' }]),
   target: (h) => ({ o: h ? 1 : 0 }),

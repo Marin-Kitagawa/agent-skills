@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '熨斗',
   category: 'home',
   tags: ['clothes iron', 'ironing', 'laundry', 'press', 'steam', 'wrinkle', '熨衣服', '洗衣'],
+  fit: [1.05, -0.8, -0.9],
   variants: [],
   // A steam iron with its handle; it glides back and forth on hover as if pressing cloth.
   svg: (u) => {

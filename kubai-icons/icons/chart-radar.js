@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '雷达图',
   category: 'charts',
   tags: ['radar', 'spider chart', 'web', 'skills', 'compare', 'chart', '蛛网图'],
+  fit: [1.06],
   variants: ['plus', 'x', 'search', 'sparkle'],
   // A radar chart on a hexagonal web; on hover the plotted shape reaches out to new scores.
   svg: (u) => `${solid(u, HEX, u.loS)}<path d="${WEB}" fill="#fff"/>

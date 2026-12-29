@@ -12,7 +12,7 @@ const POCKETS = 'M7.6 9.2Q12 9.2 12.6 3.6M23.4 9.2Q19 9.2 18.4 3.6';
 export default defineIcon({
   name: 'pants',
   zh: '长裤',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['trousers', 'jeans', 'slacks', 'clothing', 'apparel', 'wear', '裤子', '牛仔裤'],
   variants: ['plus', 'check', 'heart'],
   // A pair of long trousers with a waistband and pockets; on hover the legs step apart.

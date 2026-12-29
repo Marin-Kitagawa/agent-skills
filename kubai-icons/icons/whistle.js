@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '口哨',
   category: 'sports',
   tags: ['referee', 'coach', 'blow', 'sport', 'signal', '裁判'],
+  fit: [1.06, 0.7],
   allow: { oneLayer: 'a whistle is one moulded body with a round hole, drawn whole' },
   // A referee's whistle; on hover it is blown: it shakes and sound lines come out of the slot.
   svg: (u) => `<g data-n="g">

@@ -6,8 +6,9 @@ const GEM = rp([[11.2, 1.2], [19.8, 1.2], [23, 4.8], [15.5, 11.4], [8, 4.8]], [1
 export default defineIcon({
   name: 'ring',
   zh: '戒指',
-  category: 'people',
+  category: 'clothing',
   tags: ['ring', 'diamond ring', 'engagement', 'wedding', 'jewelry', 'proposal', '婚戒'],
+  fit: [1.07],
   variants: ['heart', 'star'],
   // A ring set with a cut gem; on hover it rocks to catch the light and settles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="r">

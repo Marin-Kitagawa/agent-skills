@@ -28,6 +28,7 @@ export default nudge(defineIcon({
   zh: '血袋',
   category: 'health',
   tags: ['transfusion', 'blood', 'donation', 'plasma', 'iv bag', '输血', '献血'],
+  fit: [1, 0.4],
   variants: ['plus', 'alert'],
   // A blood bag with a hanging slot and a line curving to a connector; on hover the level falls as blood runs along the line.
   svg: (u) => `<clipPath id="${u.id('bg')}"><path d="${BODY}"/></clipPath>

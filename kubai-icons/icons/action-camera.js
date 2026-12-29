@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '运动相机',
   category: 'devices',
   tags: ['sports camera', 'helmet camera', 'body camera', 'vlog', 'record', '运动摄像机'],
+  fit: [1.02],
   variants: ['check', 'x', 'bolt'],
   // A rugged camera box on its mount, with a wide lens and a small front screen; on hover the
   // shutter button is pressed and the record light blinks.

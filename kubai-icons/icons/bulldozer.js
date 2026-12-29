@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '推土机',
   category: 'transport',
   tags: ['dozer', 'construction', 'earthmover', 'excavation', 'heavy machinery', '工程车'],
+  fit: [1, 1, -0.6],
   // A tracked bulldozer; on hover its blade lifts and the machine pushes forward.
   svg: (u) => {
     const cab = rp([[6.6, 2.6], [15.4, 2.6], [17.8, 9.4], [6.6, 9.4]], [1.8, 1.6, 0, 0]);

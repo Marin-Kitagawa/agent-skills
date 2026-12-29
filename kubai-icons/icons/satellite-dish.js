@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '卫星天线',
   category: 'communication',
   tags: ['satellite', 'antenna', 'signal', 'broadcast', 'receiver', '卫星'],
+  fit: [1.22, 0, -2.7],
   // A dish on a stand; on hover it swings up to aim at the sky.
   svg: (u) => {
     const base = rr(8.6, 20.2, 12.8, 3.8, 1.6);

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '立方体',
   category: 'development',
   tags: ['3d', 'model', 'box', 'object', 'package', 'module', '模型'],
+  fit: [1.06],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'sparkle'],
   // A cube; on hover it turns a quarter about its vertical axis.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="L" fill="${u.loS}"/></g></g><path data-n="Lo" ${OL}/>

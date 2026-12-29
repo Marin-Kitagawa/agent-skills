@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '蘑菇',
   category: 'nature',
   tags: ['mushroom', 'fungus', 'forest', 'toadstool', 'food', '菌菇'],
+  fit: [1.08],
   // A spotted mushroom cap on a lighter stem; on hover it springs up and bounces to a stop.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="st" fill="${u.upS}"/></g></g><path data-n="stO" ${OL}/>
     <g data-n="cap"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${CAP}" fill="${u.loS}"/></g></g><path d="${CAP}" ${OL}/>

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '微型存储卡',
   category: 'devices',
   tags: ['microsd', 'tf card', 'flash card', 'storage', 'phone storage', '内存卡', 'TF 卡'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'alert', 'lock'],
   // A small flash card with a stepped side, gold contacts and an insert arrow; on hover it is
   // pushed into a spring slot and pops back.

@@ -5,10 +5,11 @@ export default defineIcon({
   zh: '对焦',
   category: 'media',
   tags: ['viewfinder', 'target', 'autofocus', 'frame', 'capture', 'scan', '聚焦'],
+  fit: [1.07],
   // A subject inside four viewfinder corners; on hover the corners close in to lock focus.
-  svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 4.8)}" fill="${u.loS}"/></g></g><path d="${circ(15.5, 12.5, 4.8)}" ${OL}/>
+  svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 5.3)}" fill="${u.loS}"/></g></g><path d="${circ(15.5, 12.5, 5.3)}" ${OL}/>
     <path data-n="br" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/>`,
-  target: (h) => ({ d: h ? 1.6 : 0 }),
+  target: (h) => ({ d: h ? 1.1 : 0 }),
   draw(p, E) {
     const a = 9.6 - p.d, r = 2.6, l = 5.2;
     let d = '';

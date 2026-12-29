@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '塔吊',
   category: 'tools',
   tags: ['tower crane', 'building site', 'construction', 'lifting', 'hoist', '起重机', '建筑工地'],
+  fit: [1.02, 0.6],
   // A tower crane with a long jib and a heavy counterweight; on hover the trolley runs out along the jib and the hook is lowered.
   svg: (u) => `<path d="M12 1.8L25 6.4M12 1.8L5 6.4" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>
     <path d="${rr(3.8, 8, 7, 6, 1.2)}" ${DEEP}/>

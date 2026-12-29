@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, DEEP, rp, rr, at } from '../packages/core/sr
 export default defineIcon({
   name: 'cassette',
   zh: '磁带',
-  category: 'media',
+  category: 'music',
   tags: ['tape', 'mixtape', 'audio', 'retro', 'recording', '卡带'],
   // A cassette tape; on hover the tape winds from the left reel onto the right one.
   svg: (u) => {

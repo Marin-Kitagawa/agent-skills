@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '喜欢',
   category: 'people',
   tags: ['like', 'love', 'favorite', 'health'],
+  fit: [1.1],
   variants: ['plus', 'minus', 'check', 'x'],
   off: true,
   // A heart with a lighter heart inside; it beats on hover.

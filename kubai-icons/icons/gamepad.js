@@ -12,8 +12,9 @@ const dpad = (cx, cy, a, r) => {
 export default defineIcon({
   name: 'gamepad',
   zh: '游戏手柄',
-  category: 'devices',
+  category: 'games',
   tags: ['game', 'controller', 'joypad', 'play', 'console', '游戏'],
+  fit: [1.05, 0, -1.1],
   variants: ['plus', 'check', 'star', 'heart'],
   // A game controller with a D-pad and two buttons; on hover it rumbles and a button is pressed.
   svg: (u) => {
@@ -26,6 +27,6 @@ export default defineIcon({
   draw(p, E) {
     const o = clamp01(p.o);
     at(E.pad, { transform: `rotate(${f(rattle(o, 5, 4))} 15.5 14)` });
-    at(E.btn, { r: f(1.3 * clamp01(o * 2 - 0.6)), opacity: f(clamp01(o * 3)) });
+    at(E.btn, { r: f(1.6 * clamp01(o * 2 - 0.6)), opacity: f(clamp01(o * 3)) });
   }
 });

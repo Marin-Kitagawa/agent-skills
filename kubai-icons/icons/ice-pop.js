@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '冰棍',
   category: 'food',
   tags: ['popsicle', 'ice lolly', 'summer', 'frozen', 'dessert', 'stick', '雪糕', '冰棒'],
+  fit: [1.05],
   variants: [],
   // An ice pop on a stick with two grooves; on hover it melts and a drip runs down.
   svg: (u) => `${light(u, rr(13.7, 15, 3.6, 9.6, 1.8))}

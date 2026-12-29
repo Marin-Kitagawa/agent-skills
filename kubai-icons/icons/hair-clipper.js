@@ -12,8 +12,9 @@ const ON = -2.8;
 export default defineIcon({
   name: 'hair-clipper',
   zh: '理发推子',
-  category: 'home',
+  category: 'clothing',
   tags: ['clipper', 'trimmer', 'hair trimmer', 'barber', 'haircut', 'shaver', 'grooming', 'salon', '电推子', '剃头', '理发', '推剪'],
+  fit: [1.1],
   variants: ['check', 'plus'],
   // An electric hair clipper; on hover its switch slides on and the blade buzzes.
   svg: (u) => `<g data-n="bl"><path d="${TEETH}" fill="none" stroke-width="2.2" stroke-linecap="round" data-t="stroke:#5393FF"/>

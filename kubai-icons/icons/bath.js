@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '浴缸',
   category: 'home',
   tags: ['bathtub', 'bathroom', 'wash', 'spa', 'relax', '泡澡'],
+  fit: [1, 0, -0.5],
   // A bathtub under a tap; soap bubbles float up out of it on hover.
   svg: (u) => {
     const tub = rp(R(4.6, 10.6, 21.8, 9.8), [0, 0, 4.6, 4.6]), rim = rr(3.2, 8.8, 24.6, 3.4, 1.7);

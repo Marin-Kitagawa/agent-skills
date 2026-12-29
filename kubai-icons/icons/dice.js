@@ -8,7 +8,7 @@ const FACES = { 5: [0, 1, 3, 5, 6], 2: [0, 6], 6: [0, 1, 2, 4, 5, 6] };
 export default defineIcon({
   name: 'dice',
   zh: '骰子',
-  category: 'sports',
+  category: 'games',
   tags: ['die', 'game', 'random', 'roll', 'board game', 'luck', '桌游'],
   // A die showing five; on hover it is rolled, tumbles and settles on six.
   svg: (u) => `${layer(u, 'b', rr(-10.3, -10.3, 20.6, 20.6, 3.4), u.loS)}

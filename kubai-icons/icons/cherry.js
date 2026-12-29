@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '樱桃',
   category: 'food',
   tags: ['fruit', 'berry', 'sweet', 'summer', 'snack', '水果'],
+  fit: [1.14, 0, -1.2],
   variants: ['heart'],
   // A pair of cherries on joined stems; they swing on their stems on hover.
   svg: (u) => {

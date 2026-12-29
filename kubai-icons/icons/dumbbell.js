@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '哑铃',
   category: 'sports',
   tags: ['gym', 'fitness', 'workout', 'weight', 'exercise', '健身', '举重'],
+  fit: [1.05],
   // A dumbbell; on hover it is lifted and tilts, wobbling a little before it holds still.
   svg: (u) => `${layer(u, 'b', BAR, u.upS)}${layer(u, 'o', OUTER, u.loS)}${layer(u, 'i', INNER, u.loS)}`,
   target: (h) => ({ y: h ? -1.4 : 0, a: h ? -10 : 0, o: h ? 1 : 0 }),

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '扳手',
   category: 'tools',
   tags: ['spanner', 'repair', 'fix', 'maintenance', '维修'],
+  fit: [1.1, 0, 0.4],
   // An open-end wrench; on hover it turns clockwise about the nut held in its jaw, tightening
   // it, with a small overshoot and settle.
   svg: (u) => rig(u, 'w', [{ d: HANDLE, fill: u.loS }, { d: HEAD, fill: u.upS }]),

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '播客',
   category: 'communication',
   tags: ['broadcast', 'audio', 'show', 'listen', 'episode', '电台'],
+  fit: [1.19, 0, -0.1],
   variants: ['plus', 'check', 'down'],
   // A microphone head on its stem inside broadcast rings; on hover the rings spread out.
   svg: (u) => {

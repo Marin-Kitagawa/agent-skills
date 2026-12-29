@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '行李箱',
   category: 'travel',
   tags: ['suitcase', 'baggage', 'trip', 'travel', 'trolley', '旅行箱'],
+  fit: [1.12, 0, -0.7],
   variants: ['plus', 'check', 'x', 'clock', 'search', 'alert', 'lock'],
   // A wheeled suitcase; on hover its handle pulls out and it tips back onto its wheels.
   svg: (u) => {

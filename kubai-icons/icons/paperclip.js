@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '附件',
   category: 'interface',
   tags: ['attachment', 'attach', 'paperclip', 'clip', 'file', '回形针'],
+  fit: [1.08, 0, -0.4],
   allow: { oneLayer: 'a paperclip is a single bent wire' },
   // A paperclip; on hover it rocks from its head as if just clipped on.
   svg: (u) => `<g data-n="c">${back(u, CLIP)}</g>`,

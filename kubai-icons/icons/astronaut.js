@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '宇航员',
   category: 'people',
   tags: ['spaceman', 'cosmonaut', 'space suit', 'helmet', 'space', '航天员', '太空人'],
+  fit: [1, 0, -0.5],
   // An astronaut in helmet and suit; on hover they drift up weightless as light slides over the visor.
   svg: (u) => `<clipPath id="${u.id('v')}"><path d="${VISOR}"/></clipPath>
     <g data-n="g">${solid(u, SUIT, u.loS)}

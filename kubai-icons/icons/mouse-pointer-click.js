@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '点击',
   category: 'interface',
   tags: ['click', 'mouse', 'pointer', 'cursor', 'press', 'select', 'tap', '鼠标点击'],
+  fit: [1.04, 0.4],
   // A mouse pointer clicking, with rays at its tip; on hover it clicks again: it dips and the rays spring out further.
   svg: (u) => `<g data-n="arrow">${back(u, ARROW)}</g>
     <path data-n="rays" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>`,

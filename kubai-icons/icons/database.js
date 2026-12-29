@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '数据库',
   category: 'development',
   tags: ['data', 'storage', 'sql', 'db', 'records', '存储'],
+  fit: [1.05],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'lock', 'sync', 'cog', 'alert'],
   // A stack of three data discs; on hover the top disc lifts clear of the others.
   svg: (u) => [2, 1, 0].map((i) => `<g data-n="g${i}">

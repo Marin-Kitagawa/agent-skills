@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '床',
   category: 'home',
   tags: ['sleep', 'bedroom', 'hotel', 'rest', 'night', '睡觉', '住宿'],
+  fit: [1.02, 0.5, -1.3],
   variants: ['plus', 'check', 'clock'],
   // A bed seen from the side; on hover it gives as if someone lay down: the pillow and
   // blanket sink and spring back, and the pillow plumps up.

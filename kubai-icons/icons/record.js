@@ -4,7 +4,7 @@ import { button } from './_media.js';
 export default defineIcon({
   name: 'record',
   zh: '录制',
-  category: 'media',
+  category: 'music',
   tags: ['rec', 'capture', 'recording', 'dot', '录音', '录像'],
   // A record button: a white face with a solid dot that swells on hover as recording starts.
   svg: (u) => `${button(u)}

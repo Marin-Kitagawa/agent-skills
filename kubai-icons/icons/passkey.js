@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '通行密钥',
   category: 'security',
   tags: ['passkey', 'passwordless', 'sign in', 'account key', 'webauthn', 'fido', '免密登录'],
+  fit: [1, 0, -0.8],
   variants: ['check', 'plus', 'x'],
   // A person beside an upright key; on hover the key turns over, its teeth swinging round.
   svg: (u) => {

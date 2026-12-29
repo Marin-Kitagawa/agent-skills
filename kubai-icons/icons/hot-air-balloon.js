@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '热气球',
   category: 'transport',
   tags: ['balloon', 'flight', 'adventure', 'sightseeing', 'sky', '气球'],
+  fit: [1.05],
   // A hot-air balloon with its basket; on hover it rises and sways gently as it climbs.
   svg: (u) => {
     const basket = rr(12.6, 20.8, 5.8, 3.6, 1.2);

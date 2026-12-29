@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '蛋糕',
   category: 'food',
   tags: ['birthday', 'party', 'celebration', 'dessert', 'anniversary', '生日'],
+  fit: [1.13, 0, -0.3],
   variants: ['heart', 'plus', 'star', 'clock'],
   // A frosted cake with one candle; the candle lights on hover.
   svg: (u) => {

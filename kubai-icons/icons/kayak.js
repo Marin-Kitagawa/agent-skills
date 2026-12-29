@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '皮划艇',
   category: 'sports',
   tags: ['kayak', 'canoe', 'paddle', 'rowing', 'water sport', 'boat', '划船'],
+  fit: [1, 0, 0.6],
   // A paddler in a kayak; on hover the paddle dips on one side, then the other.
   svg: (u) => `${back(u, TORSO, u.loS)}${back(u, circ(15.5, 5.6, 2.9), u.loS)}
     ${back(u, HULL, u.loS)}

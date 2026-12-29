@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '病毒',
   category: 'health',
   tags: ['virus', 'germ', 'infection', 'pathogen', 'covid', 'disease', '传染', '细菌'],
+  fit: [1.06],
   // A virus with knobbed spikes; on hover it turns a little and pushes its spikes out.
   svg: (u) => `<path data-n="st" ${MARK}/>
     ${Array.from({ length: N }, (_, i) => node(u, 'k' + i, 2, u.upS)).join('')}

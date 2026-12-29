@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '纸币',
   category: 'commerce',
   tags: ['money', 'cash', 'bill', 'payment', 'currency', '现金', '钞票'],
+  fit: [1.02],
   variants: ['plus', 'minus', 'check', 'x', 'up', 'down', 'right', 'sync', 'clock'],
   // Two banknotes, one on the other; on hover they fan apart as if being counted.
   svg: (u) => {

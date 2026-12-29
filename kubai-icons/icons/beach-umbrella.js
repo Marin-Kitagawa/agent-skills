@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '遮阳伞',
   category: 'travel',
   tags: ['beach', 'parasol', 'umbrella', 'vacation', 'holiday', 'summer', '海滩', '度假'],
+  fit: [1, 0, -0.5],
   // A striped beach umbrella planted in the sand; on hover it turns on its pole and sways in
   // the breeze before it stands still.
   svg: (u) => `<path data-n="u0" d="M15.5 12V22.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

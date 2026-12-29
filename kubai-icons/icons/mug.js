@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '马克杯',
   category: 'food',
   tags: ['tea', 'cup', 'drink', 'hot', 'teabag', '茶杯', '喝茶'],
+  fit: [1.12, 0, -1.2],
   variants: ['heart', 'plus'],
   // A mug of tea; on hover it is tipped up for a sip and set back down while the tea bag
   // on its string bobs up and down.

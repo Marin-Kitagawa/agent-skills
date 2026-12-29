@@ -13,8 +13,9 @@ const PHASE = [0, Math.PI / 2];
 export default defineIcon({
   name: 'whisk',
   zh: '打蛋器',
-  category: 'home',
+  category: 'kitchen',
   tags: ['beater', 'whip', 'baking', 'kitchen', 'cooking', 'mix', '搅拌', '烘焙'],
+  fit: [1.01, -1.6, 1.6],
   variants: [],
   // A balloon whisk of wire loops gathered into a narrow neck; on hover the wires turn round the handle as it beats.
   svg: (u) => `<g data-n="g"><g transform="rotate(40 15.5 12.5)">

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '花括号',
   category: 'development',
   tags: ['curly braces', 'json', 'object', 'code', 'syntax', '括号'],
+  fit: [1.04],
   // A pair of curly braces; on hover they open wider apart.
   svg: (u) => rig(u, 'l', [{ d: BRACE, fill: u.loS }]) + rig(u, 'r', [{ d: BRACE, fill: u.upS }]),
   target: (h) => ({ x: h ? 1.4 : 0 }),

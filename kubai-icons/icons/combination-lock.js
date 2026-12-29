@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '密码锁',
   category: 'security',
   tags: ['combination padlock', 'code lock', 'padlock', 'code', 'pin', 'locker', '密码挂锁', '挂锁'],
+  fit: [1.07, 0, -0.1],
   variants: ['check', 'x'],
   // lock's padlock with a code window of three masked digits in place of the keyhole; on hover
   // the digits are keyed in one after another, then the shackle lifts free and swings open.

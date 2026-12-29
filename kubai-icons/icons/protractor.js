@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '量角器',
   category: 'tools',
   tags: ['protractor', 'angle', 'degrees', 'geometry', 'measure', 'math', '角度'],
+  fit: [1.08],
   // A protractor with its degree marks; on hover it rocks on its base as if lined up on an
   // angle, then settles.
   svg: (u) => rig(u, 'p', [{ d: BODY, fill: u.loS, rule: 'evenodd' }, `<clipPath id="${u.id('t')}"><path d="${BODY}" fill-rule="evenodd"/></clipPath><path d="${TICKS}" clip-path="url(#${u.id('t')})" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/>`]),

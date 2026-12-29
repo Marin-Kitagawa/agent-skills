@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '仙人掌',
   category: 'nature',
   tags: ['cactus', 'desert', 'plant', 'succulent', 'houseplant', '多肉'],
+  fit: [1.16, 0, -1.3],
   // A potted cactus with two arms; on hover a flower opens on its top.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.loS}"/></g></g><path d="${BODY}" ${OL}/>
     <g filter="${u.hi}"><g data-n="bl"><path d="${BLOOM}" fill="${u.upS}"/></g></g><g data-n="blO"><path d="${BLOOM}" ${OL}/></g>

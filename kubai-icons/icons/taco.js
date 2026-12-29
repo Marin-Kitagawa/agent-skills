@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '塔可',
   category: 'food',
   tags: ['mexican', 'tortilla', 'fast food', 'street food', 'tuesday', '墨西哥卷饼'],
+  fit: [1.05, 0.8, -0.5],
   variants: [],
   // A folded taco shell full of filling; it rocks on its curved shell on hover.
   svg: (u) => {

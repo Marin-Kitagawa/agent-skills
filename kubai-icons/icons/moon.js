@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '月亮',
   category: 'weather',
   tags: ['night', 'dark mode', 'sleep', 'crescent', '夜间', '深色模式'],
+  fit: [1.07, 1.3, -1.2],
   variants: ['clock'],
   // A crescent moon with a lighter inner crescent; on hover it waxes a little fuller.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="m" fill="${u.loS}"/></g></g><path data-n="mO" stroke-linejoin="round" ${OL}/>

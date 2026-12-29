@@ -2,8 +2,8 @@ import { defineIcon, f, rp, rr, DEEPS, WHITE, at } from '../packages/core/src/ki
 import { rig, pose } from './_tools-dev.js';
 
 // The needle drawn level along x, point to the left, then laid at 45 degrees.
-const NEEDLE = rp([[-12.6, 0], [-2, -2], [9.6, -2], [11.6, 0], [9.6, 2], [-2, 2]], [0.3, 1, 1.8, 1.8, 1.8, 1]);
-const EYE = rr(4.4, -0.9, 5, 1.8, 0.9);
+const NEEDLE = rp([[-12.6, 0], [-2, -2.6], [9.3, -2.6], [12.2, 0], [9.3, 2.6], [-2, 2.6]], [0.3, 1, 2.4, 2.4, 2.4, 1]);
+const EYE = rr(4.2, -1.1, 5.2, 2.2, 1.1);
 const ux = Math.SQRT1_2;
 
 export default defineIcon({
@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '针线',
   category: 'tools',
   tags: ['needle', 'thread', 'sewing', 'stitch', 'mend', 'craft', '缝纫', '针'],
+  fit: [1.25, -0.7, -0.6],
   // A threaded sewing needle; on hover it pushes forward a stitch, drawing the thread after it.
   svg: (u) => `<path data-n="th" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>`
     + rig(u, 'n', [{ d: NEEDLE, fill: u.loS }, `<path d="${EYE}" ${WHITE}/>`]),

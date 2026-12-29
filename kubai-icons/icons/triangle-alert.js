@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '警告',
   category: 'interface',
   tags: ['warning', 'alert', 'caution', 'danger', 'error', '注意'],
+  fit: [1.1, 0, -1.2],
   // A warning sign that rocks on its base on hover and settles upright.
   svg: (u) => `<g data-n="sign">${back(u, SIGN)}<path d="M15.5 9.2V15" ${MARK}/><circle cx="15.5" cy="19" r="1.6" fill="#fff" data-w="fill"/></g>`,
   target: (h) => ({ o: h ? 1 : 0 }),

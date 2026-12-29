@@ -3,7 +3,7 @@ import { defineIcon, f, OL, DEEP, circ, at } from '../packages/core/src/kit.js';
 export default defineIcon({
   name: 'vinyl',
   zh: '黑胶唱片',
-  category: 'media',
+  category: 'music',
   tags: ['record', 'disc', 'lp', 'turntable', 'music', '唱片'],
   // A record with a light label and a groove sheen; on hover it spins.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 11.5)}" fill="${u.loS}"/></g></g>

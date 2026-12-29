@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '筛选',
   category: 'interface',
   tags: ['funnel', 'sort', 'refine'],
+  fit: [1.17, 0, 0.4],
   variants: ['plus', 'minus', 'check', 'x', 'cog'],
   off: true,
   // A funnel whose lines narrow and sink toward the neck on hover, as if drawn through.

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '卫星',
   category: 'science',
   tags: ['space', 'orbit', 'signal', 'broadcast', '航天', '信号'],
+  fit: [1.1, 0, -0.5],
   // A satellite with two solar panels and a dish; on hover it turns a little and sends a signal.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="g1">
       <path d="${PANEL}" fill="${u.loS}"/><path d="${DISH}" fill="${u.upS}"/><path d="${BODY}" fill="${u.upS}"/></g></g></g>

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '停车场',
   category: 'travel',
   tags: ['parking', 'park', 'car park', 'garage', 'P', '停车'],
+  fit: [1.06, 0, 1],
   // A parking sign on its post; on hover the sign spins once round the post.
   svg: (u) => `<path d="M15.5 17V23.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path data-n="s" fill="${u.loS}"/></g></g><path data-n="sO" ${OL}/>

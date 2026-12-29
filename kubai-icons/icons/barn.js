@@ -6,7 +6,7 @@ const X0 = 7.2, X1 = 23.8, MID = 16, TOP = 12.4, BOT = 23;
 export default defineIcon({
   name: 'barn',
   zh: '谷仓',
-  category: 'home',
+  category: 'buildings',
   tags: ['farm', 'ranch', 'granary', 'stable', 'countryside', 'storage', '农场', '仓房'],
   // A gambrel-roofed barn with double doors; on hover the two doors swing apart onto the
   // pale interior.

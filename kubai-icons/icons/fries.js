@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '薯条',
   category: 'food',
   tags: ['french fries', 'chips', 'fast food', 'snack', 'takeout', '炸薯条'],
+  fit: [1.08],
   variants: ['plus'],
   // A carton of fries; the fries jostle up out of the carton on hover.
   svg: (u) => {

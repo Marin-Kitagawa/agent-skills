@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '书架',
   category: 'files',
   tags: ['library', 'books', 'bookshelf', 'collection', 'reading', '图书馆'],
+  fit: [1, 0, -1.1],
   variants: ['plus', 'check', 'star', 'heart', 'search', 'sparkle'],
   // Books on a shelf; on hover the second book is drawn up out of the row.
   svg: (u) => {

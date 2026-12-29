@@ -25,6 +25,7 @@ export default defineIcon({
   zh: '汽车碰撞',
   category: 'transport',
   tags: ['crash', 'accident', 'collision', 'wreck', 'damage', 'insurance', 'car', 'wall', '车祸', '事故', '撞车'],
+  fit: [1.03, -0.5],
   variants: [],
   // A car crumpled nose first against a brick wall; on hover it rams the wall, springs back,
   // and the wall's courses shake and settle.

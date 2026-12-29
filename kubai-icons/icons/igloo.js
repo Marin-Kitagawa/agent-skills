@@ -7,8 +7,9 @@ const DOOR = 'M13.1 21V16.6A2.4 2.4 0 0 1 17.9 16.6V21Z';
 export default defineIcon({
   name: 'igloo',
   zh: '冰屋',
-  category: 'travel',
+  category: 'buildings',
   tags: ['snow house', 'arctic', 'inuit', 'ice', 'winter', 'shelter', '雪屋', '极地'],
+  fit: [1.03, 0, -0.6],
   // A snow-block dome with an arched entrance; on hover a lamp comes on inside and a wisp
   // of warm air rises from the top.
   svg: (u) => `${puff(u, 'p')}

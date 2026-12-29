@@ -1,14 +1,15 @@
 import { defineIcon, f, OL, rr, rattle, at, clamp01 } from '../packages/core/src/kit.js';
 
 // The tube is drawn upright round the origin and leant over as a whole.
-const TUBE = 'M-3.6 -10.6H3.6V7.4A3.6 3.6 0 0 1 -3.6 7.4Z';
-const LIP = rr(-5, -12.4, 10, 3, 1.4);
+const TUBE = 'M-4.5 -10.6H4.5V6.8A4.5 4.5 0 0 1 -4.5 6.8Z';
+const LIP = rr(-6.1, -12.4, 12.2, 3.2, 1.5);
 
 export default defineIcon({
   name: 'test-tube',
   zh: '试管',
   category: 'science',
   tags: ['chemistry', 'lab', 'sample', 'experiment', '化学', '实验'],
+  fit: [1.07, -1.4, 0.8],
   // A leaning test tube; on hover it is swirled, the liquid stays level and bubbles rise.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="t"><path d="${TUBE}" fill="${u.upS}"/></g></g></g>
     <g data-n="g"><clipPath id="${u.id('tt')}"><path d="${TUBE}"/></clipPath>

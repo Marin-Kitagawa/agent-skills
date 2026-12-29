@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '显微镜',
   category: 'science',
   tags: ['biology', 'lab', 'research', 'magnify', '实验', '研究'],
+  fit: [1.07, 0.5, -0.6],
   // A microscope on its stand; on hover the tube is focused down toward the stage.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${ARM}" fill="${u.loS}"/></g></g><path d="${ARM}" ${OL}/>
     <g filter="${u.hi}"><path d="${STAGE}" fill="${u.upS}"/></g><path d="${STAGE}" ${OL}/>

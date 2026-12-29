@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '日晷',
   category: 'time',
   tags: ['sundial', 'sun', 'shadow', 'ancient', 'time', '日影'],
+  fit: [1.07, 0, -1.4],
   // A sundial on its post; on hover the sun moves on and the gnomon's shadow swings
   // across the dial, lengthening as it goes.
   svg: (u) => `

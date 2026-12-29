@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '货车',
   category: 'transport',
   tags: ['delivery', 'shipping', 'lorry', 'freight', 'logistics', '卡车', '物流'],
+  fit: [1.04, 1, 0.8],
   variants: ['plus', 'check', 'x', 'clock', 'search', 'alert'],
   // A delivery truck; on hover it rolls forward, rocks on its springs and settles.
   svg: (u) => {

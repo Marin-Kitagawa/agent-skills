@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '路障',
   category: 'transport',
   tags: ['traffic cone', 'roadworks', 'construction', 'under construction', 'warning', 'cone', '施工'],
+  fit: [1.09, 0, -0.9],
   // A striped traffic cone on its base; on hover it is knocked and wobbles back upright.
   svg: (u) => `<clipPath id="${u.id('tc')}"><path d="${CONE}"/></clipPath>
     ${layer(u, 'c', CONE, u.loS, { extra: `<path d="M4 6.6H27V9.4H4ZM4 13H27V15.8H4Z" fill="#fff" clip-path="url(#${u.id('tc')})"/>` })}

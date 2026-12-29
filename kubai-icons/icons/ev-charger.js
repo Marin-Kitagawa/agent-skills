@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '充电桩',
   category: 'transport',
   tags: ['charging station', 'electric vehicle', 'ev', 'charge', 'plug', '新能源', '充电'],
+  fit: [1.03],
   variants: ['check', 'clock', 'alert'],
   // A charging post with its plug on a cable; on hover the plug rises on its cable, the charge
   // rises on its screen and the bolt on it swells with a pulse.

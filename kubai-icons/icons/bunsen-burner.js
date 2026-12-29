@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '本生灯',
   category: 'science',
   tags: ['burner', 'flame', 'gas', 'lab', 'chemistry', 'heat', '酒精灯', '实验室'],
+  fit: [1.02, 1.1],
   // A Bunsen burner with a side gas inlet, alight at its mouth; on hover the air hole opens and the flame stands taller and flickers.
   svg: (u) => `${layer(u, 'f', FLAME, u.upS, { extra: `<path d="${CORE}" ${DEEP}/>` })}
     ${solid(u, rr(4.2, 15.4, 10, 3.4, 1.7), u.upS)}

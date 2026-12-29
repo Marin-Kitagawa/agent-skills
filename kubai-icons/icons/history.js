@@ -18,6 +18,7 @@ export default defineIcon({
   zh: '历史记录',
   category: 'time',
   tags: ['history', 'recent', 'past', 'log', 'undo', 'activity', '最近'],
+  fit: [1.22, 0.7, 0.8],
   // A clock ringed by an arrow running back round it; on hover the arrow turns
   // anticlockwise round the clock and the hands run back a quarter hour with it.
   svg: (u) => `

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '路灯',
   category: 'travel',
   tags: ['streetlight', 'lamp post', 'road', 'lighting', 'night', 'lantern', '街灯'],
+  fit: [1.05],
   // A tall street lamp whose pole forks into two arms, each carrying a head; on hover both come on and light the road.
   svg: (u) => `<path data-n="bm" d="${beam(HL) + beam(HR)}" data-t="fill:#D3E2FC" opacity="0"/>
     <path d="M15.5 22V9.6C15.5 5.4 14 3.4 9.4 3.4M15.5 9.6C15.5 5.4 17 3.4 21.6 3.4" fill="none" stroke-width="2.4" stroke-linecap="round" ${DEEPS}/>

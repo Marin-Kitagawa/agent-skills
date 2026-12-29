@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '空调',
   category: 'home',
   tags: ['air conditioning', 'ac', 'cooling', 'climate', 'wall unit', '冷气', '制冷'],
+  fit: [1.05, 0, 1.3],
   variants: ['cog', 'clock', 'check'],
   off: true,
   // A wall-mounted air conditioner; on hover cold air blows from its vent, one stream after another.

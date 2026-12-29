@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '听诊器',
   category: 'health',
   tags: ['doctor', 'medical', 'checkup', 'diagnosis', 'clinic', '医生'],
+  fit: [1.13],
   // A stethoscope; on hover its chest piece is lifted to listen, the tube following.
   svg: (u) => `
     <path d="M6 3.4V9C6 13 7.6 15.6 9.2 15.6C10.8 15.6 12.4 13 12.4 9V3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/>

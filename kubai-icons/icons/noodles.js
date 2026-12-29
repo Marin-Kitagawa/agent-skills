@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '面条',
   category: 'food',
   tags: ['ramen', 'chopsticks', 'bowl', 'pasta', 'noodle', 'asian', '拉面', '筷子'],
+  fit: [1.03],
   variants: ['heart', 'clock'],
   // A bowl of noodles; on hover the chopsticks lift a few strands up out of the broth.
   svg: (u) => {

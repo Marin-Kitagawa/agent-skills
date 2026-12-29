@@ -4,8 +4,9 @@ import { battery, level } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-full',
   zh: '电量满',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'full', 'charged', 'power', '满电'],
+  fit: [1.06],
   variants: ['check', 'bolt'],
   // A fully charged battery; on hover a broad gleam and a thin one run across its charge.
   svg: (u) => `${battery(u)}

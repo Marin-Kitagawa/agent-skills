@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '寿司',
   category: 'food',
   tags: ['nigiri', 'japanese', 'salmon', 'fish', 'rice', 'asian', '日料'],
+  fit: [1.09, 0, -2.7],
   variants: ['heart'],
   // A piece of salmon nigiri on its block of rice; it jiggles on hover.
   svg: (u) => {

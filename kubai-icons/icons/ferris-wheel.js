@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '摩天轮',
   category: 'travel',
   tags: ['amusement park', 'fair', 'ride', 'theme park', 'attraction', '游乐园'],
+  fit: [1.05],
   // A Ferris wheel on its stand; on hover it turns, its cabins hanging level as they go.
   svg: (u) => {
     const ring = circ(CX, CY, RO);

@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '滑板车',
   category: 'transport',
   tags: ['kick scooter', 'e-scooter', 'ride', 'micromobility', '电动滑板车'],
+  fit: [1.22, 0.5, -1.6],
   variants: ['check', 'clock'],
   // A kick scooter; on hover it glides forward, overshoots a little and settles.
   svg: (u) => {

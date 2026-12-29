@@ -1,12 +1,13 @@
 import { defineIcon, f, OL, DEEPS, circ, at } from '../packages/core/src/kit.js';
 
-const node = (u, n, fill) => `<g data-n="${n}"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(0, 0, 3.2)}" fill="${fill}"/></g></g><path d="${circ(0, 0, 3.2)}" ${OL}/></g>`;
+const node = (u, n, fill) => `<g data-n="${n}"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(0, 0, 3.7)}" fill="${fill}"/></g></g><path d="${circ(0, 0, 3.7)}" ${OL}/></g>`;
 
 export default defineIcon({
   name: 'git-branch',
   zh: '分支',
   category: 'development',
   tags: ['branch', 'version control', 'fork', 'repository', 'git', '版本'],
+  fit: [1.07, 0.9, 0.6],
   // A main line with a branch curving off it; on hover the branch grows further out.
   svg: (u) => `<path d="M9.4 4.6V20.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <path data-n="bl" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

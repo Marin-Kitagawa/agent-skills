@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '编辑',
   category: 'text',
   tags: ['edit', 'write', 'draw', 'pen'],
+  fit: [1.14, -1.1, 0.6],
   variants: ['plus', 'check', 'x', 'sparkle', 'lock'],
   off: true,
   // A pencil that writes a line on hover.
@@ -12,9 +13,9 @@ export default defineIcon({
     // Back to front, each piece with its own outline: the tip runs on under the body and the
     // body under the cap, so every seam shows one outline. Shadow and glow stay outside the
     // turn, so the light still comes from above.
-    const tip = rp([[21.1, 9.6], [22.1, 9.6], [28.4, 13], [22.1, 16.4], [21.1, 16.4]], [0, 0, 0.9, 0, 0]);
-    const body = rp(R(7.1, 9.6, 15, 6.8), [0.8, 0, 0, 0.8]), cap = rr(2.8, 9.6, 4.7, 6.8, 2);
-    const piece = (n, d, fill) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="${n}" d="${d}" fill="${fill}"/></g></g><path data-n="${n}O" d="${d}" ${OL}/>`;
+    const tip = rp([[21.1, 8.7], [22.1, 8.7], [28.6, 13], [22.1, 17.3], [21.1, 17.3]], [0, 0, 0.9, 0, 0]);
+    const body = rp(R(7.1, 8.7, 15, 8.6), [0.8, 0, 0, 0.8]), cap = rr(2.8, 8.7, 4.7, 8.6, 2.2);
+    const piece = (n, d, fill) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="${n}" d="${d}" fill="${fill}"/></g></g><path data-n="${n}O" d="${d}" ${OL} stroke-linejoin="round"/>`;
     return `<path data-n="ink" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
       ${piece('t', tip, u.upS)}${piece('b', body, u.loS)}${piece('c', cap, u.upS)}`;
   },

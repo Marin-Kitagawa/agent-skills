@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '雪橇',
   category: 'sports',
   tags: ['sledge', 'sleigh', 'toboggan', 'snow', 'winter', 'sledding', '滑雪橇'],
+  fit: [1.06, 0, -0.2],
   // A sled with a curled runner; on hover it tips onto a slope and slides forward.
   svg: (u) => `<g data-n="g">
     <path d="M8.6 12.8V18M19 12.8V18" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '复制',
   category: 'text',
   tags: ['duplicate', 'clone', 'paste'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x'],
   // Two sheets; the copy slides out from the original on hover.
   svg: (u) => {

@@ -9,8 +9,9 @@ const SETA = blade(0) + blade(2), SETB = blade(1) + blade(3);
 export default defineIcon({
   name: 'pinwheel',
   zh: '纸风车',
-  category: 'sports',
+  category: 'games',
   tags: ['windmill', 'toy', 'spin', 'wind', 'summer', 'kids', '玩具', '纸风车'],
+  fit: [1.04, 0, 0.4],
   // A paper pinwheel on a stick; on hover the wind spins it round once.
   svg: (u) => `<path d="M15.5 13V24.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="a"><path d="${SETA}" fill="${u.loS}"/></g></g></g>

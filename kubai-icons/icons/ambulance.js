@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '救护车',
   category: 'health',
   tags: ['ambulance', 'emergency', 'paramedic', 'hospital', 'rescue', '急救', '120'],
+  fit: [1.04, 0.5, 0.1],
   // An ambulance with a cross on its side and a beacon on the roof; on hover it rolls
   // forward, rocks on its springs and settles.
   svg: (u) => {

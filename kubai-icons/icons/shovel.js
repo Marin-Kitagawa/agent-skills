@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '铲子',
   category: 'tools',
   tags: ['dig', 'spade', 'garden', 'earth', '挖掘'],
+  fit: [1.06, -0.6, 0.8],
   // A spade; on hover it pushes into the ground and levers back to lift a load.
   svg: (u) => rig(u, 's', [{ d: SHAFT, fill: u.loS }, { d: GRIP, fill: u.upS }, { d: BLADE, fill: u.upS }]),
   target: (h) => ({ o: h ? 1 : 0 }),

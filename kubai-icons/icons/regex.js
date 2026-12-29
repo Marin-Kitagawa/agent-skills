@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '正则表达式',
   category: 'development',
   tags: ['regular expression', 'pattern', 'match', 'search', 'wildcard', '正则', '通配符'],
+  fit: [1.2],
   // The dot and star of a regular expression; on hover the star spins round one arm.
   svg: (u) => rig(u, 'd', [{ d: DOT, fill: u.upS }]) + rig(u, 's', [{ d: ASTER, fill: u.loS }]),
   target: (h) => ({ a: h ? 60 : 0 }),

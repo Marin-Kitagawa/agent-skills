@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '扫地机',
   category: 'home',
   tags: ['cleaning robot', 'side brush', 'sweeper', 'lidar', 'smart home', '扫地机器人', '清洁机器人'],
+  fit: [1, 0, -0.7],
   variants: ['check', 'x', 'clock', 'bolt'],
   // A flat round cleaning robot seen from slightly above, with a sensor turret, a button and a
   // small side brush; on hover the brush spins and the robot drives forward.

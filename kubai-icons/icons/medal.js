@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '奖牌',
   category: 'sports',
   tags: ['prize', 'winner', 'olympic', 'achievement', 'gold', '金牌'],
+  fit: [1.11],
   // A medal on a crossed ribbon; on hover it swings from the ribbon and settles.
   svg: (u) => `${layer(u, 'sl', STRAP_L, u.upS, { sh: false })}${layer(u, 'sr', STRAP_R, u.loS, { sh: false })}
     ${layer(u, 'd', circ(15.5, 15.4, 7.8), u.loS)}

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '锯子',
   category: 'tools',
   tags: ['handsaw', 'cut', 'wood', 'carpentry', '木工'],
+  fit: [1, -0.9, -1.2],
   // A hand saw; on hover it saws back and forth and comes to rest.
   svg: (u) => rig(u, 's', [{ d: BLADE, fill: u.loS }, { d: HANDLE, fill: u.upS }]),
   target: (h) => ({ o: h ? 1 : 0 }),

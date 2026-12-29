@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '合同',
   category: 'files',
   tags: ['contract', 'agreement', 'sign', 'signature', 'legal', 'deal', '协议'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'alert', 'info', 'clock', 'lock', 'search', 'sync', 'sparkle'],
   badgeAt: [22.6, 6.6],
   // A page with terms and a signature line; on hover it gets signed with a large hand.

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '指纹',
   category: 'security',
   tags: ['touch id', 'biometric', 'identity', 'unlock', 'scan', '指纹识别'],
+  fit: [1.03],
   // A fingertip pad with its ridges; on hover the ridges are traced again from end to end.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${PAD}" fill="${u.loS}"/></g></g>

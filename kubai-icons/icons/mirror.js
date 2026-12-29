@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '镜子',
   category: 'home',
   tags: ['vanity', 'reflection', 'makeup', 'bathroom', 'dressing', 'beauty', '化妆镜'],
+  fit: [1.05, 0, 0.6],
   variants: [],
   // A round vanity mirror on a stand; on hover it swivels on its stand and back while a glint
   // of light sweeps across the glass.

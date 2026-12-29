@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '压缩文件',
   category: 'files',
   tags: ['zip', 'archive', 'compressed', 'rar', 'package', '压缩包'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A zipped page; the zipper pull slides down on hover.
   svg: (u) => typedPage(u, `<path d="${TEETH}" ${WHITE}/>

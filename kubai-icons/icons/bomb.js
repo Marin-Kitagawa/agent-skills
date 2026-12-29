@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '炸弹',
   category: 'interface',
   tags: ['crash', 'error', 'fatal', 'explode', 'boom', 'danger', 'cartoon bomb', '崩溃', '报错'],
+  fit: [1.04],
   variants: ['x', 'alert'],
   // A round cartoon bomb with a lit fuse; on hover the fuse burns down and its spark flares.
   svg: (u) => `<path data-n="fz" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

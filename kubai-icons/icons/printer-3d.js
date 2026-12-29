@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '3D 打印机',
   category: 'devices',
   tags: ['3d printer', 'additive', 'fabrication', 'maker', 'print', '三维打印'],
+  fit: [0.96],
   variants: ['check', 'x', 'clock', 'cog'],
   // A 3D printer in its frame; on hover the nozzle moves to and fro as the part grows layer by layer.
   svg: (u) => `${back(u, rr(4.6, 1.8, 21.8, 21.2, KR))}

@@ -3,8 +3,9 @@ import { defineIcon, KR, f, OL, R, rp, rr, at } from '../packages/core/src/kit.j
 export default defineIcon({
   name: 'home',
   zh: '主页',
-  category: 'home',
+  category: 'buildings',
   tags: ['house', 'start', 'main', 'building'],
+  fit: [1.07, 0, -1],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'lock', 'search', 'cog', 'sparkle'],
   // The new-tab home: a house whose door swings out past its hinge on hover, leaving the
   // doorway open.

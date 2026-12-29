@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '冰雹',
   category: 'weather',
   tags: ['hail', 'sleet', 'ice', 'storm', 'weather'],
+  fit: [1, 0, -0.6],
   // Hailstones under a cloud; on hover they drop out and new ones fall from the cloud.
   svg: (u) => sky(u, STONES.map(([x, y], i) => `<g data-n="d${i}"><g filter="${u.hi}"><path d="${circ(x, y, 2.1)}" fill="${u.upS}"/></g><path d="${circ(x, y, 2.1)}" ${OL}/></g>`).join('')),
   target: (h) => ({ o: h ? 1 : 0 }),

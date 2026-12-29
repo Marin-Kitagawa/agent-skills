@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '卷尺',
   category: 'tools',
   tags: ['measure', 'tape', 'length', 'size', '测量'],
+  fit: [1.06, 1.4],
   // A tape measure; on hover more tape is pulled out by its hook.
   svg: (u) => `<g data-n="tp"><g filter="${u.hi}"><path data-n="tf" fill="${u.upS}"/></g><path data-n="to" ${OL}/>
       <path data-n="hk" fill="${u.loS}"/><path data-n="hko" ${OL}/></g>

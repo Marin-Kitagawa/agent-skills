@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '升降桌',
   category: 'home',
   tags: ['sit stand desk', 'adjustable desk', 'desk', 'workstation', 'office', 'ergonomics', '站立办公', '书桌', '办公桌'],
+  fit: [1, 0, 0.4],
   variants: [],
   // A standing desk with a monitor on it; on hover the top rises on its telescoping legs.
   svg: (u) => `${LEGS.map((x, i) => `<path data-n="c${i}" ${DEEP}/>${back(u, rr(x - 2, SLEEVE, 4, 5.2, 0.8))}<path d="${rr(x - 4, 21.6, 8, 2.4, 1.2)}" ${DEEP}/>`).join('')}

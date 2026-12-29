@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '保龄球',
   category: 'sports',
   tags: ['bowling', 'pin', 'ball', 'strike', 'game'],
+  fit: [1.07, 0.9, -0.7],
   // A bowling ball in front of a pin; on hover the ball rolls into it and the pin tips over.
   svg: (u) => `${layer(u, 'p', PIN, u.upS, { extra: `<path d="M19 8.6H22.2" class="ln" ${DEEPS}/>` })}
     ${layer(u, 'b', circ(0, 0, 7), u.loS, { extra: HOLES.map((q) => `<circle cx="${q[0]}" cy="${q[1]}" r="1.25" ${DEEP}/>`).join('') })}`,

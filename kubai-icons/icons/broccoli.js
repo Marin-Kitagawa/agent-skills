@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '西兰花',
   category: 'food',
   tags: ['vegetable', 'veggie', 'healthy', 'vegan', 'greens', '蔬菜', '花椰菜'],
+  fit: [1.09],
   variants: [],
   // A head of broccoli on its stalk; the florets sway on the stalk on hover.
   svg: (u) => {

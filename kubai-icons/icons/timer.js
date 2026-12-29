@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '计时器',
   category: 'time',
   tags: ['countdown', 'timer', 'remaining', 'duration', '倒计时'],
+  fit: [1.03],
   // A countdown timer showing the time left as a wedge; on hover it counts down and
   // the wedge shrinks behind the hand.
   svg: (u) => `

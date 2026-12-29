@@ -12,6 +12,7 @@ export default nudge(defineIcon({
   zh: '多个标签',
   category: 'commerce',
   tags: ['tags', 'labels', 'categories', 'price tags', 'keywords', '标签'],
+  fit: [1.18, 0.1, 0.2],
   variants: ['plus', 'minus', 'check', 'x', 'search'],
   // Two hanging tags, one behind the other; on hover they swing, the back one lagging behind.
   svg: (u) => tag(u, 'b', u.loS) + tag(u, 'f', u.upS),

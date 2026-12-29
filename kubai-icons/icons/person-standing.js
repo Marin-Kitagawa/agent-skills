@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '站立的人',
   category: 'people',
   tags: ['person', 'human', 'figure', 'body', 'stand', 'pedestrian', '人'],
+  fit: [1.11, 0, -0.6],
   // A standing figure; on hover it raises one arm and waves.
   svg: (u) => {
     const torso = rp(R(11.8, 10.8, 7.4, 6.8), [3, 3, 0.6, 0.6]);

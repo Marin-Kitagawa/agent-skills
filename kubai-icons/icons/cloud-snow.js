@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '下雪',
   category: 'weather',
   tags: ['snow', 'snowy', 'winter', 'weather', '雪天'],
+  fit: [1.04, 0, 0.5],
   // Snow under a cloud; on hover the flakes drift down, swaying, and fresh ones follow.
   svg: (u) => sky(u, FLAKES.map(([x, y], i) => `<circle data-n="d${i}" cx="${x}" cy="${y}" r="1.9" ${DEEP}/>`).join('')),
   target: (h) => ({ o: h ? 1 : 0 }),

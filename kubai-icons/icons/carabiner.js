@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '登山扣',
   category: 'travel',
   tags: ['carabiner', 'clip', 'climbing', 'hook', 'keyring', 'outdoor', 'gear', '挂扣', '攀岩'],
+  fit: [1.1],
   // A carabiner with its gate shut; on hover the gate swings in on its hinge.
   svg: (u) => `${layer(u, 'ring', RING, u.loS)}${layer(u, 'g', GATE, u.upS, { sh: false })}`,
   target: (h) => ({ a: h ? 28 : 0 }),

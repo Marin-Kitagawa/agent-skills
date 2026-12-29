@@ -9,7 +9,7 @@ const PINS = [8.9, 13.9, 18.9].map((x) => rp([[x, 20.4], [x + 3.2, 20.4], [x + 3
 export default defineIcon({
   name: 'game-cartridge',
   zh: '游戏卡带',
-  category: 'devices',
+  category: 'games',
   tags: ['cartridge', 'retro game', 'console', 'rom', 'video game', 'cart', '卡带', '游戏卡'],
   variants: ['plus', 'check', 'star'],
   // A game cartridge with a bevelled shell, a label and edge contacts; on hover it seats a

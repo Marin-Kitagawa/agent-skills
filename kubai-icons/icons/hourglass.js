@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '沙漏',
   category: 'time',
   tags: ['sand timer', 'wait', 'loading', 'pending', 'time', '等待'],
+  fit: [1.03],
   // An hourglass with sand in both bulbs; on hover it is turned over and the sand
   // settles again.
   svg: (u) => `<clipPath id="${u.id('gl')}"><path d="${GLASS}"/></clipPath>

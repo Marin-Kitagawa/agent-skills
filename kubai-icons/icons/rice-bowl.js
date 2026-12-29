@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '米饭',
   category: 'food',
   tags: ['rice', 'bowl', 'meal', 'lunch', 'asian', 'dinner', '饭碗', '盖饭'],
+  fit: [1.09, 0, -0.2],
   variants: ['heart', 'clock'],
   // A bowl heaped with rice; steam rises from it on hover.
   svg: (u) => {

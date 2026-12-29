@@ -23,7 +23,7 @@ export default defineIcon({
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const s = wave(p.o, strikes);
-    at(E.car, { transform: `translate(${f(-2.7 * s)} 0)` });
+    at(E.car, { transform: `translate(${f(-1.6 * s)} 0)` });
     at(E.ink, { d: `M12.4 4.4H${f(16 + 2.7 * s)}` });
   }
 });

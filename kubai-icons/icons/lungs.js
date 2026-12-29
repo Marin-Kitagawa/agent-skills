@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '肺',
   category: 'health',
   tags: ['lungs', 'breathe', 'respiratory', 'breath', 'pulmonary', '呼吸', '肺部'],
+  fit: [1.07],
   // A pair of lungs on the windpipe; on hover they fill with a breath and swell.
   svg: (u) => `<path d="M15.5 2.2V10.6M15.5 9.6Q15.5 12.2 12 13.2M15.5 9.6Q15.5 12.2 19 13.2" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g data-n="l"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${LOBE}" fill="${u.loS}"/></g></g><path d="${LOBE}" ${OL}/></g>

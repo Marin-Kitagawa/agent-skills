@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '雾',
   category: 'weather',
   tags: ['fog', 'mist', 'haze', 'foggy', 'weather', '雾霾'],
+  fit: [1, 0, -0.6],
   // Two bands of fog under a cloud; on hover they drift well apart sideways.
   svg: (u) => sky(u, `<path data-n="f1" fill="none" stroke-width="2.8" stroke-linecap="round" ${DEEPS}/>
     <path data-n="f2" fill="none" stroke-width="2.8" stroke-linecap="round" ${DEEPS}/>`),

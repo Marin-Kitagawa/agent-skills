@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '帆船',
   category: 'transport',
   tags: ['sailing', 'yacht', 'boat', 'sea', 'regatta', '航海'],
+  fit: [1.06],
   variants: ['check'],
   // A sailboat; on hover its sails fill with wind and it heels over a little.
   svg: (u) => {

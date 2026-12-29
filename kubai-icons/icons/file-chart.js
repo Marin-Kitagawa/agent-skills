@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '报表文件',
   category: 'files',
   tags: ['report', 'chart', 'analytics', 'statistics', 'graph', '报表'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page carrying a bar chart whose bars move to new values on hover.
   svg: (u) => typedPage(u, '<path data-n="b1" fill="#fff" data-w="fill"/><path data-n="b2" fill="#fff" data-w="fill"/><path data-n="b3" fill="#fff" data-w="fill"/>'),

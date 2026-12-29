@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '火星车',
   category: 'science',
   tags: ['rover', 'planetary rover', 'space exploration', 'curiosity', 'space', '探测车', '火星探测'],
+  fit: [1.02],
   // A six-wheeled rover with a tall camera mast; on hover it rolls forward, each wheel riding over the ground, and the camera looks ahead.
   svg: (u) => `<g data-n="g">
     ${WX.map((x, i) => `<path data-n="w${i}" d="${circ(x, WY, WR)}" ${DEEP}/>`).join('')}

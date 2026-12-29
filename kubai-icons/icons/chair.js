@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '椅子',
   category: 'home',
   tags: ['seat', 'furniture', 'dining chair', 'sit', 'seating', 'reservation', '座位', '家具'],
+  fit: [1.1, 0.8],
   variants: ['plus', 'check'],
   // A wooden chair seen from the side; it tips back on its rear legs on hover.
   svg: (u) => {

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '冲浪板',
   category: 'sports',
   tags: ['surf', 'surfing', 'board', 'beach', 'wave', 'water sport', '冲浪'],
+  fit: [1.24, 0.5],
   // A surfboard with a tail pad; on hover it rides up a wave, rocking, and levels out.
   svg: (u) => `<clipPath id="${u.id('sb')}"><path d="${BOARD}"/></clipPath>
     ${layer(u, 'b', BOARD, u.loS, { extra: `<path d="M-6 -6.6H6V-4.2H-6Z" fill="#fff" clip-path="url(#${u.id('sb')})"/>` })}

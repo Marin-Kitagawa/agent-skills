@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '硬币堆',
   category: 'commerce',
   tags: ['money', 'cash', 'savings', 'stack', 'balance', '零钱'],
+  fit: [1.09, 0.5, -1.7],
   variants: ['plus', 'minus', 'check', 'x', 'up', 'down', 'sync', 'clock'],
   // Two stacks of coins; on hover one more coin drops onto the front stack.
   svg: (u) => `${[16.8, 13.2, 9.6, 6].map((y) => back(u, slab(4.4, y), u.loS)).join('')}

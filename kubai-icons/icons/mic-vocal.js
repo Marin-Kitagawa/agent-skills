@@ -9,8 +9,9 @@ const HANDLE = rp([[12.8, 9.4], [18.2, 9.4], [17.2, 23], [13.8, 23]], [0.4, 0.4,
 export default nudge(defineIcon({
   name: 'mic-vocal',
   zh: '手持麦克风',
-  category: 'media',
+  category: 'music',
   tags: ['microphone', 'karaoke', 'sing', 'vocal', 'podcast', 'stage', '话筒', '唱歌'],
+  fit: [1.24, -0.5, 0.3],
   off: true,
   // A handheld stage microphone; on hover it is raised and tipped toward the singer.
   svg: (u) => `<clipPath id="${u.id('h')}"><path d="${HEAD}"/></clipPath>

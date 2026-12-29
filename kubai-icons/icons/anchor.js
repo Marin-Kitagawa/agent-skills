@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '锚',
   category: 'travel',
   tags: ['harbor', 'port', 'marine', 'sea', 'boat', 'dock', '港口'],
+  fit: [1.17],
   // An anchor hanging from its ring; on hover it sways, each swing smaller, and settles.
   svg: (u) => {
     const body = rr(14.3, 6.6, 2.4, 15.4, 1.2) + arms();

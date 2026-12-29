@@ -11,7 +11,7 @@ const CAGE = rr(7.4, 7, 16.2, 14.4, KR), BASE = rr(6, 20.4, 19, 3.2, 1.6);
 export default defineIcon({
   name: 'bird-cage',
   zh: '鸟笼',
-  category: 'home',
+  category: 'animals',
   tags: ['birdcage', 'cage', 'pet bird', 'parrot', 'canary', 'pet', '笼子', '宠物鸟', '鹦鹉'],
   variants: ['heart'],
   // A bird cage hanging from its ring; on hover it swings on the ring and settles.

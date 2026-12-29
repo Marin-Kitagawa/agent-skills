@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '派',
   category: 'food',
   tags: ['dessert', 'bakery', 'lattice', 'slice', 'apple pie', 'pastry', '馅饼', '甜点'],
+  fit: [1.05],
   variants: ['heart'],
   // A lattice pie in its tin seen from above the rim; on hover steam rises from it.
   svg: (u) => {

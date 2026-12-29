@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '金库',
   category: 'security',
   tags: ['bank vault', 'vault door', 'strongroom', 'secure storage', 'reserve', '金库门', '保险库'],
+  fit: [1.03],
   variants: ['check', 'lock', 'x'],
   // A round bank-vault door on two hinges; on hover its handle wheel is turned a third of the way round.
   svg: (u) => {

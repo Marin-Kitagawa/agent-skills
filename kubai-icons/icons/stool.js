@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '凳子',
   category: 'home',
   tags: ['seat', 'bar stool', 'furniture', 'kitchen', 'sit', '板凳', '吧凳', '家具'],
+  fit: [1, 0, 0.5],
   // A wooden stool; it gives under a sitter's weight on hover and springs back.
   svg: (u) => {
     const a = rp([[8.8, 5], [12.2, 5], [9.6, 24], [6.2, 24]], [0, 0, 1.2, 1.2]), b = rp([[18.8, 5], [22.2, 5], [24.8, 24], [21.4, 24]], [0, 0, 1.2, 1.2]);

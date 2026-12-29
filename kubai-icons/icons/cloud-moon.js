@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '夜间多云',
   category: 'weather',
   tags: ['night', 'cloudy night', 'partly cloudy', 'moon', 'cloud', 'weather'],
+  fit: [1.07],
   // A crescent moon behind a cloud comes out on hover as the cloud drifts aside.
   svg: (u) => `<g data-n="moon"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${MOON}" fill="${u.loS}"/></g></g><path d="${MOON}" stroke-linejoin="round" ${OL}/></g>
     <g data-n="cl"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${CL}" fill="${u.upS}"/></g></g><path d="${CL}" ${OL}/></g>`,

@@ -3,8 +3,9 @@ import { defineIcon, KR, CR, f, OL, DEEPS, SOFT, R, rp, rr, at } from '../packag
 export default defineIcon({
   name: 'warehouse',
   zh: '仓库',
-  category: 'home',
+  category: 'buildings',
   tags: ['storage', 'depot', 'inventory', 'logistics', 'garage', '库房'],
+  fit: [1.02, 0, -1.4],
   variants: ['plus', 'check', 'search', 'lock'],
   // A gabled warehouse whose roller door rolls up on hover, showing a crate inside.
   svg: (u) => {

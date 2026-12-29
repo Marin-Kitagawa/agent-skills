@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '笔记本电脑',
   category: 'devices',
   tags: ['notebook', 'computer', 'macbook', 'pc', '电脑'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'alert', 'info', 'lock', 'search', 'sync', 'cog', 'down', 'up', 'sparkle'],
   // A laptop whose lid opens wider on hover, showing more of the screen.
   svg: (u) => {

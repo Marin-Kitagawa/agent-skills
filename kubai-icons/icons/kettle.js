@@ -8,8 +8,9 @@ const BODY = rp([[10, 8.2], [21, 8.2], [24.2, 23.4], [6.8, 23.4]], [2.8, 2.8, KR
 export default nudge(defineIcon({
   name: 'kettle',
   zh: '水壶',
-  category: 'home',
+  category: 'kitchen',
   tags: ['teakettle', 'boil', 'kitchen', 'tea', 'hot water', 'stove', '烧水壶', '茶壶'],
+  fit: [1.07, -0.3],
   variants: [],
   // A stovetop kettle; on the boil, its lid jumps and rattles and a tall wisp of steam rises
   // from its spout on hover.

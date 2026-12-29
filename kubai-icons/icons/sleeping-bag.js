@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '睡袋',
   category: 'travel',
   tags: ['sleeping bag', 'camping', 'sleep', 'tent', 'outdoor', 'night', 'rest', '露营', '野营'],
+  fit: [1.06],
   // Someone in a sleeping bag with the cover turned down; on hover the cover is pulled up
   // to the chin.
   svg: (u) => `${layer(u, 'sh', SHELL, u.loS, { extra: `<path d="${LINING}" fill="#fff"/>` })}

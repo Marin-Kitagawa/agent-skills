@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '投影幕布',
   category: 'devices',
   tags: ['pull-down screen', 'roller screen', 'presentation', 'cinema', 'home theater', 'projection', '幕布', '投影屏'],
+  fit: [1.03, 0, 1.8],
   variants: ['check', 'x'],
   // A roller screen hanging from its housing by a pull cord and ring; on hover it is drawn further down.
   svg: (u) => `<path data-n="cd" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

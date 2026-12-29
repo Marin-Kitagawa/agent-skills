@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '标签组',
   category: 'interface',
   tags: ['tabs', 'cards', 'stack', 'group'],
+  fit: [1.04],
   variants: ['plus', 'x'],
   // Two tabs of one group; hover spreads them apart.
   svg: (u) => {

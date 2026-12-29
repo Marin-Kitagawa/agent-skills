@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '密钥',
   category: 'security',
   tags: ['key', 'password', 'access', 'credential', 'api key', '钥匙'],
+  fit: [1.1, 0.6, 0.5],
   variants: ['plus', 'check', 'x', 'sync'],
   // A round-headed key; on hover it slides into the lock and turns over.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g transform="${PLACE}"><g data-n="k">

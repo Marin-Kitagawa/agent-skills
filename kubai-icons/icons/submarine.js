@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '潜水艇',
   category: 'transport',
   tags: ['sub', 'u-boat', 'underwater', 'navy', 'periscope', 'deep sea', '潜艇'],
+  fit: [1.04, 0, -1],
   // A submarine with portholes; on hover the periscope rises and bubbles stream upward.
   svg: (u) => `<g data-n="t">${puff(u, 'p')}${puff(u, 'q')}
     <path d="${rp([[2.8, 11.6], [7.4, 14.4], [7.4, 18.6], [2.8, 21.4]], [0.8, 0, 0, 0.8])}" fill="${u.pure('#2F6FE0')}"/>

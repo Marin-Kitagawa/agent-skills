@@ -10,7 +10,7 @@ const VALVES = [8.6, 13.6, 18.6];
 export default defineIcon({
   name: 'trumpet',
   zh: '小号',
-  category: 'media',
+  category: 'music',
   tags: ['horn', 'brass', 'instrument', 'fanfare', 'music', 'jazz', '铜管', '乐器'],
   // A trumpet with a flared bell and three valves; on hover the valves go down one after another and the bell lifts.
   svg: (u) => `<g data-n="g">

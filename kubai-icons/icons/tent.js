@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '帐篷',
   category: 'travel',
   tags: ['camping', 'camp', 'outdoor', 'campsite', '露营'],
+  fit: [1.08, 0, -1.6],
   // A tent with its door flap closed; on hover the flap is drawn back to one side.
   svg: (u) => {
     const body = rp([[15.5, 2.4], [27.6, 22.6], [3.4, 22.6]], [2, 1.6, 1.6]);

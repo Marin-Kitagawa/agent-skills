@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '烧杯',
   category: 'science',
   tags: ['chemistry', 'lab', 'measure', 'experiment', '化学', '实验'],
+  fit: [1.04],
   variants: ['sparkle', 'check', 'alert'],
   // A lipped beaker with two graduation marks; on hover it rocks on its foot, the liquid
   // sloshes against the swing and both settle level.

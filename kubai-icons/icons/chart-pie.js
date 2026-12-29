@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '饼图',
   category: 'charts',
   tags: ['chart', 'pie', 'share', 'proportion', 'statistics', 'analytics', '占比'],
+  fit: [1.14, 0.9, -0.9],
   variants: ['plus', 'x', 'search', 'cog'],
   // A pie chart; on hover one slice slides out of the pie.
   svg: (u) => {

@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '认证',
   category: 'interface',
   tags: ['verified', 'badge-check', 'seal', 'rosette', 'certified', 'approved', '徽章'],
+  fit: [1.05],
   // A seal of approval; on hover it turns one scallop past and back, and its upright tick is
   // written again, like badge-verified.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="seal"><path d="${SEAL}" fill="${u.loS}"/></g></g></g>

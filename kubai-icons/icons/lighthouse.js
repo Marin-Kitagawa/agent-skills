@@ -7,8 +7,9 @@ const BEAM = 'M13 6.2L2.8 3.4V10.6L13 8.2ZM18 6.2L28.2 3.4V10.6L18 8.2Z';
 export default defineIcon({
   name: 'lighthouse',
   zh: '灯塔',
-  category: 'travel',
+  category: 'buildings',
   tags: ['beacon', 'coast', 'harbor', 'sea', 'navigation', 'guide', '海岸'],
+  fit: [1.15],
   // A striped lighthouse under its lantern; on hover the lamp casts beams to both sides.
   svg: (u) => `<path data-n="bm" d="${BEAM}" ${SOFT}/>
     ${back(u, rr(12.2, 3.4, 6.6, 6.4, 0.6), u.loS)}

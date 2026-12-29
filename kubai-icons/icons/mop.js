@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '拖把',
   category: 'home',
   tags: ['clean', 'floor', 'wash', 'housework', 'wet', '拖地', '打扫', '清洁'],
+  fit: [1, 0, -1.9],
   // An upright string mop with fat hanging strands; on hover it pushes side to side and the strands drag behind.
   svg: (u) => `<g data-n="g"><path d="M15.5 1V9" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/></g>
       ${STRANDS.map(([i], n) => (Math.abs(i) === 1 ? liveFront : liveBack)(u, `s${n}`)).join('')}

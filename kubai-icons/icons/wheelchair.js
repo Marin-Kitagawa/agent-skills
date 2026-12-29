@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '轮椅',
   category: 'health',
   tags: ['accessibility', 'accessible', 'disability', 'mobility', '无障碍'],
+  fit: [1.15, 1.9, -0.1],
   // A wheelchair seen from the side; on hover it rolls forward, its wheel turning.
   svg: (u) => `<g data-n="g">
       <path d="M18.6 11L21.4 19.4H24.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/>

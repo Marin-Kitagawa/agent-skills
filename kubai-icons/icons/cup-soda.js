@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '汽水',
   category: 'food',
   tags: ['soda', 'drink', 'straw', 'cola', 'juice', 'beverage', '饮料'],
+  fit: [1.08],
   variants: ['plus', 'star'],
   // A clear cup with a lid and straw; on hover it tips toward the drinker and back while the
   // drink in it stays level and goes down as it is sipped.

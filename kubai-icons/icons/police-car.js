@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '警车',
   category: 'transport',
   tags: ['patrol', 'cop', 'squad car', 'siren', 'law enforcement', '巡逻', '110'],
+  fit: [1, 0.5, 0.7],
   // A patrol car with a star on its door and a light bar; on hover it rolls forward and
   // the two lamps flash in turn.
   svg: (u) => `<g data-n="t">${front(u, rr(10, 1.4, 11, 4.2, 1.2), u.upS)}

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '血压计',
   category: 'health',
   tags: ['blood pressure', 'sphygmomanometer', 'hypertension', 'gauge', 'vitals', '血压', '量血压'],
+  fit: [1.05, 0.4, -0.4],
   // A pressure gauge with its squeeze bulb; on hover the bulb is squeezed and the needle climbs.
   svg: (u) => `<path d="M${GX} 18.6Q${GX} 22.6 16.4 22.6Q19.2 22.6 ${BX - 2} ${BY + 1}" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>
     ${solid(u, circ(GX, GY, 8.6), u.loS)}<path d="${circ(GX, GY, 6.4)}" fill="#fff"/>

@@ -23,6 +23,7 @@ export default defineIcon({
   zh: '闪电',
   category: 'weather',
   tags: ['lightning', 'bolt', 'flash', 'power', 'energy', 'electric', 'fast', 'charge', '电', '快速'],
+  fit: [1.08],
   off: true,
   // A lightning bolt with a lighter upper half; on hover it strikes again: the bolt runs
   // out downwards, a new one is drawn from the top tip down to the bottom tip as it drops

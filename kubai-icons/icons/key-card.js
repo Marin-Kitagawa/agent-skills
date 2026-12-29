@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '门禁卡',
   category: 'security',
   tags: ['access card', 'keycard', 'door card', 'nfc', 'contactless', 'badge access', 'hotel key', '房卡', '感应卡'],
+  fit: [1.05],
   variants: ['check', 'x', 'lock'],
   // An access card with a lanyard slot and a contactless mark; on hover it is tapped
   // against a reader and its waves go out again, inner one first.

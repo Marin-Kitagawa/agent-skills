@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '黑桃',
   category: 'shapes',
   tags: ['cards', 'suit', 'poker', 'game', '扑克'],
+  fit: [1.07],
   // A spade with a lighter spade inset; on hover it rocks on its stem and settles upright.
   svg: (u) => `<g data-n="g">
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${SPADE}" fill="${u.loS}"/></g></g><path d="${SPADE}" ${OL}/>

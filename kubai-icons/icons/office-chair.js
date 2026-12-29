@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '办公椅',
   category: 'home',
   tags: ['desk chair', 'swivel chair', 'task chair', 'seat', 'office', 'workstation', 'furniture', '转椅', '电脑椅', '椅子'],
+  fit: [1.06, 0, 0.6],
   variants: [],
   // A swivel office chair on a five-star base; on hover it turns round once on its column.
   svg: (u) => `<path d="${rr(14.3, 12.6, 2.4, 5.6, 0)}" ${DEEP}/>

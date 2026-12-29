@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '柠檬',
   category: 'food',
   tags: ['citrus', 'fruit', 'sour', 'lime', 'vitamin', '水果'],
+  fit: [1.09, -1.1, 0.7],
   variants: [],
   // A lemon lying at a slant with a leaf at its tip; it rolls to and fro on hover.
   svg: (u) => {

@@ -13,6 +13,7 @@ export default nudge(defineIcon({
   zh: '羽毛球',
   category: 'sports',
   tags: ['badminton', 'shuttlecock', 'shuttle', 'birdie', 'racket sport', 'sport', '羽球'],
+  fit: [1.2, 0.6],
   // A shuttlecock; on hover it is struck and flies up, turning nose-first.
   svg: (u) => `${layer(u, 's', SKIRT, u.loS, { extra: `<path d="${LINES}" fill="none" class="ln" stroke-linecap="round" stroke="#fff" data-w="stroke"/>` })}
     ${layer(u, 'c', CORK, u.upS)}`,

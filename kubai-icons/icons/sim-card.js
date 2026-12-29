@@ -9,6 +9,7 @@ export default defineIcon({
   zh: 'SIM 卡',
   category: 'devices',
   tags: ['sim', 'mobile network', 'carrier', 'cellular', 'esim', '电话卡', '手机卡'],
+  fit: [1.03, -0.9],
   variants: ['check', 'x', 'lock', 'alert'],
   // A SIM card with its contact chip; on hover the card rises and tilts as if ejected from its tray.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="c"><path d="${CARD}" fill="${u.loS}"/></g></g></g>

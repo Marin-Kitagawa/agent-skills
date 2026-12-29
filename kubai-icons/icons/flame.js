@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '火焰',
   category: 'nature',
   tags: ['fire', 'hot', 'trending', 'popular', 'burn', 'streak', '热门'],
+  fit: [1.09, 0, -0.7],
   // A flame of two tongues round a lighter core; on hover it flickers, the tongues licking
   // side to side out of step, until it burns steady again.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="fl" fill="${u.loS}"/></g></g><path data-n="flO" stroke-linejoin="round" ${OL}/>

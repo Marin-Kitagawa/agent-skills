@@ -18,6 +18,7 @@ export default nudge(defineIcon({
   zh: '火柴盒',
   category: 'travel',
   tags: ['matches', 'match', 'fire', 'light', 'camping', 'strike', '火柴', '点火'],
+  fit: [1.15, 0.3, -0.3],
   // A matchbox with its drawer slightly out; on hover the drawer slides open to show a match.
   svg: (u) => `${layer(u, 'd', DRAWER, u.upS, { extra: `<path d="${INSIDE}" fill="#fff"/>${MATCH}` })}
     ${layer(u, 's', SLEEVE, u.loS, { extra: MARK })}`,

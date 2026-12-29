@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '手推车',
   category: 'tools',
   tags: ['barrow', 'cart', 'garden', 'construction', 'haul', '独轮车', '工地'],
+  fit: [1, -0.4, -0.8],
   // A wheelbarrow from the side; on hover its handles lift and it tips up on the wheel.
   svg: (u) => rig(u, 'b', [
     { d: LEG, fill: u.loS, sh: false },

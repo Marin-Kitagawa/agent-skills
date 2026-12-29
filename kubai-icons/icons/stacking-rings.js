@@ -9,8 +9,9 @@ const RINGS = [[17.4, 15.2], [13.4, 10.2], [9.4, 5.2]].map(([w, y]) => rr(15.5 -
 export default defineIcon({
   name: 'stacking-rings',
   zh: '叠叠圈',
-  category: 'education',
+  category: 'games',
   tags: ['stacking rings', 'ring stacker', 'toy', 'baby', 'kindergarten', 'sorting', '叠叠乐', '套圈', '早教', '玩具'],
+  fit: [1.11, 0, -0.9],
   // A ring-stacking toy; on hover the rings hop on the peg one after another, top first.
   svg: (u) => `<path d="${PEG}" fill="${u.upS}"/><path d="${PEG}" ${OL}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BASE}" fill="${u.loS}"/></g></g><path d="${BASE}" ${OL}/>

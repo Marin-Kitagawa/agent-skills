@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '图片文件',
   category: 'files',
   tags: ['image', 'picture', 'photo', 'jpg', 'png', '图片'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page holding a picture of hills; on hover the sun climbs clear of them along an arc, growing larger, as the hills settle lower.
   svg: (u) => typedPage(u, `<clipPath id="${u.id('pic')}"><path d="${CARD}"/></clipPath>

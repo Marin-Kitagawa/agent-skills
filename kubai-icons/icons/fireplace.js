@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '壁炉',
   category: 'home',
   tags: ['fire', 'hearth', 'warm', 'cozy', 'heating', '取暖'],
+  fit: [1, 0, -0.5],
   // A fireplace under a mantel shelf; on hover the fire in it flares up tall and wide, flickering from side
   // to side before it burns steady.
   svg: (u) => {

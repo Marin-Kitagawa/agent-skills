@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '钥匙',
   category: 'security',
   tags: ['password', 'unlock', 'access', 'login'],
+  fit: [1, 0.6],
   variants: ['plus', 'check', 'x', 'lock', 'sync', 'search'],
   // A key that turns over on hover, its teeth flipping to the other side.
   svg: (u) => {

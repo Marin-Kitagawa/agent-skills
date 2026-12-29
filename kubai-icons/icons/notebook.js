@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '笔记本',
   category: 'files',
   tags: ['journal', 'diary', 'notes', 'spiral'],
+  fit: [1, 0.6],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'lock', 'search', 'sparkle', 'clock'],
   // A spiral notebook. On hover the cover turns over on its rings and folds away behind,
   // leaving the lined first page.

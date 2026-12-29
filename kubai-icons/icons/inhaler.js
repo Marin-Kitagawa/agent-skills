@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '吸入器',
   category: 'health',
   tags: ['inhaler', 'asthma', 'puffer', 'respiratory', 'medicine', 'dose', '哮喘', '喷雾'],
+  fit: [1.11, 0, -0.8],
   // An inhaler with its canister in the boot; on hover the canister is pressed down for a dose.
   svg: (u) => `<g data-n="cn">${solid(u, CAN, u.upS)}</g>${solid(u, BOOT, u.loS)}
     <path d="${rr(7.8, 18, 4.4, 3.6, 1)}" fill="#fff"/>`,

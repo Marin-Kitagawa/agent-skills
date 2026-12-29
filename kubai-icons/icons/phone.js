@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '电话',
   category: 'communication',
   tags: ['call', 'handset', 'telephone', 'contact', '通话'],
+  fit: [1.09],
   variants: ['plus', 'x', 'clock', 'right', 'lock'],
   // The lower right corner holds the mouthpiece; the corner the handset curls round is free.
   badgeAt: [22.6, 5.8],

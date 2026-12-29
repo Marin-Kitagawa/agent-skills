@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '降落',
   category: 'transport',
   tags: ['arrival', 'landing', 'flight', 'airport', 'arrivals', '到达'],
+  fit: [1.03, 0.6, 0.8],
   variants: ['check', 'clock', 'alert'],
   // An airliner coming in to land; on hover it levels out just above the runway.
   svg: (u) => `<path d="M4.6 23.2H26.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

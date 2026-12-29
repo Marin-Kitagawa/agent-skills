@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '骷髅',
   category: 'people',
   tags: ['skull', 'death', 'danger', 'poison', 'halloween', 'pirate', '危险'],
+  fit: [1.07],
   // A skull with a lighter jaw; on hover the jaw chatters and comes to rest.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEAD}" fill="${u.loS}"/></g></g><path d="${HEAD}" ${OL}/>
     <g ${WHITE}><path d="${circ(11.6, 10.8, 2.7) + circ(19.4, 10.8, 2.7)}"/><path d="${rp([[15.5, 13.2], [17.1, 16.2], [13.9, 16.2]], 0.5)}"/></g>

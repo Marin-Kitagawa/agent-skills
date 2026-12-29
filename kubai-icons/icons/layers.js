@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '图层',
   category: 'development',
   tags: ['stack', 'layer', 'levels', 'overlay', 'arrange', '叠放'],
+  fit: [1.11],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'lock'],
   // Three stacked sheets; on hover they spread apart.
   svg: (u) => [2, 1, 0].map((i) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="s${i}" fill="${i ? u.loS : u.upS}"/></g></g><path data-n="s${i}o" ${OL}/>`).join(''),

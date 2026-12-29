@@ -24,6 +24,7 @@ export default defineIcon({
   zh: '等离子球',
   category: 'science',
   tags: ['plasma ball', 'plasma globe', 'plasma lamp', 'electricity', 'lightning', 'novelty lamp', 'retro', 'sci-fi', '静电球', '辉光球', '魔幻球'],
+  fit: [1.05],
   variants: ['bolt'],
   // A plasma ball; on hover its tendrils flicker and wander, each at its own pace, and the core
   // swells.

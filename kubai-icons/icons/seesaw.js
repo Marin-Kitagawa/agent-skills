@@ -11,8 +11,9 @@ const STAND = rp([[PX, PY + 3], [PX + 6.6, 22.4], [PX - 6.6, 22.4]], [1.4, 1.6, 
 export default defineIcon({
   name: 'seesaw',
   zh: '跷跷板',
-  category: 'education',
+  category: 'games',
   tags: ['seesaw', 'teeter-totter', 'playground', 'kindergarten', 'balance', 'play', '游乐场', '平衡', '幼儿园'],
+  fit: [1.08, 0, -1.7],
   // A seesaw resting with its left end down; on hover it tips over so the right end is down.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${STAND}" fill="${u.loS}"/></g></g><path d="${STAND}" ${OL}/>
     ${layer(u, 'p', PLANK, u.upS, { extra: `<path d="${HANDLES}" ${DEEP}/>` })}`,

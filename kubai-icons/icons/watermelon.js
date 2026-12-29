@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '西瓜',
   category: 'food',
   tags: ['melon', 'fruit', 'slice', 'summer', 'juicy', '水果'],
+  fit: [1.06, 0, -0.5],
   variants: [],
   // A wedge of watermelon standing on its rind; it rocks on its curved rind on hover.
   svg: (u) => {

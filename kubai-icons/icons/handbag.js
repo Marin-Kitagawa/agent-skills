@@ -4,8 +4,9 @@ import { back, front, atAll } from './_commerce-charts.js';
 export default defineIcon({
   name: 'handbag',
   zh: '手提包',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['purse', 'bag', 'fashion', 'accessories', '女包'],
+  fit: [1.13, 0, -1.8],
   variants: ['plus', 'check', 'heart', 'star'],
   // A handbag with a clasped flap; on hover the flap lifts open.
   svg: (u) => `<path d="M10.8 9.6C10.8 2.4 20.2 2.4 20.2 9.6" fill="none" stroke-width="2.2" stroke-linecap="round" data-t="stroke:#2F6FE0"/>

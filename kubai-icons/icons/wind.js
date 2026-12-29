@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '风',
   category: 'weather',
   tags: ['breeze', 'air', 'gust', 'windy', 'weather', '大风'],
+  fit: [1.07],
   // Three gusts that curl at their ends; on hover each one blows through from left to
   // right and comes in again behind itself, one after another.
   svg: () => GUSTS.map((d, i) => `<path data-n="g${i}" d="${d}" pathLength="100" stroke-dasharray="100 100" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>`).join(''),

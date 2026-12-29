@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '鸡尾酒',
   category: 'food',
   tags: ['martini', 'drink', 'bar', 'alcohol', 'olive', 'party', 'happy hour', '酒吧'],
+  fit: [1.04, 0, 1.2],
   variants: ['heart', 'star'],
   // A cocktail glass with an olive on a pick; on hover it is tipped by its stem one way
   // and the other while the drink sloshes level and the pick wobbles, then it settles.

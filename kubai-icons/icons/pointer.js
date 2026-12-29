@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '手型',
   category: 'interface',
   tags: ['hand', 'pointer', 'tap', 'click', 'touch', 'link', '点击'],
+  fit: [1.08, 0.9, -0.8],
   // A pointing hand that taps on hover: the hand dips and the finger bends down.
   svg: (u) => { const H = point(1.2); return `<g data-n="hand"><clipPath id="${u.id('h')}"><path data-n="c" d="${H.d}"/></clipPath>${piece(u, H.d, u.upS, 'g')}${seams(H.seams, u.id('h'), 's')}</g>`; },
   target: (h) => ({ top: h ? 4.2 : 1.2, y: h ? 0.6 : 0 }),

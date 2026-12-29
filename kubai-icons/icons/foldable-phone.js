@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '折叠屏手机',
   category: 'devices',
   tags: ['folding phone', 'fold', 'dual screen', 'smartphone', 'mobile', '折叠屏', '手机'],
+  fit: [1.09],
   variants: ['check', 'x', 'sync', 'lock'],
   allow: { joint: "the left half's square hinge corners sit under the right half, and their outlines join it in one straight edge" },
   // An unfolded phone whose screen has a faint crease down the middle; on hover the right half

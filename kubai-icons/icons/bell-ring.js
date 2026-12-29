@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '响铃提醒',
   category: 'communication',
   tags: ['notification', 'ringing', 'alert', 'alarm', 'reminder', 'ring', '铃声'],
+  fit: [1.09],
   // A ringing bell with sound arcs either side; on hover it rings, swinging from its knob and settling upright.
   svg: (u) => {
     const bell = 'M8.79 18C9.89 16.68 10.22 14.7 10.22 12.06C10.22 8.32 12.53 5.9 15.5 5.9C18.47 5.9 20.78 8.32 20.78 12.06C20.78 14.7 21.11 16.68 22.21 18Z';

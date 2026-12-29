@@ -6,7 +6,7 @@ const HEAD = ellipse(15.5, 11.4, 10.6, 3.4);
 export default defineIcon({
   name: 'drum',
   zh: '鼓',
-  category: 'media',
+  category: 'music',
   tags: ['snare', 'drumsticks', 'percussion', 'beat', 'instrument', '打击乐'],
   // A snare drum with two sticks raised above it; on hover the sticks come down on the head.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${SHELL}" fill="${u.loS}"/></g></g><path d="${SHELL}" ${OL}/>

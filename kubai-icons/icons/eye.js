@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '眼睛',
   category: 'interface',
   tags: ['view', 'see', 'visible', 'watch', 'preview'],
+  fit: [1.05],
   off: true,
   // An eye that looks left and right on hover, then back to the front.
   svg: (u) => {

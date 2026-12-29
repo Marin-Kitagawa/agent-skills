@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '演示',
   category: 'charts',
   tags: ['slides', 'board', 'present', 'report', 'meeting', 'whiteboard', '汇报', '幻灯片'],
+  fit: [1, 0, 1.1],
   variants: ['plus', 'check', 'search'],
   // A presentation board on a stand; on hover the bars of its chart drop and grow back
   // taller, one after another.

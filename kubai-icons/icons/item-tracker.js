@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '防丢器',
   category: 'devices',
   tags: ['airtag', 'tracker', 'tag', 'find', 'lost', 'keys', 'locate', '定位器', '寻物'],
+  fit: [1.12, 0, -0.8],
   variants: ['plus', 'check', 'x', 'alert', 'search'],
   // A round item tracker hanging from a key ring; on hover it plays its sound: it swings on the
   // ring and a sound ring spreads across its face.

@@ -15,6 +15,7 @@ export default nudge(defineIcon({
   zh: '智能门锁',
   category: 'home',
   tags: ['smart lock', 'door lock', 'keypad lock', 'keyless', 'smart home', '指纹锁', '电子锁'],
+  fit: [1.06, -0.5],
   variants: ['check', 'x', 'alert'],
   // A keypad door lock with its lever handle; on hover a code is keyed in and the handle
   // is pressed down.

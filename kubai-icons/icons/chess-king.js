@@ -9,8 +9,9 @@ const NAMES = ['x', 'b', 'h', 'c', 'f'];
 export default defineIcon({
   name: 'chess-king',
   zh: '国王',
-  category: 'sports',
+  category: 'games',
   tags: ['chess', 'king', 'game', 'strategy', 'board game', 'checkmate', '国际象棋', '棋子'],
+  fit: [1.1],
   // A chess king; on hover it is lifted, moved a square and set down.
   svg: (u) => layer(u, 'x', CROSS, u.loS) + layer(u, 'b', BODY, u.loS) + layer(u, 'h', HEAD, u.loS)
     + layer(u, 'c', rr(10.2, 10.4, 10.6, 3, 1.5), u.upS) + layer(u, 'f', rr(7.4, 19.2, 16.2, 4.2, 2), u.upS),

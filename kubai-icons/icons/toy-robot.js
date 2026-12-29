@@ -14,8 +14,9 @@ const SY = 13.6;
 export default defineIcon({
   name: 'toy-robot',
   zh: '铁皮机器人',
-  category: 'sports',
+  category: 'games',
   tags: ['toy robot', 'tin robot', 'wind-up', 'robot', 'retro', 'retro-futurism', 'toy', 'space age', '机器人玩具', '发条机器人', '复古未来'],
+  fit: [1.05, 0, -0.4],
   variants: ['heart', 'star'],
   // A tin toy robot; on hover it raises both arms and its eyes blink.
   svg: (u) => `${layer(u, 'lg', LEGS, u.loS, { sh: false })}

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '胶囊',
   category: 'health',
   tags: ['capsule', 'medicine', 'drug', 'pharmacy', 'tablet', '药'],
+  fit: [1.23],
   // A two-tone capsule; on hover its halves pull apart.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><g transform="${PLACE}"><path data-n="a" d="${A}" fill="${u.loS}"/></g></g></g>

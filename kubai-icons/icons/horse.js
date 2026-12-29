@@ -8,8 +8,9 @@ const MANE = 'M12.4 4.6C8.2 8.4 5.4 14 4.6 23.4H8.6C8.6 16.8 10.2 11.6 13.4 7.6Z
 export default defineIcon({
   name: 'horse',
   zh: '马',
-  category: 'nature',
+  category: 'animals',
   tags: ['horse', 'pony', 'stallion', 'animal', 'equestrian', 'farm', '骏马'],
+  fit: [1.08, 0, -0.9],
   // A horse's head with a lighter mane; on hover it nods and its mane swings.
   svg: (u) => `<g data-n="h"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEAD}" fill="${u.loS}"/></g></g><path d="${HEAD}" stroke-linejoin="round" ${OL}/>
     <circle cx="18.4" cy="10" r="1.4" ${WHITE}/>

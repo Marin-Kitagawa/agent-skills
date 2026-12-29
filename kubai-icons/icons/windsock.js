@@ -21,6 +21,7 @@ export default defineIcon({
   zh: '风向袋',
   category: 'weather',
   tags: ['wind', 'wind direction', 'wind speed', 'airfield', 'breeze', 'weather', '风', '风向', '风速'],
+  fit: [1.09, 0.8, 0.6],
   // A striped windsock drooping from its pole; on hover the wind fills it, lifting it level
   // with a flutter.
   svg: (u) => `<path d="M${P[0]} 1.6V24" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

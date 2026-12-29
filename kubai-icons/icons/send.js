@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '发送',
   category: 'communication',
   tags: ['paper plane', 'submit', 'message', 'deliver', '投递'],
+  fit: [1.12, 0.6, -0.6],
   variants: ['check', 'clock', 'x', 'alert'],
   // A paper plane with its folded wing in front; on hover it flies off up and to the right,
   // shrinking into the distance, and glides back in from the lower left to its place.

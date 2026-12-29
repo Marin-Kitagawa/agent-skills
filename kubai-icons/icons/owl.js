@@ -6,8 +6,9 @@ const BELLY = rp([[10.6, 17.6], [20.4, 17.6], [20.4, 23], [10.6, 23]], [4.4, 4.4
 export default defineIcon({
   name: 'owl',
   zh: '猫头鹰',
-  category: 'nature',
+  category: 'animals',
   tags: ['owl', 'bird', 'night', 'wisdom', 'learn', 'animal', '夜猫子'],
+  fit: [1.05, 0, -0.7],
   // An owl with big round eyes and ear tufts; on hover it tilts its head and its pupils widen.
   svg: (u) => `<g data-n="o"><g filter="${u.sh}"><g filter="${u.hi}"><g data-n="f"><path d="${BODY}" fill="${u.loS}"/></g></g></g>
     <g data-n="fo"><path d="${BODY}" stroke-linejoin="round" ${OL}/>

@@ -5,12 +5,13 @@ export default defineIcon({
   zh: '沙发',
   category: 'home',
   tags: ['couch', 'living room', 'furniture', 'lounge', 'relax', '客厅'],
+  fit: [1.04, 0, -1.4],
   variants: ['plus', 'heart'],
   // A two-seat sofa from the front; on hover it sinks as if sat on, springs up and settles.
   svg: (u) => {
     const back = rr(6.8, 5.4, 17.4, 11.4, KR);
     const arms = rr(4, 10.8, 5.4, 10.8, 2.4) + rr(21.6, 10.8, 5.4, 10.8, 2.4);
-    return `<path d="${rr(5.4, 20.4, 2.6, 2.8, 0.8) + rr(23, 20.4, 2.6, 2.8, 0.8)}" ${DEEP}/>
+    return `<path d="${rr(5.4, 20.4, 2.6, 3.6, 0.8) + rr(23, 20.4, 2.6, 3.6, 0.8)}" ${DEEP}/>
       <g filter="${u.sh}"><g filter="${u.hi}"><path d="${back}" data-n="bk" fill="${u.loS}"/></g></g><path d="${back}" data-n="bkO" ${OL}/>
       <g filter="${u.hi}"><path data-n="s1" fill="${u.upS}"/></g><path data-n="s1O" ${OL}/>
       <g filter="${u.hi}"><path data-n="s2" fill="${u.upS}"/></g><path data-n="s2O" ${OL}/>

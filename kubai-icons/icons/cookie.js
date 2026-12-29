@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '饼干',
   category: 'food',
   tags: ['biscuit', 'snack', 'dessert', 'chocolate chip', 'cookies', 'consent', '曲奇'],
+  fit: [1.14],
   variants: ['check', 'x', 'cog'],
   // A chocolate-chip cookie that breaks in two along a crack on hover.
   svg: (u) => Object.entries(HALVES).map(([n, h]) => `<g data-n="${n}">

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '龙卷风',
   category: 'weather',
   tags: ['twister', 'storm', 'cyclone', 'hurricane', 'vortex', '飓风'],
+  fit: [1.06, 0, 1.2],
   // A funnel under a lighter rim; on hover its tail whips side to side and settles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="fn" fill="${u.loS}"/></g></g><path data-n="fnO" stroke-linejoin="round" ${OL}/>
     <path data-n="sw" class="ln" stroke="#fff" data-w="stroke"/>

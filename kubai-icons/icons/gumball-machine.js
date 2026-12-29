@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '泡泡糖机',
   category: 'food',
   tags: ['gumball machine', 'gumball', 'bubble gum', 'candy machine', 'vending', 'candy', 'sweet', '扭蛋糖果机', '糖果机', '口香糖'],
+  fit: [1.06],
   variants: ['heart', 'star'],
   // A gumball machine; on hover its crank turns half round and the gumballs jostle in the globe.
   svg: (u) => `<clipPath id="${u.id('g')}"><path d="${circ(...G)}"/></clipPath>

@@ -18,6 +18,7 @@ export default defineIcon({
   zh: '翻盖手机',
   category: 'devices',
   tags: ['flip phone', 'clamshell', 'feature phone', 'mobile', 'cellphone', 'y2k', 'retro', '2000s', '老手机', '功能机', '千禧年'],
+  fit: [1.04],
   variants: ['check', 'x', 'heart'],
   off: true,
   // An open flip phone; on hover a call comes in: it buzzes and the caller's name and number

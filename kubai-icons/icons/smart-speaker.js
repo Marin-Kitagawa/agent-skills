@@ -4,8 +4,9 @@ import { solid, span } from './_devices.js';
 export default defineIcon({
   name: 'smart-speaker',
   zh: '智能音箱',
-  category: 'devices',
+  category: 'music',
   tags: ['voice assistant', 'home speaker', 'assistant', 'speaker', '语音助手'],
+  fit: [1.12, 0, -1],
   variants: ['plus', 'check', 'x', 'sparkle', 'cog'],
   off: true,
   // A smart speaker with a light bar on its top; on hover the bar lights up across and

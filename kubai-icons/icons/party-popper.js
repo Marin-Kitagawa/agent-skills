@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '庆祝',
   category: 'people',
   tags: ['celebrate', 'party', 'confetti', 'congratulations', 'birthday', 'success', '派对'],
+  fit: [1.04, 1, -0.4],
   // A party popper; on hover it pops and the confetti flies further out.
   svg: (u) => {
     const cone = rp([[3.8, 24.2], [8.8, 8.8], [19.6, 19.6]], [1.4, 1, 1]);

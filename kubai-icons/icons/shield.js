@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '防护',
   category: 'security',
   tags: ['protect', 'security', 'safe', 'defense', 'guard', '安全'],
+  fit: [1.08],
   variants: ['plus', 'minus', 'x', 'alert', 'info', 'lock', 'star', 'bolt'],
   // A shield with a raised inner plate; on hover it is lifted up to guard.
   svg: (u) => `<g data-n="g">

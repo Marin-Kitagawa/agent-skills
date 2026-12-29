@@ -3,8 +3,9 @@ import { defineIcon, f, OL, DEEPS, rp, R, cloud, at, scaleAt } from '../packages
 export default defineIcon({
   name: 'chef-hat',
   zh: '厨师帽',
-  category: 'food',
+  category: 'kitchen',
   tags: ['chef', 'cook', 'kitchen', 'recipe', 'cooking', 'restaurant', '烹饪', '厨房'],
+  fit: [1.1],
   variants: ['star', 'check', 'plus'],
   // A chef's toque; its puffed crown billows up on hover.
   svg: (u) => {

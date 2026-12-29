@@ -20,6 +20,7 @@ export default defineIcon({
   zh: '布丁',
   category: 'food',
   tags: ['pudding', 'flan', 'custard', 'caramel', 'creme caramel', 'jelly', 'dessert', 'sweet', '焦糖布丁', '甜点', '果冻'],
+  fit: [1.05, 0, -0.8],
   variants: ['heart'],
   // A caramel pudding on a plate; on hover it wobbles and settles.
   svg: (u) => `${layer(u, 'pl', PLATE, u.loS)}${layer(u, 'bd', BODY, u.upS)}${layer(u, 'cp', CAP, u.pure('#5393FF'), { sh: false })}`,

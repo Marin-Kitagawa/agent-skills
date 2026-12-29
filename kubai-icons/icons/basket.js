@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '购物篮',
   category: 'commerce',
   tags: ['shopping basket', 'cart', 'buy', 'groceries', 'order', '菜篮'],
+  fit: [1.04, 0, -0.5],
   variants: ['plus', 'minus', 'check', 'x', 'heart', 'clock'],
   // A shopping basket with a handle; on hover a parcel drops into it.
   svg: (u) => `<path d="M8.4 10.2V7.8A7.1 5.4 0 0 1 22.6 7.8V10.2" fill="none" stroke-width="2.2" stroke-linecap="round" data-t="stroke:#2F6FE0"/>

@@ -4,8 +4,9 @@ import { solid } from './_devices.js';
 export default defineIcon({
   name: 'usb',
   zh: 'U 盘',
-  category: 'devices',
+  category: 'power',
   tags: ['flash drive', 'thumb drive', 'usb stick', 'storage', '优盘'],
+  fit: [1.14, 0, -1.6],
   variants: ['plus', 'check', 'x', 'alert', 'lock', 'sync', 'up', 'down'],
   // A retractable flash drive; on hover its slider pushes the connector out.
   svg: (u) => `<g data-n="plug"><g filter="${u.hi}"><path d="${rp(R(11.2, 0, 8.6, 9), [1.2, 1.2, 0, 0])}" fill="${u.upS}"/></g>

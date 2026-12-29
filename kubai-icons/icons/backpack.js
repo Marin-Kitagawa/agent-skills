@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '书包',
   category: 'education',
   tags: ['bag', 'school', 'rucksack', 'travel', 'student', '背包'],
+  fit: [1.05, 0, -0.4],
   // A backpack with a front pocket; on hover the zip pull is tugged across, its tab trailing,
   // and the bag sways on its carry loop.
   svg: (u) => `<path data-n="loop" d="${HANDLE}" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '分享',
   category: 'communication',
   tags: ['network', 'connect', 'send', 'social'],
+  fit: [1.15, -0.6],
   variants: ['check', 'lock', 'plus'],
   // Three connected nodes; the shared ones spread out on hover.
   svg: (u) => `<path data-n="ln" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

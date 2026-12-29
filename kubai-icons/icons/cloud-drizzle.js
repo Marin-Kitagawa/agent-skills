@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '小雨',
   category: 'weather',
   tags: ['drizzle', 'light rain', 'shower', 'weather', '毛毛雨'],
+  fit: [1.05, 0, 0.9],
   // Short drizzle drops under a cloud; on hover they fall away and the cloud lets out more.
   svg: (u) => sky(u, DROPS.map(([x, y], i) => `<path data-n="d${i}" d="M${f(x)} ${f(y - 0.6)}V${f(y + 0.6)}" fill="none" stroke-width="2.8" stroke-linecap="round" ${DEEPS}/>`).join('')),
   target: (h) => ({ o: h ? 1 : 0 }),

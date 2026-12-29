@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '太阳能板',
   category: 'nature',
   tags: ['solar', 'photovoltaic', 'renewable', 'energy', 'sun power', '光伏', '太阳能'],
+  fit: [1.08],
   variants: ['bolt', 'check'],
   // A solar panel on a post; on hover a broad glint of sunlight runs across its cells.
   svg: (u) => `<path d="M15.5 15V21" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

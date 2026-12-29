@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '火车',
   category: 'transport',
   tags: ['railway', 'rail', 'metro', 'subway', 'locomotive', 'high-speed rail', '高铁', '地铁'],
+  fit: [1.04, 0, 0.4],
   variants: ['check', 'clock', 'alert'],
   // A train seen head-on; on hover its lamps light and it draws nearer.
   svg: (u) => {

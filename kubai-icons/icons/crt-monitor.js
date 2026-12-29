@@ -8,6 +8,7 @@ export default defineIcon({
   zh: 'CRT 显示器',
   category: 'devices',
   tags: ['tube monitor', 'old computer', 'cathode ray', 'retro', 'terminal', 'vintage display', '老式显示器', '显像管'],
+  fit: [1, 0, 0.7],
   variants: ['check', 'x', 'alert'],
   off: true,
   // A deep tube monitor with a rounded screen, a chin of dials and a swivel foot; on hover the

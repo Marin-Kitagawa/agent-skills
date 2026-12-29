@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '骨骼',
   category: 'health',
   tags: ['bone', 'skeleton', 'orthopedic', 'fracture', 'pet', '骨头'],
+  fit: [1.13],
   // A bone lit on its upper side; on hover it is tossed end over end.
   svg: (u) => `<clipPath id="${u.id('top')}"><rect x="0" y="-3" width="31" height="15.5"/></clipPath>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b0"><path d="${BONE}" fill="${u.loS}"/></g></g></g>

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '归档',
   category: 'files',
   tags: ['archive', 'box', 'storage', 'store', 'file box', '存档', '档案盒'],
+  fit: [1, 0, -0.5],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'info', 'up', 'down', 'right', 'clock', 'star', 'lock', 'search', 'sync', 'cog', 'sparkle'],
   // A file box with a handle slot; its lid lifts off on hover.
   svg: (u) => {

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '天文望远镜',
   category: 'science',
   tags: ['astronomy', 'space', 'observe', 'stars', '天文', '观测'],
+  fit: [1.17, -0.7, -1.1],
   // A telescope on a tripod; on hover it tilts higher and its hood slides out.
   svg: (u) => `<path d="M15.5 12.4L9.6 23.2M15.5 12.4L21.4 23.2M15.5 12.4V23.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="t"><path d="${EYE}" ${DEEP}/><path d="${TUBE}" fill="${u.loS}"/></g></g></g>

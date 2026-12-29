@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '拍立得',
   category: 'media',
   tags: ['instant camera', 'instant photo', 'print', 'snapshot', 'retro', '相片'],
+  fit: [1, 0, 1.2],
   // An instant camera; on hover the developing print slides further out of its slot.
   svg: (u) => {
     const body = rr(4, 2.2, 23, 15.6, KR), print = rr(0, 0, 13, 10.4, CR);

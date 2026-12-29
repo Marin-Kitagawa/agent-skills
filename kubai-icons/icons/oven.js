@@ -6,7 +6,7 @@ const WIN = rr(8.4, 10.8, 14.2, 8.6, CR);
 export default defineIcon({
   name: 'oven',
   zh: '烤箱',
-  category: 'home',
+  category: 'kitchen',
   tags: ['oven', 'stove', 'bake', 'kitchen', 'range', 'appliance', '烘焙'],
   variants: ['clock', 'check'],
   // An oven with knobs above its glass door; on hover the oven light comes on and it heats up.

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '记忆卡片',
   category: 'education',
   tags: ['flashcards', 'flash cards', 'study', 'review', 'deck', 'spaced repetition', 'vocabulary', 'quiz', '单词卡', '复习'],
+  fit: [1.02],
   variants: ['plus', 'check', 'clock', 'sparkle'],
   badgeAt: [24.6, 4.6],
   // Two index cards in a stack, the front one written with a word; on hover it turns over to show the answer on its back.

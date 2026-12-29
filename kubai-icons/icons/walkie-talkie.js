@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '对讲机',
   category: 'devices',
   tags: ['two-way radio', 'radio', 'intercom', 'transceiver', 'talk', '无线电'],
+  fit: [1.07, 0, -0.4],
   variants: ['check', 'x'],
   off: true,
   // A walkie-talkie with its antenna; on hover it transmits and waves spread from the antenna.

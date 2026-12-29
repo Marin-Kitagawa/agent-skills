@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '起飞',
   category: 'transport',
   tags: ['departure', 'takeoff', 'flight', 'airport', 'departures', '出发'],
+  fit: [1.08, 0.9, -1.3],
   variants: ['check', 'clock', 'alert'],
   // An airliner lifting off the runway; on hover it pitches up and climbs away.
   svg: (u) => `<path d="M4.6 23.2H26.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

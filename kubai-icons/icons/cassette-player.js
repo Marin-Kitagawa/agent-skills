@@ -11,7 +11,7 @@ const L = 11.4, RR = 19.6, CY = 13.8;
 export default defineIcon({
   name: 'cassette-player',
   zh: '卡带随身听',
-  category: 'media',
+  category: 'music',
   tags: ['cassette player', 'tape player', 'personal stereo', 'portable', 'music', 'retro', '80s', '90s', '随身听', '磁带机', '卡带机'],
   variants: ['heart'],
   // A portable cassette player; on hover its play key goes down and the tape winds from the

@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '拖拉机',
   category: 'transport',
   tags: ['farm', 'farming', 'agriculture', 'field', 'plough', '农机', '农业'],
+  fit: [1.03, 0.5, -0.4],
   // A farm tractor with a big rear wheel; on hover it rolls forward and a puff of smoke
   // leaves the exhaust.
   svg: (u) => {

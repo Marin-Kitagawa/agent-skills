@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '收费站',
   category: 'transport',
   tags: ['toll', 'tollgate', 'highway', 'barrier', 'checkpoint', 'etc', '高速', '道闸'],
+  fit: [1, 1, -0.6],
   // A gabled toll booth and its long striped barrier; on hover the barrier arm swings up to
   // let you through.
   svg: (u) => `${back(u, rr(3.6, 4, 9.4, 19.6, 1.4), u.loS)}

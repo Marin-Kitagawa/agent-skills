@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '锁',
   category: 'security',
   tags: ['padlock', 'secure', 'private', 'password'],
+  fit: [1.07, 0, -0.1],
   // A closed padlock; on hover the shackle lifts free and swings open. The keyhole stays still.
   svg: (u) => `
     <g data-n="shackle" filter="${u.sh}">

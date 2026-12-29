@@ -7,13 +7,14 @@ export default defineIcon({
   zh: '路线',
   category: 'travel',
   tags: ['path', 'directions', 'journey', 'trip', 'way', '行程'],
+  fit: [1.02, 0, 0.5],
   variants: ['plus', 'check', 'x', 'clock', 'search', 'star'],
   // A winding dashed route from a start point to a destination; on hover the dashes run
   // along it toward the destination.
   svg: (u) => `<path data-n="r" d="${PATH}" fill="none" stroke-width="2.2" stroke-dasharray="3.4 2.6" ${DEEPS}/>
-    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(7.2, 19.6, 3)}" fill="${u.upS}"/></g></g><path d="${circ(7.2, 19.6, 3)}" ${OL}/>
-    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(23.8, 5.2, 3.4)}" fill="${u.loS}"/></g></g><path d="${circ(23.8, 5.2, 3.4)}" ${OL}/>
-    <circle cx="23.8" cy="5.2" r="1.3" fill="#fff"/>`,
+    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(7.2, 19.6, 3.6)}" fill="${u.upS}"/></g></g><path d="${circ(7.2, 19.6, 3.6)}" ${OL}/>
+    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(23.8, 5.2, 4)}" fill="${u.loS}"/></g></g><path d="${circ(23.8, 5.2, 4)}" ${OL}/>
+    <circle cx="23.8" cy="5.2" r="1.5" fill="#fff"/>`,
   target: (h) => ({ off: h ? -12 : 0 }),
   draw(p, E) { at(E.r, { 'stroke-dashoffset': f(p.off) }); }
 });

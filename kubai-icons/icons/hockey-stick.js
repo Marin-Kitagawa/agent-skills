@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '冰球',
   category: 'sports',
   tags: ['ice hockey', 'hockey', 'stick', 'puck', 'field hockey', 'sport', '曲棍球'],
+  fit: [1.06, 0.4, -0.5],
   // A hockey stick beside a puck; on hover the stick swings in and the puck slides away.
   svg: (u) => `<g data-n="st">${band(u, STICK, 3, u.loS)}</g>
     <g data-n="pk">${back(u, SIDE, u.loS)}${front(u, ellipse(21.5, 19.2, 4.3, 1.8), u.upS)}</g>`,

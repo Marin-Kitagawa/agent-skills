@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '多辆汽车',
   category: 'transport',
   tags: ['vehicles', 'fleet', 'traffic', 'convoy', 'automobiles', 'parking', '车队', '车辆'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'search'],
   // Two cars, one behind the other; on hover both roll forward, rock on their springs and
   // settle, the one behind a beat later.

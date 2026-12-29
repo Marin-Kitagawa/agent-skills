@@ -4,7 +4,7 @@ import { back, front } from './_w2-devices.js';
 export default defineIcon({
   name: 'dishwasher',
   zh: '洗碗机',
-  category: 'home',
+  category: 'kitchen',
   tags: ['dishwasher', 'dishes', 'kitchen', 'appliance', 'wash', '洗碗'],
   variants: ['clock', 'check', 'cog'],
   // A dishwasher; on hover its door folds down on its lower hinge to show the plates in the rack.

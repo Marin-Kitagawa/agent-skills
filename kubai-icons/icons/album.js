@@ -6,8 +6,9 @@ const NOTE = rp([[11.6, 8.2], [17.2, 7], [17.2, 9.6], [13.4, 10.4], [13.4, 15.6]
 export default defineIcon({
   name: 'album',
   zh: '专辑',
-  category: 'media',
+  category: 'music',
   tags: ['record', 'cover', 'cd', 'music', 'release', '唱片'],
+  fit: [1.04],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'down', 'search', 'clock'],
   // An album sleeve with its record half out; on hover the record slides further out and turns.
   svg: (u) => {

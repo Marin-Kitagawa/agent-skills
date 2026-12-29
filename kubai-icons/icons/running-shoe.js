@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '跑鞋',
   category: 'sports',
   tags: ['sneaker', 'run', 'shoe', 'fitness', 'jog', '运动鞋', '跑步'],
+  fit: [1.06, 0, -2],
   // A running shoe side on; on hover the heel lifts and it rolls onto its toe, mid-stride.
   svg: (u) => `<g transform="translate(0 -1.4)">${layer(u, 'up', UPPER, u.loS, { extra: `<path d="${LACES}" class="ln" stroke="#fff" data-w="stroke"/>` })}${layer(u, 'so', SOLE, u.upS)}</g>`,
   target: (h) => ({ a: h ? 10 : 0 }),

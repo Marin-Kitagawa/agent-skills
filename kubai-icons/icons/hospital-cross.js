@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '医疗',
   category: 'health',
   tags: ['hospital', 'medical', 'cross', 'clinic', 'pharmacy', 'health', '医院'],
+  fit: [1.04],
   variants: ['plus', 'check', 'alert'],
   // A medical cross sign; on hover it lights up, its inner cross turning bright white.
   svg: (u) => `<g data-n="g">

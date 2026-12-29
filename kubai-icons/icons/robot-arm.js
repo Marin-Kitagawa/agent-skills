@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '机械臂',
   category: 'devices',
   tags: ['robot arm', 'industrial robot', 'automation', 'manufacturing', 'robotics', '机器人', '自动化'],
+  fit: [1.16, 0.8, -1.7],
   variants: ['check', 'cog', 'sparkle'],
   // An industrial robot arm on its base; on hover it leans forward, lowers its forearm and closes its gripper.
   svg: (u) => `${back(u, rr(4.8, 19.6, 11.6, 4.4, KR))}
@@ -26,7 +27,7 @@ export default defineIcon({
       ${piece(u, LOW, u.loS, 'lo')}
       ${front(u, circ(EL[0], EL[1], 2.6))}</g>
       ${front(u, circ(S[0], S[1], 3))}`,
-  target: (h) => ({ a1: h ? 8 : 0, a2: h ? 14 : 0, g: h ? 1.3 : 2.6 }),
+  target: (h) => ({ a1: h ? 8 : 0, a2: h ? 14 : 0, g: h ? 1.3 : 2 }),
   draw(p, E) {
     at(E.a1, { transform: `rotate(${f(p.a1)} ${S[0]} ${S[1]})` });
     at(E.a2, { transform: `rotate(${f(p.a2)} ${EL[0]} ${EL[1]})` });

@@ -30,6 +30,7 @@ export default nudge(defineIcon({
   zh: '牛角包',
   category: 'food',
   tags: ['bakery', 'bread', 'pastry', 'breakfast', 'french', '面包', '早餐'],
+  fit: [1.04, 0, 0.4],
   variants: ['heart'],
   // A croissant with a plump middle section and scored layers; it puffs up on hover.
   svg: (u) => {

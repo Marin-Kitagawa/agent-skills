@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '打开的书',
   category: 'education',
   tags: ['read', 'reading', 'library', 'study', 'docs', '阅读'],
+  fit: [1, 0, -0.5],
   variants: ['check', 'star', 'plus', 'clock'],
   // An open book; on hover the right page turns over onto the left.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${COVER}" fill="${u.loS}"/></g></g><path d="${COVER}" ${OL}/>

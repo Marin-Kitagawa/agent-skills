@@ -5,8 +5,9 @@ import { span } from './_devices.js';
 export default defineIcon({
   name: 'power-bank',
   zh: '充电宝',
-  category: 'devices',
+  category: 'power',
   tags: ['portable charger', 'battery pack', 'power', 'charge', '移动电源'],
+  fit: [1.08],
   variants: ['check', 'alert', 'clock'],
   // A power bank with four charge lights; on hover the bolt pulses with charge and the lights
   // pop on one after another.

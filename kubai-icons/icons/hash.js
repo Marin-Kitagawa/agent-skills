@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '话题',
   category: 'communication',
   tags: ['hashtag', 'channel', 'topic', 'number', 'pound', '#', '标签'],
+  fit: [1.04],
   // A hash sign built from two slanted bars behind two level bars; on hover it leans further.
   svg: (u) => {
     const v = rr(-1.6, -11, 3.2, 22, 1.6), hz = rr(-10.8, -1.6, 21.6, 3.2, 1.6);

@@ -17,7 +17,7 @@ const wedge = (a, w) => {
 export default defineIcon({
   name: 'jukebox',
   zh: '点唱机',
-  category: 'media',
+  category: 'music',
   tags: ['jukebox', 'music machine', 'record player', 'diner', 'retro', '50s', 'music', '自动点唱机', '唱机'],
   variants: ['heart', 'star'],
   // A jukebox with a record in its window; on hover the record spins and the speaker panel

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '爆米花',
   category: 'food',
   tags: ['movie', 'cinema', 'snack', 'theater', 'film', '电影'],
+  fit: [1.07],
   variants: [],
   // A striped bucket of popcorn; the popcorn puffs up as it pops on hover.
   svg: (u) => {

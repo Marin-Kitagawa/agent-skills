@@ -13,11 +13,12 @@ export default defineIcon({
   zh: '栅栏',
   category: 'nature',
   tags: ['picket fence', 'garden', 'yard', 'gate', 'boundary', 'home', 'backyard', '篱笆', '院子'],
+  fit: [1, 0, -0.9],
   // A picket fence with a gate in the middle; on hover the gate swings open on its hinge.
   svg: (u) => `${RAILS.map((d, i) => layer(u, 'r' + i, d, u.loS)).join('')}
     ${layer(u, 'p0', picket(XS[0], W), u.upS)}${layer(u, 'p3', picket(XS[3], W), u.upS)}
     ${piece(u, 'g1')}${piece(u, 'g2')}`,
-  target: (h) => ({ s: h ? 0.3 : 1 }),
+  target: (h) => ({ s: h ? 0.42 : 1 }),
   draw(p, E) {
     // Seen edge-on as it opens, the gate narrows towards its hinge.
     [XS[1], XS[2]].forEach((x, i) => {

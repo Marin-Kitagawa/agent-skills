@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '密码',
   category: 'security',
   tags: ['password field', 'pin', 'secret', 'login', 'credentials', '口令'],
+  fit: [1.07],
   variants: ['check', 'x', 'lock'],
   // A password field with three masked characters; on hover a fourth is typed and the
   // caret steps on.

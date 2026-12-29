@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '键盘',
   category: 'devices',
   tags: ['type', 'keys', 'input', 'typing', '打字'],
+  fit: [1.03],
   variants: ['cog', 'plus', 'lock'],
   // A keyboard; on hover three keys are typed in turn and the space bar is pressed.
   svg: (u) => {

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '闹钟',
   category: 'time',
   tags: ['alarm', 'wake', 'ring', 'timer'],
+  fit: [1.04],
   variants: ['plus', 'minus', 'check', 'x'],
   off: true,
   // An alarm clock with twin bells on two feet. On hover it rings: it rocks on its feet,

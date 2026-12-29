@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '风扇',
   category: 'home',
   tags: ['electric fan', 'cooling', 'air', 'wind', 'ventilation', '电扇'],
+  fit: [1.09],
   variants: ['cog', 'clock'],
   off: true,
   // A desk fan whose blades spin a full turn on hover.

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '篝火',
   category: 'travel',
   tags: ['bonfire', 'camping', 'fire', 'outdoor', 'camp', 'warmth', '营火', '露营'],
+  fit: [1.12, 0, -1.1],
   // A fire burning on two crossed logs; on hover the flames flicker and burn steady again.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="fl" fill="${u.loS}"/></g></g><path data-n="flO" stroke-linejoin="round" ${OL}/>
     <g filter="${u.hi}"><path data-n="co" fill="${u.upS}"/></g>

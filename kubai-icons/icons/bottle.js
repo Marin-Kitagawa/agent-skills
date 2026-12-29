@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '水瓶',
   category: 'food',
   tags: ['water bottle', 'water', 'drink', 'hydration', 'beverage', 'plastic', '瓶装水', '喝水'],
+  fit: [1.1, 0, -0.7],
   variants: ['plus', 'check'],
   // A water bottle with a label; its cap twists and lifts off on hover.
   svg: (u) => {

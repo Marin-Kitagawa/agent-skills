@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '缝纫机',
   category: 'tools',
   tags: ['sewing machine', 'sewing', 'stitch', 'tailor', 'fabric', 'craft', '裁缝', '缝纫'],
+  fit: [1, 0, -0.9],
   // A sewing machine; on hover the handwheel turns twice and the
   // needle rises and plunges once per turn.
   svg: (u) => `<path data-n="nd" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

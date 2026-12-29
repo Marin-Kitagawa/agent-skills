@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '葡萄',
   category: 'food',
   tags: ['grapes', 'fruit', 'bunch', 'vine', 'wine', '水果'],
+  fit: [1.07, 0, 0.9],
   variants: [],
   // A bunch of grapes on a stem with a leaf; the bunch swings from its stem on hover.
   svg: (u) => {

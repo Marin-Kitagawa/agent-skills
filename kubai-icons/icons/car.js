@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '汽车',
   category: 'transport',
   tags: ['automobile', 'vehicle', 'drive', 'auto', 'ride', '轿车', '开车'],
+  fit: [1.05, 0.7, 0.4],
   variants: ['plus', 'check', 'x', 'clock', 'search', 'lock', 'alert'],
   // A car seen from the side; on hover it rolls forward, rocks back on its springs and
   // settles.

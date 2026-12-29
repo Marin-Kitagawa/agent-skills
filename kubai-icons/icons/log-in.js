@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '登录',
   category: 'arrows',
   tags: ['sign in', 'login', 'enter', 'door', 'access', '进入'],
+  fit: [1.03, -1.2],
   // A door with an arrow beside it pointing in. On hover the door swings open on its
   // right hinge and the arrow heads in towards it.
   svg: (u) => {

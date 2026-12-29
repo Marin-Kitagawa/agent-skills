@@ -9,6 +9,7 @@ export default nudge(defineIcon({
   zh: '瑜伽垫',
   category: 'sports',
   tags: ['yoga', 'mat', 'fitness', 'exercise', 'pilates', 'stretch', 'workout', '健身'],
+  fit: [1.15, 0.4, -0.2],
   // A rolled yoga mat; on hover it unrolls along the floor, the roll turning as it goes.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="m" fill="${u.upS}"/></g></g><path data-n="mO" ${OL}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path data-n="r" fill="${u.loS}"/></g></g><path data-n="rO" ${OL}/>

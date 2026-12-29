@@ -5,7 +5,7 @@ const XS = [9.4, 15.5, 21.6], KNOB = rr(-1.7, -1.6, 3.4, 3.2, 1.2);
 export default defineIcon({
   name: 'equalizer',
   zh: '均衡器',
-  category: 'media',
+  category: 'music',
   tags: ['eq', 'sliders', 'mixer', 'levels', 'adjust', 'audio settings', '调音'],
   variants: ['cog', 'check'],
   // A panel of three faders; on hover each fader slides to a new level.

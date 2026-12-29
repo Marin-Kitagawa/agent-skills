@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '戏剧',
   category: 'media',
   tags: ['masks', 'drama', 'comedy', 'tragedy', 'stage', 'performance', '剧场'],
+  fit: [1.13, 0, 0.9],
   // The two masks of drama, sad behind and happy in front; on hover they tilt apart.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="bf"><path d="${MASK}" fill="${u.loS}"/></g></g></g>
     <g data-n="bo"><path d="${MASK}" ${OL}/><path d="${EYES}" fill="#fff" data-w="fill"/>

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '阴天',
   category: 'weather',
   tags: ['cloudy', 'overcast', 'clouds', 'weather', 'grey sky', '多云'],
+  fit: [1.12, -0.7, -0.9],
   // Two clouds, one behind the other; on hover they drift to the right, the nearer one further.
   svg: (u) => `<g data-n="bk"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${BACK}" fill="${u.loS}"/></g></g><path d="${BACK}" ${OL}/></g>
     <g data-n="fr"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${FRONT}" fill="${u.upS}"/></g></g><path d="${FRONT}" ${OL}/></g>`,

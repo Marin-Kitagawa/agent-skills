@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '拳击手套',
   category: 'sports',
   tags: ['boxing', 'fight', 'punch', 'glove', 'martial arts', '拳击'],
+  fit: [1.05],
   // A boxing glove fist up; on hover it throws a short punch up and to the side.
   svg: (u) => layer(u, 'f', FIST, u.loS, { extra: `<path d="M12.6 6.2Q16.4 4.8 21 6.2" class="ln" stroke="#fff" data-w="stroke"/>` })
     + layer(u, 't', THUMB, u.upS, { sh: false }) + layer(u, 'c', CUFF, u.upS, { extra: `<path d="M12 19.6H20.4" class="ln" ${DEEPS}/>` }),

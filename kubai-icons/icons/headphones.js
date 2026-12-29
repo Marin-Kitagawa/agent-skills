@@ -3,8 +3,9 @@ import { defineIcon, f, OL, rr, at, clamp01, wave, scaleAt } from '../packages/c
 export default defineIcon({
   name: 'headphones',
   zh: '耳机',
-  category: 'media',
+  category: 'music',
   tags: ['audio', 'listen', 'music', 'headset'],
+  fit: [1.03, 0, -0.9],
   variants: ['check', 'x'],
   off: true,
   // Headphones that bob to a beat on hover: twice the band flexes wider and the cups pump

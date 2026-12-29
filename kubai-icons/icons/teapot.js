@@ -9,7 +9,7 @@ const LID = 'M8.6 10.6C9.6 7.6 11.4 6 13.7 6C16 6 17.8 7.6 18.8 10.6Q19.1 11.6 1
 export default defineIcon({
   name: 'teapot',
   zh: '茶壶',
-  category: 'food',
+  category: 'kitchen',
   tags: ['tea', 'pot', 'pour', 'drink', 'brew', 'afternoon tea', '泡茶', '茶'],
   variants: [],
   // A round teapot with a side handle; on hover it tips forward and pours from its spout.

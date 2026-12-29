@@ -6,9 +6,10 @@ export default defineIcon({
   zh: '派生',
   category: 'development',
   tags: ['fork', 'copy', 'repository', 'version control', 'git', '复刻'],
+  fit: [1.09, 0, 0.9],
   // One commit splitting into two copies; on hover the two copies draw further apart.
   svg: (u) => `<path data-n="ln" ${MARK}/>
-    ${node(u, 'a', 3.2, u.loS)}${node(u, 'b', 3.2, u.loS)}${node(u, 'c', 3.2, u.upS)}`,
+    ${node(u, 'a', 3.7, u.loS)}${node(u, 'b', 3.7, u.loS)}${node(u, 'c', 3.7, u.upS)}`,
   target: (h) => ({ x: h ? 1.2 : 0 }),
   draw(p, E) {
     const l = 9 - p.x, r = 22 + p.x;

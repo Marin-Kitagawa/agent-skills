@@ -8,8 +8,9 @@ const WEDGES = Array.from({ length: 8 }, (_, i) => sector(i * 45 - 11.25, 22.5, 
 export default defineIcon({
   name: 'dartboard',
   zh: '飞镖靶',
-  category: 'sports',
+  category: 'games',
   tags: ['darts', 'bullseye', 'pub game', 'throw', 'score', 'aim', '飞镖', '靶子'],
+  fit: [1, -0.4, 0.4],
   variants: ['check', 'star'],
   // A dartboard with radial segments and a dart in it; on hover the dart pulls back and is thrown in again, quivering.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 11.5)}" fill="${u.loS}"/></g></g>

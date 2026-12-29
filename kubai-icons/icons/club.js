@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '梅花',
   category: 'shapes',
   tags: ['cards', 'suit', 'poker', 'game', 'clover', '扑克'],
+  fit: [1.09],
   // A club with a lighter club inset; on hover it rocks on its stem and settles upright.
   svg: (u) => `<g data-n="g">
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${CLUB}" fill="${u.loS}"/></g></g><path d="${CLUB}" ${OL}/>

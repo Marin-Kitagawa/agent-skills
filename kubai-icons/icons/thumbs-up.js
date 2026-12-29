@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '点赞',
   category: 'people',
   tags: ['like', 'approve', 'good', 'agree', 'yes', 'upvote', '赞'],
+  fit: [1.15, 0, -0.7],
   // A fist with its thumb up; on hover it lifts with a little push.
   // The cuff and the hand are one outline; the cuff is painted darker and parted by a seam.
   svg: (u) => `<g data-n="g"><clipPath id="${u.id('h')}"><path d="${T.hand}"/></clipPath>${piece(u, T.hand, u.upS)}

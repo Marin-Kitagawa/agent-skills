@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '面包',
   category: 'food',
   tags: ['loaf', 'bakery', 'baking', 'breakfast', 'toast', '烘焙', '吐司'],
+  fit: [1.04, 0, -1],
   variants: ['plus'],
   // A scored loaf of bread with a domed crust; the crust puffs up as it rises on hover.
   svg: (u) => {

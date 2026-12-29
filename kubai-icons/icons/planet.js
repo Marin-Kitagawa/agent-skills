@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '行星',
   category: 'nature',
   tags: ['saturn', 'space', 'universe', 'orbit', 'astronomy', '土星', '宇宙'],
+  fit: [1.06],
   // A planet inside a lighter ring; on hover the planet turns on its axis, a pale spot coming
   // round from behind its left edge, crossing and going round the right, while the ring
   // rocks a little on its tilt and settles.

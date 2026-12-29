@@ -3,8 +3,9 @@ import { defineIcon, f, OL, DEEPS, rp, rr, at } from '../packages/core/src/kit.j
 export default defineIcon({
   name: 'volume',
   zh: '音量',
-  category: 'media',
+  category: 'music',
   tags: ['sound', 'speaker', 'audio', 'loud'],
+  fit: [1.25, 1.3],
   off: true,
   // A speaker whose sound waves grow louder on hover.
   svg: (u) => {

@@ -8,6 +8,7 @@ export default nudge(defineIcon({
   zh: '扫码枪',
   category: 'devices',
   tags: ['barcode scanner', 'scanner gun', 'scan', 'checkout', 'retail', '条码枪'],
+  fit: [1.15, -0.3],
   variants: ['check', 'x'],
   // A handheld barcode scanner; on hover its trigger is pulled and the scan beam comes on.
   svg: (u) => `<path data-n="tr" d="${rr(14.6, 9.6, 2.6, 5, 1.3)}" ${DEEP}/>

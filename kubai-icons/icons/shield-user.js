@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '账户安全',
   category: 'security',
   tags: ['account security', 'protected account', 'user shield', 'identity protection', 'privacy', '账号保护', '身份保护'],
+  fit: [1.08],
   variants: ['check', 'x', 'alert', 'lock'],
   // A shield with a lit half and a person on its face; on hover it lifts a little and the
   // person looks up.

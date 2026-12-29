@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '降落伞',
   category: 'transport',
   tags: ['skydive', 'airdrop', 'drop', 'paratrooper', 'descent', '跳伞', '空投'],
+  fit: [1.04, 0, 0.7],
   // A parachute carrying a crate; on hover it sways under the canopy and drifts downwards.
   svg: (u) => `<g data-n="t">
     <path d="M5.2 12.4L13 18.8M11.7 12.2L14.4 18.4M19.3 12.2L16.6 18.4M25.8 12.4L18 18.8" fill="none" ${ACC}/>

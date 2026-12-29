@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '书柜',
   category: 'home',
   tags: ['books', 'library', 'shelves', 'bookcase', 'reading', 'furniture', '书柜', '藏书', '家具'],
+  fit: [0.95],
   // A bookcase of two shelves holding narrow books of uneven height; on hover the last book on top tips over.
   svg: (u) => `${back(u, rr(5.2, 1, 20.6, 23, KR))}
       <path d="${OPEN}" fill="#fff"/>

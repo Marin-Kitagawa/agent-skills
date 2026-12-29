@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '马桶搋子',
   category: 'home',
   tags: ['toilet', 'unclog', 'drain', 'plumbing', 'bathroom', 'repair', '皮搋子', '疏通'],
+  fit: [1.11, 0, -0.5],
   // A rubber plunger; on hover its handle drives down and the cup squashes out wide.
   svg: (u) => `${liveBack(u, 'h')}${liveFront(u, 'cup')}`,
   target: (h) => ({ y: h ? 4 : 0, w: h ? 9.4 : 7.6 }),

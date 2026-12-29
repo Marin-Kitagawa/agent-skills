@@ -12,6 +12,7 @@ export default nudge(defineIcon({
   zh: '胶带',
   category: 'tools',
   tags: ['tape', 'adhesive tape', 'sticky tape', 'duct tape', 'roll', 'pack', '透明胶', '封箱'],
+  fit: [1.05, 0.1],
   // A roll of tape with its loose end; on hover a long strip is pulled off the
   // roll and down.
   svg: (u) => `<g filter="${u.hi}"><path data-n="t" fill="${u.upS}"/></g><path data-n="tO" class="ol" data-t="stroke:#5393FF"/>

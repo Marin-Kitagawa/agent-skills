@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '记笔记',
   category: 'files',
   tags: ['notebook', 'journal', 'write', 'note taking', 'diary', 'compose', '写笔记'],
+  fit: [1, 1.1],
   variants: ['plus', 'check', 'lock', 'sparkle'],
   // A spiral notebook with a pencil resting on its cover; on hover the pencil writes a few strokes.
   svg: (u) => {

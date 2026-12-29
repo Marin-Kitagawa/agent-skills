@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '加油机',
   category: 'transport',
   tags: ['gas', 'petrol', 'gas station', 'refuel', 'diesel', 'pump', '加油'],
+  fit: [1.03],
   variants: ['check', 'clock'],
   // A fuel pump with its nozzle on a hose; on hover the nozzle rises on its hose and the
   // meter on its display runs up.

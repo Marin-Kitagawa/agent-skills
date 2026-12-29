@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '烧瓶',
   category: 'science',
   tags: ['chemistry', 'lab', 'experiment', 'potion', '化学', '实验'],
+  fit: [1.1, 0, -0.4],
   variants: ['sparkle', 'check', 'alert'],
   // A conical flask half full; on hover bubbles rise to the surface and burst, a new one forms and the surface rolls and rises.
   svg: (u) => `<clipPath id="${u.id('fl')}"><path d="${BODY}"/></clipPath>

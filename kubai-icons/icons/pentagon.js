@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '五边形',
   category: 'shapes',
   tags: ['shape', 'polygon', '多边形'],
+  fit: [1.04, 0, -0.7],
   // A pentagon with a lighter copy inset; on hover the two turn a fifth in opposite directions.
   svg: (u) => turning(u, polygon(5, 12.4, 0, 0, 0, 2.4), polygon(5, 6, 0, 0, 0, 1.2)),
   target: (h) => ({ a: h ? 72 : 0 }),

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '裁剪',
   category: 'tools',
   tags: ['trim', 'cut', 'frame', 'resize', 'image', '剪裁'],
+  fit: [1.03, 0.4],
   // Two crop marks; on hover they slide in to tighten the frame.
   svg: (u) => rig(u, 'a', [{ d: A, fill: u.loS }]) + rig(u, 'b', [{ d: B, fill: u.upS }]),
   target: (h) => ({ k: h ? 1.4 : 0 }),

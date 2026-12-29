@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '处理器',
   category: 'devices',
   tags: ['chip', 'processor', 'microchip', 'hardware', 'compute', '芯片'],
+  fit: [1.1],
   variants: ['check', 'alert', 'bolt', 'cog', 'sparkle'],
   // A processor with pins on every side; on hover its core lights up.
   svg: (u) => {

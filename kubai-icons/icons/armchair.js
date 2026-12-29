@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '扶手椅',
   category: 'home',
   tags: ['chair', 'seat', 'furniture', 'recliner', 'lounge', '椅子'],
+  fit: [1.06],
   variants: ['plus', 'check'],
   // An armchair from the front; its back reclines on hover, dipping out of sight.
   svg: (u) => {

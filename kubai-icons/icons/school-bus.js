@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '校车',
   category: 'education',
   tags: ['bus', 'school', 'students', 'commute', 'pickup', 'field trip', '接送', '上学'],
+  fit: [1, 0.4, 0.8],
   // A school bus from the side, with its long hood; on hover it pulls up, rocking on its
   // springs.
   svg: (u) => `<g data-n="g">

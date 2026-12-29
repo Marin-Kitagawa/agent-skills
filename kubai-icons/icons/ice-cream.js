@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '冰淇淋',
   category: 'food',
   tags: ['cone', 'dessert', 'summer', 'sweet', 'gelato', '甜筒', '雪糕'],
+  fit: [1.18],
   variants: ['heart'],
   // A scoop on a waffle cone; on hover the scoop slumps and spreads as it melts and a drip
   // runs down past the cone.

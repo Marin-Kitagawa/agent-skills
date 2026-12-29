@@ -8,6 +8,7 @@ export default nudge(defineIcon({
   zh: '浇水壶',
   category: 'home',
   tags: ['garden', 'gardening', 'plant', 'water', 'watering', 'sprinkle', '浇花', '花洒'],
+  fit: [1.01],
   variants: ['clock'],
   // A watering can; on hover it tips forward and drops fall from its rose.
   svg: (u) => {

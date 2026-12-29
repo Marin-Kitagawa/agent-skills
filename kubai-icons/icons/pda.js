@@ -7,14 +7,15 @@ const BODY = rr(6.2, 1.4, 15.2, 22.6, KR);
 const SCREEN = rr(8.4, 3.6, 10.8, 12.2, CR);
 // The stylus leans on the screen from the upper right, its nib on the screen.
 const TIP = [14.4, 10.4], on = axis(TIP[0], TIP[1], 45);
-const BARREL = rp([on(1.8, -1.1), on(13, -1.1), on(13, 1.1), on(1.8, 1.1)], [0.2, 1.1, 1.1, 0.2]);
-const NIB = rp([on(0, -0.5), on(2.2, -1.1), on(2.2, 1.1), on(0, 0.5)], [0.5, 0.1, 0.1, 0.5]);
+const BARREL = rp([on(2.8, -1.1), on(13, -1.1), on(13, 1.1), on(2.8, 1.1)], [0.2, 1.1, 1.1, 0.2]);
+const NIB = rp([on(0, -0.5), on(3.2, -1.1), on(3.2, 1.1), on(0, 0.5)], [0.5, 0.1, 0.1, 0.5]);
 
 export default defineIcon({
   name: 'pda',
   zh: '掌上电脑',
   category: 'devices',
   tags: ['palmtop', 'personal digital assistant', 'organizer', 'handheld computer', 'stylus', 'retro', '90s', 'PDA', '商务通'],
+  fit: [1.02, 0.8],
   variants: ['check', 'x', 'sync', 'lock'],
   // A handheld organizer with a tall screen and buttons below, its stylus resting on the
   // screen; on hover the stylus lifts, taps the screen and a ripple spreads from the nib.

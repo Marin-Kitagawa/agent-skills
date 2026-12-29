@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '付款',
   category: 'commerce',
   tags: ['pay', 'payment', 'donate', 'tip', 'salary', 'money', 'hand', '支付', '捐赠'],
+  fit: [1.03, 0, -1.3],
   variants: ['plus', 'check', 'heart'],
   // An open hand holding a short stack of coins, the thumb and fingertips in front of it; on
   // hover one more coin drops onto it.

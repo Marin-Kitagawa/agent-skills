@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '盆栽',
   category: 'home',
   tags: ['potted plant', 'houseplant', 'leaves', 'garden', 'grow', '绿植', '植物'],
+  fit: [1.08],
   variants: ['plus', 'check', 'heart'],
   // A potted plant whose leaves grow taller and spread on hover.
   svg: (u) => {

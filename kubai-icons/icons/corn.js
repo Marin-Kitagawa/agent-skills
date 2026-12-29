@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '玉米',
   category: 'food',
   tags: ['maize', 'cob', 'vegetable', 'harvest', 'farm', '粟米', '蔬菜'],
+  fit: [1.08],
   variants: [],
   // An ear of corn in its husk, at a slant; the two husk leaves peel open on hover.
   svg: (u) => {

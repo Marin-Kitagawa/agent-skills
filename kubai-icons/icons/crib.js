@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '婴儿床',
   category: 'home',
   tags: ['cradle', 'baby', 'cot', 'nursery', 'infant', 'sleep', '摇篮', '宝宝', '小床'],
+  fit: [1, 0, -0.6],
   // A slatted cradle on rockers; it rocks gently from side to side on hover.
   svg: (u) => `<g data-n="g">
       <path d="M5 21A19.9 19.9 0 0 0 26 21" fill="none" stroke-width="2.6" stroke-linecap="round" ${DEEPS}/>

@@ -7,8 +7,9 @@ const THUMB = 'M12.4 15.6C9.4 15 5.8 12.4 4.8 9.4C4.2 7.2 5.2 5.6 6.8 5.2C8.6 4.
 export default defineIcon({
   name: 'oven-mitt',
   zh: '隔热手套',
-  category: 'home',
+  category: 'kitchen',
   tags: ['oven glove', 'pot holder', 'hot', 'baking', 'kitchen', 'heat', '烤箱手套'],
+  fit: [1.03],
   variants: [],
   // A padded mitt with a thumb and a flame on the back; on hover the thumb squeezes to grip.
   svg: (u) => `<g data-n="g"><g data-n="th">${solid(u, THUMB)}</g>${solid(u, MAIN)}

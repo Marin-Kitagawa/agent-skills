@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '胶水',
   category: 'tools',
   tags: ['glue', 'adhesive', 'paste', 'bottle', 'craft', 'stick', '粘贴', '胶'],
+  fit: [1.14, 0, -0.7],
   // A bottle of glue with a pointed nozzle; on hover the bottle is squeezed.
   svg: (u) => `${solid(u, NOZZLE, u.loS)}${solid(u, CAP, u.upS)}
     <g data-n="b">${solid(u, BODY, u.lo(12.4))}<path d="${LABEL}" fill="#fff"/><path d="${DROP}" data-t="fill:#2F6FE0"/></g>`,

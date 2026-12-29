@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '床头柜',
   category: 'home',
   tags: ['bedside table', 'night table', 'drawer', 'bedroom', 'furniture', '边柜', '家具'],
+  fit: [1.03],
   // A bedside table with a lamp on top; its drawer slides out and the lamp lights on hover.
   svg: (u) => {
     const shade = rp([[12, 0.8], [19, 0.8], [21.6, 7], [9.4, 7]], [1.2, 1.2, 1.4, 1.4]);

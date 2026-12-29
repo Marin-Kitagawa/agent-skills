@@ -5,7 +5,7 @@ const WINDOWS = [[10, 3.6], [17, 3.6], [10, 8.4], [17, 8.4], [10, 13.2], [17, 13
 export default defineIcon({
   name: 'building',
   zh: '楼房',
-  category: 'home',
+  category: 'buildings',
   tags: ['apartment', 'block', 'city', 'residence', 'company', '大楼', '公寓'],
   variants: ['plus', 'check', 'x', 'lock', 'search', 'cog'],
   // An apartment block whose windows light up floor by floor, bottom first, on hover.

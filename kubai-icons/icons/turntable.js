@@ -6,7 +6,7 @@ const C = [13.2, 12.5], PIVOT = [23.6, 6.4];
 export default defineIcon({
   name: 'turntable',
   zh: '唱片机',
-  category: 'media',
+  category: 'music',
   tags: ['record player', 'vinyl', 'phonograph', 'dj', 'deck', 'music', '留声机', '黑胶机'],
   // A record deck seen from above, with a platter and a parked tonearm; on hover the arm swings
   // onto the record and the platter spins.
@@ -16,7 +16,7 @@ export default defineIcon({
       <circle cx="${C[0]}" cy="${C[1]}" r="2.4" ${DEEP}/>
       <g data-n="arm"><path d="M0 0V10.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/><path d="${rr(-1.6, 9, 3.2, 4, 1)}" ${DEEP}/></g>
       <circle cx="${PIVOT[0]}" cy="${PIVOT[1]}" r="1.9" ${DEEP}/>`,
-  target: (h) => ({ arm: h ? 44 : 0, rot: h ? 200 : 0 }),
+  target: (h) => ({ arm: h ? 33 : 0, rot: h ? 200 : 0 }),
   draw(p, E) {
     at(E.arm, { transform: `translate(${PIVOT[0]} ${PIVOT[1]}) rotate(${f(p.arm)})` });
     at(E.spin, { transform: `translate(${C[0]} ${C[1]}) rotate(${f(p.rot)})` });

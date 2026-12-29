@@ -10,8 +10,9 @@ const lenses = rp(LENS, [2.2, 2.2, 2.6, 2.6]) + rp(mirror(LENS), [2.6, 2.6, 2.2,
 export default defineIcon({
   name: 'glasses',
   zh: '眼镜',
-  category: 'people',
+  category: 'clothing',
   tags: ['glasses', 'spectacles', 'eyewear', 'reading', 'vision', 'optical', '近视'],
+  fit: [1.05],
   // A pair of glasses with a bridge between the rims; on hover they are nudged up and settle level.
   svg: (u) => `<g data-n="g">
     <path d="M13.4 10.6Q15.5 8.6 17.6 10.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

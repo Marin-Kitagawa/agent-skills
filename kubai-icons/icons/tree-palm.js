@@ -13,6 +13,7 @@ export default nudge(defineIcon({
   zh: '棕榈树',
   category: 'nature',
   tags: ['palm', 'palm tree', 'beach', 'tropical', 'vacation', 'island', '椰子树'],
+  fit: [1, 0.4],
   // A palm tree with a leaning trunk; on hover its fronds sway in the sea breeze.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${TRUNK}" fill="${u.upS}"/></g></g><path d="${TRUNK}" stroke-linejoin="round" ${OL}/>
     ${layer(u, FRONDS, u.loS, 'c', { extra: ' stroke-linejoin="round"' })}`,

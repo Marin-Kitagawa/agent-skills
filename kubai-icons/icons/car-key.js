@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '车钥匙',
   category: 'transport',
   tags: ['car key', 'key fob', 'remote', 'unlock', 'vehicle', 'rental', '遥控钥匙'],
+  fit: [1.16, 1.9, -1.1],
   variants: ['lock', 'check', 'x'],
   // A car key fob with its blade out; on hover a button is pressed and the signal goes out.
   svg: (u) => `<g transform="translate(12.8 13.2) rotate(-42)">${back(u, BLADE, u.loS)}</g>

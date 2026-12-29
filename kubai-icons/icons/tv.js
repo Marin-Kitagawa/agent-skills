@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '电视',
   category: 'devices',
   tags: ['television', 'screen', 'channel', 'watch', '电视机'],
+  fit: [1, 0, 0.4],
   variants: ['plus', 'check', 'x', 'star', 'heart', 'clock'],
   off: true,
   // A television with rabbit-ear antennas; on hover the antennas swing out to find a signal.

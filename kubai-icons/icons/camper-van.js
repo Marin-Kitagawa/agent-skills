@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '房车',
   category: 'transport',
   tags: ['camper', 'rv', 'motorhome', 'caravan', 'road trip', 'camping', '露营车'],
+  fit: [1.03, 0, 0.6],
   // A motorhome with a roof panel; on hover the panel tips up at the rear on a tent wedge.
   svg: (u) => {
     const body = rp([[3.6, 5.8], [24.4, 5.8], [24.4, 10.6], [21.6, 10.6], [21.6, 18], [3.6, 18]], [2.2, 1.8, 1, 0, 0, 2.2]);

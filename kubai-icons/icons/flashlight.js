@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '手电筒',
   category: 'tools',
   tags: ['torch', 'light', 'beam', 'lamp', '照明'],
+  fit: [1.08, 0.2, -0.2],
   // A torch pointing up and right; on hover it switches on and throws a beam.
   svg: (u) => rig(u, 'f', [
     `<path data-n="bm" d="${rp([[22.6, 7.2], [29.6, 4.8], [29.6, 20.2], [22.6, 17.8]], [0, 1.4, 1.4, 0])}" data-t="fill:#B2CEFF" opacity=".9"/>`,

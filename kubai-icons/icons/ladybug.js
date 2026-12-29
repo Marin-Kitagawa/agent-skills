@@ -8,8 +8,9 @@ const SPOTS = circ(11.6, 11.6, 1.6) + circ(10.8, 17.6, 1.5);
 export default defineIcon({
   name: 'ladybug',
   zh: '瓢虫',
-  category: 'nature',
+  category: 'animals',
   tags: ['ladybug', 'ladybird', 'beetle', 'insect', 'garden', 'lucky', '昆虫'],
+  fit: [1.07],
   // A spotted ladybug seen from above; on hover it lifts its wing cases to show the wings beneath.
   svg: (u) => `<path d="M13.4 3.2L11.4 0.8M17.6 3.2L19.6 0.8" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>
     ${layer(u, circ(15.5, 5.8, 3.8), u.upS)}

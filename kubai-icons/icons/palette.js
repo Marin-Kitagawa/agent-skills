@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '调色板',
   category: 'tools',
   tags: ['paint', 'color', 'art', 'theme', 'design', '颜色'],
+  fit: [1.02],
   // An artist's palette with dabs of paint; on hover it tips in the hand and the dabs well up fresh.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BOARD}" fill-rule="evenodd" fill="${u.loS}"/></g></g></g>
     <g data-n="bo"><path d="${BOARD}" fill-rule="evenodd" ${OL}/>

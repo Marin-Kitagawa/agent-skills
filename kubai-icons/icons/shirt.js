@@ -8,8 +8,9 @@ const BACK = tee(4.4), FRONT = tee(6.8);
 export default defineIcon({
   name: 'shirt',
   zh: '衣服',
-  category: 'people',
+  category: 'clothing',
   tags: ['t-shirt', 'tee', 'clothing', 'apparel', 'fashion', 'wear', '服装'],
+  fit: [1.05],
   variants: ['plus', 'check', 'heart', 'star'],
   // A T-shirt with the back of its collar showing inside the neckline; on hover it swings as if hung up.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BACK}" fill="${u.loS}"/></g></g></g>

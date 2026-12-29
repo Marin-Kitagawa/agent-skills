@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '鸡腿',
   category: 'food',
   tags: ['chicken', 'meat', 'leg', 'fried chicken', 'bbq', 'protein', '炸鸡'],
+  fit: [1.12],
   variants: [],
   // A chicken drumstick held by its bone; it waggles on hover.
   svg: (u) => `<g data-n="g"><g transform="rotate(42 15.5 12.5)">

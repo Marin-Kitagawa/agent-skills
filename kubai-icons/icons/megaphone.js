@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '喇叭',
   category: 'communication',
   tags: ['announcement', 'broadcast', 'loudspeaker', 'marketing', 'promote', '公告'],
+  fit: [1.25, 0.8, -0.1],
   off: true,
   // A megaphone with a grip; on hover it calls out and sound waves spread from its mouth.
   svg: (u) => {

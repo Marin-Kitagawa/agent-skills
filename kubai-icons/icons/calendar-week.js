@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '周历',
   category: 'time',
   tags: ['calendar', 'week', 'weekdays', 'schedule', 'planner', '本周'],
+  fit: [1.03],
   variants: ['plus', 'check', 'clock', 'star', 'sync'],
   // A desk strip showing one week of days under its header, today filled in; on hover the
   // mark steps on to the next day.

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '口罩',
   category: 'health',
   tags: ['mask', 'surgical mask', 'protection', 'virus', 'hygiene', '防护'],
+  fit: [1.07],
   // A pleated face mask on its ear loops; on hover it puffs out with a breath.
   svg: (u) => `<clipPath id="${u.id('pl')}"><rect x="0" y="10.4" width="31" height="4.4"/></clipPath>
     <path data-n="loops" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

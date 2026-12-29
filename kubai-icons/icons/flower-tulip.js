@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '郁金香',
   category: 'nature',
   tags: ['tulip', 'flower', 'bloom', 'spring', 'garden', 'gift', '花'],
+  fit: [1.08, -0.4],
   variants: ['heart'],
   // A tulip on its stem with a leaf; on hover its two outer petals open outward.
   svg: (u) => `<path d="M15.5 14V23.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

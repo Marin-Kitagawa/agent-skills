@@ -15,8 +15,9 @@ const PIVOT = [CX + RD, LY], OPEN = 26;
 export default defineIcon({
   name: 'grill',
   zh: '烧烤炉',
-  category: 'food',
+  category: 'kitchen',
   tags: ['barbecue', 'bbq', 'kettle grill', 'cookout', 'backyard', 'grilling', 'summer', '烧烤', '户外', '烤肉'],
+  fit: [1.02, 0, 0.4],
   // A kettle barbecue; on hover its lid is lifted and smoke rises from the bowl.
   svg: (u) => {
     const wisp = (n, x) => `<path data-n="${n}" d="${steam(x, 11.4, 1)}" pathLength="1" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>`;

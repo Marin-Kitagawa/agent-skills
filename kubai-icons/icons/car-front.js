@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '汽车正面',
   category: 'transport',
   tags: ['car', 'vehicle', 'automobile', 'drive', 'headlights', '车辆'],
+  fit: [1.05],
   variants: ['plus', 'check', 'x', 'lock'],
   // A car seen from the front; on hover its headlights come on and it dips on its springs.
   svg: (u) => {

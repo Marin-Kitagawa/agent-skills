@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '小票',
   category: 'commerce',
   tags: ['bill', 'purchase', 'order', 'transaction', 'expense', '收据', '账单'],
+  fit: [1.12, 0, 1.8],
   variants: ['plus', 'check', 'x', 'search', 'down', 'right', 'clock', 'alert', 'sparkle'],
   // A receipt coming out of a printer slot; on hover it prints longer.
   svg: (u) => `<clipPath id="${u.id('out')}"><rect x="0" y="4" width="31" height="24"/></clipPath>

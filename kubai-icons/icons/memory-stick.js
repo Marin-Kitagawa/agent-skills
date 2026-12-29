@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '内存条',
   category: 'devices',
   tags: ['ram', 'memory', 'dimm', 'hardware', '内存'],
+  fit: [1.05],
   variants: ['plus', 'check', 'x', 'alert', 'up', 'down'],
   // A memory module with three chips over its contact strip; on hover the chips light up in turn.
   svg: (u) => {

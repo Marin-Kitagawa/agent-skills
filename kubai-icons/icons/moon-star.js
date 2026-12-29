@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '星月',
   category: 'weather',
   tags: ['night', 'clear night', 'sleep', 'dream', 'bedtime', '夜晚'],
+  fit: [1.05, 1.1, -0.9],
   // A crescent moon with a star in its hollow; on hover the star twinkles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${MOON}" fill="${u.loS}"/></g></g><path d="${MOON}" stroke-linejoin="round" ${OL}/>
     <g filter="${u.hi}"><path d="${INNER}" fill="${u.upS}"/></g>

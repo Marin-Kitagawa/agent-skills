@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '马桶',
   category: 'home',
   tags: ['wc', 'restroom', 'bathroom', 'lavatory', 'flush', 'washroom', '卫生间', '厕所', '洗手间'],
+  fit: [1.03],
   // A toilet from the side; on hover the flush lever dips and the lid lifts on its hinge.
   svg: (u) => {
     const bowl = 'M7.6 13H26.2Q27.1 13 27 13.9C26.3 18.4 23.8 20.4 20.8 20.9L21.5 23.2Q21.7 24 20.9 24H10.6Q9.8 24 9.8 23.2V20.2Q7.6 18.8 7.6 15.4Z';

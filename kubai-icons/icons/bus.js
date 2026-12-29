@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '公交车',
   category: 'transport',
   tags: ['bus', 'coach', 'public transport', 'transit', 'commute', '巴士', '公交'],
+  fit: [1, 0, 0.7],
   variants: ['check', 'clock', 'alert'],
   // A bus seen from the side; on hover it pulls up, rocking forward and back on its springs,
   // and its front doors fold open.
@@ -23,7 +24,7 @@ export default defineIcon({
       <g data-n="b6" clip-path="url(#${u.id('dr')})"><path data-n="l" fill="#fff"/><path data-n="r" fill="#fff"/></g>
       ${wheel(u, 9.4, 19.6, 2.8)}${wheel(u, 19, 19.6, 2.8)}</g>`;
   },
-  target: (h) => ({ w: h ? 0.2 : 1.5, o: h ? 1 : 0 }),
+  target: (h) => ({ w: h ? 0 : 1.5, o: h ? 1 : 0 }),
   draw(p, E) {
     // The body pitches about the axle line; the wheels stay on the road.
     const a = rattle(clamp01(p.o), 3, 3), t = Math.abs(a) < 1e-4 ? '' : `rotate(${f(a)} 14.2 19.6)`;

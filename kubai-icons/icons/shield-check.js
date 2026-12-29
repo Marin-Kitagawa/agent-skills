@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '盾牌',
   category: 'security',
   tags: ['shield', 'secure', 'protect', 'safe', 'verified'],
+  fit: [1.08],
   // A shield with a lit half; on hover it lifts a little and its check is written again from
   // the short end.
   svg: (u) => {

@@ -5,8 +5,9 @@ const JAR = rp([[8.2, 4.4], [22.8, 4.4], [20.6, 17.6], [10.4, 17.6]], [1, 1, 1.4
 export default defineIcon({
   name: 'blender',
   zh: '搅拌机',
-  category: 'home',
+  category: 'kitchen',
   tags: ['smoothie', 'mixer', 'juice', 'kitchen', 'appliance', 'shake', '榨汁机', '料理机'],
+  fit: [1.08],
   variants: [],
   // A blender on its motor base; on hover the jar shakes as the drink whirls inside.
   svg: (u) => {

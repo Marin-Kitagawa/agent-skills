@@ -17,8 +17,9 @@ const door = (w) => rp(R(DX, DY, w, FOOT - DY), [Math.min(1.6, w / 2), Math.min(
 export default defineIcon({
   name: 'greenhouse',
   zh: '温室',
-  category: 'nature',
+  category: 'buildings',
   tags: ['glasshouse', 'garden', 'plants', 'gardening', 'grow', 'nursery', 'backyard', '花房', '暖房', '大棚'],
+  fit: [1.05, 0, -1.1],
   // A greenhouse with its door shut; on hover the door swings open.
   svg: (u) => `${layer(u, 'f', FRAME, u.loS, { extra: `<path d="${GLASS}" fill="#fff"/><path d="${door(DW)}" fill="#fff"/>` })}
     <g filter="${u.hi}"><path data-n="d" fill="${u.upS}"/></g>`,

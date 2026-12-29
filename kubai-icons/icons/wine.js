@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '红酒',
   category: 'food',
   tags: ['wine glass', 'drink', 'bar', 'alcohol', 'cheers', 'dinner', '葡萄酒', '酒杯'],
+  fit: [1.18],
   variants: ['heart', 'star', 'plus'],
   // A wine glass; on hover it is tipped by its stem one way and the other while the wine
   // sloshes level in the bowl, then it settles upright.

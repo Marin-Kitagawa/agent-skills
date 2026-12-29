@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '变量',
   category: 'development',
   tags: ['variable', 'parameter', 'value', 'function', 'formula', 'x', '参数'],
+  fit: [1.23],
   // An x between parentheses; on hover the parentheses open out and the x turns over.
   svg: (u) => rig(u, 'l', [{ d: PAREN, fill: u.loS }]) + rig(u, 'r', [{ d: PAREN, fill: u.loS }]) + rig(u, 'x', [{ d: X, fill: u.upS }]),
   target: (h) => ({ s: h ? 1.2 : 0, a: h ? 90 : 0 }),

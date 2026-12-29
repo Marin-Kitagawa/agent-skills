@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '蜡烛',
   category: 'home',
   tags: ['light', 'flame', 'candlelight', 'romantic', 'wax', '烛光'],
+  fit: [1.12, 0, -0.2],
   variants: ['heart'],
   // A lit candle on a dish; on hover the flame grows from the wick.
   svg: (u) => {

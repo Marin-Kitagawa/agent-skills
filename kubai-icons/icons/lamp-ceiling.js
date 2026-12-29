@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '吊灯',
   category: 'home',
   tags: ['ceiling light', 'pendant lamp', 'hanging lamp', 'light', 'lighting', 'chandelier', '灯', '照明'],
+  fit: [1.14, 0, 0.7],
   variants: ['plus', 'cog', 'clock'],
   off: true,
   // A pendant lamp hanging from its cord; on hover the bulb lights up and its rays reach further.

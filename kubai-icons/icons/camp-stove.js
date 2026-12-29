@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '露营炉',
   category: 'travel',
   tags: ['camping stove', 'gas stove', 'burner', 'cooking', 'camping', 'outdoor', 'fire', '卡式炉', '炉头', '野炊'],
+  fit: [1.17, 0, -1.1],
   // A camping stove, off; on hover it lights and the flame flickers up and burns steady.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="fl" fill="${u.loS}"/></g></g><path data-n="flO" stroke-linejoin="round" ${OL}/>
     ${layer(u, 'v', VALVE, u.upS, { sh: false })}

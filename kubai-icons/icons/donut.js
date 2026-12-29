@@ -18,6 +18,7 @@ export default defineIcon({
   zh: '甜甜圈',
   category: 'food',
   tags: ['doughnut', 'dessert', 'sweet', 'bakery', 'sprinkles', 'snack', '多拿滋'],
+  fit: [1.05],
   variants: ['heart'],
   // A glazed donut with sprinkles; it turns round on hover.
   svg: (u) => {

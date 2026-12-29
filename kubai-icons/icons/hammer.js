@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '锤子',
   category: 'tools',
   tags: ['build', 'repair', 'construct', 'nail', '工具'],
+  fit: [1.06, 0.2, 0.1],
   // A claw hammer; on hover it swings back, strikes, and settles after a small rebound.
   svg: (u) => rig(u, 'h', [{ d: HANDLE, fill: u.loS }, { d: HEAD, fill: u.upS }]),
   target: (h) => ({ o: h ? 1 : 0 }),

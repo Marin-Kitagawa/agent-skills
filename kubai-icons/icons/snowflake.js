@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '雪花',
   category: 'weather',
   tags: ['snow', 'winter', 'cold', 'freeze', 'frost', '冰冻'],
+  fit: [1.08],
   // A six-armed snowflake round a hexagonal hub; on hover it turns a sixth of a turn.
   svg: (u) => `<g data-n="a"><path d="${ARMS}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/></g>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="h"><path d="${HUB}" fill="${u.upS}"/></g></g></g><g data-n="hO"><path d="${HUB}" ${OL}/></g>`,

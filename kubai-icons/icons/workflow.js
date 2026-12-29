@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '工作流',
   category: 'development',
   tags: ['flow', 'pipeline', 'automation', 'process', 'steps', '流程'],
+  fit: [1.07, 0, 0.4],
   variants: ['plus', 'check', 'x', 'sync', 'bolt', 'clock'],
   // A start step linked to the next by an elbow; on hover the steps draw apart along the link.
   svg: (u) => `<path data-n="ln" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '轮滑鞋',
   category: 'sports',
   tags: ['roller skate', 'skating', 'quad skate', 'rink', 'roller', 'sport', '溜冰'],
+  fit: [1.07, 0.8, -0.4],
   // A roller skate side on; on hover it rolls forward, its wheels turning.
   svg: (u) => `<g data-n="g">${layer(u, 'bt', BOOT, u.loS, { extra: `<path d="M10.8 5H12.6M10.8 8.2H12.6" class="ln" stroke-linecap="round" stroke="#fff" data-w="stroke"/>` })}
     ${WHEELS.map((x, i) => `<g filter="${u.sh}"><path d="${circ(x, 20.4, 3)}" fill="${u.pure('#2F6FE0')}"/></g><path d="${circ(x, 20.4, 3)}" ${OL}/>

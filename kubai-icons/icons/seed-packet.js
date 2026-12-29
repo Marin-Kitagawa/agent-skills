@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '种子包',
   category: 'nature',
   tags: ['seeds', 'seed packet', 'sowing', 'gardening', 'plant', 'grow', 'spring', '种子', '播种', '园艺'],
+  fit: [1.13, 0, -0.4],
   // A packet of seeds; on hover it tips and seeds fall from its corner.
   svg: (u) => `${SEEDS.map((_, i) => `<g filter="${u.sh}"><path data-n="s${i}" fill="${u.loS}"/></g><path data-n="s${i}O" ${OL}/>`).join('')}
     ${layer(u, 'p', PACK, u.loS, { extra: `<path d="M11.4 5.8H19.6" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/><path d="${LABEL}" fill="#fff"/>${SPROUT}` })}`,

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '直尺',
   category: 'tools',
   tags: ['measure', 'length', 'scale', 'size', '尺子'],
+  fit: [1.06, 0.6, -0.6],
   // A ruler with a white scale; on hover it slides along its edge as if lining up a mark.
   svg: (u) => rig(u, 'r', [
     { d: BODY, fill: u.loS },

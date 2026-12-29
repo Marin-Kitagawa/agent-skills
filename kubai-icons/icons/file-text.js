@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '文本文档',
   category: 'files',
   tags: ['document', 'text', 'txt', 'page', 'notes', '文本'],
+  fit: [1.03],
   variants: [...FILE_BADGES, 'cog', 'bolt'],
   // A page with a title and a white sheet of text; on hover the last line types out, the sheet grows and a new line is typed below.
   svg: (u) => typedPage(u, `<path d="${lines(9.6, 5.4, [6.4])}" class="ln" stroke="#fff" data-w="stroke"/>

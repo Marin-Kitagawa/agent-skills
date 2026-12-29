@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '代码文件',
   category: 'files',
   tags: ['code', 'source', 'script', 'html', 'developer', '代码'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page with a pair of angle brackets that open wider on hover.
   svg: (u) => typedPage(u, `<path data-n="lt" ${MARK}/><path data-n="gt" ${MARK}/>`),

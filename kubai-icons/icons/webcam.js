@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '摄像头',
   category: 'devices',
   tags: ['camera', 'video call', 'meeting', 'stream', '网络摄像头'],
+  fit: [1.08],
   variants: ['check', 'x', 'alert', 'cog', 'lock'],
   off: true,
   // A round webcam on its base; on hover the light comes on and the lens looks round before it

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '消息',
   category: 'communication',
   tags: ['chat', 'comment', 'bubble', 'speech', 'reply', '评论'],
+  fit: [1.04, 0, 0.4],
   variants: ['plus', 'check', 'x', 'alert', 'heart', 'lock'],
   off: true,
   // A round speech bubble with a lighter lower segment; on hover its dots hop one after another,

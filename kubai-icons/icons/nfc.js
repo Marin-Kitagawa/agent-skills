@@ -4,7 +4,7 @@ import { solid, arcPath, span } from './_devices.js';
 export default defineIcon({
   name: 'nfc',
   zh: 'NFC 感应',
-  category: 'devices',
+  category: 'power',
   tags: ['contactless', 'tap', 'near field', 'tag', 'pay', '近场通信', '碰一碰'],
   variants: ['check', 'x', 'alert', 'lock'],
   // A contactless tag with waves; on hover the waves ripple outward from the inside out and

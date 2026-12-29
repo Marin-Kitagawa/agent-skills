@@ -4,8 +4,9 @@ import { span, solid, arcPath } from './_devices.js';
 export default defineIcon({
   name: 'power',
   zh: '电源',
-  category: 'devices',
+  category: 'power',
   tags: ['power button', 'on', 'off', 'shutdown', 'switch', '开关机'],
+  fit: [1.05],
   variants: ['clock'],
   // A round power button; on hover it is pressed in and lights up.
   svg: (u) => {

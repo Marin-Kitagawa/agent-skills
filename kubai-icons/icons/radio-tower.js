@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '信号塔',
   category: 'communication',
   tags: ['broadcast', 'antenna', 'signal', 'transmitter', 'radio', 'live', '基站'],
+  fit: [1.21, 0, -1],
   off: true,
   // A transmitter mast with a beacon; on hover its waves spread out on both sides.
   svg: (u) => {

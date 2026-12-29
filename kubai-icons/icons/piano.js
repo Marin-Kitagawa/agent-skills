@@ -10,7 +10,7 @@ const blackKeys = (dy) => [1, 2].map((k) => rp(R(6 + KEY * k - 1.4, 7.4 + (k ===
 export default defineIcon({
   name: 'piano',
   zh: '钢琴',
-  category: 'media',
+  category: 'music',
   tags: ['keyboard', 'keys', 'instrument', 'music', 'synth', '乐器'],
   // A keyboard with four white keys and two black ones; on hover a chord of three keys goes down.
   svg: (u) => {

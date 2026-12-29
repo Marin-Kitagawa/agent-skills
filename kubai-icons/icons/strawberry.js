@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '草莓',
   category: 'food',
   tags: ['berry', 'fruit', 'sweet', 'summer', 'dessert', '水果'],
+  fit: [1.07],
   variants: ['heart'],
   // A strawberry with a leafy cap; it swings from its stem on hover.
   svg: (u) => {

@@ -7,8 +7,9 @@ const WING = ellipse(0, -4.2, 3.2, 4.6);
 export default defineIcon({
   name: 'bee',
   zh: '蜜蜂',
-  category: 'nature',
+  category: 'animals',
   tags: ['bee', 'honey', 'insect', 'buzz', 'garden', 'busy', '昆虫'],
+  fit: [1.04, 0, 0.8],
   // A striped bee with two wings; on hover its wings buzz and it bobs in the air.
   svg: (u) => `<g data-n="b">
     <path d="${rp([[6.6, 13.6], [2.8, 15.4], [6.6, 17.2]], [0.4, 0.5, 0.4])}" ${DEEP}/>

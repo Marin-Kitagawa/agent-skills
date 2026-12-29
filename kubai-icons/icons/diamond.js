@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '菱形',
   category: 'shapes',
   tags: ['rhombus', 'shape', 'gem', '菱形'],
+  fit: [1.13],
   // A rhombus with a lighter rhombus inset; on hover it rocks on its bottom tip and settles
   // upright, like the club and spade.
   svg: (u) => turning(u, gem(10, 11.8, 2.4), gem(4.6, 5.4, 1.2)),

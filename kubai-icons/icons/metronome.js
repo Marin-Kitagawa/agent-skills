@@ -7,8 +7,9 @@ const FRONT = rp([[8.11, 17.4], [22.89, 17.4], [24.4, 23.8], [6.6, 23.8]], [1.8,
 export default defineIcon({
   name: 'metronome',
   zh: '节拍器',
-  category: 'time',
+  category: 'music',
   tags: ['tempo', 'beat', 'rhythm', 'music', 'bpm', '节奏'],
+  fit: [1.07, 0, -0.5],
   // A metronome; on hover its pendulum ticks from side to side and comes to rest upright.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.loS}"/></g></g>

@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '奖章',
   category: 'education',
   tags: ['badge', 'rosette', 'prize', 'achievement', 'ribbon', '荣誉', '奖励'],
+  fit: [1.07],
   variants: ['check', 'plus'],
   // A ribbon rosette; on hover the rosette turns one scallop and the tails flutter.
   svg: (u) => {

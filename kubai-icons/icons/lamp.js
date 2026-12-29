@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '台灯',
   category: 'home',
   tags: ['light', 'desk lamp', 'table lamp', 'bedside', 'reading', '灯'],
+  fit: [1.16],
   variants: ['plus', 'cog'],
   off: true,
   // A table lamp that switches on: its shade glows on hover.

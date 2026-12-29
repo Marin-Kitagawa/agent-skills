@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '仪表',
   category: 'charts',
   tags: ['dashboard', 'speedometer', 'meter', 'performance', 'speed', 'kpi', '速度'],
+  fit: [1.06, 0, -0.8],
   variants: ['plus', 'check', 'up', 'down', 'cog'],
   // A dial gauge; on hover the needle swings up the scale, overshoots and settles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.loS}"/></g></g><path d="${BODY}" ${OL}/>

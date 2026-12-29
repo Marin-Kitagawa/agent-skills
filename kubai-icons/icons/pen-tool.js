@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '钢笔工具',
   category: 'tools',
   tags: ['bezier', 'vector', 'path', 'design', 'nib', '矢量'],
+  fit: [1.15],
   // A vector pen nib with its slit and breather hole; on hover it presses down and the slit opens.
   svg: (u) => rig(u, 'n', [
     { d: NIB, fill: u.loS },

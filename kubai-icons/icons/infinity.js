@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '无限',
   category: 'shapes',
   tags: ['loop', 'forever', 'unlimited', 'endless', '无穷'],
+  fit: [1.05],
   // A lying figure eight; on hover a light streak runs along the loop to the other side, stretching as it speeds.
   svg: (u) => `${band(u, D, 3.2, u.loS)}
     <path data-n="run" d="${D}" fill="none" stroke-width="1.6" stroke-linecap="round" stroke="#fff" data-w="stroke" stroke-dasharray="4 ${f(LOOP)}"/>`,

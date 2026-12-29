@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '公文包',
   category: 'commerce',
   tags: ['work', 'business', 'job', 'portfolio', 'office', '工作'],
+  fit: [1, 0, -0.5],
   variants: ['plus', 'check', 'x', 'search', 'star', 'clock', 'cog', 'lock'],
   // A briefcase with a latch on its lid; on hover the latch flips right over onto
   // the lid.

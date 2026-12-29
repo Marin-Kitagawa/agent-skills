@@ -10,8 +10,9 @@ const HANDLE = rp(on([[-2.2, -5], [2.2, -5], [3.2, 11], [-3.2, 11]]), [0, 0, 2.6
 export default defineIcon({
   name: 'razor',
   zh: '剃须刀',
-  category: 'home',
+  category: 'clothing',
   tags: ['shave', 'blade', 'beard', 'grooming', 'barber', 'bathroom', '刮胡刀', '刀片', '胡须'],
+  fit: [1.09, 0, 0.5],
   // A safety razor held at an angle; it makes shaving strokes along its handle on hover.
   svg: (u) => `<g data-n="g">
       ${front(u, HANDLE)}

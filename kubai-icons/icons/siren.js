@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '警报',
   category: 'security',
   tags: ['alarm', 'alert', 'emergency', 'beacon', 'police', '警灯'],
+  fit: [1.02, 0, -1],
   off: true,
   // A beacon on its base; on hover the dome lights up and its rays flash outward.
   svg: (u) => `

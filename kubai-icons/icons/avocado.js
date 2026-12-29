@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '牛油果',
   category: 'food',
   tags: ['fruit', 'healthy', 'guacamole', 'vegan', 'diet', '鳄梨'],
+  fit: [1.08, 0.6, -0.5],
   variants: [],
   // Half an avocado with its round stone; it wobbles on its round back on hover.
   svg: (u) => `<g data-n="g"><g transform="rotate(16 15.5 13)">

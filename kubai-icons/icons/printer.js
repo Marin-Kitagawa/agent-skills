@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '打印',
   category: 'devices',
   tags: ['print', 'paper', 'output'],
+  fit: [1.06, 0, 1.6],
   variants: ['check', 'x', 'alert', 'cog', 'clock'],
   off: true,
   // A printer that feeds a printed page out of its slot on hover.

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '婴儿',
   category: 'people',
   tags: ['child', 'infant', 'kid', 'toddler', 'family', 'parenting', '宝宝'],
+  fit: [1.05, 0, -0.4],
   // A baby with a tuft of hair; on hover it giggles, rocking its head as its smile grows.
   svg: (u) => {
     const head = circ(15.5, 14, 10);

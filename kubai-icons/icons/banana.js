@@ -4,7 +4,7 @@ import { nudge } from './_place.js';
 // A crescent between two arcs that share the stem end and the tip.
 const P1 = [24.4, 2.6], P2 = [4, 18.2];
 const moon = (ro, ri) => `M${P1[0]} ${P1[1]}A${ro} ${ro} 0 0 1 ${P2[0]} ${P2[1]}A${ri} ${ri} 0 0 0 ${P1[0]} ${P1[1]}Z`;
-const BODY = moon(13.2, 22), FACE = moon(15, 22);
+const BODY = moon(12.9, 32), FACE = moon(15, 32);
 
 // Centred on the canvas by its outer bounds.
 export default nudge(defineIcon({
@@ -12,6 +12,7 @@ export default nudge(defineIcon({
   zh: '香蕉',
   category: 'food',
   tags: ['fruit', 'snack', 'potassium', 'healthy', 'tropical', '水果'],
+  fit: [1.07, -1.1, -1.7],
   variants: [],
   // A curved banana lying on its back; it rocks on its belly on hover.
   svg: (u) => `<g data-n="g">

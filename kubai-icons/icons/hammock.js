@@ -22,6 +22,7 @@ export default defineIcon({
   zh: '吊床',
   category: 'travel',
   tags: ['hammock', 'relax', 'rest', 'camping', 'garden', 'vacation', 'lazy', '休息', '度假'],
+  fit: [1, 0, -1.4],
   // A hammock on its stand; on hover it swings to and fro and settles.
   svg: (u) => `<path data-n="r" fill="none" stroke-width="1.6" stroke-linecap="round" ${ACC}/>
     ${layer(u, 'ft', FOOT, u.upS)}${layer(u, 'pl', LEFT, u.loS)}${layer(u, 'pr', RIGHT, u.loS)}

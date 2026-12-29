@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '剪刀',
   category: 'tools',
   tags: ['cut', 'snip', 'trim', 'clip', '剪切'],
+  fit: [1.14],
   // Open scissors; on hover the blades snip shut about the pivot.
   svg: (u) => rig(u, 'a', [{ d: HALF, fill: u.loS }]) + rig(u, 'b', [{ d: HALF, fill: u.upS }])
     + `<path d="${circ(15.5, 12.5, 1.3)}" ${DEEP}/>`,

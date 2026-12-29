@@ -21,6 +21,7 @@ export default defineIcon({
   zh: '毛线球',
   category: 'home',
   tags: ['ball of yarn', 'wool', 'cat toy', 'knitting', 'pet', 'play', '线团', '猫玩具', '宠物'],
+  fit: [1.07, 0, 0.4],
   variants: ['heart'],
   // A ball of yarn with a loose end; on hover it rolls back and unwinds more of the strand.
   svg: (u) => `<path data-n="st" d="${strand(B.x)}" fill="none" stroke-width="1.6" ${ACC}/>

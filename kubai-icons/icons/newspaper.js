@@ -24,10 +24,10 @@ export default defineIcon({
   },
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
-    // The page narrows toward the fold like a turning leaf and darkens as it faces away.
+    // The page narrows toward the fold like a turning leaf, darkest halfway round.
     const o = Math.max(0, Math.min(1, p.o)), s = 1 - 0.8 * o;
     const d = rp(R(HINGE, 3.3, W * s, 18.4), [1.8, KR, KR, 1.8]);
-    at(E.pf, { d }); at(E.pO, { d }); at(E.shade, { d, opacity: f(0.35 * o) });
+    at(E.pf, { d }); at(E.pO, { d }); at(E.shade, { d, opacity: f(0.35 * Math.sin(Math.PI * o)) });
     at(E.print, { transform: `translate(${HINGE} 0) scale(${f(Math.max(0.001, s))} 1) translate(${-HINGE} 0)`, opacity: f(Math.max(0, 1 - 1.6 * o)) });
   }
 });

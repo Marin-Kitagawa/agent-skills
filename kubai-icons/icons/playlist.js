@@ -10,7 +10,7 @@ const ease = (t) => t * t * (3 - 2 * t);
 export default defineIcon({
   name: 'playlist',
   zh: '播放列表',
-  category: 'media',
+  category: 'music',
   tags: ['queue', 'tracks', 'list', 'songs', 'up next', '歌单'],
   variants: ['plus', 'minus', 'check', 'x', 'heart', 'star', 'clock', 'down', 'up', 'search', 'lock', 'sparkle'],
   // A list of tracks with a play marker on the current one; on hover the finished track

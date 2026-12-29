@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '墙壁开关',
   category: 'home',
   tags: ['switch', 'wall switch', 'rocker', 'light', 'toggle', '电灯开关'],
+  fit: [1.04],
   variants: ['check', 'clock'],
   off: true,
   // A wall switch with a rocker; on hover the rocker flips from its lower half to its upper half.

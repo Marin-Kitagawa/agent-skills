@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '礼物',
   category: 'commerce',
   tags: ['present', 'box', 'birthday', 'reward'],
+  fit: [1.1, 0, -0.8],
   variants: ['plus', 'check', 'heart', 'star', 'sparkle', 'clock'],
   // A gift box whose lid lifts off on hover.
   svg: (u) => {

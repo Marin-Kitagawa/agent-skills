@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '枝形吊灯',
   category: 'home',
   tags: ['light', 'ceiling', 'candles', 'pendant', 'ballroom', 'lighting', '吊灯', '水晶灯'],
+  fit: [1, 0, 0.5],
   // A candle chandelier on its rod; on hover it sways on its mount and the flames rise.
   svg: (u) => {
     const bowl = 'M3.4 13.6H27.6Q27 20.2 15.5 20.2Q4 20.2 3.4 13.6Z';

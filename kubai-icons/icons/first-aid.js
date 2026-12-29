@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '急救箱',
   category: 'health',
   tags: ['first aid kit', 'medical kit', 'emergency', 'medicine', 'aid', '药箱'],
+  fit: [1, 0, -0.8],
   variants: ['plus', 'check', 'alert'],
   badgeAt: [24.2, 20.2],
   // A first-aid case with a carry handle on its lid; on hover the lid swings up and back on

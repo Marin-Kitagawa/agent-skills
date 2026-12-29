@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '退出',
   category: 'arrows',
   tags: ['sign out', 'exit', 'leave', 'door'],
+  fit: [1.04, 1.7],
   // A door with an arrow beside it. On hover the door swings open on its left hinge to
   // the bright outside and the arrow heads on out.
   svg: (u) => {

@@ -9,8 +9,9 @@ const HEAD = circ(0, 0, 3.6);
 export default defineIcon({
   name: 'turtle',
   zh: '乌龟',
-  category: 'nature',
+  category: 'animals',
   tags: ['turtle', 'tortoise', 'slow', 'reptile', 'animal', 'pet', '海龟'],
+  fit: [1, 0, -1.5],
   // A turtle under its domed shell; on hover it stretches its head out and takes a step.
   svg: (u) => `${layer(u, LEG, u.upS, 'l1')}${layer(u, LEG, u.upS, 'l2')}
     <g data-n="hd">${layer(u, HEAD, u.upS)}<circle cx="0.4" cy="-0.2" r="1.2" ${DEEP}/></g>

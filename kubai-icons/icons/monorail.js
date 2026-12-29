@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '单轨列车',
   category: 'transport',
   tags: ['monorail', 'train', 'elevated', 'rail', 'transit', 'retro-futurism', 'space age', 'future', '单轨', '轻轨', '复古未来'],
+  fit: [1.05, 0, 0.5],
   variants: ['clock', 'check'],
   // A monorail on its beam; on hover its lamps light and it draws nearer.
   svg: (u) => `${layer(u, 'cl', COLUMN, u.loS)}

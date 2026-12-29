@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '组件',
   category: 'development',
   tags: ['component', 'design system', 'symbol', 'instance', 'reusable', '元件'],
+  fit: [1.05],
   variants: ['plus', 'check', 'x'],
   // Four diamonds set in a diamond; on hover they draw apart from the centre.
   svg: (u) => AT.map((_, i) => rig(u, 'g' + i, [{ d: GEM, fill: i % 2 ? u.upS : u.loS }])).join(''),

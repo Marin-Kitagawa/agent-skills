@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '有轨电车',
   category: 'transport',
   tags: ['streetcar', 'trolley', 'light rail', 'tramway', 'transit', '电车'],
+  fit: [1.02],
   variants: ['check', 'clock'],
   // A tram seen head-on under its overhead wire; on hover the pantograph rises to the wire and
   // the tram dips and bobs on its springs.

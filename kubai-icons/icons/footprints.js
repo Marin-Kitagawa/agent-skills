@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '足迹',
   category: 'people',
   tags: ['steps', 'walk', 'trail', 'track', 'history', 'path', '脚印'],
+  fit: [1.05],
   // Two footprints, left behind right; on hover the left foot steps forward.
   svg: (u) => `<g data-n="l"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${PRINT(-8)}" fill="${u.loS}"/></g></g><path d="${PRINT(-8)}" ${OL}/></g>
     <g data-n="r"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${PRINT(8)}" fill="${u.upS}"/></g></g><path d="${PRINT(8)}" ${OL}/></g>`,

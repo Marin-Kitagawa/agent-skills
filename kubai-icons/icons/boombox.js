@@ -6,7 +6,7 @@ const XS = [10.2, 20.8], CY = 15.4;
 export default defineIcon({
   name: 'boombox',
   zh: '手提音响',
-  category: 'media',
+  category: 'music',
   tags: ['stereo', 'cassette player', 'portable speaker', 'music', 'retro', '录音机', '收录机'],
   // A portable stereo with a carrying handle and a pair of speakers; on hover both cones beat
   // twice and the whole set hops with the bass.

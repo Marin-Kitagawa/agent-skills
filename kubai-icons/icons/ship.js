@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '轮船',
   category: 'transport',
   tags: ['boat', 'ferry', 'cruise', 'sea', 'shipping', 'vessel', '渡轮', '邮轮'],
+  fit: [1.04, 0, -1.5],
   variants: ['check', 'clock'],
   // A ship on the water; on hover it rocks on the swell while the waves roll past.
   svg: (u) => {

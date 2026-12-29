@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '固定',
   category: 'interface',
   tags: ['pin', 'pushpin', 'stick', 'keep', 'attach', '图钉', '置顶'],
+  fit: [1.11, 0, 0.7],
   off: true,
   // A push pin; on hover it is pressed in and its needle sinks out of sight.
   svg: (u) => {

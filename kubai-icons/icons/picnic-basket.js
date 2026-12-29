@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '野餐篮',
   category: 'travel',
   tags: ['picnic', 'basket', 'hamper', 'outdoor', 'lunch', 'park', 'camping', '野餐', '郊游'],
+  fit: [1.04, 0, -0.5],
   // A picnic hamper with its lid shut; on hover both flaps open up from the middle.
   svg: (u) => `<g filter="${u.sh}"><path d="${HANDLE}" fill="${u.loS}"/></g><path d="${HANDLE}" ${OL}/>
     ${layer(u, 'b', BODY, u.loS, { extra: `<path d="${WEAVE}" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/>` })}

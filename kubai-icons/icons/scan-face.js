@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '人脸识别',
   category: 'security',
   tags: ['face id', 'face', 'biometric', 'recognition', 'scan', '刷脸'],
+  fit: [1.11],
   // A face inside the four corners of a scanner frame; on hover the corners close in
   // on the face and it smiles, recognised.
   svg: (u) => {

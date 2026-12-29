@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '缺陷',
   category: 'development',
   tags: ['bug', 'debug', 'issue', 'error', 'beetle', '调试'],
+  fit: [1.07],
   // A beetle; on hover its legs scuttle and it settles again.
   svg: (u) => `<g data-n="lg" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}>
       ${LEGS.map((l, i) => `<path data-n="l${i}" d="M${l[0]} ${l[1]}L${l[2]} ${l[3]}"/><path data-n="r${i}" d="M${f(31 - l[0])} ${l[1]}L${f(31 - l[2])} ${l[3]}"/>`).join('')}

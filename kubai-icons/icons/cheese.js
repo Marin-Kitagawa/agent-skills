@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '奶酪',
   category: 'food',
   tags: ['wedge', 'dairy', 'swiss', 'snack', 'cheddar', '芝士', '干酪'],
+  fit: [1.06, -0.4, -1.9],
   variants: [],
   // A wedge of holey cheese; it rocks on its base on hover.
   svg: (u) => {

@@ -9,8 +9,9 @@ const SPIRAL = `M${C[0] + 1.6} ${C[1]}A1.6 1.6 0 0 0 ${C[0] - 1.6} ${C[1]}A3.2 3
 export default defineIcon({
   name: 'snail',
   zh: '蜗牛',
-  category: 'nature',
+  category: 'animals',
   tags: ['snail', 'slow', 'shell', 'garden', 'animal', 'loading', '慢'],
+  fit: [1, 0, -1.6],
   // A snail carrying its spiral shell; on hover it creeps forward and stretches its eye stalks.
   svg: (u) => `<g data-n="s">
     <g data-n="k"><path d="M23.4 12.4L21.8 7.6M25.6 12.4L27 7.8" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

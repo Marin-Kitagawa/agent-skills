@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '印章',
   category: 'files',
   tags: ['stamp', 'seal', 'approve', 'rubber stamp', 'official', '盖章'],
+  fit: [1.03, 0, -0.4],
   variants: ['check', 'x', 'plus', 'clock', 'star', 'lock'],
   // A rubber stamp held over a sheet; on hover it presses down onto the paper.
   svg: (u) => {

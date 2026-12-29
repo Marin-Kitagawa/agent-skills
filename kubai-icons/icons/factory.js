@@ -3,8 +3,9 @@ import { defineIcon, KR, f, OL, rp, rr, circ, at } from '../packages/core/src/ki
 export default defineIcon({
   name: 'factory',
   zh: '工厂',
-  category: 'home',
+  category: 'buildings',
   tags: ['industry', 'plant', 'manufacturing', 'production', '厂房'],
+  fit: [1.04, 0, -0.5],
   variants: ['check', 'x', 'plus', 'cog'],
   // A sawtooth-roofed factory; puffs of smoke rise from its chimney on hover.
   svg: (u) => {

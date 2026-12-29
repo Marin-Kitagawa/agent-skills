@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '停车咪表',
   category: 'travel',
   tags: ['parking', 'meter', 'kerbside', 'pay', 'coin', 'street', '停车', '计时收费'],
+  fit: [1.05],
   // A kerbside meter with a P on its head; on hover a coin slides in and the paid-time
   // bar runs up.
   svg: (u) => `${front(u, '', u.upS, 'c')}

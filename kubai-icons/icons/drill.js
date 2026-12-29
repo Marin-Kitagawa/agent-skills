@@ -14,6 +14,7 @@ export default nudge(defineIcon({
   zh: '电钻',
   category: 'tools',
   tags: ['power drill', 'drilling', 'build', 'diy', '钻孔'],
+  fit: [1, -0.9, 0.7],
   // A cordless drill; on hover it buzzes and the grooves on its chuck spin round.
   svg: (u) => `<clipPath id="${u.id('ch')}"><path d="${CHUCK}"/></clipPath>` + rig(u, 'd', [
     { d: BIT, fill: u.loS },

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '手机',
   category: 'devices',
   tags: ['phone', 'mobile', 'cellphone', 'notification'],
+  fit: [1.02],
   variants: ['check', 'x', 'lock', 'sync', 'bolt', 'alert', 'down', 'up', 'cog'],
   off: true,
   // A phone whose notification card slides in on hover.

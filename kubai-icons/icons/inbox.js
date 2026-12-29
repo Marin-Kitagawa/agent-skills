@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '收件箱',
   category: 'files',
   tags: ['inbox', 'tray', 'incoming', 'mail', 'received', '收件'],
+  fit: [1, 0, -0.5],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'info', 'up', 'down', 'right', 'clock', 'star', 'lock', 'search', 'sync', 'sparkle'],
   // An in-tray with a sheet resting in it; the sheet drops down into the tray on hover.
   svg: (u) => {

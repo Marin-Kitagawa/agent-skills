@@ -5,8 +5,9 @@ const LID = 'M5 11.6C5 8.4 9.6 7 15.5 7C21.4 7 26 8.4 26 11.6Z';
 export default defineIcon({
   name: 'cooking-pot',
   zh: '汤锅',
-  category: 'home',
+  category: 'kitchen',
   tags: ['pot', 'cooking', 'kitchen', 'stew', 'recipe', 'boil', '锅', '烹饪'],
+  fit: [1, 0, -1.7],
   variants: ['clock'],
   // A cooking pot with a lid; the lid lifts and rattles on hover as the pot boils.
   svg: (u) => {

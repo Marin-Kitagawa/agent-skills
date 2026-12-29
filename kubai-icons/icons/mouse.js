@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '鼠标',
   category: 'devices',
   tags: ['click', 'pointer', 'cursor', 'input', '点击'],
+  fit: [1.17],
   variants: ['cog', 'plus', 'check'],
   // A mouse with two buttons and a wheel; on hover the left button clicks.
   svg: (u) => {

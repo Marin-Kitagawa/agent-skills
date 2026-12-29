@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '棉花糖',
   category: 'food',
   tags: ['cotton candy', 'candy floss', 'fairy floss', 'fair', 'carnival', 'sweet', 'candy', '棉花糖', '游乐园', '甜食'],
+  fit: [1.09, 0, 0.6],
   variants: ['heart'],
   allow: { peek: 'a 0.5 stretch where two bumps of the puff meet in a notch; at 6x the outline reads as one clean line' },
   // Cotton candy on a cone; on hover the puff turns on its cone, as if twirled.

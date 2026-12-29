@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '举手',
   category: 'people',
   tags: ['raise hand', 'wave', 'hello', 'stop', 'palm', 'hi', '挥手'],
+  fit: [1.06, 0.5, -0.5],
   // A raised open hand in one piece, the fingers told apart by seams; on hover it waves from the
   // wrist and comes to rest upright.
   svg: (u) => `<g data-n="f"><clipPath id="${u.id('h')}"><path d="${H.d}"/></clipPath>${piece(u, H.d, u.upS)}${seams(H.seams, u.id('h'))}</g>`,

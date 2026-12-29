@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '地铁',
   category: 'transport',
   tags: ['metro', 'underground', 'tube', 'subway', 'transit', 'tunnel', '轨道交通'],
+  fit: [0.96, 0, 0.8],
   variants: ['check', 'clock', 'alert'],
   // A metro train in its tunnel mouth; on hover its lamps light and it pulls nearer.
   svg: (u) => `${back(u, PORTAL, u.loS)}

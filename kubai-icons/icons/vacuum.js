@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '扫地机器人',
   category: 'home',
   tags: ['robot vacuum', 'cleaner', 'cleaning', 'sweeper', 'smart home', '扫地机', '吸尘器'],
+  fit: [1.05],
   variants: ['check', 'clock', 'cog'],
   // A robot vacuum seen from above, its bumper at the front (top); on hover it drives forward
   // a little, as robot-vacuum does, then turns to head a new way.

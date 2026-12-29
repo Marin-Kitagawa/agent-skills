@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '调节',
   category: 'interface',
   tags: ['sliders', 'adjust', 'controls', 'settings', 'equalizer', 'filter', '滑块'],
+  fit: [1.04],
   // Two sliders; on hover their knobs glide to new values in opposite directions.
   svg: (u) => ROWS.map((y, i) => `${back(u, rr(4, y - 2.2, 23, 4.4, 2.2))}<path data-n="v${i}" data-t="fill:#4389FF"/>
     <g data-n="k${i}"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(0, 0, 3.6)}" fill="${u.upS}"/></g></g><path d="${circ(0, 0, 3.6)}" ${OL}/></g>`).join(''),

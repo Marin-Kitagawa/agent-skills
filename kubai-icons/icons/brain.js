@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '大脑',
   category: 'health',
   tags: ['mind', 'neurology', 'think', 'intelligence', 'mental', 'ai', '思考'],
+  fit: [1.05],
   // A brain of two hemispheres; on hover it swells a little and its folds are traced again.
   svg: (u) => `<g data-n="g">
       <g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEMI}" fill="${u.loS}"/></g></g><path d="${HEMI}" ${OL}/>

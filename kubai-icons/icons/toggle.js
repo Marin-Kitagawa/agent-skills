@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '切换开关',
   category: 'interface',
   tags: ['switch', 'toggle', 'on off', 'enable', 'setting', '切换'],
+  fit: [1.08],
   // A switch: on hover the knob slides across and the track fills, switched on.
   svg: (u) => `${back(u, TRACK)}<path data-n="on" d="${TRACK}" fill="${u.pure('#4389FF')}"/>
     <g data-n="knob"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(0, 0, 6.5)}" fill="${u.upS}"/></g></g><path d="${circ(0, 0, 6.5)}" ${OL}/></g>`,

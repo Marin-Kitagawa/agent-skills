@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '直升机',
   category: 'transport',
   tags: ['chopper', 'heli', 'rescue', 'aviation', 'fly', '直升飞机'],
+  fit: [1, 0, 0.8],
   // A helicopter on its skids; on hover the rotor spins up and it lifts off.
   svg: (u) => `<g transform="translate(0 -1.2)"><g data-n="h">
     <path d="M16.8 9.6V6.4M12.4 18.6V22.2M21.4 18.6V22.2M9.4 22.2H24.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

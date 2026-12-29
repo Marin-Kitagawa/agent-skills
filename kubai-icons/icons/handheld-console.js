@@ -9,8 +9,9 @@ const STICKS = [7.45, 23.55];
 export default defineIcon({
   name: 'handheld-console',
   zh: '掌上游戏机',
-  category: 'devices',
+  category: 'games',
   tags: ['handheld gaming pc', 'portable console', 'game handheld', 'gaming', 'play', '掌机', '游戏'],
+  fit: [1.06],
   variants: ['check', 'plus', 'bolt'],
   // A wide handheld console with a screen between two thumbsticks; on hover it rocks in the
   // hands as the sticks are pushed.

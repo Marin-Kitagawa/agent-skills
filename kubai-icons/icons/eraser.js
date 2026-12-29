@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '橡皮擦',
   category: 'text',
   tags: ['eraser', 'erase', 'clear', 'rubber', 'delete', '擦除'],
+  fit: [1.08],
   // An eraser above a pencil line; on hover it rubs back and forth and the line's left end is wiped away.
   svg: (u) => {
     const rubber = rp(R(-10, -5, 8, 10), [KR, 0, 0, KR]), sleeve = rp(R(-2.2, -5, 12.2, 10), [0, KR, KR, 0]);

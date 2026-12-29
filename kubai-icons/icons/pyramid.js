@@ -9,8 +9,9 @@ const LEFT = rp([[12.12, -1], [18.6, 22.6], [18.6, 25], [-1, 25], [-1, -1]], 0);
 export default defineIcon({
   name: 'pyramid',
   zh: '金字塔',
-  category: 'travel',
+  category: 'buildings',
   tags: ['egypt', 'giza', 'desert', 'tomb', 'landmark', 'ancient', '埃及', '古迹'],
+  fit: [1.07, 0, -1.3],
   // A stone pyramid seen at an angle; on hover the desert sun rises from behind it.
   svg: (u) => `${front(u, '', u.upS, 's')}
     ${back(u, HILL, u.loS)}

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '监控摄像头',
   category: 'security',
   tags: ['camera', 'surveillance', 'security camera', 'monitor', '监控'],
+  fit: [1.03],
   off: true,
   // A security camera on a wall arm, aimed down; on hover it tilts up to look out.
   svg: (u) => `

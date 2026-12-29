@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '设置',
   category: 'interface',
   tags: ['gear', 'cog', 'preferences', 'options', 'config'],
+  fit: [1.05],
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="gear"><path d="${GEAR}" fill="${u.loS}"/></g></g></g><g data-n="gearO"><path d="${GEAR}" ${OL}/></g>
     <path d="${circ(15.5, 12.5, 5.8)}" fill="#fff"/>

@@ -6,12 +6,13 @@ export default defineIcon({
   zh: '存钱罐',
   category: 'commerce',
   tags: ['savings', 'save', 'money', 'deposit', 'budget', '储蓄'],
+  fit: [1.06],
   variants: ['plus', 'minus', 'check', 'up', 'down', 'clock', 'lock'],
   // A piggy bank with a coin resting in its slot; on hover the coin drops in.
   svg: (u) => {
     const legs = rr(8.2, 17.6, 3.8, 5.2, 1.2) + rr(17.4, 17.6, 3.8, 5.2, 1.2);
     const ear = rp([[7.4, 10.4], [8.4, 5.2], [12.4, 8.2]], [0.8, 0.8, 0.8]);
-    const coinD = circ(17, 0, 3.2);
+    const coinD = circ(17, 0, 2.9);
     return `${back(u, legs, u.loS)}
       ${back(u, ellipse(14.8, 13.4, 10, 7.6), u.loS)}
       ${front(u, rr(22.8, 10.4, 4.4, 5.6, 1.6), u.upS)}

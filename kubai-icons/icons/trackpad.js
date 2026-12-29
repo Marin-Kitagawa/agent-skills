@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '触控板',
   category: 'devices',
   tags: ['touchpad', 'touch', 'gesture', 'scroll', 'mouse', '触摸板'],
+  fit: [1.03],
   variants: ['check', 'cog'],
   // A trackpad touched by two fingers; on hover the two touches swipe down to scroll.
   svg: (u) => `${back(u, rr(4.4, 3.6, 22.2, 17.8, 2.6), u.lo(17.8))}<path data-n="t" ${WHITE}/>`,

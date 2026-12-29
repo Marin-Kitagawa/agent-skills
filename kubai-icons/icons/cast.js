@@ -7,8 +7,9 @@ const SCREEN = 'M4 9V5.5Q4 3.3 6.2 3.3H24.8Q27 3.3 27 5.5V19.5Q27 21.7 24.8 21.7
 export default defineIcon({
   name: 'cast',
   zh: '投屏',
-  category: 'devices',
+  category: 'power',
   tags: ['screen mirroring', 'airplay', 'chromecast', 'stream', 'tv', '镜像'],
+  fit: [1.03, -0.7, 0.5],
   variants: ['check', 'x', 'alert'],
   off: true,
   // A screen with casting waves in its corner; on hover the waves light up from the corner out.

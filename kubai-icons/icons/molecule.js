@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '分子',
   category: 'science',
   tags: ['chemistry', 'compound', 'bond', 'atoms', 'structure', '化学', '分子式'],
+  fit: [1.09],
   variants: ['sparkle'],
   // A ball-and-stick molecule; on hover it turns a third of the way about its central atom.
   svg: (u) => `${ANGLES.map((_, i) => layer(u, `b${i}`, circ(0, 0, R1), u.upS)).join('')}

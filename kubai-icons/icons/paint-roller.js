@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '滚刷',
   category: 'tools',
   tags: ['paint roller', 'paint', 'decorate', 'wall', 'renovate', 'diy', '刷墙', '油漆'],
+  fit: [1.06],
   // A paint roller on its frame; on hover it rolls up the wall, its nap turning as it goes.
   svg: (u) => `<clipPath id="${u.id('rl')}"><path d="${ROLL}"/></clipPath>
     <g data-n="t"><path d="M23.6 6.5H25.6Q26.8 6.5 26.8 7.7V11.4Q26.8 12.6 25.6 12.6H16.7Q15.5 12.6 15.5 13.8V15.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

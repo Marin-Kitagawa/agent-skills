@@ -8,7 +8,7 @@ const HOLE = rp([[8.6, 5.6], [22.4, 5.6], [22.4, 15.2], [19.4, 15.2], [19.4, 18.
 export default defineIcon({
   name: 'ethernet-port',
   zh: '网口',
-  category: 'devices',
+  category: 'power',
   tags: ['ethernet', 'lan', 'rj45', 'network port', 'wired', '网线接口', '以太网'],
   variants: ['check', 'x', 'alert'],
   // A network port with two link lights; on hover both lights flare as data starts and the

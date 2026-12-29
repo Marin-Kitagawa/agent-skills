@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '双人床',
   category: 'home',
   tags: ['double bed', 'bedroom', 'hotel', 'room', 'sleep', 'couple', '大床', '卧室'],
+  fit: [1.03],
   variants: ['plus', 'check', 'clock'],
   // A double bed seen from its foot; on hover both pillows are plumped: pressed flat, then
   // puffed up fuller than before.

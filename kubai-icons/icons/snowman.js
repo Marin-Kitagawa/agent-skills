@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '雪人',
   category: 'weather',
   tags: ['winter', 'snow', 'christmas', 'holiday', 'cold', 'season', '冬天', '下雪', '圣诞'],
+  fit: [1.04],
   // A snowman in a top hat with twig arms; on hover it waves one arm and its hat hops.
   svg: (u) => `<path d="M10.6 15.4L5.4 11.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     <path data-n="arm" d="M${SH[0]} ${SH[1]}L25.6 11.4" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

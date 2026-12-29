@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '花',
   category: 'nature',
   tags: ['flower', 'bloom', 'blossom', 'spring', 'garden', '花朵'],
+  fit: [1.06, 0, 0.4],
   variants: ['heart'],
   // Five petals round a lighter heart; on hover the flower opens a little wider and turns.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="p"><path d="${PETALS}" fill="${u.loS}"/></g></g></g><g data-n="pO"><path d="${PETALS}" ${OL}/></g>

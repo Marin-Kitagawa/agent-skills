@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '积木',
   category: 'development',
   tags: ['blocks', 'modules', 'apps', 'integrations', 'build', 'components', '模块'],
+  fit: [1.03, 0.7, -0.7],
   variants: ['plus', 'check', 'x', 'search'],
   // Three joined blocks and a loose one; on hover the loose block drops into the gap.
   svg: (u) => rig(u, 'l', [{ d: L, fill: u.loS }]) + rig(u, 'b', [{ d: BLOCK, fill: u.upS }]),

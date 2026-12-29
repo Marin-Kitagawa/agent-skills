@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '购物袋',
   category: 'commerce',
   tags: ['bag', 'shop', 'buy', 'purchase', 'order', '购物'],
+  fit: [1.13, 0, -0.8],
   variants: ['plus', 'minus', 'check', 'x', 'heart', 'star', 'clock', 'search'],
   // A paper shopping bag; on hover it is lifted by its handle and swings to rest.
   svg: (u) => `${back(u, rr(6.3, 7.4, 18.4, 15.4, 2), u.loS, 'bk')}

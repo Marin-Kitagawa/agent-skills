@@ -24,7 +24,7 @@ const dots = (x) => [7.2, 12.5, 17.8].map((y) => `<circle cx="${f(x + W / 2)}" c
 export default defineIcon({
   name: 'accordion',
   zh: '手风琴',
-  category: 'media',
+  category: 'music',
   tags: ['squeezebox', 'concertina', 'bellows', 'instrument', 'folk', 'music', '乐器'],
   // An accordion with zigzag bellows between two button panels; on hover the bellows draw wide open.
   svg: (u) => `${back(u, bellows(L0), u.loS, 'bl')}

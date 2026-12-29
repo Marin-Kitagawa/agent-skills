@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '汉堡',
   category: 'food',
   tags: ['hamburger', 'cheeseburger', 'fast food', 'takeout', 'delivery', 'meal', '快餐'],
+  fit: [1.04, 0, -0.9],
   variants: ['heart', 'plus', 'clock'],
   // A burger with a seeded bun; its top bun lifts off the patty on hover.
   svg: (u) => {

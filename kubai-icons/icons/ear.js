@@ -14,6 +14,7 @@ export default nudge(defineIcon({
   zh: '耳朵',
   category: 'people',
   tags: ['hearing', 'listen', 'audio', 'sound', 'accessibility', '听'],
+  fit: [1.1, -0.3],
   // An ear; on hover it tips toward the sound waves arriving from the left.
   svg: (u) => {
     const ear = 'M10.4 10C10.4 5 14 1.4 18.4 1.4C23 1.4 26.4 5 26.4 9.6C26.4 13.8 24 15.6 22.4 17.4C21 19 21.2 23.6 16.6 23.6C13.6 23.6 11.8 21.6 11.8 19.4Z';

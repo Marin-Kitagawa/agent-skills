@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '钢笔',
   category: 'text',
   tags: ['pen', 'fountain pen', 'nib', 'write', 'pen tool', 'vector', '笔尖'],
+  fit: [1.12, 0, 1],
   // A fountain pen nib; on hover it presses down and rocks as it writes.
   svg: (u) => {
     const nib = rp([[9.4, 5], [21.6, 5], [23, 12.4], [15.5, 23.8], [8, 12.4]], [1.2, 1.2, 2.6, 0.8, 2.6]);

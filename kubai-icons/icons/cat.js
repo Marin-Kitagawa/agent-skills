@@ -9,8 +9,9 @@ const ear = (u, n) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="${n}">
 export default defineIcon({
   name: 'cat',
   zh: '猫',
-  category: 'nature',
+  category: 'animals',
   tags: ['cat', 'kitten', 'pet', 'animal', 'feline', '小猫', '宠物'],
+  fit: [1.09],
   variants: ['heart'],
   // A cat's face with pointed ears; on hover one ear twitches and its eyes narrow contentedly.
   svg: (u) => `${ear(u, 'l')}${ear(u, 'r')}

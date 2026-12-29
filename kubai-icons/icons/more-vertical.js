@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '更多操作',
   category: 'interface',
   tags: ['more', 'ellipsis', 'dots', 'kebab', 'options', 'overflow', '省略号'],
+  fit: [1.09],
   // An upright "more" button; on hover its three dots nudge sideways one after another.
   svg: (u) => `${back(u, rr(9.5, 1, 12, 23, 6))}
     ${[0, 1, 2].map((i) => `<circle data-n="d${i}" cy="${6.8 + 5.7 * i}" r="2" fill="#fff" data-w="fill"/>`).join('')}`,

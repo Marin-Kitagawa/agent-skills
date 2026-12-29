@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '药瓶',
   category: 'health',
   tags: ['pill bottle', 'medicine', 'pharmacy', 'prescription', 'drug', '药品'],
+  fit: [1.05, 0, 0.7],
   variants: ['plus', 'check', 'clock'],
   badgeAt: [23.8, 19.6],
   // A pill bottle with a ridged cap; on hover the cap twists and lifts off the bottle.

@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '助听器',
   category: 'health',
   tags: ['hearing', 'deaf', 'audiology', 'ear aid', 'accessibility', '听力', '耳背机'],
+  fit: [1, -1.4],
   // A behind-the-ear hearing aid: curved case, tube and ear dome; on hover the dome swells and a sound wave spreads from it.
   svg: (u) => `<path d="M19.6 4.4C13.4 0.8 7.8 4.4 9 12" fill="none" stroke-width="2.6" stroke-linecap="round" ${DEEPS}/>
     ${solid(u, CASE, u.loS)}

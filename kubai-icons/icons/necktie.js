@@ -7,8 +7,9 @@ const BLADE = rp([[12.8, 7], [18.2, 7], [22.6, 19.4], [15.5, 24.6], [8.4, 19.4]]
 export default defineIcon({
   name: 'necktie',
   zh: '领带',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['tie', 'formal', 'business', 'suit', 'office', 'clothing', '西装', '正装'],
+  fit: [1.12, 0, -0.5],
   variants: ['plus', 'check'],
   // A striped necktie hanging from its knot; on hover the blade swings as if caught by a breeze.
   svg: (u) => `<clipPath id="${u.id('b')}"><path d="${BLADE}"/></clipPath>

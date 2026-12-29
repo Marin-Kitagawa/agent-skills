@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '订书机',
   category: 'files',
   tags: ['staple', 'office', 'bind', 'paper', 'desk', '装订', '办公'],
+  fit: [1, 0, -0.8],
   // A desk stapler; on hover the arm is pressed down about its hinge onto the base.
   svg: (u) => solid(u, BASE, u.loS) + rig(u, 'a', [{ d: ARM, fill: u.upS }])
     + `<path d="${circ(7.4, 14, 1.5)}" ${DEEP}/>`,

@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '飞碟',
   category: 'science',
   tags: ['flying saucer', 'alien craft', 'spaceship', 'abduction', 'space', '外星', '不明飞行物'],
+  fit: [1.06, 0, -0.8],
   // A flying saucer with a domed cabin; on hover it rises and shines a widening beam of light down as its lamps run.
   svg: (u) => `<linearGradient id="${u.id('f')}" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="26"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="${u.id('m')}" maskUnits="userSpaceOnUse" x="0" y="-2" width="31" height="29"><rect x="0" y="-2" width="31" height="29" fill="url(#${u.id('f')})"/></mask>

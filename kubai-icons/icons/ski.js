@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '滑雪板',
   category: 'sports',
   tags: ['skiing', 'skis', 'snow', 'winter sport', 'slope', 'resort', '滑雪'],
+  fit: [1, -1, 0.5],
   // A pair of skis side on, heading down a slope; on hover they glide on down it.
   svg: (u) => `<g transform="translate(15.5 12.5) rotate(26)">
       <g transform="translate(-1.4 -4.4)">${layer(u, 'a', SKI, u.loS, { extra: `<path d="${BIND}" ${DEEP}/>` })}</g>

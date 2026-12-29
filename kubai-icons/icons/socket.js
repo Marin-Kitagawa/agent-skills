@@ -4,7 +4,7 @@ import { back, front } from './_w2-devices.js';
 export default defineIcon({
   name: 'socket',
   zh: '插座',
-  category: 'home',
+  category: 'power',
   tags: ['outlet', 'wall socket', 'power', 'electric', 'plug', '电源插座'],
   variants: ['check', 'x', 'bolt'],
   off: true,

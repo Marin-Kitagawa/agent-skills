@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '形状',
   category: 'shapes',
   tags: ['shape', 'geometry', 'circle', 'square', 'triangle', '图形', '几何'],
+  fit: [1.1, 0, -0.9],
   // A triangle over a square and a circle; on hover the triangle and the square turn in place.
   svg: (u) => {
     const tri = polygon(3, 6.8, 0, 0, 0, 1.4), sq = rr(-4.6, -4.6, 9.2, 9.2, 1.8), ball = circ(21.2, 18.2, 4.6);

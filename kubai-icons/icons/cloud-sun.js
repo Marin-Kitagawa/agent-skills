@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '天气',
   category: 'weather',
   tags: ['weather', 'partly cloudy', 'sun', 'cloud'],
+  fit: [1.09],
   variants: ['alert'],
   // The sun behind a cloud comes out on hover.
   svg: (u) => `<g data-n="sun"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(10.6, 10, 6)}" fill="${u.loS}"/></g></g><path d="${circ(10.6, 10, 6)}" ${OL}/></g>

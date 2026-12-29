@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '火箭',
   category: 'transport',
   tags: ['launch', 'space', 'startup', 'boost', 'ship', '发射'],
+  fit: [1.14],
   variants: ['check', 'clock'],
   // A rocket on the pad; on hover its engine fires and it lifts off.
   svg: (u) => `<g data-n="r">

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '荧光笔',
   category: 'text',
   tags: ['highlight', 'marker', 'emphasis', 'annotate', 'mark', '高亮'],
+  fit: [1.13, -0.9, 0.7],
   // A highlighter with a chisel tip that lays down a broad band of colour on hover.
   svg: (u) => {
     const cap = rr(2.8, 8.6, 5.6, 8.8, 2), body = rr(7.8, 8.6, 13.4, 8.8, 0.8);

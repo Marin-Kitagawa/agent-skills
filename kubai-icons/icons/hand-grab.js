@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '抓取',
   category: 'interface',
   tags: ['grab', 'drag', 'pan', 'fist', 'hold', 'move', 'grabbing', '拖拽', '抓手'],
+  fit: [1.1, 0.4, -1.1],
   // A hand closed round something, the curled fingers in one outline with the palm; on hover it
   // grips tighter, the knuckles drawing down.
   svg: (u) => { const H = grab(0); return `<clipPath id="${u.id('h')}"><path data-n="c" d="${H.d}"/></clipPath>${piece(u, H.d, u.upS, 'g')}${seams(H.seams, u.id('h'), 's')}`; },

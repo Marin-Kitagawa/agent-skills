@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '三明治',
   category: 'food',
   tags: ['burger', 'lunch', 'bread', 'snack', 'fast food', '午餐', '汉堡'],
+  fit: [1.03, 0, -1.4],
   variants: ['plus'],
   // A sandwich; its top slice lifts open on hover to show the filling.
   svg: (u) => {

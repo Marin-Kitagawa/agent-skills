@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '煎饼',
   category: 'food',
   tags: ['breakfast', 'brunch', 'stack', 'syrup', 'butter', 'hotcake', '松饼', '早餐'],
+  fit: [1, 0, -0.1],
   variants: [],
   // A stack of pancakes with syrup and butter; on hover the top one is tossed and lands.
   svg: (u) => {

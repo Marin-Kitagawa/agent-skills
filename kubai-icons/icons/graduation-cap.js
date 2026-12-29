@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '学士帽',
   category: 'education',
   tags: ['graduation', 'school', 'degree', 'student', 'learn', '毕业', '学位'],
+  fit: [1.1, 0, 0.7],
   variants: ['check', 'star', 'plus'],
   // A mortarboard with a tassel; on hover the tassel swings wide and comes to rest.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${CAP}" fill="${u.loS}"/></g></g><path d="${CAP}" ${OL}/>

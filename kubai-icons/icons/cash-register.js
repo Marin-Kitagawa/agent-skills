@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '收银台',
   category: 'commerce',
   tags: ['pos', 'checkout', 'till', 'cashier', 'sale', '收银机'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'clock', 'cog'],
   // A cash register with a display and keys; on hover its cash drawer slides out.
   svg: (u) => `<path d="${rr(10.6, 1.8, 9.8, 5.6, 1.4)}" fill="#fff"/><path d="${rr(10.6, 1.8, 9.8, 5.6, 1.4)}" ${OL}/>

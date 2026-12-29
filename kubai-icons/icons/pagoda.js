@@ -11,8 +11,9 @@ const roof = (y, w, t) => {
 export default defineIcon({
   name: 'pagoda',
   zh: '宝塔',
-  category: 'travel',
+  category: 'buildings',
   tags: ['temple', 'tower', 'asia', 'shrine', 'landmark', 'tiered', '塔', '古塔'],
+  fit: [1, 0, -0.5],
   // A three-tiered pagoda with upswept eaves; on hover the tiers sway and settle, the
   // higher ones furthest.
   svg: (u) => `${back(u, rr(9, 16.4, 13, 6.2, 0), u.loS)}
@@ -20,7 +21,7 @@ export default defineIcon({
     ${front(u, rr(6, 22, 19, 2.4, 1), u.upS)}
     <g data-n="a">${back(u, rr(10.9, 11.4, 9.2, 3.4, 0), u.loS)}${front(u, roof(16, 23.6, 4.4), u.upS)}</g>
     <g data-n="b">${back(u, rr(12.5, 6.6, 6, 2.8, 0), u.loS)}${front(u, roof(11, 18.4, 2.8), u.upS)}</g>
-    <g data-n="c"><path d="${rr(14.3, 0.4, 2.4, 3.6, 0.9)}" fill="${u.pure('#2F6FE0')}"/>${front(u, roof(6, 13.4, 1.2), u.upS)}</g>`,
+    <g data-n="c"><path d="${rr(14.3, -0.8, 2.4, 4.8, 0.9)}" fill="${u.pure('#2F6FE0')}"/>${front(u, roof(6, 13.4, 1.2), u.upS)}</g>`,
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const o = clamp01(p.o);

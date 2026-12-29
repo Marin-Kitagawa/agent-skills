@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '旗帜',
   category: 'interface',
   tags: ['report', 'milestone', 'mark', 'country'],
+  fit: [1.11, -0.9, 0.6],
   variants: ['plus', 'check', 'x', 'alert'],
   off: true,
   // A flag that ripples on hover.

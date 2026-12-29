@@ -8,7 +8,7 @@ const TONGUE = rr(8.9, 8.8, 13.2, 3.6, 1);
 export default defineIcon({
   name: 'hdmi-port',
   zh: 'HDMI 接口',
-  category: 'devices',
+  category: 'power',
   tags: ['hdmi', 'video port', 'display output', 'connector', 'av', 'tv input', '视频接口', '高清接口'],
   variants: ['check', 'x', 'alert'],
   // An HDMI socket, its chamfered outline filling the shape, with a contact tongue inside; on

@@ -4,8 +4,9 @@ import { battery, level } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-empty',
   zh: '电量耗尽',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'empty', 'dead', 'no power', 'drained', '没电'],
+  fit: [1.06],
   variants: ['alert', 'bolt', 'x'],
   // A flat battery; on hover a last bit of charge flickers up in its window, drains away and goes out.
   svg: (u) => `${battery(u)}<path data-n="lvl" d="${level(2.4)}" ${DEEP}/>`,

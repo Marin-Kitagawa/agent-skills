@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '披萨',
   category: 'food',
   tags: ['food', 'slice', 'pepperoni', 'italian', 'takeout', 'delivery', '比萨'],
+  fit: [1.16],
   variants: ['heart', 'plus', 'star'],
   // A whole pizza; one slice pulls away from the pie on hover.
   svg: (u) => {

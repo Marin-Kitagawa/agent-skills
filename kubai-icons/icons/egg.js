@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '鸡蛋',
   category: 'food',
   tags: ['breakfast', 'protein', 'egg cup', 'hatch', 'easter', '蛋'],
+  fit: [1.13],
   variants: ['plus'],
   // An egg in an egg cup; on hover it wobbles and a crack runs across its shell.
   svg: (u) => {

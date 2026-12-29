@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '相机',
   category: 'media',
   tags: ['photo', 'shutter', 'lens', 'picture'],
+  fit: [1.02, 0, -0.5],
   variants: ['plus', 'check', 'x', 'lock', 'sync', 'cog', 'sparkle', 'bolt'],
   off: true,
   // A camera body with a lens in front; on hover the lens pushes out and the aperture snaps shut and reopens small.

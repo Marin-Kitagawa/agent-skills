@@ -10,8 +10,9 @@ const DOTS = [[23.2, 2], [26, 5], [23.4, 8.2]];
 export default defineIcon({
   name: 'perfume',
   zh: '香水',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['fragrance', 'cologne', 'scent', 'spray', 'beauty', 'cosmetics', '香氛', '美妆'],
+  fit: [1.05, 1.4, -0.7],
   variants: ['plus', 'check', 'heart', 'star'],
   // A perfume bottle with a spray head and a mist of drops; on hover the head presses down and the drops burst out.
   svg: (u) => `<g transform="translate(-0.5 0)">${back(u, COLLAR, u.upS)}${back(u, BODY, u.loS)}

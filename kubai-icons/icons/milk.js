@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '牛奶',
   category: 'food',
   tags: ['carton', 'dairy', 'drink', 'breakfast', 'grocery', '奶'],
+  fit: [1.14, 0, -0.7],
   variants: ['plus', 'check'],
   // A gable-top milk carton that tips over to pour on hover.
   svg: (u) => {

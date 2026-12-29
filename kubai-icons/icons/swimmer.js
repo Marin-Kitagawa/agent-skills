@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '游泳',
   category: 'sports',
   tags: ['swimming', 'swim', 'pool', 'water sport', 'freestyle', 'beach', '泳池'],
+  fit: [1, 1.2, -2.2],
   // A swimmer doing front crawl; on hover the arm over the head reaches on into the water.
   svg: (u) => `${back(u, BODY, u.loS)}
     <g filter="${u.sh}"><g data-n="ao"><path d="${ARM}" fill="none" stroke-width="5" stroke-linecap="round" data-t="stroke:#5393FF"/></g>

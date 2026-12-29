@@ -16,8 +16,9 @@ const stripe = (x, y) => `<path d="${rr(x, y, 8.6, 2.6, 0)}" ${DEEP}/>`;
 export default defineIcon({
   name: 'scarf',
   zh: '围巾',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['muffler', 'winter', 'clothing', 'neck', 'warm', 'knit', '冬装', '保暖'],
+  fit: [1.02, 0, 0.5],
   variants: ['plus', 'check', 'heart'],
   // A scarf wound round the neck with two striped, fringed tails; on hover the tails sway in the wind.
   svg: (u) => `${layer(u, 'lp', LOOP, u.loS)}

@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '摇椅',
   category: 'home',
   tags: ['chair', 'seat', 'furniture', 'porch', 'relax', 'rocker', '椅子', '家具'],
+  fit: [1, 0.5, -0.7],
   // A rocking chair from the side; it rocks to and fro on its runners on hover.
   svg: (u) => {
     const seat = rr(7.8, 12, 16.4, 3.8, 1.6), rest = rp([[4.2, 1.6], [8.4, 0.8], [12, 13.6], [8, 14.8]], 1.6);

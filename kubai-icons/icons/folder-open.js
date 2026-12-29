@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '打开的文件夹',
   category: 'files',
   tags: ['folder', 'open', 'directory', 'browse', 'files', '展开'],
+  fit: [1, -0.7, -0.8],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'info', 'up', 'down', 'right', 'clock', 'star', 'heart', 'lock', 'search', 'sync', 'cog', 'sparkle'],
   // A folder lying open with a sheet of paper inside; on hover the paper lifts out of it.
   svg: (u) => `

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '叶子',
   category: 'nature',
   tags: ['eco', 'green', 'plant', 'nature', 'organic', 'environment', '环保'],
+  fit: [1.2, 0, -1.1],
   // A leaf whose right half is lighter, on a short stem; on hover it sways on its stem and settles.
   svg: (u) => `<clipPath id="${u.id('lf')}"><path d="${LEAF}"/></clipPath>
     <g data-n="st"><path d="M0 -1V3.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/></g>

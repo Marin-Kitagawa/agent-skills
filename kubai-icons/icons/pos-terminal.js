@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '刷卡机',
   category: 'devices',
   tags: ['pos', 'card terminal', 'payment terminal', 'card reader', 'checkout', 'pay', '收款机', 'POS 机'],
+  fit: [1.07, 0, -0.4],
   variants: ['check', 'x', 'clock', 'sync'],
   // A card payment terminal; on hover it prints its receipt out of the top.
   svg: (u) => {

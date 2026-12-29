@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '环形图',
   category: 'charts',
   tags: ['chart', 'donut', 'ring', 'progress', 'share', 'statistics', '占比'],
+  fit: [1.03],
   variants: ['plus', 'x', 'search', 'cog'],
   // A donut chart; on hover its highlighted share swells out past the ring as it grows round
   // it, then settles back.

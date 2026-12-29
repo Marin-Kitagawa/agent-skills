@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '跑步',
   category: 'people',
   tags: ['run', 'running', 'jog', 'sprint', 'exercise', 'fitness', 'fast', '跑'],
+  fit: [1.14, -1, -0.8],
   // A person running to the right; on hover they take one stride, arms and legs pumping through.
   svg: (u) => figure(u, circ(21, 5, 2.8)),
   target: (h) => (h

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '宝石',
   category: 'commerce',
   tags: ['diamond', 'jewel', 'premium', 'vip', 'luxury', '钻石', '会员'],
+  fit: [1.11],
   variants: ['plus', 'check', 'star', 'sparkle'],
   // A cut gem; on hover a glint flashes beside its crown.
   svg: (u) => {
@@ -23,6 +24,6 @@ export default defineIcon({
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const o = clamp01(p.o);
-    at(E.sp, { transform: `translate(25.4 2.6) rotate(${f(-45 * (1 - o))}) scale(${f(Math.max(0.001, o))})` });
+    at(E.sp, { transform: `translate(26 2) rotate(${f(-45 * (1 - o))}) scale(${f(Math.max(0.001, 0.78 * o))})` });
   }
 });

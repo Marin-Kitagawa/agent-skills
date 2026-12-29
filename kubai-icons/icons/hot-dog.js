@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '热狗',
   category: 'food',
   tags: ['hotdog', 'sausage', 'bun', 'fast food', 'snack', 'bbq', '香肠'],
+  fit: [1.05, 0.4],
   variants: [],
   // A sausage in a bun with a squiggle of mustard; it waggles on hover.
   svg: (u) => {

@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '包裹',
   category: 'commerce',
   tags: ['box', 'parcel', 'delivery', 'shipping'],
+  fit: [1.09, 0, -1.2],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'clock', 'up', 'down', 'right', 'alert', 'lock', 'heart', 'sync'],
   // A parcel whose two top flaps fold open on hover.
   svg: (u) => {

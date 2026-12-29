@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '转盘电话',
   category: 'communication',
   tags: ['telephone', 'landline', 'dial', 'retro', 'vintage', 'call', '老式电话', '座机'],
+  fit: [0.96],
   variants: ['x', 'clock'],
   // A desk telephone with its handset on top and a round finger dial; on hover the dial is
   // pulled round and runs back to its stop.

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '登山靴',
   category: 'travel',
   tags: ['hiking', 'boot', 'trekking', 'outdoor', 'trail', 'walk', '徒步', '登山'],
+  fit: [1.02, 0, -0.7],
   // A high hiking boot side on; on hover the heel lifts and it rolls onto its toe, mid-step.
   svg: (u) => `<g transform="translate(0 -0.2)">${layer(u, 'up', UPPER, u.loS, { extra: `<path d="${LACES}" class="ln" stroke="#fff" data-w="stroke" stroke-linecap="round"/>` })}${layer(u, 'toe', TOE, u.upS, { sh: false })}${layer(u, 'so', SOLE, u.upS)}</g>`,
   target: (h) => ({ a: h ? 10 : 0 }),

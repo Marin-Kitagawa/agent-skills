@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '高尔夫',
   category: 'sports',
   tags: ['golf', 'hole', 'flag', 'green', 'course', '果岭'],
+  fit: [1.08, 0, -1.3],
   // A flag in the hole on a green, with a ball; on hover the flag flutters and the ball rolls closer.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${GREEN}" fill="${u.upS}"/></g></g><path d="${GREEN}" ${OL}/>
     <path d="${ellipse(19, 20.6, 2.6, 1.2)}" ${DEEP}/>

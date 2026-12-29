@@ -9,8 +9,9 @@ const KEYS = circ(11, 9.6, 1.4) + circ(11.2, 14.6, 1.4) + circ(21.7, 14.8, 1.6);
 export default defineIcon({
   name: 'saxophone',
   zh: '萨克斯',
-  category: 'media',
+  category: 'music',
   tags: ['sax', 'jazz', 'woodwind', 'instrument', 'music', 'band', '爵士', '乐器'],
+  fit: [1.02, -0.7],
   // A saxophone with a mouthpiece, a U-shaped bow and a flared bell; on hover it rocks as if being played.
   svg: (u) => `<g data-n="g">
     ${back(u, BODY, u.loS)}

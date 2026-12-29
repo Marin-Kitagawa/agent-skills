@@ -6,10 +6,11 @@ export default defineIcon({
   zh: '合并分支',
   category: 'development',
   tags: ['merge', 'branch', 'version control', 'join', 'git', '合并'],
+  fit: [1.19, 0.6, 1.2],
   // A main line with a branch curving down into it from a side commit; on hover the side
   // commit is drawn in closer to the line.
   svg: (u) => `<path d="M9.4 4.6V21.4" ${MARK}/><path data-n="bl" ${MARK}/>
-    ${node(u, 'a', 3.2, u.loS)}${node(u, 'c', 3.2, u.upS)}`,
+    ${node(u, 'a', 3.7, u.loS)}${node(u, 'c', 3.7, u.upS)}`,
   target: (h) => ({ n: h ? [20.4, 15.4] : [21.6, 17.2] }),
   draw(p, E) {
     const [x, y] = p.n;

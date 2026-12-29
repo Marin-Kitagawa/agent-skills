@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '糖果罐',
   category: 'food',
   tags: ['candy jar', 'sweet jar', 'cookie jar', 'jar', 'sweets', 'candy', 'treat', 'container', '糖罐', '零食罐', '罐子'],
+  fit: [1.08, 0, -0.9],
   variants: ['heart', 'plus'],
   // A jar of sweets; on hover its lid lifts off.
   svg: (u) => `${layer(u, 'k', KNOB, u.upS, { sh: false })}${layer(u, 'l', LID, u.upS)}

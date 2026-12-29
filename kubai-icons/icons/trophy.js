@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '奖杯',
   category: 'sports',
   tags: ['cup', 'winner', 'prize', 'champion', 'award', '冠军'],
+  fit: [1.05],
   variants: ['star', 'check'],
   // A two-handled cup on a stand; on hover a glint sweeps across the cup.
   svg: (u) => `<clipPath id="${u.id('tp')}"><path d="${CUP}"/></clipPath>

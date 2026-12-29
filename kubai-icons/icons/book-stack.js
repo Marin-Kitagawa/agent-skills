@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '书堆',
   category: 'education',
   tags: ['books', 'stack', 'reading', 'study', 'course', 'textbook', 'library', '书本', '课本', '阅读'],
+  fit: [1.02],
   variants: ['plus', 'check', 'star'],
   // Three books stacked flat; on hover the top one is lifted off the pile by its far end.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${BOTTOM}" fill="${u.loS}"/></g></g><path d="${BOTTOM}" ${OL}/>

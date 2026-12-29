@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '细菌',
   category: 'health',
   tags: ['bacteria', 'bacterium', 'germ', 'microbe', 'infection', 'probiotic', '微生物'],
+  fit: [1.14, 1.3, -1.7],
   // A rod-shaped bacterium with trailing flagella; on hover the flagella beat and it swims
   // forward.
   svg: (u) => `<g data-n="fg"><path data-n="f1" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${DEEPS}/>

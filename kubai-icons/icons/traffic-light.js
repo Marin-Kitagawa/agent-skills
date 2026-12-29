@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '红绿灯',
   category: 'travel',
   tags: ['signal', 'stop', 'go', 'traffic', 'road', '信号灯'],
+  fit: [1.05],
   // A traffic light lit at the top; on hover the light passes down through the middle
   // lamp to the bottom one.
   svg: (u) => {

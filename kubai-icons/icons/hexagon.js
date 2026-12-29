@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '六边形',
   category: 'shapes',
   tags: ['hex', 'shape', 'cell', 'honeycomb', '六角形'],
+  fit: [1.03],
   // A hexagon with a lighter copy inset; on hover the two turn a sixth in opposite directions.
   svg: (u) => turning(u, polygon(6, 12, 0, 0, 0, 2.4), polygon(6, 5.8, 0, 0, 0, 1.2)),
   target: (h) => ({ a: h ? 60 : 0 }),

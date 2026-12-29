@@ -8,8 +8,9 @@ const TUBE = rr(8, 14.8, 15, 9, 2);
 export default defineIcon({
   name: 'lipstick',
   zh: '口红',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['makeup', 'cosmetics', 'beauty', 'lip', 'rouge', 'fashion', '美妆', '唇膏'],
+  fit: [1.16, 0, -1.4],
   variants: ['plus', 'check', 'heart', 'star'],
   // A lipstick with a slanted bullet; on hover the bullet rises out of its tube.
   svg: (u) => `<g data-n="b"><g filter="${u.sh}"><path d="${BULLET}" fill="${u.pure('#2F6FE0')}"/></g><path d="${BULLET}" ${OL}/></g>

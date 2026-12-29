@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '道路',
   category: 'travel',
   tags: ['road', 'street', 'highway', 'drive', 'route', 'journey', '公路', '马路'],
+  fit: [1.05, 0, -0.8],
   // A road running into the distance; on hover its centre dashes stream toward the viewer.
   svg: (u) => `<clipPath id="${u.id('rd')}"><path d="${ROAD}"/></clipPath>
     ${back(u, ROAD, u.loS)}

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '水滴',
   category: 'weather',
   tags: ['water', 'drop', 'liquid', 'humidity', 'ink', '湿度'],
+  fit: [1.1, 0, -0.5],
   variants: ['plus', 'minus', 'alert'],
   off: true,
   // A water drop with a lighter lower front; on hover it stretches down from its tip like a

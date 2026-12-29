@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '空气净化器',
   category: 'home',
   tags: ['air purifier', 'air cleaner', 'filter', 'clean air', 'ventilation', '净化器', '空气'],
+  fit: [1.19, 0, -1.2],
   variants: ['check', 'clock', 'cog'],
   // An air purifier with a fan behind its round grille; on hover the fan spins and clean air rises from the top.
   svg: (u) => `${back(u, rr(8.4, 4.8, 14.2, 19.2, 3.4))}

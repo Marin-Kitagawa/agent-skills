@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '跳绳',
   category: 'sports',
   tags: ['skipping rope', 'jump rope', 'fitness', 'cardio', 'exercise', 'workout', '健身'],
+  fit: [1.07, 0, 1],
   // A skipping rope held by its two handles; on hover the rope swings once over the top.
   svg: (u) => `<path data-n="r" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>
     ${layer(u, 'hl', capsule(5.4, 2.2, 7.4, 13.4, 3.6), u.upS)}${layer(u, 'hr', capsule(25.6, 2.2, 23.6, 13.4, 3.6), u.upS)}`,

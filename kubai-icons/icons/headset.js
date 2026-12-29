@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '客服耳麦',
   category: 'communication',
   tags: ['support', 'customer service', 'help desk', 'call center', 'microphone', 'headphones', '客服'],
+  fit: [1, 0, -0.9],
   variants: ['check', 'x', 'clock', 'alert', 'info', 'heart'],
   off: true,
   // A support headset with a boom microphone; on hover the cups press in and the boom swings up to the mouth.

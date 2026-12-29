@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '领奖台',
   category: 'sports',
   tags: ['podium', 'winner', 'ranking', 'leaderboard', 'first place', 'champion', '排行榜', '冠军'],
+  fit: [1.05, 0, -2.8],
   // A winners' podium with a star on the top step; on hover the top step rises higher.
   svg: (u) => `${back(u, SIDES, u.loS)}
     <g filter="${u.hi}"><path data-n="c" fill="${u.upS}"/></g><path data-n="cO" ${OL}/>

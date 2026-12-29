@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '喷漆',
   category: 'tools',
   tags: ['spray', 'paint', 'aerosol', 'graffiti', '喷雾'],
+  fit: [1.03, 0.1, -0.4],
   // An aerosol can; on hover its button is pressed and a mist of paint comes out.
   svg: (u) => `<g data-n="bt"><path d="${rr(10.6, 1.2, 5, 3.8, 0.9)}" fill="${u.loS}"/><path d="${rr(10.6, 1.2, 5, 3.8, 0.9)}" ${OL}/></g>
     <g filter="${u.hi}"><path d="${CAP}" fill="${u.upS}"/></g><path d="${CAP}" ${OL}/>

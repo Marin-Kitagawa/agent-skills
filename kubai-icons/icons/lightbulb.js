@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '灯泡',
   category: 'home',
   tags: ['idea', 'light', 'lamp', 'tip'],
+  fit: [1.1, 0, 0.7],
   variants: ['plus', 'check', 'sparkle', 'bolt'],
   off: true,
   // A bulb that lights up on hover, its glow spreading to fill the glass.

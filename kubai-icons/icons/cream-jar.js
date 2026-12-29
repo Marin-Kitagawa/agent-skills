@@ -10,8 +10,9 @@ const SPARKLE = star(3.4, 1.1, 4);
 export default defineIcon({
   name: 'cream-jar',
   zh: '面霜',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['face cream', 'moisturizer', 'skincare', 'lotion', 'jar', 'beauty', 'cosmetics', 'spa', '护肤', '乳霜', '润肤'],
+  fit: [1.11],
   variants: ['plus', 'check', 'heart'],
   // A jar of face cream; on hover its lid is twisted loose and lifted off.
   svg: (u) => `${layer(u, 'b', BODY, u.loS, { extra: `<path d="${SPARKLE}" transform="translate(15.5 15.6)" ${WHITE}/>` })}

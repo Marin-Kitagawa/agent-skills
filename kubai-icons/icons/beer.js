@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '啤酒',
   category: 'food',
   tags: ['beer mug', 'pint', 'bar', 'pub', 'drink', 'alcohol', 'cheers', '扎啤'],
+  fit: [1.13, 0, -0.7],
   variants: ['plus', 'heart'],
   // A mug of beer; its head of foam swells up as the bubbles rise on hover.
   svg: (u) => {

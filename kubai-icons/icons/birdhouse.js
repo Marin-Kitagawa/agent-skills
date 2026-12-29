@@ -9,8 +9,9 @@ const BOX = rr(8.4, 8.6, 14.2, 11.6, KR), HOLE = circ(15.5, 15, 2.4), POST = rr(
 export default defineIcon({
   name: 'birdhouse',
   zh: '鸟屋',
-  category: 'nature',
+  category: 'animals',
   tags: ['bird house', 'nest box', 'garden', 'birds', 'backyard', 'nature', '鸟窝', '鸟巢', '院子'],
+  fit: [1.14, 0, -0.8],
   // A birdhouse on its post; on hover it sways on the post and settles.
   svg: (u) => `${layer(u, 'po', POST, u.loS)}
     ${layer(u, 'b', BOX, u.loS, { extra: `<path d="${HOLE}" fill="#fff"/>` })}${layer(u, 'r', ROOF, u.upS)}`,

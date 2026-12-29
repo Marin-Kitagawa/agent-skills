@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '视频文件',
   category: 'files',
   tags: ['video', 'movie', 'film', 'mp4', 'clip', '视频'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page with a small screen; on hover its play mark is pressed, popping up and turning into pause.
   svg: (u) => typedPage(u, `<path d="${rr(9, 9.6, 13, 10.8, CR)}" fill="#fff"/>

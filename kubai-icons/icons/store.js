@@ -12,8 +12,9 @@ const awning = (yb) => {
 export default defineIcon({
   name: 'store',
   zh: '商店',
-  category: 'commerce',
+  category: 'buildings',
   tags: ['shop', 'storefront', 'market', 'retail', 'merchant', '店铺'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'search', 'star', 'heart', 'clock', 'cog', 'lock'],
   // A shopfront with a scalloped awning; on hover the awning rolls further down.
   svg: (u) => `${back(u, rr(6.3, 7.4, 18.4, 15.4, 2.2), u.loS)}

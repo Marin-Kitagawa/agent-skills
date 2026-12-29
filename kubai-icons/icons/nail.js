@@ -3,8 +3,8 @@ import { rig, pose } from './_tools-dev.js';
 import { nudge } from './_place.js';
 
 // Drawn level with the point to the left, then laid on the diagonal.
-const SHAFT = rp([[-15, 0], [-10.4, -2], [11, -2], [11, 2], [-10.4, 2]], [0.4, 0.5, 0, 0, 0.5]);
-const HEAD = rr(10, -6.6, 4.4, 13.2, 2.2);
+const SHAFT = rp([[-15, 0], [-9.8, -2.8], [11, -2.8], [11, 2.8], [-9.8, 2.8]], [0.4, 0.5, 0, 0, 0.5]);
+const HEAD = rr(10, -7.2, 5, 14.4, 2.4);
 
 // Centred on the canvas by its outer bounds.
 export default nudge(defineIcon({
@@ -12,6 +12,7 @@ export default nudge(defineIcon({
   zh: '钉子',
   category: 'tools',
   tags: ['hammer', 'fasten', 'carpentry', 'hardware', 'pin', '铁钉'],
+  fit: [0.95, -0.3, 0.3],
   // A nail; on hover it is struck and driven forward along its length.
   svg: (u) => rig(u, 'n', [{ d: SHAFT, fill: u.loS }, { d: HEAD, fill: u.upS }]),
   target: (h) => ({ o: h ? 1 : 0 }),

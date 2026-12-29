@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '幽灵',
   category: 'people',
   tags: ['ghost', 'halloween', 'spooky', 'boo', 'anonymous', 'incognito', '万圣节'],
+  fit: [1.04, 0, -0.6],
   // A floating ghost; on hover it bobs up with a wobble and opens its mouth to say boo.
   svg: (u) => `<g data-n="g"><g filter="${u.sh}"><g filter="${u.hi}"><g data-n="f"><path d="${BODY}" fill="${u.loS}"/></g></g></g>
     <g data-n="fo"><path d="${BODY}" stroke-linejoin="round" ${OL}/>

@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '文件对比',
   category: 'files',
   tags: ['diff', 'compare', 'changes', 'patch', 'version', 'revision', '差异'],
+  fit: [1.03],
   variants: FILE_BADGES.filter((b) => b !== 'heart'),
   // A page marked with a plus over a minus, lines added and removed; on hover the plus pops up larger and the minus stretches.
   svg: (u) => typedPage(u, `<path data-n="pl" d="${plusPath(3)}" ${MARK}/><path data-n="mi" ${MARK}/>`),

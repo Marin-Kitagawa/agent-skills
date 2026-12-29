@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '智能手表',
   category: 'devices',
   tags: ['smartwatch', 'wearable', 'fitness', 'activity', '手表'],
+  fit: [1.03, -0.8],
   variants: ['check', 'plus', 'sync', 'heart', 'bolt'],
   // A smartwatch on its strap; on hover its crown is pressed and the activity ring closes with
   // a pulse.

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '隐身侦探',
   category: 'security',
   tags: ['incognito', 'spy', 'private', 'anonymous', 'hat', 'glasses', '无痕'],
+  fit: [1.02],
   // A brimmed hat over a pair of glasses; on hover the hat is tipped.
   svg: (u) => `
     <path d="M14.2 18.6Q15.5 17.2 16.8 18.6" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, ACC, LINE, DEEPS, R, rp, rr, lines, at } fro
 export default defineIcon({
   name: 'fridge',
   zh: '冰箱',
-  category: 'home',
+  category: 'kitchen',
   tags: ['refrigerator', 'kitchen', 'freezer', 'cold', 'appliance', '冷藏'],
   variants: ['plus', 'check', 'lock'],
   // A two-door fridge; its lower door swings open on its right hinge to the shelves inside.

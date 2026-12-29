@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '海浪',
   category: 'nature',
   tags: ['water', 'sea', 'ocean', 'wave', 'beach', 'swim', '水'],
+  fit: [1.04],
   // Two rolling bands of water; on hover the waves roll on by one swell.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="w1" fill="${u.loS}"/></g></g><path data-n="w1O" stroke-linejoin="round" ${OL}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path data-n="w2" fill="${u.upS}"/></g></g><path data-n="w2O" stroke-linejoin="round" ${OL}/>`,

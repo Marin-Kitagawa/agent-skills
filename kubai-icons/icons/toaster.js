@@ -4,8 +4,9 @@ export default defineIcon({
   name: 'toaster',
   allow: { offCentre: 'it sits low to leave room for the toast popping up' },
   zh: '烤面包机',
-  category: 'home',
+  category: 'kitchen',
   tags: ['toast', 'breakfast', 'kitchen', 'bread', 'appliance', '吐司机', '多士炉'],
+  fit: [1.05, 0, -1],
   variants: [],
   // A toaster with two slices in it; the toast pops up on hover.
   svg: (u) => {

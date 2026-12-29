@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '文本光标',
   category: 'text',
   tags: ['cursor', 'caret', 'text field', 'input', 'i-beam', 'typing', '输入框'],
+  fit: [1.03],
   // A text field with an I-beam cursor; on hover text is typed and the cursor moves along.
   svg: (u) => {
     const body = rr(4, 5.3, 23, 14.4, KR);

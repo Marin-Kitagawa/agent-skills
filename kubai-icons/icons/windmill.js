@@ -7,8 +7,9 @@ const SAILS = [0, 90, 180, 270].map((a) => rp(turn(R(13.3, -1.4, 4.4, 8.6), a, H
 export default defineIcon({
   name: 'windmill',
   zh: '风车',
-  category: 'travel',
+  category: 'buildings',
   tags: ['mill', 'wind', 'dutch', 'farm', 'landmark', 'countryside', '磨坊'],
+  fit: [1.04],
   // A tower windmill with four sails; on hover the sails turn half a revolution in the wind.
   svg: (u) => {
     const tower = rp([[12, 8.6], [19, 8.6], [22.6, 23.6], [8.4, 23.6]], [1, 1, 1.6, 1.6]);

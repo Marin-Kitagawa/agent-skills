@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '滑板',
   category: 'sports',
   tags: ['skate', 'board', 'street', 'ride', 'sport', '极限运动'],
+  fit: [1, 0, -0.7],
   // A skateboard side on; on hover the tail pops down and the nose lifts into an ollie.
   svg: (u) => `<g data-n="g">
     <path d="${TRUCKS}" ${DEEP}/>

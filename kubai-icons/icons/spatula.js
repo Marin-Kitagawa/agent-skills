@@ -8,8 +8,9 @@ const HEAD = rp([[8.8, -1], [22.2, -1], [23, 13.2], [8, 13.2]], KR);
 export default nudge(defineIcon({
   name: 'spatula',
   zh: '锅铲',
-  category: 'home',
+  category: 'kitchen',
   tags: ['turner', 'flip', 'kitchen', 'cooking', 'fry', 'grill', '铲子', '烹饪'],
+  fit: [1, 0, 0.4],
   variants: [],
   // A slotted turner at a slant; on hover it flicks up as if flipping something, then settles.
   svg: (u) => `<g data-n="g"><g transform="rotate(38 15.5 12.5)">

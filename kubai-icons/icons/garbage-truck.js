@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '垃圾车',
   category: 'transport',
   tags: ['trash', 'refuse', 'waste', 'dustcart', 'sanitation', 'recycling', '环卫'],
+  fit: [1.05, 0, 1.1],
   // A square refuse truck with a rear door and a wheelie bin at its tail; on hover the bin is hoisted and tipped in.
   svg: (u) => {
     const box = rp(R(10.2, 3.4, 11.8, 14.2), [1, KR, 0, 1]);

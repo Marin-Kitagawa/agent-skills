@@ -14,6 +14,7 @@ export default defineIcon({
   zh: '叠石',
   category: 'health',
   tags: ['spa', 'zen', 'balance', 'wellness', 'massage', 'cairn', 'stones', 'relax', 'meditation', '水疗', '养生', '平衡', '石头'],
+  fit: [1.06, 0, -1.5],
   variants: ['plus', 'check', 'heart'],
   // Three stones stacked into a cairn; on hover the top stone is lifted and set back, and the stones rock and settle in balance.
   svg: (u) => S.map((s, i) => layer(u, s.n, ellipse(s.cx, s.cy, s.rx, s.ry), i === 1 ? u.upS : u.loS)).join(''),

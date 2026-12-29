@@ -7,8 +7,9 @@ const NAMES = ['b', 'h', 'c', 'f'];
 export default defineIcon({
   name: 'chess-pawn',
   zh: '兵',
-  category: 'sports',
+  category: 'games',
   tags: ['chess', 'pawn', 'game', 'strategy', 'board game', '国际象棋', '棋子'],
+  fit: [1.13, 0, -0.3],
   // A chess pawn; on hover it is lifted, moved a square and set down.
   svg: (u) => layer(u, 'b', BODY, u.loS) + layer(u, 'h', circ(15.5, 6.4, 4.8), u.loS)
     + layer(u, 'c', rr(10.2, 10.6, 10.6, 3, 1.5), u.upS) + layer(u, 'f', rr(7.4, 19.2, 16.2, 4.2, 2), u.upS),

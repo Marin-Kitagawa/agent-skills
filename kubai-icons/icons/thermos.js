@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '保温杯',
   category: 'travel',
   tags: ['vacuum flask', 'flask', 'hot drink', 'bottle', 'camping', 'tea', 'coffee', '保温壶', '水杯'],
+  fit: [1.11, 0, -0.6],
   // A flask with its cup-cap on; on hover the cap is twisted loose and lifted off the stopper.
   svg: (u) => `${layer(u, 's', STOPPER, u.upS, { sh: false })}
     ${layer(u, 'b', BODY, u.loS, { extra: `<path d="M12.4 12.4V18.6" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/>` })}

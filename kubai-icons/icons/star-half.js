@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '半星评分',
   category: 'interface',
   tags: ['rating', 'half star', 'review', 'score', 'stars', '评分', '星级'],
+  fit: [1.12],
   // A star filled up to its middle, as a half rating; on hover the fill runs on across the whole star.
   svg: (u) => {
     const cp = u.id('half');

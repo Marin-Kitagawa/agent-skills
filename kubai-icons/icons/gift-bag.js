@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '礼品袋',
   category: 'commerce',
   tags: ['present', 'bag', 'ribbon', 'birthday', 'reward', 'party', '礼物', '礼袋'],
+  fit: [1.13, 0, -0.8],
   variants: ['plus', 'check', 'heart', 'star'],
   // A paper bag tied with a ribbon and a big bow; on hover it is lifted by its handle and the bow pops.
   svg: (u) => `${back(u, rr(6.3, 7.4, 18.4, 15.4, 2), u.loS, 'bk')}

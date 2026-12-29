@@ -4,8 +4,9 @@ import { solid } from './_devices.js';
 export default defineIcon({
   name: 'plug',
   zh: '插头',
-  category: 'devices',
+  category: 'power',
   tags: ['power', 'electric', 'connect', 'charge', 'socket', '电源'],
+  fit: [1.21, 0, -0.6],
   variants: ['check', 'x', 'alert', 'bolt'],
   off: true,
   // A mains plug on its cable; on hover it pushes up as if into a socket and powers on.

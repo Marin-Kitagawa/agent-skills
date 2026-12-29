@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '聚光灯',
   category: 'media',
   tags: ['stage light', 'highlight', 'feature', 'show', 'theater', 'lamp', '舞台灯'],
+  fit: [1.05],
   // A stage lamp above a pool of light; on hover it switches on and its beam fills the stage.
   svg: (u) => {
     const lamp = rp([[11, 1.2], [20, 1.2], [22.6, 9], [8.4, 9]], [1.6, 1.6, 1, 1]);

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '玛芬',
   category: 'food',
   tags: ['cupcake', 'bakery', 'dessert', 'breakfast', 'chocolate chip', '马芬', '纸杯蛋糕'],
+  fit: [1.04],
   variants: ['heart'],
   // A chocolate-chip muffin in a pleated wrapper; on hover its top rises as if baking.
   svg: (u) => {

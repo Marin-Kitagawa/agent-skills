@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '站点地图',
   category: 'development',
   tags: ['sitemap', 'hierarchy', 'tree', 'structure', 'org chart', 'pages', '层级', '结构'],
+  fit: [1.07],
   variants: ['plus', 'check', 'x', 'search', 'cog'],
   // A root page with three pages below it; on hover the pages below drop further down.
   svg: (u) => `<path data-n="ln" ${MARK}/>${solid(u, ROOT, u.loS)}

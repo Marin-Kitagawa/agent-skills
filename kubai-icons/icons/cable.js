@@ -7,8 +7,9 @@ const plug = (u, x, n) => `<g data-n="${n}">${front(u, rr(x - 2.1, 1.4, 4.2, 5.4
 export default defineIcon({
   name: 'cable',
   zh: '数据线',
-  category: 'devices',
+  category: 'power',
   tags: ['usb cable', 'usb-c', 'cord', 'wire', 'connector', '充电线', '线缆'],
+  fit: [1.12, 0, 0.8],
   variants: ['check', 'x'],
   // A USB cable with a connector at each end; on hover one connector pushes up as if plugged in.
   svg: (u) => `<path data-n="cord" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>${plug(u, L, 'a')}${plug(u, Rx, 'b')}`,

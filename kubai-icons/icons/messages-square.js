@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '对话',
   category: 'communication',
   tags: ['chat', 'conversation', 'comments', 'reply', 'discussion', 'bubbles', '聊天'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'alert', 'heart', 'lock', 'search', 'clock', 'sparkle'],
   off: true,
   // Two square speech bubbles facing each other; on hover the reply in front is typed out.

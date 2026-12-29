@@ -9,6 +9,7 @@ export default defineIcon({
   zh: 'VR 眼镜',
   category: 'devices',
   tags: ['virtual reality', 'vr', 'ar', 'goggles', 'metaverse', '头显'],
+  fit: [1.03],
   variants: ['plus', 'check', 'cog', 'sparkle'],
   // A VR headset with two lenses; on hover it looks round to one side and back.
   svg: (u) => `<g data-n="hd">${solid(u, BODY, u.loS)}

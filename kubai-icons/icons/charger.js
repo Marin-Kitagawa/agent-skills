@@ -9,8 +9,9 @@ const body = (y) => rr(7.4, 6.4 - y, 16.2, 12.4, KR);
 export default defineIcon({
   name: 'charger',
   zh: '充电器',
-  category: 'devices',
+  category: 'power',
   tags: ['wall charger', 'power adapter', 'adapter', 'charge', 'plug', '充电头'],
+  fit: [1.11, 0, -0.6],
   variants: ['check', 'x', 'alert'],
   // A wall charger with its prongs and a cable; on hover it pushes up into the wall and the
   // charge bolt lights up.

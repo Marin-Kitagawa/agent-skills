@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '链接',
   category: 'interface',
   tags: ['chain', 'url', 'hyperlink', 'connect'],
+  fit: [1.15],
   variants: ['plus', 'x', 'check', 'lock'],
   off: true,
   // Two links of a chain; hover draws them tighter.

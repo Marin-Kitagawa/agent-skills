@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '服务器机柜',
   category: 'devices',
   tags: ['rack', 'data center', 'cabinet', 'hosting', 'infrastructure', 'blade', '机房', '机架'],
+  fit: [1.02, 0, 0.5],
   variants: ['check', 'x', 'alert', 'lock', 'cog'],
   // A standing rack cabinet holding three units; on hover the middle unit slides out on its rails.
   svg: (u) => `<path d="${rr(8.4, 20, 3.4, 4.2, 1) + rr(19.2, 20, 3.4, 4.2, 1)}" ${DEEP}/>

@@ -13,12 +13,13 @@ export default nudge(defineIcon({
   zh: '指针',
   category: 'interface',
   tags: ['mouse', 'pointer', 'arrow', 'click', 'select', '光标'],
+  fit: [1.14, 0.2, -0.2],
   // A mouse pointer that clicks on hover: it dips toward its tip and rays spring out.
   svg: (u) => `<g data-n="arrow">${back(u, ARROW)}</g>
     <path data-n="rays" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>`,
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
-    const o = clamp01(p.o), r0 = 3 + 0.4 * o, r1 = r0 + 2.4 * o;
+    const o = clamp01(p.o), r0 = 2.8 + 0.2 * o, r1 = r0 + 1.8 * o;
     at(E.arrow, { transform: scaleAt(1 - 0.06 * o, TIP[0], TIP[1]) });
     at(E.rays, {
       d: RAYS.map(([x, y]) => `M${f(TIP[0] + x * r0)} ${f(TIP[1] + y * r0)}L${f(TIP[0] + x * r1)} ${f(TIP[1] + y * r1)}`).join(''),

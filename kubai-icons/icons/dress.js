@@ -10,8 +10,9 @@ const FOLDS = 'M12.4 16.4L10.4 21.4M18.6 16.4L20.6 21.4';
 export default defineIcon({
   name: 'dress',
   zh: '连衣裙',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['gown', 'frock', 'clothing', 'fashion', 'skirt', 'apparel', '裙子', '女装'],
+  fit: [1.06, 0, -0.8],
   variants: ['plus', 'check', 'heart', 'star'],
   // A sleeveless dress with a belted waist; on hover the skirt flares out and twirls.
   svg: (u) => `${layer(u, 'sk', SKIRT, u.loS, { extra: `<path d="${FOLDS}" class="ln" ${WHITES}/>` })}

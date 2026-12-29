@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '海岛',
   category: 'travel',
   tags: ['island', 'beach', 'palm', 'tropical', 'vacation', 'holiday', 'resort', '度假'],
+  fit: [1, 0, -0.4],
   // A palm on a small island in the sea; on hover its fronds sway in the breeze and settle.
   svg: (u) => `${layer(u, 'fr', FRONDS, u.loS)}
     ${band(u, 'M14.4 17.4Q14.4 10.4 17.2 6.8', 2.2, u.upS)}

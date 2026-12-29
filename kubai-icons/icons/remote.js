@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '遥控器',
   category: 'devices',
   tags: ['remote control', 'controller', 'tv', 'infrared', '遥控'],
+  fit: [1.09, 0, -0.9],
   variants: ['plus', 'check', 'cog'],
   // A remote control; on hover its centre button is pressed and its signal waves light up.
   svg: (u) => `${solid(u, rr(9.2, 8.2, 12.6, 15.8, 3.8), u.loS)}

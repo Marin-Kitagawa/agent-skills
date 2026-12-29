@@ -6,7 +6,7 @@ const TEETH = Array.from({ length: 7 }, (_, i) => `M${f(5.1 + 20.8 / 6 * i)} 8V2
 export default defineIcon({
   name: 'comb',
   zh: '梳子',
-  category: 'home',
+  category: 'clothing',
   tags: ['hair', 'grooming', 'barber', 'salon', 'brush', 'style', '头发', '理发', '发梳'],
   // A straight-backed comb with even teeth; on hover it slides along its length as if drawn through hair.
   svg: (u) => `<g data-n="g"><path d="${TEETH}" fill="none" stroke-width="2.2" stroke-linecap="round" data-t="stroke:#5393FF"/>

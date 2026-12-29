@@ -7,7 +7,7 @@ const REST = [2.8, 7.4, 11, 7.4, 2.8], NEXT = [7.6, 3.6, 13.4, 4.6, 8.4], BOUNCE
 export default defineIcon({
   name: 'audio-lines',
   zh: '音频波形',
-  category: 'media',
+  category: 'music',
   tags: ['waveform', 'sound', 'voice', 'audio', 'levels', 'speaking', '声波'],
   off: true,
   // A round button with a sound wave of five bars; on hover the bars bounce and settle at new heights.

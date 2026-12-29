@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '网络钩子',
   category: 'development',
   tags: ['webhook', 'callback', 'event', 'integration', 'trigger', '回调'],
+  fit: [1.18, 0, 0.6],
   variants: ['plus', 'check', 'x', 'bolt'],
   // Three event nodes chained round a loop; on hover the events pass a step round.
   svg: (u) => `<g data-n="g"><path d="${[0, 120, 240].map((a) => { const s = pt(a + 30), e = pt(a + 90); return `M${f(s[0])} ${f(s[1])}A${RING} ${RING} 0 0 1 ${f(e[0])} ${f(e[1])}`; }).join('')}" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

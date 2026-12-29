@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '三角形',
   category: 'shapes',
   tags: ['shape', 'delta', 'warning', '三角'],
+  fit: [1.1, 0, -1.6],
   // A triangle with a lighter triangle inset; on hover it turns a third round its centre.
   svg: (u) => turning(u, polygon(3, 13, 0, 0, 0, 2.6), polygon(3, 6.2, 0, 0, 0, 1.2)),
   target: (h) => ({ a: h ? 120 : 0 }),

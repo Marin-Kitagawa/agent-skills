@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '通知',
   category: 'communication',
   tags: ['notification', 'alert', 'alarm', 'ring', 'reminder'],
+  fit: [1.2, 0, -1.4],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'clock', 'cog', 'sparkle'],
   off: true,
   // A bell that swings from its knob; the clapper lags behind.

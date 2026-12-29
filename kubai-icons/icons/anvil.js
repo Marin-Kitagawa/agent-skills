@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '铁砧',
   category: 'tools',
   tags: ['forge', 'blacksmith', 'metal', 'heavy', 'strike', '打铁', '铁匠'],
+  fit: [1, -0.5],
   // A blacksmith's anvil; on hover a blow lands on its face, it jolts and sparks fly.
   svg: (u) => `<path data-n="rays" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
     ${solid(u, BASE, u.upS)}

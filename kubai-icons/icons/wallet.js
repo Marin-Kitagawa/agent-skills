@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '钱包',
   category: 'commerce',
   tags: ['money', 'payment', 'purse', 'cash'],
+  fit: [1, 0, -0.7],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'clock', 'alert', 'cog', 'up', 'down'],
   // A wallet; the card tucked in it rises on hover.
   svg: (u) => {

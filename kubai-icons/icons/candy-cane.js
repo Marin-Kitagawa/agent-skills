@@ -1,11 +1,11 @@
 import { defineIcon, f, DEEPS, at, rattle } from '../packages/core/src/kit.js';
 import { layer, moveAll } from './_science-edu-sports.js';
 
-// A candy cane: a band 4.4 wide that runs up the shaft, over a half-circle hook and down a
+// A candy cane: a band 5.6 wide that runs up the shaft, over a half-circle hook and down a
 // short end, both ends rounded. The stripes wind round it, so each one crosses the band at a
 // slant, measured along the band's middle line.
-const CX = 15.5, CY = 7.6, RC = 4, HW = 2.2, RO = RC + HW, RI = RC - HW;
-const L = CX - RO, SR = CX - RI, HL = CX + RI, HR = CX + RO, BOT = 21.6, END = 10.4;
+const CX = 15.5, CY = 8, RC = 4.7, HW = 2.8, RO = RC + HW, RI = RC - HW;
+const L = CX - RO, SR = CX - RI, HL = CX + RI, HR = CX + RO, BOT = 21.4, END = 10.4;
 const CANE = `M${f(L)} ${BOT}V${CY}A${RO} ${RO} 0 0 1 ${f(HR)} ${CY}V${END}A${HW} ${HW} 0 0 1 ${f(HL)} ${END}`
   + `V${CY}A${f(RI)} ${f(RI)} 0 0 0 ${f(SR)} ${CY}V${BOT}A${HW} ${HW} 0 0 1 ${f(L)} ${BOT}Z`;
 // The middle line: up the shaft, over the hook, down the end. s is the length along it,
@@ -19,7 +19,7 @@ const along = (s, n) => {
 const N = 5, K = 0.8, GAP = S3 / N;
 const STRIPES = Array.from({ length: N }, (_, i) => {
   const s0 = GAP * (i + 0.5);
-  return 'M' + [-3, -2, -1, 0, 1, 2, 3].map((n) => along(s0 + K * n, n).map(f).join(' ')).join('L');
+  return 'M' + [-3.6, -2.4, -1.2, 0, 1.2, 2.4, 3.6].map((n) => along(s0 + K * n, n).map(f).join(' ')).join('L');
 }).join('');
 // It hangs from the inside of the hook.
 const PIVOT = [CX, CY - RI];
@@ -29,6 +29,7 @@ export default defineIcon({
   zh: '拐杖糖',
   category: 'food',
   tags: ['candy cane', 'peppermint', 'christmas', 'xmas', 'holiday', 'sweet', 'candy', '圣诞', '糖果', '薄荷糖'],
+  fit: [1.07, 0.5, 0.8],
   variants: ['heart', 'star'],
   // A striped candy cane; on hover it swings from its hook as if hung on a tree.
   svg: (u) => `<clipPath id="${u.id('c')}"><path d="${CANE}"/></clipPath>

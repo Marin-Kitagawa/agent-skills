@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '秒表',
   category: 'time',
   tags: ['stopwatch', 'lap', 'timing', 'sport', 'measure', '计时'],
+  fit: [1, 0, 0.5],
   // A stopwatch; on hover its crown is pressed and the hand sweeps once round the dial.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="cr"><path d="${CROWN}" fill="${u.loS}"/></g></g></g><g data-n="crO"><path d="${CROWN}" ${OL}/></g>

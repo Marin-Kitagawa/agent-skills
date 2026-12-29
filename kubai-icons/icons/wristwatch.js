@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '腕表',
   category: 'time',
   tags: ['watch', 'analog watch', 'wait', 'busy', 'time', 'classic', '手表', '等待'],
+  fit: [1.08, -0.6],
   variants: ['check', 'x', 'alert'],
   // An analog wristwatch on its strap; on hover the hands run forward, as a busy cursor's do.
   svg: (u) => `${solid(u, rp(R(11.2, 1.2, 8.6, 5.4), [1.6, 1.6, 0, 0]), u.upS)}

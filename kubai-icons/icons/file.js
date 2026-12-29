@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '文档',
   category: 'files',
   tags: ['document', 'page', 'paper', 'text'],
+  fit: [1.03],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'info', 'up', 'down', 'right', 'clock', 'star', 'heart', 'lock', 'search', 'sync', 'cog', 'sparkle', 'bolt'],
   // A page whose folded corner opens a little more on hover.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="pg" fill="${u.loS}"/></g></g><path data-n="pgO" ${OL}/>

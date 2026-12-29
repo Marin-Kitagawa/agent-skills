@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '摇臂台灯',
   category: 'home',
   tags: ['light', 'task lamp', 'reading', 'study', 'adjustable', 'lighting', '台灯', '工作灯'],
+  fit: [1.09, 0.5, -0.9],
   off: true,
   // A jointed desk lamp; on hover its arm lifts, its head tips down and it lights the desk.
   svg: (u) => `<path data-n="beam" data-t="fill:#D3E2FC"/>

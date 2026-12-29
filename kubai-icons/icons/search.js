@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '搜索',
   category: 'interface',
   tags: ['find', 'lookup', 'magnifier', 'zoom', 'page'],
+  fit: [1, 0.9, 0.5],
   // The page is the subject; the lens is a supporting mark on its corner, a solid
   // ring with no inner outline so it never leaves a thin band.
   svg: (u) => `

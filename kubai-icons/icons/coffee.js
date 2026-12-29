@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '咖啡',
   category: 'food',
   tags: ['cup', 'cafe', 'drink', 'hot', 'break', 'espresso', '咖啡馆'],
+  fit: [1.14, 0.4, -1.3],
   variants: ['heart', 'star', 'plus', 'check', 'clock'],
   // A coffee cup on its saucer; steam rises from it on hover.
   svg: (u) => {

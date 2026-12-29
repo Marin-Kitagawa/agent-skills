@@ -6,8 +6,9 @@ const BODY = 'M27 14.6C27 19.4 23.2 22.2 17.6 22.2H12.6C8.8 22.2 6.8 19.8 6.2 16
 export default defineIcon({
   name: 'whale',
   zh: '鲸鱼',
-  category: 'nature',
+  category: 'animals',
   tags: ['whale', 'ocean', 'sea', 'marine', 'animal', 'container', '海洋'],
+  fit: [1.03, 0.4, -1.4],
   // A whale with a lighter belly; on hover it spouts water higher and sways in the swell.
   svg: (u) => `<clipPath id="${u.id('wb')}"><path d="${BODY}"/></clipPath>
     <g data-n="sp"><path d="M20 7.4Q19.6 4.4 16.8 3.4M20.4 7.4Q21 4.4 23.8 3.6" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/></g>

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '导航',
   category: 'travel',
   tags: ['direction', 'gps', 'location arrow', 'heading', 'route', '定位箭头'],
+  fit: [1.18],
   off: true,
   // A navigation arrow heading north-east; on hover it glides a little forward.
   svg: (u) => `<clipPath id="${u.id('nv')}"><path d="${KITE}"/></clipPath>

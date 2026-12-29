@@ -7,8 +7,9 @@ const DOOR = 'M12.9 18.8V14.4A2.6 2.6 0 0 1 18.1 14.4V18.8Z';
 export default defineIcon({
   name: 'museum',
   zh: '博物馆',
-  category: 'travel',
+  category: 'buildings',
   tags: ['gallery', 'exhibition', 'art', 'history', 'culture', 'sightseeing', '展览', '美术馆'],
+  fit: [1, 0, -0.5],
   variants: ['heart', 'star', 'clock', 'check'],
   // A columned museum with a tall arched door; on hover the two door leaves swing wide
   // open.

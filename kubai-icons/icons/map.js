@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '地图',
   category: 'travel',
   tags: ['folded map', 'atlas', 'directions', 'location', '地图'],
+  fit: [1.06],
   variants: ['plus', 'check', 'x', 'search', 'heart', 'star', 'lock'],
   // A map folded in three panels; on hover it opens out and lies almost flat.
   svg: (u) => `<clipPath id="${u.id('mp')}"><path data-n="clip"/></clipPath>

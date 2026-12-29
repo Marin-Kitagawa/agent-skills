@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '橄榄球',
   category: 'sports',
   tags: ['football', 'rugby', 'american football', 'nfl', 'ball', 'sport', '美式足球'],
+  fit: [1.25],
   // An American football; on hover it spirals once about its long axis, laces coming round.
   svg: (u) => `<g transform="translate(15.5 12.5) rotate(-35)">
     <clipPath id="${u.id('af')}"><path d="${BALL}"/></clipPath>

@@ -29,6 +29,7 @@ export default defineIcon({
   zh: '镊子',
   category: 'health',
   tags: ['forceps', 'pincers', 'pluck', 'splinter', 'lab tool', '夹子'],
+  fit: [1.14, 0.5],
   // Tweezers joined at a curved tail with tapered tips; on hover the arms flex in and the tips pinch shut.
   svg: (u) => `${live(u, 'b', u.loS)}${live(u, 'f', u.upS, false)}`,
   target: (h) => ({ w: h ? 5.4 : 7.2, g: h ? 0 : 2 }),

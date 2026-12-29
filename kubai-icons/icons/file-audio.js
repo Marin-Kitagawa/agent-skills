@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '音频文件',
   category: 'files',
   tags: ['audio', 'sound', 'music', 'mp3', 'song', '音频'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page with a music note that bobs to the beat on hover.
   svg: (u) => {

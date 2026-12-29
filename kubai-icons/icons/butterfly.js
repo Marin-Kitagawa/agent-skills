@@ -11,8 +11,9 @@ const wings = (u, side) => {
 export default defineIcon({
   name: 'butterfly',
   zh: '蝴蝶',
-  category: 'nature',
+  category: 'animals',
   tags: ['butterfly', 'insect', 'spring', 'garden', 'free', 'transform', '昆虫'],
+  fit: [1.02, 0, 0.7],
   // A butterfly with lighter lower wings; on hover it beats its wings twice and opens them again.
   svg: (u) => `${wings(u, -1)}${wings(u, 1)}
     <path d="M14.6 5.6C14 3.6 12.8 2.4 11.4 2M16.4 5.6C17 3.6 18.2 2.4 19.6 2" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

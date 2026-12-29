@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '消防车',
   category: 'transport',
   tags: ['fire engine', 'firefighter', 'emergency', 'rescue', 'ladder', '消防', '119'],
+  fit: [1, 0, 0.5],
   // A fire engine with a ladder along its roof; on hover the ladder swings up from the rear.
   svg: (u) => {
     const box = rr(3.6, 8, 15.6, 10, KR), cab = rp([[17.2, 6], [24, 6], [27.4, 11], [27.4, 18], [17.2, 18]], [1.6, 1.8, 1.8, KR, 0]);

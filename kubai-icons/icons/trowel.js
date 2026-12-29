@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '抹刀',
   category: 'tools',
   tags: ['trowel', 'masonry', 'plaster', 'cement', 'build', 'construction', '泥刀', '瓦刀'],
+  fit: [1.15],
   // A pointing trowel; on hover it sweeps across as if spreading mortar and comes to rest.
   svg: (u) => rig(u, 't', [`<path d="M0 0H5" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>`,
     { d: BLADE, fill: u.loS }, `<path d="M-9.4 0H-2" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/>`,

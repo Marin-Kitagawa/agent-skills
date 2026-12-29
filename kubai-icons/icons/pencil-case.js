@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '笔袋',
   category: 'education',
   tags: ['pencil case', 'pouch', 'stationery', 'school supplies', 'zipper', 'pens', '铅笔盒', '文具袋'],
+  fit: [1.07, 0, -1.6],
   variants: ['plus', 'check'],
   // A zipped pencil case; on hover the zip is pulled open along the top and three pencils
   // rise out of the opening.

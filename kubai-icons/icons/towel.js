@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '毛巾',
   category: 'home',
   tags: ['bathroom', 'hand towel', 'dry', 'wash', 'spa', 'rail', '浴巾', '擦手', '洗漱'],
+  fit: [1, 0, 0.6],
   // A striped towel over a rail; it is pulled down through the rail on hover.
   svg: (u) => `${liveBack(u, 'b')}${back(u, rr(3.4, 3, 24.2, 3.4, 1.7))}
       ${liveFront(u, 'f')}<path data-n="s" fill="none" stroke-width="2.2" ${DEEPS}/>`,

@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '螺丝',
   category: 'tools',
   tags: ['bolt', 'fastener', 'thread', 'hardware', 'fix', '螺钉'],
+  fit: [1.09, 0, 0.7],
   // A threaded wood screw; on hover it turns, its thread runs down and it sinks in.
   svg: (u) => `<g data-n="s">${solid(u, SHANK, u.loS)}
     <clipPath id="${u.id('t')}"><path d="${SHANK}"/></clipPath>

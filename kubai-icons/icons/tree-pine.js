@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '松树',
   category: 'nature',
   tags: ['pine', 'christmas tree', 'evergreen', 'forest', 'conifer', '圣诞树'],
+  fit: [1.11, 0, -0.8],
   // A pine of two tiers, the lower one lighter and in front; on hover it sways, the top swinging further.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${TRUNK}" fill="${u.loS}"/></g></g><path d="${TRUNK}" ${OL}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="t"><path d="${TOP}" fill="${u.loS}"/></g></g></g><g data-n="tO"><path d="${TOP}" stroke-linejoin="round" ${OL}/></g>

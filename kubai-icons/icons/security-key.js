@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '安全密钥',
   category: 'security',
   tags: ['hardware key', 'security token', 'yubikey', 'fido key', 'u2f', 'two-factor', '2fa', '硬件密钥', '双重验证'],
+  fit: [1.05, 0.5],
   variants: ['check', 'x', 'plus'],
   // A hardware security key with a key-ring hole, a touch pad and a USB plug; on hover the
   // pad is pressed, its light swells and a ring of light spreads out across the body.

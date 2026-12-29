@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '加载',
   category: 'interface',
   tags: ['loading', 'spinner', 'progress', 'wait', 'busy', '载入'],
+  fit: [1.02],
   // A spinner ring; on hover its bright arc runs one full turn.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${RING}" fill="${u.loS}" fill-rule="evenodd"/></g></g>
     <path d="${RING}" fill-rule="evenodd" ${OL}/>

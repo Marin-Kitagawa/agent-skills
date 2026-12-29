@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '喷气背包',
   category: 'transport',
   tags: ['jetpack', 'rocket pack', 'jet', 'fly', 'launch', 'boost', 'retro-futurism', 'space age', 'future', '火箭背包', '飞行背包', '复古未来'],
+  fit: [1.13, 0, 0.9],
   variants: ['bolt'],
   // A jetpack with its flames low; on hover the flames roar up and the pack lifts off.
   svg: (u) => `<g data-n="fl"><g filter="${u.hi}"><path data-n="f1" fill="${u.loS}"/><path data-n="f2" fill="${u.loS}"/></g>

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '飞盘',
   category: 'sports',
   tags: ['flying disc', 'frisbee', 'ultimate', 'throw', 'outdoor', 'play', '飞碟'],
+  fit: [1.09, 0, -0.5],
   // A flying disc seen at an angle; on hover it is thrown, lifting and tilting as it flies.
   svg: (u) => `${layer(u, 'w', RIM, u.loS)}${layer(u, 't', ellipse(15.5, 12, 11.5, 5.8), u.upS, { sh: false, extra: `<path d="${ellipse(15.5, 12, 6.8, 3)}" fill="none" class="ln" ${SOFTS}/>` })}`,
   target: (h) => ({ o: h ? 1 : 0 }),

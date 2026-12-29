@@ -18,6 +18,7 @@ export default defineIcon({
   zh: 'PDF 文档',
   category: 'files',
   tags: ['pdf', 'document', 'file', 'portable', 'reader', '文档', 'PDF'],
+  fit: [1, -0.8],
   by: 'hissincn',
   // A page with two lines of text and a PDF tag sticking out past its edge; on hover the second line writes out and the tag lifts with a pop.
   svg: (u) => typedPage(u, `<path d="M9.6 4.8H16" class="ln" ${WHITES}/><path data-n="l2" class="ln" ${WHITES}/>

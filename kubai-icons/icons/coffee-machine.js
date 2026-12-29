@@ -13,8 +13,9 @@ const SPOUT = 12.2, X = 14.7, CUP_TOP = 16.4;
 export default defineIcon({
   name: 'coffee-machine',
   zh: '咖啡机',
-  category: 'home',
+  category: 'kitchen',
   tags: ['espresso machine', 'coffee maker', 'cafe', 'brew', 'kitchen', 'appliance', '咖啡', '意式咖啡', '厨房电器'],
+  fit: [1.04],
   variants: ['clock', 'check'],
   // An espresso machine with a cup under its spout; on hover its brew button lights and
   // coffee pours from the spout into the cup.

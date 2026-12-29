@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '视频',
   category: 'media',
   tags: ['camera', 'record', 'film', 'movie'],
+  fit: [1.16, 0.5],
   variants: ['plus', 'check', 'x', 'lock', 'sparkle'],
   off: true,
   // A video camera with its lens hood tucked behind the body; the hood opens wider and the

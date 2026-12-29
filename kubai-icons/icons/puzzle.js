@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '拼图',
   category: 'development',
   tags: ['plugin', 'extension', 'addon', 'module', 'jigsaw', '插件', '扩展'],
+  fit: [1.02, 0, 0.6],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'cog'],
   // Two fitted jigsaw pieces; on hover the right one is pressed home with a small wobble.
   svg: (u) => rig(u, 'a', [{ d: A, fill: u.loS }]) + rig(u, 'b', [{ d: B, fill: u.upS }]),

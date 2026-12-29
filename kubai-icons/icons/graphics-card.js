@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '显卡',
   category: 'devices',
   tags: ['gpu', 'video card', 'graphics', 'gaming', 'rendering', 'hardware', '独立显卡'],
+  fit: [1.05],
   variants: ['check', 'alert', 'bolt'],
   // A graphics card with two fans and its connector pins; on hover both fans spin up.
   svg: (u) => `${back(u, PINS)}${back(u, BODY)}

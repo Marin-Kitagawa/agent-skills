@@ -3,7 +3,7 @@ import { defineIcon, KR, f, OL, SOFT, rr, circ, at, clamp01, wave } from '../pac
 export default defineIcon({
   name: 'speaker',
   zh: '音箱',
-  category: 'media',
+  category: 'music',
   tags: ['loudspeaker', 'hifi', 'woofer', 'audio', 'sound', 'stereo', '扬声器'],
   off: true,
   // A speaker cabinet with a tweeter and a woofer; on hover both cones pump out with the beat.

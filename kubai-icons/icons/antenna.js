@@ -8,8 +8,9 @@ const tip = (a, l, s) => [P[0] + s * l * Math.sin(a * Math.PI / 180), P[1] - l *
 export default defineIcon({
   name: 'antenna',
   zh: '天线',
-  category: 'devices',
+  category: 'power',
   tags: ['tv antenna', 'rabbit ears', 'aerial', 'signal', 'reception', '信号'],
+  fit: [1.14, 0, -1.8],
   off: true,
   // An indoor antenna with two rods; on hover the rods spread and reach out for a signal.
   svg: (u) => `<path data-n="rods" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

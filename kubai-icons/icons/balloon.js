@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '气球',
   category: 'people',
   tags: ['balloon', 'party', 'birthday', 'celebration', 'festival', '派对'],
+  fit: [1.07, 0, 0.4],
   // A party balloon on a string; on hover it floats up and sways on its string.
   svg: (u) => `<g data-n="s"><path d="M15.5 20.6Q13.4 22.4 15.5 24.6" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/></g>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BODY}" fill="${u.loS}"/><path d="${KNOT}" fill="${u.upS}"/></g></g></g>

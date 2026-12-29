@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '飞机',
   category: 'transport',
   tags: ['airplane', 'flight', 'travel', 'airport', 'aeroplane', 'airplane mode', '航班', '飞行模式'],
+  fit: [1.06],
   variants: ['plus', 'check', 'x', 'clock', 'search', 'alert'],
   off: true,
   // An airliner seen from above; on hover it climbs, moving ahead and growing nearer.

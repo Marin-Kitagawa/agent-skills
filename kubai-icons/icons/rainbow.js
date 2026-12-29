@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '彩虹',
   category: 'weather',
   tags: ['rainbow', 'pride', 'arc', 'after rain', 'colors'],
+  fit: [1.08],
   // Three arched bands; on hover a ripple runs through them from the outer band inwards.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path data-n="b0" fill="${u.loS}"/></g></g><path data-n="b0O" ${OL}/>
     <g filter="${u.hi}"><path data-n="b1" fill="${u.upS}"/></g><path data-n="b1O" ${OL}/>

@@ -15,7 +15,7 @@ const TOP = WY + 1.6, LOW = BY - 5.4;
 export default defineIcon({
   name: 'claw-machine',
   zh: '抓娃娃机',
-  category: 'sports',
+  category: 'games',
   tags: ['claw machine', 'crane game', 'arcade', 'prize', 'toy', 'game', '娃娃机', '夹娃娃', '街机'],
   variants: ['star', 'heart'],
   allow: { markGap: 'the cable and the prongs both run into the claw head, which joins them into one claw' },

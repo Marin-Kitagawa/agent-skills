@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '定位',
   category: 'travel',
   tags: ['location', 'place', 'marker', 'gps', 'address'],
+  fit: [1.12],
   variants: ['plus', 'minus', 'check', 'x', 'heart', 'star', 'search', 'lock'],
   off: true,
   // A map pin that hops up on hover while its shadow on the ground shrinks.

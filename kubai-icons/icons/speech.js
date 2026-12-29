@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '说话',
   category: 'communication',
   tags: ['speak', 'talk', 'voice', 'speaker', 'read aloud', 'text to speech', '朗读'],
+  fit: [1.02, 1, -0.4],
   off: true,
   // A person in profile speaking; on hover the sound waves from the mouth spread out.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEAD}" fill="${u.loS}"/></g></g><path d="${HEAD}" stroke-linejoin="round" ${OL}/>

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '汤',
   category: 'food',
   tags: ['bowl', 'hot', 'meal', 'ramen', 'noodles', 'dinner', '汤碗', '面'],
+  fit: [1.12, 0, -1.3],
   variants: ['heart', 'clock'],
   // A bowl of hot soup; on hover the spoon stirs it and steam rises.
   svg: (u) => {

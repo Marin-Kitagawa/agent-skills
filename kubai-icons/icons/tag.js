@@ -7,6 +7,7 @@ export default nudge(defineIcon({
   zh: '标签',
   category: 'commerce',
   tags: ['label', 'price', 'category'],
+  fit: [1.14, -0.2, 0.2],
   variants: ['plus', 'minus', 'check', 'x', 'search', 'heart', 'star', 'sparkle'],
   // A hanging tag that swings on hover.
   svg: (u) => {

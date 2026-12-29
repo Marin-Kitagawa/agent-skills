@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '控制单元',
   category: 'devices',
   tags: ['ecu', 'controller', 'module', 'electronics', 'automotive', 'connector', 'airbag', '控制器', '电控单元'],
+  fit: [1.07],
   variants: ['check', 'x', 'alert', 'cog'],
   // A control unit with a wide connector; on hover its pins light up one after another, left
   // to right.

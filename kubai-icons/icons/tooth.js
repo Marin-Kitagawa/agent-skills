@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '牙齿',
   category: 'health',
   tags: ['dental', 'dentist', 'teeth', 'molar', 'oral', '牙科'],
+  fit: [1.11, 0, -0.5],
   // A molar with a lighter crown face; on hover it wiggles in place like a loose tooth.
   svg: (u) => `<g data-n="g">
       <g filter="${u.sh}"><g filter="${u.hi}"><path d="${TOOTH}" fill="${u.loS}"/></g></g><path d="${TOOTH}" ${OL}/>

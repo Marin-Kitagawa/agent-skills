@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '出租车',
   category: 'transport',
   tags: ['cab', 'ride', 'hail', 'car', 'ride-hailing', '打车'],
+  fit: [1.03, 0, 0.6],
   variants: ['plus', 'check', 'x', 'clock'],
   // A car with a roof sign; on hover the sign lights up and the car bobs as it pulls up.
   svg: (u) => {

@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '挂车',
   category: 'transport',
   tags: ['tow', 'towing', 'hitch', 'utility trailer', 'haul', 'cargo', '拖车', '拖斗'],
+  fit: [1.03, 0.5, 0.7],
   // A box trailer on one axle with a drawbar on a jack stand; on hover it tips
   // back on its axle, lifting the drawbar as if being hitched up.
   svg: (u) => `<g data-n="t">

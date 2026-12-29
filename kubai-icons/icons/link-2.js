@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '链接 2',
   category: 'interface',
   tags: ['link', 'url', 'hyperlink', 'chain', 'connect', 'attach', '超链接'],
+  fit: [1.07],
   variants: ['plus', 'x', 'check'],
   // Two open brackets of a chain with a straight bar between them; on hover the brackets draw in round the bar.
   svg: (u) => `<g data-n="l">${back(u, LEFT)}</g><g data-n="r">${back(u, LEFT)}</g>

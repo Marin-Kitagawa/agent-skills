@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '螺栓螺母',
   category: 'tools',
   tags: ['bolt', 'nut', 'screw', 'hardware', 'fastener', 'assemble', '螺丝', '五金'],
+  fit: [1.11, 1, -1],
   // A bolt with a nut on its thread; on hover the nut is screwed up toward the head.
   svg: (u) => rig(u, 'b', [{ d: SHANK, fill: u.loS }, `<path d="${THREAD}" fill="none" stroke-width="1.6" stroke-linecap="round" ${WHITES}/>`, { d: HEAD, fill: u.upS }])
     + rig(u, 'n', [{ d: NUT, fill: u.upS }]),

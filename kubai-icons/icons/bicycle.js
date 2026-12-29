@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '自行车',
   category: 'transport',
   tags: ['bike', 'cycling', 'ride', 'cycle', 'bike sharing', '单车', '骑行'],
+  fit: [1, 0, -2],
   variants: ['check', 'clock'],
   // A bicycle; on hover its pedals go round and it lifts its front wheel in a small wheelie,
   // then sets it down.

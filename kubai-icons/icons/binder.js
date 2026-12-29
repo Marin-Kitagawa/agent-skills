@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '档案夹',
   category: 'files',
   tags: ['binder', 'lever arch', 'file', 'folder', 'records', 'office', '文件夹'],
+  fit: [1.03],
   variants: ['plus', 'minus', 'check', 'x', 'alert', 'up', 'down', 'clock', 'star', 'lock', 'search', 'sync'],
   // A lever-arch file seen from its spine; on hover it tips out of the shelf by its finger hole.
   svg: (u) => {

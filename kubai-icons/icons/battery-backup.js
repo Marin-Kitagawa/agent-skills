@@ -4,8 +4,9 @@ import { back } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-backup',
   zh: '不间断电源',
-  category: 'devices',
+  category: 'power',
   tags: ['ups', 'power backup', 'uninterruptible', 'surge', 'outage', 'emergency power', 'UPS 电源', '后备电源'],
+  fit: [0.94],
   variants: ['check', 'x', 'alert', 'bolt'],
   // A power backup unit with a large battery above its outlet; on hover the battery drains to
   // carry the outlet and then charges back up.

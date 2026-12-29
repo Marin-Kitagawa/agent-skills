@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '机器人',
   category: 'devices',
   tags: ['robot', 'ai', 'assistant', 'chatbot', 'automation', '智能体'],
+  fit: [1, 0, -0.6],
   variants: ['plus', 'check', 'x', 'alert', 'sparkle', 'cog', 'heart', 'bolt'],
   // A robot head with an antenna; on hover it blinks and its antenna wobbles.
   svg: (u) => `${solid(u, rr(2.8, 11.6, 3.6, 6.4, 1.2), u.upS)}${solid(u, rr(24.6, 11.6, 3.6, 6.4, 1.2), u.upS)}

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '磁铁',
   category: 'tools',
   tags: ['attract', 'magnetic', 'snap', 'pull', '吸附'],
+  fit: [1.07],
   // A horseshoe magnet; on hover it jolts toward something it pulls and settles.
   svg: (u) => rig(u, 'm', [{ d: U, fill: u.loS }, { d: poles, fill: u.upS }]),
   target: (h) => ({ o: h ? 1 : 0 }),

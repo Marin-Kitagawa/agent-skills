@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '购物车',
   category: 'commerce',
   tags: ['cart', 'buy', 'checkout', 'store'],
+  fit: [1.06],
   variants: ['plus', 'minus', 'check', 'x', 'heart', 'clock', 'alert'],
   // A cart; on hover a parcel drops into its basket.
   svg: (u) => {

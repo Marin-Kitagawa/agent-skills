@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '工牌',
   category: 'people',
   tags: ['badge', 'id card', 'employee', 'name tag', 'identity', 'pass', '胸牌'],
+  fit: [1.02, 0, -0.4],
   variants: ['check', 'x', 'lock', 'search', 'plus', 'alert', 'star', 'clock', 'sync'],
   // A clip-on name badge with a photo and a name strip; on hover it swings on its clip.
   svg: (u) => {

@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '轨道',
   category: 'science',
   tags: ['planet', 'moon', 'space', 'astronomy', '天文', '行星'],
+  fit: [1.2],
   // A planet with a moon on its orbit; on hover the moon travels a third of the way round.
   svg: (u) => `<path d="${circ(15.5, 12.5, 9.6)}" fill="none" stroke-width="1.6" ${SOFTS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 6.2)}" fill="${u.loS}"/></g></g><path d="${circ(15.5, 12.5, 6.2)}" ${OL}/>

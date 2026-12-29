@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '摄像机',
   category: 'media',
   tags: ['video camera', 'handycam', 'record', 'footage', 'filming', 'retro', '录像机', 'DV'],
+  fit: [1.03, 0.7, -0.6],
   variants: ['x', 'lock', 'clock'],
   off: true,
   // A handheld video camera with a top handle, an eyepiece, a flared lens and a screen showing

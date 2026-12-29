@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '烟雾报警器',
   category: 'home',
   tags: ['smoke alarm', 'fire alarm', 'detector', 'safety', 'ceiling', '烟感'],
+  fit: [1.19, 0, 1.1],
   variants: ['check', 'alert'],
   // A ceiling smoke alarm; on hover its light flashes and it sounds from both sides.
   svg: (u) => `${front(u, rr(9.2, 3.8, 12.6, 4.2, 1.4))}

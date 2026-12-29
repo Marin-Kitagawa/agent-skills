@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '星标',
   category: 'interface',
   tags: ['favorite', 'rating', 'like', 'featured'],
+  fit: [1.12],
   // A star with a lighter star inset; it turns one point on hover.
   svg: (u) => {
     const big = star(11.6, 5.4), small = star(5.6, 2.6);

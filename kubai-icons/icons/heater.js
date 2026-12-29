@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '取暖器',
   category: 'home',
   tags: ['radiator', 'space heater', 'oil heater', 'heating', 'warm', 'warmth', '暖气', '电暖器', '供暖'],
+  fit: [1.05, 0, -1],
   variants: ['cog', 'clock', 'check'],
   off: true,
   // An oil-filled radiator on two feet; on hover its fins warm up and the heat above it rises

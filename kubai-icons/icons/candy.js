@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '糖果',
   category: 'food',
   tags: ['sweet', 'sweets', 'lolly', 'treat', 'halloween', '糖'],
+  fit: [1.1],
   variants: ['heart', 'star'],
   // A wrapped sweet; on hover it spins half a turn and its wrapper ends twist.
   svg: (u) => {

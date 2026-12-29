@@ -13,8 +13,9 @@ const BY = 18.4;
 export default defineIcon({
   name: 'digital-pet',
   zh: '电子宠物',
-  category: 'sports',
+  category: 'games',
   tags: ['virtual pet', 'digital pet', 'keychain game', 'handheld', 'toy', 'y2k', 'retro', '90s', '电子鸡', '宠物蛋', '千禧年'],
+  fit: [1.11],
   variants: ['heart', 'plus'],
   // A virtual pet on its egg-shaped toy; on hover the middle button is pressed and the pet
   // hops twice on its screen.

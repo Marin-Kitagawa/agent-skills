@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '智能手环',
   category: 'devices',
   tags: ['fitness tracker', 'activity tracker', 'smart band', 'wearable', 'heart rate', 'steps', '手环'],
+  fit: [1.1],
   variants: ['check', 'plus', 'sync', 'bolt'],
   // A slim tracker on its strap showing a heart; on hover the heart beats twice as the pulse is
   // read.

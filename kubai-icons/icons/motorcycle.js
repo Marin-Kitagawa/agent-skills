@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '摩托车',
   category: 'transport',
   tags: ['motorbike', 'bike', 'ride', 'scooter', 'delivery', '机车'],
+  fit: [1.03, 0, -1.7],
   variants: ['check', 'clock'],
   // A motorcycle; on hover it pulls a wheelie, lifting its front wheel off the ground.
   svg: (u) => {

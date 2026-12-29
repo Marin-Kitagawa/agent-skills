@@ -10,11 +10,12 @@ export default defineIcon({
   zh: '太阳',
   category: 'weather',
   tags: ['sunny', 'day', 'brightness', 'light mode', 'clear', '晴天', '亮度'],
+  fit: [0.96],
   variants: ['plus', 'minus'],
   // A sun with a lighter core; on hover its rays turn an eighth and reach a little further.
   svg: (u) => `<path data-n="rays" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
-    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 6)}" fill="${u.loS}"/></g></g><path d="${circ(15.5, 12.5, 6)}" ${OL}/>
-    <g filter="${u.hi}"><path d="${circ(15.5, 12.5, 3.6)}" fill="${u.upS}"/></g>`,
-  target: (h) => ({ rot: h ? 45 : 0, r1: h ? 12 : 11.6 }),
-  draw(p, E) { at(E.rays, { d: RAYS(10.1, p.r1), transform: `rotate(${f(p.rot)} 15.5 12.5)` }); }
+    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${circ(15.5, 12.5, 6.8)}" fill="${u.loS}"/></g></g><path d="${circ(15.5, 12.5, 6.8)}" ${OL}/>
+    <g filter="${u.hi}"><path d="${circ(15.5, 12.5, 4.2)}" fill="${u.upS}"/></g>`,
+  target: (h) => ({ rot: h ? 45 : 0, r1: h ? 12.7 : 12.3 }),
+  draw(p, E) { at(E.rays, { d: RAYS(10.8, p.r1), transform: `rotate(${f(p.rot)} 15.5 12.5)` }); }
 });

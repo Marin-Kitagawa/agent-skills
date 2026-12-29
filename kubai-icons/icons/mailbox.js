@@ -8,8 +8,10 @@ export default defineIcon({
   zh: '信箱',
   category: 'communication',
   tags: ['post box', 'letterbox', 'mail', 'inbox', 'delivery', '邮箱'],
+  fit: [1.04, 0, -0.7],
   variants: ['check', 'alert', 'plus'],
-  // A roadside mailbox on its post; on hover the flag on its side swings up.
+  // A roadside mailbox on its post; on hover the flag on its side swings up
+  // and stands clear above the box.
   svg: (u) => {
     const post = rr(13.4, 15.2, 4.6, 8.8, 0.8);
     const body = rp(R(9, 3.8, 17.8, 13.4), [0, KR, KR, 0]);
@@ -22,7 +24,7 @@ export default defineIcon({
   target: (h) => ({ a: h ? 0 : 90 }),
   draw(p, E) {
     const a = p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    const d = rp(FLAG.map(([x, y]) => [17.4 + x * c - y * s, 10.4 + x * s + y * c]), [1, 0.6, 0.6, 0.6, 0.4, 1]);
+    const d = rp(FLAG.map(([x, y]) => [17.4 + x * c - y * s, 8.4 + x * s + y * c]), [1, 0.6, 0.6, 0.6, 0.4, 1]);
     at(E.fl, { d });
   }
 });

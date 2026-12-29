@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '温控器',
   category: 'home',
   tags: ['thermostat', 'temperature', 'heating', 'climate', 'smart home', '恒温器', '空调温度'],
+  fit: [1.05],
   variants: ['check', 'clock', 'cog'],
   off: true,
   // A round wall thermostat; on hover its dial is turned up and the setting arc grows.

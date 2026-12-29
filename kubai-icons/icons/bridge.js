@@ -8,7 +8,7 @@ const LEAF_R = rp([[15.5, 13.6], [20.8, 13.6], [20.8, 16.4], [15.5, 16.4]], [0.4
 export default defineIcon({
   name: 'bridge',
   zh: '桥',
-  category: 'travel',
+  category: 'buildings',
   tags: ['bridge', 'drawbridge', 'river', 'crossing', 'landmark', 'city', '桥梁'],
   // A drawbridge between two towers joined by a high walkway; on hover its two leaves rise.
   svg: (u) => `<g data-n="l">${front(u, LEAF_L, u.upS)}</g><g data-n="r">${front(u, LEAF_R, u.upS)}</g>

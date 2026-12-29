@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '棒棒糖',
   category: 'food',
   tags: ['candy', 'sweet', 'sucker', 'treat', 'kids', '糖果'],
+  fit: [1.08, 0, 0.5],
   variants: [],
   // A swirled lollipop on a stick; the swirl spins round on hover.
   svg: (u) => {

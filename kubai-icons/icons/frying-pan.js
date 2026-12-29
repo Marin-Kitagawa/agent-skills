@@ -7,8 +7,9 @@ const EGG = 'M6.8 12.4C6 10 7.6 8.2 9.8 8.6C11 7.2 13.6 7 15 8.2C17.4 8 18.6 10.
 export default defineIcon({
   name: 'frying-pan',
   zh: '平底锅',
-  category: 'home',
+  category: 'kitchen',
   tags: ['pan', 'skillet', 'fry', 'cooking', 'kitchen', 'egg', 'breakfast', '煎锅', '烹饪'],
+  fit: [1, 0.7, -0.6],
   variants: [],
   // A frying pan with a fried egg in it; on hover the pan gives a toss and the egg hops.
   svg: (u) => {

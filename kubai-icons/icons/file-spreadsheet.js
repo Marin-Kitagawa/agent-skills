@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '表格文件',
   category: 'files',
   tags: ['spreadsheet', 'sheet', 'excel', 'csv', 'table', 'cells', '表格'],
+  fit: [1.03],
   variants: FILE_BADGES,
   // A page ruled into cells; on hover one cell is selected with a pop and the selection drags down over the cell below.
   svg: (u) => typedPage(u, `<path d="${cells}" fill="#fff"/>

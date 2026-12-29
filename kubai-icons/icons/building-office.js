@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, SOFT, R, rp, rr, at } from '../packages/core
 export default defineIcon({
   name: 'building-office',
   zh: '办公楼',
-  category: 'home',
+  category: 'buildings',
   tags: ['office', 'company', 'business', 'work', 'headquarters', '公司', '写字楼'],
   variants: ['plus', 'check', 'x', 'lock', 'search', 'cog'],
   // A tower with a low front wing; the wing's glass doors slide apart on hover.

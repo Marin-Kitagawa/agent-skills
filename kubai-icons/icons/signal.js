@@ -8,8 +8,9 @@ const BARS = H.map((h, i) => rr(5.3 + i * 5.6, 21.7 - h, 3.6, h, 1.2));
 export default defineIcon({
   name: 'signal',
   zh: '信号',
-  category: 'devices',
+  category: 'power',
   tags: ['cellular', 'reception', 'network', 'bars', 'mobile data', '手机信号'],
+  fit: [1.09, -0.8],
   variants: ['check', 'x', 'alert'],
   off: true,
   // Signal bars, two of four strong; on hover a pulse runs up through the bars and the rest

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '智能灯泡',
   category: 'home',
   tags: ['smart light', 'connected bulb', 'iot', 'wifi light', 'smart home', 'lighting', '智能照明', '灯'],
+  fit: [1.07, 0, 0.9],
   variants: ['check', 'x', 'clock', 'cog'],
   off: true,
   // A lit bulb with a wireless signal where the filament would be; on hover the signal pulses

@@ -16,8 +16,9 @@ export default defineIcon({
   name: 'pet-bowl',
   allow: { peek: 'the notches between the lumps of kibble join in one outline; the measure reads them as covered outline, as on rice-bowl' },
   zh: '宠物碗',
-  category: 'home',
+  category: 'animals',
   tags: ['dog bowl', 'cat bowl', 'pet food', 'feeding', 'kibble', 'pet', '狗碗', '猫碗', '宠物粮', '喂食'],
+  fit: [1.14, 0, -2.1],
   variants: ['plus', 'check', 'clock', 'heart'],
   // A pet bowl heaped with kibble; on hover the heap is filled up and rises over the rim.
   svg: (u) => `<g data-n="h"><g filter="${u.hi}"><path d="${HEAP}" fill="${u.upS}"/></g><path d="${HEAP}" ${OL}/></g>

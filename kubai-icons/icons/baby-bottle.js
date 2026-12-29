@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '奶瓶',
   category: 'food',
   tags: ['baby', 'feeding', 'milk', 'formula', 'infant', 'nursing', '喂奶', '婴儿'],
+  fit: [1.1, 0, -0.6],
   variants: ['clock'],
   // A baby's feeding bottle; on hover it tips over to feed and rights itself while the milk
   // in it stays level and goes down as the baby drinks.

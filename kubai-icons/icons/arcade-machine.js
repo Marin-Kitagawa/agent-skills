@@ -4,7 +4,7 @@ import { back, front } from './_w2-devices.js';
 export default defineIcon({
   name: 'arcade-machine',
   zh: '街机',
-  category: 'devices',
+  category: 'games',
   tags: ['arcade', 'cabinet', 'coin-op', 'retro game', 'video game', 'joystick', '游戏机', '投币'],
   variants: ['star'],
   // An arcade cabinet with a marquee, a screen and a control deck; on hover the joystick is

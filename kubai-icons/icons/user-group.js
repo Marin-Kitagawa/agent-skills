@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '群组',
   category: 'people',
   tags: ['group', 'team', 'community', 'organization', 'members', 'crowd', '团体'],
+  fit: [1, 0, -1.1],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'sync', 'alert', 'info'],
   // Three people, the one in front between two behind; on hover the two behind step apart.
   svg: (u) => {

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '火山',
   category: 'nature',
   tags: ['volcano', 'eruption', 'lava', 'mountain', 'disaster', '喷发'],
+  fit: [1, 0, -0.5],
   // A volcano with lava down its side and lighter smoke over the crater; on hover the
   // smoke billows up and the lava runs further.
   svg: (u) => `<clipPath id="${u.id('vc')}"><path d="${CONE}"/></clipPath>

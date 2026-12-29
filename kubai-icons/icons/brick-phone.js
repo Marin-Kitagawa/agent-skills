@@ -13,6 +13,7 @@ export default defineIcon({
   zh: '大哥大',
   category: 'devices',
   tags: ['brick phone', 'mobile phone', 'cellphone', 'car phone', 'antenna', 'retro', '80s', '90s', '老式手机', '移动电话'],
+  fit: [1.06, 0, -0.4],
   variants: ['check', 'x', 'sync'],
   // A tall mobile phone with a stubby antenna, a small screen and a keypad; on hover the antenna
   // is pulled up and the phone rings.

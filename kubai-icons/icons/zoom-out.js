@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '缩小',
   category: 'interface',
   tags: ['zoom', 'reduce', 'shrink', 'magnifier', 'minus', '放大镜'],
+  fit: [1.09, 0.8, 0.8],
   // A magnifier with a minus; on hover the lens draws back and the minus shortens.
   svg: (u) => `${back(u, bar(19.2, 16.2, 24.8, 21.8, 4.6))}
     <g data-n="lens">${back(u, circ(13.4, 10.4, 9.2))}<path d="${circ(13.4, 10.4, 6.8)}" fill="#fff"/></g>

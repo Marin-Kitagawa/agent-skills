@@ -13,7 +13,7 @@ const RIBS = [-114, -66].map((a) => `M${pt(a, 5.8).map(f).join(' ')}L${pt(a, 12.
 export default defineIcon({
   name: 'shell',
   zh: '贝壳',
-  category: 'nature',
+  category: 'animals',
   tags: ['seashell', 'scallop', 'beach', 'ocean', 'sea', '海滩'],
   // A scallop shell with lighter ears at its hinge; on hover it rocks on its hinge and settles.
   svg: (u) => `<g data-n="g">

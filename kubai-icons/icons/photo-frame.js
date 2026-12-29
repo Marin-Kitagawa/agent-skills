@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '相框',
   category: 'media',
   tags: ['picture frame', 'photo', 'wall', 'gallery', 'portrait', '画框'],
+  fit: [1.05, 0, -0.4],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'up', 'down', 'search', 'lock'],
   // A framed picture hanging from a nail; on hover it swings on its wire and settles level.
   svg: (u) => {

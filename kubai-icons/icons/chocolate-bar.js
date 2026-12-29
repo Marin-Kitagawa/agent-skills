@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '巧克力',
   category: 'food',
   tags: ['chocolate', 'chocolate bar', 'candy bar', 'cocoa', 'sweet', 'snack', 'treat', '巧克力棒', '零食', '甜食'],
+  fit: [1.05],
   variants: ['heart', 'plus'],
   // A bar of chocolate in its torn wrapper; on hover the bar slides up out of the wrapper.
   svg: (u) => `${layer(u, 'b', BAR, u.loS, { extra: `<path d="${GROOVES}" fill="none" stroke-width="1.6" ${WHITES}/>` })}

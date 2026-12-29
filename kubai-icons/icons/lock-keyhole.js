@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '锁孔',
   category: 'security',
   tags: ['keyhole', 'door lock', 'lock', 'secure', '门锁'],
+  fit: [1.05],
   // A lock plate with its key cylinder; on hover the cylinder presses in and springs back.
   // The keyhole stays upright.
   svg: (u) => `
