@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
+import { box } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { PageSection } from "./ui";
 
@@ -30,9 +31,9 @@ export function Faq({ items, heading, className, grid = false }: { items: Qa[]; 
           mainEntity: items.map((i) => ({ "@type": "Question", name: plain(i.q), acceptedAnswer: { "@type": "Answer", text: plain(i.a) } })),
         }}
       />
-      <div className={grid ? "grid gap-3 md:grid-cols-2" : "divide-y rounded-card border"}>
+      <div className={grid ? "grid gap-3 md:grid-cols-2" : cn("divide-y rounded-card", box)}>
         {items.map((i) => (
-          <div key={i.q} className={cn("space-y-1.5 p-4", grid && "rounded-card border")}>
+          <div key={i.q} className={cn("space-y-1.5 p-4", grid && cn("rounded-card", box))}>
             <h3 className="!mt-0 text-body font-semibold text-foreground"><Inline text={i.q} /></h3>
             <p className="text-body text-muted-foreground"><Inline text={i.a} /></p>
           </div>

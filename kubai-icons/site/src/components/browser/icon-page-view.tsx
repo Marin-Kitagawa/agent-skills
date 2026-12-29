@@ -6,7 +6,8 @@ import { asset } from "@/lib/site";
 import { markIconSeen } from "@/lib/seen-new";
 import { useTr } from "@/lib/use-locale";
 import { IconDetail } from "./icon-detail";
-import { MIXED, PREVIEW_SIZE, STYLE_OPTIONS, colorFor, mixedColor, usePrefs } from "./prefs";
+import { MIXED, PREVIEW_SIZE, STYLE_OPTIONS, colorFor, mixedColor, pickColor, usePrefs } from "./prefs";
+import { useDark, useLineInk } from "@/lib/use-dark";
 
 /**
  * The icon's page: the panel from the browser, showing the icon or one of its badged versions, in
@@ -38,18 +39,19 @@ export function IconPageView({ meta, styles, categories, heading }: { meta: Icon
     history.replaceState(null, "", next === "layered" ? location.pathname : `?style=${next}`);
   };
   const options = STYLE_OPTIONS.filter((o) => styles[o.value]);
-  const color = colorFor(prefs, style);
+  const dark = useDark(), lineInk = useLineInk();
+  const color = colorFor(prefs, style, dark);
   return (
-    <div className="overflow-hidden rounded-panel border">
+    <div className="overflow-hidden rounded-panel border border-box-edge bg-box">
       <IconDetail
         meta={current}
         related={styles[style] ?? []}
         categories={categories}
-        color={color === MIXED ? mixedColor(meta.name) : color}
+        color={color !== MIXED ? color : style === "line" ? lineInk(mixedColor(meta.name)) : mixedColor(meta.name)}
         variant={prefs.variant}
         badge={prefs.badge}
         onBadge={(badge) => setPrefs({ badge })}
-        onColor={(next) => setPrefs({ color: next, picked: true })}
+        onColor={(next) => setPrefs(pickColor(next, style, dark))}
         onOpen={setCurrent}
         title="h1"
         // The page is about the whole family, so its title stays put while a badged version is shown.

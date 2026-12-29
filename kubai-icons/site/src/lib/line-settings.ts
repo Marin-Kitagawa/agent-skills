@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { LINE_SITE_STROKE, ROUND, type LineShape, type LineVariant } from "./line";
+import { LINE_SITE_STROKE, ROUND, isRound, type LineShape, type LineVariant } from "./line";
 
 // The variant, stroke and shape the line icons show, shared by the grid and the detail panel and
 // remembered in this browser.
@@ -31,3 +31,8 @@ export function useLineSetting<K extends keyof LineSettings>(key: K): LineSettin
 export function useLineSettings(): LineSettings {
   return useSyncExternalStore(onLineSettings, readLineSettings, () => LINE_DEFAULTS);
 }
+/** Whether the visitor has moved a setting away from the site's defaults, which the still images show. */
+export const linesChanged = () => {
+  const { variant, s, shape } = readLineSettings();
+  return variant !== LINE_DEFAULTS.variant || s !== LINE_DEFAULTS.s || !isRound(shape);
+};

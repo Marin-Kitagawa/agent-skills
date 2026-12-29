@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { BookmarkFillIcon, DownloadIcon, LinkIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, drawerEnd } from "@/components/ui/drawer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { copyText } from "@/components/copy-button";
 import { IconImage } from "@/components/kit/icon-image";
@@ -22,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
 import { useIcon, useLocalName } from "./icon-tile";
-import { MIXED, MIXED_FILL, SWATCHES, mixedColor } from "./prefs";
+import { MIXED, MIXED_TONES, mixedColor, swatchesFor } from "./prefs";
 
 
 /** The bar that appears once something is saved, and the panel it opens. */
@@ -95,7 +96,7 @@ export function CollectionDock() {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-panel pb-4">
         <Swatches
           value={colors.size === 1 ? shown[0].color : MIXED}
-          options={[{ value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL }, ...SWATCHES.map((s) => ({ value: s.value, name: s.name }))]}
+          options={[{ value: MIXED, name: tr("Mixed", "多色"), ...MIXED_TONES }, ...swatchesFor("layered", false)]}
           onChange={(color) => recolorSaved((i) => (color === MIXED ? mixedColor(i.name) : color))}
           label={tr("Color of all saved icons", "所有收藏图标的颜色")}
           customLabel={tr("Custom color", "自定义颜色")}
@@ -109,7 +110,7 @@ export function CollectionDock() {
           options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
         />
       </div>
-      <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-panel pb-4">
+      <ScrollArea arrows={!phone} className="flex-1" viewClassName="overscroll-contain px-panel pb-4">
         {failed ? (
           <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
             <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
@@ -128,7 +129,7 @@ export function CollectionDock() {
             <TilesWait count={shown.length} size={28} />
           </div>
         )}
-      </div>
+      </ScrollArea>
       <SheetFooter className={cn("border-t p-panel", phone && drawerEnd)}>
         <div className="flex items-center gap-2">
           <Segmented value={format} onChange={setFormat} label={tr("File format", "文件格式")} options={[{ value: "svg", label: "SVG" }, { value: "png", label: "PNG" }]} />
@@ -153,7 +154,7 @@ export function CollectionDock() {
         <div
           inert={!count}
           className={cn(
-            "flex items-center gap-1 rounded-pill border bg-popover p-1 shadow-lg transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+            "flex items-center gap-1 rounded-pill border border-float-edge bg-popover p-1 shadow-lg transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
             count ? "pointer-events-auto" : "translate-y-3 opacity-0",
           )}
         >

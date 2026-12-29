@@ -8,6 +8,7 @@ import { asset } from "@/lib/site";
 import { useLocale, useLocalize } from "@/lib/use-locale";
 import { IndexCard, IndexNames, IndexSection, sample } from "./index-parts";
 import { LinePreview } from "./line-look";
+import { ghostLink } from "@/components/kit/styles";
 
 const noKeywords = () => null;
 
@@ -61,10 +62,10 @@ export function StyleIndex({ style, icons, categories, onCategory, onIcon }: {
         />
       ))}
       names={groups.map((c) => (
-        <IndexNames key={c.id} title={<Link href={loc(`/icons/?style=${style}&category=${c.id}`)} prefetch={false} data-in-page onClick={(e) => onCategory(e, c.id)} className="hover:underline">{c.name}</Link>}>
+        <IndexNames key={c.id} title={<Link href={loc(`/icons/?style=${style}&category=${c.id}`)} prefetch={false} data-in-page onClick={(e) => onCategory(e, c.id)} className={ghostLink}>{c.name}</Link>}>
           {c.icons.map((i) => (
             <li key={i.name}>
-              <Link href={loc(`/icons/?style=${style}&icon=${i.name}`)} prefetch={false} data-in-page onClick={(e) => onIcon(e, i)}>{nameOf(i)}</Link>
+              <Link href={loc(`/icons/?style=${style}&icon=${i.name}`)} prefetch={false} data-in-page onClick={(e) => onIcon(e, i)} className={ghostLink}>{nameOf(i)}</Link>
             </li>
           ))}
         </IndexNames>

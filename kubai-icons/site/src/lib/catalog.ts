@@ -67,6 +67,15 @@ export const iconsIn = (category: string) => baseIcons().filter((i) => i.categor
 /** The base icons of the two-tone or the line style, each marked with its style. */
 export const styleIcons = (style: "duotone" | "line"): IconMeta[] => (index()[style] ?? []).filter((i) => !i.base).map((i) => ({ ...i, style }));
 
+/** The names of icons that all three styles draw, from the showcase page's wall, whose layered icons load as one chunk. */
+export function sharedIcons(limit: number): string[] {
+  const [duotone, line] = [styleIcons("duotone"), styleIcons("line")].map((icons) => new Set(icons.map((i) => i.name)));
+  return (index().showcase ?? []).filter((name) => iconByName(name) && duotone.has(name) && line.has(name)).slice(0, limit);
+}
+
+/** Every icon of the two-tone or the line style by name, badged versions included, each marked with its style. */
+export const styleIconsByName = (style: "duotone" | "line") => new Map((index()[style] ?? []).map((i): [string, IconMeta] => [i.name, { ...i, style }]));
+
 /** Icons to suggest beside one: most shared tags first, then others from its category. */
 export function relatedTo(meta: IconMeta, limit = 12) {
   const tags = new Set(meta.tags);

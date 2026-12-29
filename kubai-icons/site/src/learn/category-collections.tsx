@@ -3,6 +3,8 @@ import { iconsIn } from "@/lib/catalog";
 import { hasIconPages, localize, type Locale } from "@/lib/i18n";
 import { COLLECTIONS } from "./collections";
 import { PageSection, SetCards } from "./ui";
+import { ghostLink } from "@/components/kit/styles";
+import { cn } from "@/lib/utils";
 
 /** The icon sets that share the most icons with a category, on English and Chinese pages. */
 export function CategoryCollections({ id, locale }: { id: string; locale: Locale }) {
@@ -18,7 +20,7 @@ export function CategoryCollections({ id, locale }: { id: string; locale: Locale
   return (
     <PageSection
       title={zh ? "相关合集" : "Related icon sets"}
-      action={<Link href={localize("/icons/sets/", locale)} className="text-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{zh ? "全部合集" : "All icon sets"}</Link>}
+      action={<Link href={localize("/icons/sets/", locale)} className={cn(ghostLink, "text-control text-muted-foreground")}>{zh ? "全部合集" : "All icon sets"}</Link>}
     >
       <SetCards sets={picks} locale={locale} />
     </PageSection>

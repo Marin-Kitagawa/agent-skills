@@ -87,7 +87,7 @@ export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[
     <div
       ref={wallRef}
       onPointerLeave={() => onHold(null, true)}
-      className="rounded-panel border bg-surface/40 p-2 [contain:layout_style] sm:p-3"
+      className="rounded-panel border border-box-edge bg-surface/40 p-2 [contain:layout_style] sm:p-3"
     >
       {SHAPES.map((shape, s) => (
         <div key={s} className={cn("grid", shape.className)}>
@@ -177,8 +177,8 @@ const ProjectTile = memo(function ProjectTile({
       onFocus={() => onHold(p.slug)}
       onBlur={() => onHold(null, true)}
       className={cn(
-        "focus-inset mx-1 flex h-10 min-w-0 items-center justify-center gap-2 self-center rounded-tile border bg-background px-3 transition-[border-color,background-color,color,box-shadow] duration-150 max-sm:w-fit max-sm:max-w-[calc(100%-8px)] max-sm:justify-self-center max-sm:px-3.5 sm:h-12",
-        on ? "border-foreground/25 text-foreground shadow-sm" : "text-foreground/75 shadow-xs hover:text-foreground",
+        "focus-inset mx-1 flex h-10 min-w-0 items-center justify-center gap-2 self-center rounded-tile border bg-background px-3 dark:border-transparent dark:bg-secondary/70 transition-[border-color,background-color,color,box-shadow] duration-150 max-sm:w-fit max-sm:max-w-[calc(100%-8px)] max-sm:justify-self-center max-sm:px-3.5 sm:h-12",
+        on ? "border-foreground/25 text-foreground shadow-sm dark:bg-accent" : "text-foreground/75 shadow-xs hover:text-foreground",
       )}
       style={{ gridColumn: `${col + 1} / span ${w}`, gridRow: row + 1 }}
     >

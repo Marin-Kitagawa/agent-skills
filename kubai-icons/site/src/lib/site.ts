@@ -3,9 +3,17 @@ import { pick, type Locale } from "./i18n";
 export const REPO = "https://github.com/kubai087/kubai-icons";
 /** The repository the Swift package is published to, which Xcode and SwiftPM install from. */
 export const SWIFT_REPO = "https://github.com/kubai087/kubai-icons-swift";
+/** The Flutter package on pub.dev. */
+export const FLUTTER_PACKAGE = "kubai_icons";
+/** The Rust package on crates.io. */
+export const RUST_PACKAGE = "kubai-icons";
+/** The package for Native Shell (NSH) apps on crates.io. */
+export const NSH_PACKAGE = "kubai-icons-nsh";
 /** The icons the home page's Modules demo can import. */
 export const MODULE_DEMO = ["folder", "bell", "lock", "mail"];
 export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const;
+/** Opens a direct message to the author on X, which takes the account's numeric id. X asks visitors to log in first. */
+export const AUTHOR_MESSAGE = "https://x.com/messages/compose?recipient_id=703796597335822336";
 /** The author's name as shown to people: Chinese pages use the Chinese one. */
 export const authorName = (locale: string) => (locale === "zh" ? "枯白 Kubai" : AUTHOR.name);
 /**
@@ -17,12 +25,14 @@ export function withSource(url: string): string {
   if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "kubaiicons");
   return u.toString();
 }
-/** The post on X that describes the paid places, where open places link. */
+/** The post on X that describes the paid places, where the open first-screen place links. */
 export const SPONSOR_POST = "https://x.com/Kubai087/status/2120923602031919194";
-/** The post on X about the home page's sponsor cards, where open cards link. */
-export const SPONSOR_CARDS_POST = withSource("https://x.com/Kubai087/status/2135900765541609648");
-/** A paid sponsor. The icon is a path under public/; the English line is also a key in the src/i18n catalogs. */
-export type Sponsor = { name: string; site: string; icon: string; line: { en: string; zh: string } };
+/**
+ * A paid sponsor. The icon is a path under public/. A card shows the tagline after the name and the
+ * line below them. The English texts are also keys in the src/i18n catalogs. A no-break space keeps
+ * a term such as "coding agent" on one line.
+ */
+export type Sponsor = { name: string; site: string; icon: string; tagline?: { en: string; zh: string }; line: { en: string; zh: string } };
 /** The one paid sponsor slot on the home page's first screen, billed monthly. null while it is open. */
 export const SPONSOR: Sponsor | null = {
   name: "Airfoil",
@@ -35,8 +45,34 @@ export const SPONSOR: Sponsor | null = {
 };
 /** How many sponsor cards the home page shows below the first screen. */
 export const SPONSOR_PLACES = 3;
+/** What a sponsor card costs a month, in US dollars. */
+export const SPONSOR_CARD_PRICE = 59;
+/** Where a sponsor card is paid for. */
+export const SPONSOR_CHECKOUT = "https://buy.stripe.com/eVqaEY6pf8nBgzR27vcV207";
+/** What a card on the partners page costs, once, in US dollars. */
+export const PARTNER_PRICE = 60;
+/** Where a card on the partners page is paid for. */
+export const PARTNER_CHECKOUT = "https://buy.stripe.com/dRm7sMdRH47l6Zh6nLcV204";
+/**
+ * The whole site's page views and visitors in the past 7 days, from its analytics, and a round
+ * estimate of its page views a month.
+ */
+export const TRAFFIC = { views: 65656, visitors: 4220, monthViews: 200000 };
 /** The sponsors in those cards, billed monthly, in the order they joined. The remaining places show as open. */
-export const SPONSORS: Sponsor[] = [];
+export const SPONSORS: Sponsor[] = [
+  {
+    name: "Lody",
+    site: "https://lody.ai/",
+    icon: "/sponsors/lody.webp",
+    tagline: { en: "run your coding\u00a0agent anywhere", zh: "随时随地使用你的 coding\u00a0agent" },
+    line: {
+      en: "Keep your existing AI subscription, work across your devices and share sessions with team",
+      zh: "继续使用你已有的 AI 订阅在不同设备间无缝切换，随时与队友共享会话、接力开发",
+    },
+  },
+];
+/** Shown rounded down where a star count is needed and GitHub could not be reached at build time. */
+export const STARS_FALLBACK = 2300;
 /** The repository's star count from GitHub's public API, or null when it cannot be read. */
 export async function fetchStars(init?: RequestInit): Promise<number | null> {
   try {
@@ -108,16 +144,16 @@ export const productPrompt = (locale: Locale = "en") =>
   pick(
     locale,
     `Add Kubai Icons to this project:
-1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, the Swift package at {swift} for SwiftUI, the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
+1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, the Swift package at {swift} for SwiftUI, {flutter} from pub.dev for Flutter, the crate {rust} for Rust or {nsh} for Native Shell (NSH), the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
 2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.
 3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.
 4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.`,
     `把 Kubai Icons 接入这个项目：
-1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，SwiftUI 用 Swift 软件包 {swift}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
+1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，SwiftUI 用 Swift 软件包 {swift}，Flutter 用 pub.dev 上的 {flutter}，Rust 用 crates.io 上的 {rust}，Native Shell（NSH）用 {nsh}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
 2. 在 {site}/data/index.json 中按名称和标签查找图标，用法参考 {site}/docs/。
 3. 把导航和主要按钮上的图标换成含义相同的 Kubai Icons，保持原有的尺寸和颜色，不改动其他代码。
 4. 运行项目的构建，然后告诉我换了哪些图标。没有合适的就列出来，不要勉强替换。`,
-    { site: SITE_URL, repo: REPO, swift: SWIFT_REPO, repoPath: REPO.replace(/^https:\/\//, "") },
+    { site: SITE_URL, repo: REPO, swift: SWIFT_REPO, flutter: FLUTTER_PACKAGE, rust: RUST_PACKAGE, nsh: NSH_PACKAGE, repoPath: REPO.replace(/^https:\/\//, "") },
   );
 /** A prompt that has an agent choose icon files for a slide deck or a document. */
 export const slidesPrompt = (locale: Locale = "en") =>

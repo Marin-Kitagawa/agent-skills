@@ -9,9 +9,40 @@ export const SWATCHES = [
   { name: "Slate", value: "#64748B" },
   { name: "Ink", value: "#2E3036" },
 ];
+/**
+ * The colours line icons take on a dark page, by the colour each stands in for: the accents, and
+ * the ones the home page uses. Thin strokes need more light there than the filled styles do, so
+ * the hues are lighter and about equally bright.
+ */
+const LINE_DARK: Record<string, string> = {
+  "#5393FF": "#7DB0FF",
+  "#8B5CF6": "#AF98FF",
+  "#EC4899": "#FF86BF",
+  "#F97316": "#FF9F5C",
+  "#22C55E": "#4FD98A",
+  "#64748B": "#A3B3CA",
+  "#2E3036": "#E6E9EF",
+  "#5A76F2": "#93A5FF",
+  "#6366F1": "#9DA2FF",
+  "#06B6D4": "#4FD2E8",
+  "#F43F5E": "#FF8A9C",
+  "#14B8A6": "#48D5C3",
+  "#0284C7": "#5FBAF3",
+};
+/** A palette colour as line icons draw it on a dark page; any other colour as given. */
+export const darkLineInk = (color: string) => LINE_DARK[color.toUpperCase()] ?? color;
+/** A colour for line icons drawn in the page: CSS picks its tone by theme, so it is right before the page's script runs. */
+export const lineTone = (color: string) => { const dark = darkLineInk(color); return dark === color ? color : `light-dark(${color}, ${dark})`; };
+/** The accent a dark page's line colour stands in for, if it is one of those. */
+export const accentOfInk = (ink: string) => SWATCHES.find((s) => LINE_DARK[s.value] === ink.toUpperCase())?.value;
+/** The accent colours for line icons on a dark page. The near-black one becomes a near-white. */
+export const LINE_DARK_SWATCHES = SWATCHES.map((s) => ({ name: s.name === "Ink" ? "Paper" : s.name, value: LINE_DARK[s.value] }));
+
 const HUES = SWATCHES.slice(0, 5).map((s) => s.value);
+const mixedFill = (colors: string[]) => `conic-gradient(${colors.map((c, i) => `${c} ${(i * 100) / colors.length}% ${((i + 1) * 100) / colors.length}%`).join(",")})`;
 /** The swatch that stands for the mixed colours. */
-export const MIXED_FILL = `conic-gradient(${HUES.map((c, i) => `${c} ${(i * 100) / HUES.length}% ${((i + 1) * 100) / HUES.length}%`).join(",")})`;
+export const MIXED_FILL = mixedFill(HUES);
+export const LINE_DARK_MIXED_FILL = mixedFill(HUES.map(darkLineInk));
 
 const hueIndex = (name: string) => {
   let h = 2166136261;

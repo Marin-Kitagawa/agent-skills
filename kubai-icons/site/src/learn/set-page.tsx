@@ -2,28 +2,27 @@ import Link from "next/link";
 import { IntentLink } from "@/components/kit/intent-link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DocLink } from "@/components/doc-link";
 import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
-import { LineLookControls } from "@/components/browser/line-look";
-import { LineShapeControls } from "@/components/browser/line-shape-controls";
-import { Container, Heading } from "@/components/kit/layout";
-import { chip } from "@/components/kit/styles";
+import { LineToolbar } from "@/components/browser/line-look";
+import { Container } from "@/components/kit/layout";
+import { PageHeader } from "@/components/page-header";
+import { SegmentedLinks } from "@/components/kit/segmented";
 import { buttonVariants } from "@/components/ui/button";
 import { localize, type Locale } from "@/lib/i18n";
 import { pascal } from "@/lib/icons";
 import { mixedColor } from "@/lib/palette";
 import { absolute, pageMeta } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import type { Collection } from "./collections";
 import { Faq } from "./faq";
 import { browserSetHref, iconHref, setPath, setsPath, SET_STYLES, type SetStyle } from "./set-paths";
 import { iconsOfSet, relatedSets, setOf, setsOf, stylesWith } from "./style-sets";
 import { PageSection, SetCards } from "./ui";
+import { ghostLink } from "@/components/kit/styles";
+import { cn } from "@/lib/utils";
 
 type IndexText = { title: string; zhTitle: string; description: string; zhDescription: string };
 
@@ -37,15 +36,21 @@ const INDEX: Record<SetStyle, IndexText> = {
   duotone: {
     title: "Two-tone icon sets",
     zhTitle: "双色图标合集",
-    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue, Svelte, SwiftUI, Go and SVG.",
-    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue、Svelte、SwiftUI、Go 组件和 SVG。",
+    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue, Svelte, SwiftUI, Flutter, Rust, Go and SVG.",
+    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue、Svelte、SwiftUI、Flutter、Rust、Go 组件和 SVG。",
   },
   line: {
     title: "Line icon sets",
     zhTitle: "线性图标合集",
-    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue, Svelte, SwiftUI, Go and SVG.",
-    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue、Svelte、SwiftUI、Go 组件和 SVG。",
+    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue, Svelte, SwiftUI, Flutter, Rust, Go and SVG.",
+    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue、Svelte、SwiftUI、Flutter、Rust、Go 组件和 SVG。",
   },
+};
+
+/** Shown under the title of every style's list of sets. */
+const INDEX_LEAD = {
+  en: "Icons picked for one kind of product, such as dashboards, online stores, chat apps and media players.",
+  zh: "按产品类型挑选的图标，适用于仪表盘、网店、聊天应用和播放器等。",
 };
 
 /** Each style's name on the style links, its import path and its folder of static SVG files. */
@@ -66,32 +71,13 @@ const crumbs = (style: SetStyle, locale: Locale) => [
 /** A link the page's collection panel reads: it adds every icon of the set to the visitor's collection. */
 const saveHref = (c: Collection) => `#collection=${c.icons.map((n) => `${n}.${mixedColor(n).slice(1)}`).join(",")}`;
 
-/** Links to the same page in each style it exists in. */
-function StyleLinks({ current, hrefs, locale }: { current: SetStyle; hrefs: [SetStyle, string][]; locale: Locale }) {
-  if (hrefs.length < 2) return null;
-  return (
-    <nav aria-label={locale === "zh" ? "风格" : "Style"} className="flex flex-wrap gap-1">
-      {hrefs.map(([s, href]) => (
-        <IntentLink key={s} href={localize(href, locale)} aria-current={s === current ? "page" : undefined} className={cn(chip({ active: s === current }), "border")}>
-          {locale === "zh" ? STYLE[s].zh : STYLE[s].en}
-        </IntentLink>
-      ))}
-    </nav>
+/** The switch to the same page in each style it exists in; on line pages, in the toolbar the icons are set with. */
+function StyleBar({ style, hrefs, locale }: { style: SetStyle; hrefs: [SetStyle, string][]; locale: Locale }) {
+  const zh = locale === "zh";
+  const styles = hrefs.length > 1 && (
+    <SegmentedLinks fill value={style} label={zh ? "风格" : "Style"} options={hrefs.map(([s, href]) => ({ value: s, href: localize(href, locale), label: zh ? STYLE[s].zh : STYLE[s].en }))} />
   );
-}
-
-/** The style links, and for the line style the variant, stroke width and shape the icons are drawn at. */
-function StyleBar({ style, children }: { style: SetStyle; children: ReactNode }) {
-  if (style !== "line") return children;
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        {children}
-        <LineLookControls className="max-sm:w-full" />
-      </div>
-      <LineShapeControls />
-    </div>
-  );
+  return style === "line" ? <LineToolbar>{styles}</LineToolbar> : styles;
 }
 
 export function setsIndexMeta(locale: Locale, style: SetStyle = "layered"): Metadata {
@@ -117,19 +103,18 @@ export function SetsIndex({ locale, style = "layered" }: { locale: Locale; style
   const sets = setsOf(style);
   return (
     <Container className="space-y-8 pt-8 pb-section">
-      <Breadcrumbs trail={crumbs(style, locale)} />
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <Heading level={1} title={zh ? t.zhTitle : t.title} lead={zh ? t.zhDescription : t.description} />
-        <div className="flex items-center gap-3">
-          <span className="text-control text-muted-foreground">{zh ? `${sets.length} 个合集` : `${sets.length} sets`}</span>
+      <PageHeader
+        trail={crumbs(style, locale)}
+        title={zh ? t.zhTitle : t.title}
+        lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en}
+        count={zh ? `${sets.length} 个合集` : `${sets.length} sets`}
+        actions={
           <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants({ variant: "outline" })}>
             <SearchIcon data-icon="inline-start" />{zh ? "搜索全部图标" : "Search all icons"}
           </IntentLink>
-        </div>
-      </div>
-      <StyleBar style={style}>
-        <StyleLinks current={style} hrefs={SET_STYLES.map((s) => [s, setsPath(s)])} locale={locale} />
-      </StyleBar>
+        }
+      />
+      <StyleBar style={style} hrefs={SET_STYLES.map((s) => [s, setsPath(s)])} locale={locale} />
       <SetCards sets={sets} locale={locale} style={style} />
     </Container>
   );
@@ -160,24 +145,23 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         }}
       />
       <div className="space-y-8">
-        <Breadcrumbs trail={[...crumbs(style, locale), { name: title, path: localize(setPath(style, id), locale) }]} />
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <Heading level={1} title={title} lead={zh ? c.zhIntro : c.intro} />
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-control text-muted-foreground">{zh ? `${count} 个图标` : `${count} icons`}</span>
+        <PageHeader
+          trail={[...crumbs(style, locale), { name: title, path: localize(setPath(style, id), locale) }]}
+          title={title}
+          lead={zh ? c.zhIntro : c.intro}
+          count={zh ? `${count} 个图标` : `${count} icons`}
+          actions={<>
             {layered && (
               <a href={saveHref(c)} className={buttonVariants({ variant: "outline" })}>
                 <BookmarkIcon data-icon="inline-start" />{zh ? "全部加入收藏夹" : "Add all to my collection"}
               </a>
             )}
-            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: layered ? "ghost" : "outline" })}>
+            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: "outline" })}>
               <SearchIcon data-icon="inline-start" />{zh ? "在图标库中打开" : "Open in the icon browser"}
             </IntentLink>
-          </div>
-        </div>
-        <StyleBar style={style}>
-          <StyleLinks current={style} hrefs={stylesWith(id).map((s) => [s, setPath(s, id)])} locale={locale} />
-        </StyleBar>
+          </>}
+        />
+        <StyleBar style={style} hrefs={stylesWith(id).map((s) => [s, setPath(s, id)])} locale={locale} />
         <IconLinks icons={icons} locale={locale} style={style} />
       </div>
       <PageSection title={zh ? "在代码中使用" : "Use them in code"}>
@@ -209,7 +193,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
       />
       <PageSection
         title={zh ? "其他合集" : "More icon sets"}
-        action={<Link href={localize(setsPath(style), locale)} className="text-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{zh ? "全部合集" : "All icon sets"}</Link>}
+        action={<Link href={localize(setsPath(style), locale)} className={cn(ghostLink, "text-control text-muted-foreground")}>{zh ? "全部合集" : "All icon sets"}</Link>}
       >
         <SetCards sets={relatedSets(style, c, 3)} locale={locale} style={style} />
       </PageSection>

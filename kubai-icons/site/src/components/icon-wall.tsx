@@ -7,8 +7,10 @@ import {
   Magnet, Wand, Bomb, PiggyBank, Gift, Cake, Donut, IceCream, Popcorn, Sushi, Watermelon, Cat, Dog, Bee, Butterfly, Whale,
 } from "kubai-icons-react";
 import { PlusIcon } from "@/components/kit/ui-icons";
+import { PartnerOffer } from "@/components/sponsor-offer";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
+import { useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 
@@ -157,34 +159,34 @@ export function IconWall({ cards }: { cards: WallCard[] }) {
   );
 }
 
-/** A card for a place on the wall that is still open: a dashed box with a plus, linking to a message on X. */
-function OpenCard({ title, note, action, href, style }: Open & { style: CSSProperties }) {
+/** A card for a place on the wall that is still open: a dashed box with a plus, opening what the place costs. */
+function OpenCard({ style }: { style: CSSProperties }) {
+  const tr = useTr();
   return (
-    <a
-      data-kubai-trigger
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      data-tip={action}
-      className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
-      style={style}
+    <PartnerOffer
+      trigger={(
+        <button
+          type="button"
+          data-kubai-trigger
+          data-tip={tr("Message on X", "在 X 上联系")}
+          className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 text-start leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
+          style={style}
+        />
+      )}
     >
       <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover:border-foreground/60 group-hover:text-foreground">
         <PlusIcon className="size-4" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-control font-medium">{title}</span>
-        <span className="block truncate text-control text-muted-foreground">{note}</span>
+        <span className="block truncate text-control font-medium">{tr("Become a partner", "成为合作伙伴")}</span>
+        <span className="block truncate text-control text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
       </span>
-    </a>
+    </PartnerOffer>
   );
 }
 
-/** The open place's words: its title, the line under it, and what following the link does. */
-type Open = { title: string; note: string; action: string; href: string };
-
 /** Partners' sites, each share image taking two tiles, with the open place in the middle. */
-export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Open }) {
+export function FriendWall({ friends }: { friends: WallFriend[] }) {
   const sites: WallCard[] = friends.map((f) => ({
     key: f.slug,
     tall: true,
@@ -194,11 +196,11 @@ export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Ope
         target="_blank"
         rel={f.sponsored ? "sponsored noopener" : "noopener"}
         aria-label={`${f.name} (${f.host})`}
-        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-tile sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-border transition-shadow hover:ring-foreground/20"
+        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-tile sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-box-edge transition-shadow hover:ring-foreground/20"
         style={style}
       >
         <img src={f.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-foreground/10 backdrop-blur-sm">
+        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-float-edge backdrop-blur-sm">
           <span className="truncate">{f.name}</span>
         </span>
       </a>
@@ -207,7 +209,7 @@ export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Ope
   const cards = [...sites];
   cards.splice(Math.round(sites.length / 2), 0, {
     key: "open",
-    render: (style) => <OpenCard {...open} style={style} />,
+    render: (style) => <OpenCard style={style} />,
   });
   return <IconWall cards={cards} />;
 }

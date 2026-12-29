@@ -442,7 +442,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     <div role="region" aria-label={tr("Draw to search", "手绘搜索")} className="w-(--pad) transition-[width] duration-200 ease-out motion-reduce:transition-none max-sm:w-full" style={{ "--pad": `${expanded ? EXPANDED_SIZE : COMPACT_SIZE}px` } as React.CSSProperties}>
       <div className="relative aspect-square w-full">
         {/* The dots lie centred, so they mark the middle of the icon. */}
-        <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
+        <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 dark:text-foreground/20 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
         <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 size-full rounded-t-lg dark:invert" />
         <canvas
           ref={liveRef}

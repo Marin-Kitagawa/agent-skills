@@ -4,6 +4,7 @@ import { hasIconPages, localize, pick, type Locale } from "@/lib/i18n";
 import { iconLabel } from "@/lib/seo";
 import { asset } from "@/lib/site";
 import { IndexCard, IndexNames, IndexSection, sample } from "./index-parts";
+import { ghostLink } from "@/components/kit/styles";
 
 /**
  * Every category as a card, then every icon as a plain link in a closed list. The browser
@@ -34,10 +35,10 @@ export function IconIndex({ locale = "en" }: { locale?: Locale }) {
         />
       ))}
       names={categories.map((c) => (
-        <IndexNames key={c.id} title={<IntentLink href={localize(`/icons/category/${c.id}/`, locale)} className="hover:underline">{c.name}</IntentLink>}>
+        <IndexNames key={c.id} title={<IntentLink href={localize(`/icons/category/${c.id}/`, locale)} className={ghostLink}>{c.name}</IntentLink>}>
           {c.icons.map((i) => (
             <li key={i.name}>
-              <IntentLink href={localize(`/icons/${i.name}/`, locale)}>
+              <IntentLink href={localize(`/icons/${i.name}/`, locale)} className={ghostLink}>
                 {locale === "en" ? iconLabel(i.name) : localNameOf(i, locale)}
               </IntentLink>
             </li>

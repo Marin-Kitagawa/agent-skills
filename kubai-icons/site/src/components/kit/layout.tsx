@@ -16,12 +16,15 @@ export function Section({ className, children }: { className?: string; children:
   return <section className={cn("py-section", className)}>{children}</section>;
 }
 
-/** Section heading with an optional lead paragraph. */
-export function Heading({ title, lead, level = 2, className }: { title: ReactNode; lead?: ReactNode; level?: 1 | 2; className?: string }) {
+/** Section heading with an optional lead paragraph, and a short note beside the title, such as a count. */
+export function Heading({ title, note, lead, level = 2, className }: { title: ReactNode; note?: ReactNode; lead?: ReactNode; level?: 1 | 2; className?: string }) {
   const H = level === 1 ? "h1" : "h2";
   return (
     <div className={cn("space-y-3", className)}>
-      <H className={cn("font-heading font-semibold text-balance", level === 1 ? "text-title" : "text-heading")}>{title}</H>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <H className={cn("font-heading font-semibold text-balance", level === 1 ? "text-title" : "text-heading")}>{title}</H>
+        {note ? <span className="text-control text-muted-foreground tabular-nums">{note}</span> : null}
+      </div>
       {lead ? <p className="max-w-2xl text-lead text-muted-foreground text-pretty">{lead}</p> : null}
     </div>
   );

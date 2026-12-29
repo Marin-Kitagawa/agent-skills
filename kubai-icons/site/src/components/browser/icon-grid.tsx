@@ -7,6 +7,7 @@ import { useLocale } from "@/lib/use-locale";
 import { TilesWait } from "@/components/kit/skeleton";
 import { IconTile } from "./icon-tile";
 import { MIXED, mixedColors } from "./prefs";
+import { useLineInk } from "@/lib/use-dark";
 
 /** Gap between tiles; matches the --grid-gap token. */
 const GAP = 10;
@@ -77,6 +78,7 @@ export const IconGrid = memo(function IconGrid({ icons, tile, size, color, varia
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [color, icons, measured],
   );
+  const lineInk = useLineInk();
   const cell = width ? (width - GAP * (cols - 1)) / cols : tile;
   const step = cell + GAP;
   // A new list shows its rows on screen first; the ones beyond, kept ready for scrolling, follow.
@@ -120,7 +122,7 @@ export const IconGrid = memo(function IconGrid({ icons, tile, size, color, varia
                 transform: `translate(${snap((rtl ? cols - 1 - i : i) * step)}px, ${snap(row.index * step)}px)`,
               }}
             >
-              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
+              <IconTile meta={m} size={size} raster={raster} color={!mixed ? color : m.style === "line" ? lineInk(mixed[row.index * cols + i]) : mixed[row.index * cols + i]} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
             </div>
           )),
         )}

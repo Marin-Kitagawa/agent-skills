@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, drawerEnd } from "@/components/ui/drawer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePhone } from "@/lib/use-phone";
 import { cn } from "@/lib/utils";
 import type { IconMeta, Category } from "@/lib/icons";
@@ -50,7 +51,7 @@ export function IconDialog({ meta: current, related: currentRelated, page: curre
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
         {/* The close button floats over the content as it scrolls. At the top its curve follows the preview's corner. */}
-        <DrawerContent initialFocus={content} finalFocus={restoreFocus} closeClassName="top-5.5 end-5.5 rounded-full bg-background shadow-xs ring-1 ring-foreground/5 hover:bg-background dark:bg-secondary dark:hover:bg-secondary">
+        <DrawerContent initialFocus={content} finalFocus={restoreFocus} closeClassName="bg-surface/80 backdrop-blur-sm">
           <DrawerBody ref={content} tabIndex={-1} className={cn("rounded-t-[inherit] [--scrollbar-ends:12px]", drawerEnd)}>
             {meta && <IconDetail meta={meta} related={related} title={DrawerTitle} description={DrawerDescription} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
           </DrawerBody>
@@ -61,11 +62,11 @@ export function IconDialog({ meta: current, related: currentRelated, page: curre
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-[min(48rem,calc(100%-2rem))] lg:max-w-4xl" closeClassName="top-7 end-7 size-8">
+      <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-[min(48rem,calc(100%-2rem))] lg:max-w-4xl">
         {/* Only the content scrolls, so the close button stays in reach. */}
-        <div ref={content} tabIndex={-1} data-scrollbar className="max-h-[calc(100dvh-2rem)] overflow-y-auto [--scrollbar-ends:12px] rounded-[inherit] outline-none">
+        <ScrollArea ref={content} tabIndex={-1} className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] outline-none [--scrollbar-ends:12px]">
           {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
-        </div>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

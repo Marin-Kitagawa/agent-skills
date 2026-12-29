@@ -1,11 +1,12 @@
 import { IntentLink } from "@/components/kit/intent-link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { PageHeader } from "@/components/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import { Container, Heading } from "@/components/kit/layout";
+import { Container } from "@/components/kit/layout";
 import { chip } from "@/components/kit/styles";
+import { SearchIcon } from "@/components/kit/ui-icons";
 import { IconLinks } from "@/components/browser/icon-links";
 import { allCategories, categoryById, iconsIn } from "@/lib/catalog";
 import { localize, pick, type Locale } from "@/lib/i18n";
@@ -17,8 +18,8 @@ const nameIn = (c: { en: string; zh?: string }, locale: Locale) => pick(locale, 
 const leadFor = (count: number, name: string, locale: Locale) =>
   pick(
     locale,
-    "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.",
-    "“{name}”分类共有 {count} 个开源图标，提供 React、Vue、Svelte、Solid、SwiftUI、Go 组件、Web Component 和静态 SVG，每个图标都有各自的悬停动效。",
+    "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Rust, Go and plain JavaScript, each with its own hover motion and available as static SVG.",
+    "“{name}”分类共有 {count} 个开源图标，提供 React、Vue、Svelte、Solid、SwiftUI、Flutter、Rust、Go 组件、Web Component 和静态 SVG，每个图标都有各自的悬停动效。",
     { count, name, lower: name.toLowerCase() },
   );
 const titleFor = (name: string, locale: Locale) => pick(locale, "{name} icons", "{name}图标", { name });
@@ -26,8 +27,8 @@ const titleFor = (name: string, locale: Locale) => pick(locale, "{name} icons", 
 const visibleLead = (count: number, locale: Locale) =>
   pick(
     locale,
-    "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.",
-    "共 {count} 个开源图标，提供 React、Vue、Svelte、Solid、SwiftUI、Go 组件、Web Component 和静态 SVG，每个图标都有各自的悬停动效",
+    "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Rust, Go and plain JavaScript, each with its own hover motion and available as static SVG.",
+    "共 {count} 个开源图标，提供 React、Vue、Svelte、Solid、SwiftUI、Flutter、Rust、Go 组件、Web Component 和静态 SVG，每个图标都有各自的悬停动效",
     { count },
   );
 
@@ -56,12 +57,13 @@ export function CategoryPageBody({ id, locale }: { id: string; locale: Locale })
         }}
       />
       <div className="space-y-8">
-      <Breadcrumbs trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]} />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Heading level={1} title={titleFor(name, locale)} lead={visibleLead(icons.length, locale)} />
-        <IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}>{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>
-      </div>
-      <IconLinks icons={icons} locale={locale} />
+        <PageHeader
+          trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]}
+          title={titleFor(name, locale)}
+          lead={visibleLead(icons.length, locale)}
+          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}><SearchIcon data-icon="inline-start" />{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
+        />
+        <IconLinks icons={icons} locale={locale} />
       </div>
       <CategoryCollections id={id} locale={locale} />
       <PageSection title={pick(locale, "Icon categories", "图标分类")}>

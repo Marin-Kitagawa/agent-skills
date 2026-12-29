@@ -6,16 +6,17 @@ import { isRound, type LineVariant } from "@/lib/line";
 import { useDrawnSettings, useShaped } from "@/lib/line-shape";
 import { IconWait } from "./skeleton";
 
-/** A line icon's data, loading the line chunk on first use. */
-export function useLineIcon(name: string) {
-  const [icon, setIcon] = useState<KubaiIconData | undefined>(() => peekIcon(name, "line"));
+/** A line icon's data, loading its chunk on first use, or once `wanted`. */
+export function useLineIcon(name: string, wanted = true) {
+  const [icon, setIcon] = useState<KubaiIconData | undefined>(() => (wanted ? peekIcon(name, "line") : undefined));
   useEffect(() => {
+    if (!wanted) return;
     const now = peekIcon(name, "line");
     if (now) { setIcon(now); return; }
     let live = true;
     loadIcon({ name, category: "", tags: [], style: "line" }).then(() => { if (live) setIcon(peekIcon(name, "line")); });
     return () => { live = false; };
-  }, [name]);
+  }, [name, wanted]);
   return icon;
 }
 

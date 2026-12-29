@@ -21,17 +21,18 @@ import {
 import { DocLink } from "@/components/doc-link";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/kit/segmented";
-import { panel, tile, raised } from "@/components/kit/styles";
+import { panel, tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import type { IconStyle } from "@/lib/icons";
 import { cn } from "@/lib/utils";
+import { LineVariantSwitch } from "@/components/browser/line-look";
 import { STYLE_OPTIONS } from "@/components/browser/prefs";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 import { useLocalize, useTr } from "@/lib/use-locale";
-import { LINE_VARIANTS, type LineVariant } from "@/lib/line";
-import { setLineSettings, useLineSettings } from "@/lib/line-settings";
+import { type LineVariant } from "@/lib/line";
+import { useLineSettings } from "@/lib/line-settings";
 import { setBandStyle, useBandStyle } from "@/lib/band-style";
-import { LineVariantSample } from "@/components/kit/line-variant-sample";
+import { lineTone } from "@/lib/palette";
 
 /** Fifteen objects every style draws, each as [layered, two-tone, line], mixed so neighbours differ. */
 const SETS = [
@@ -77,7 +78,7 @@ const BandTile = memo(function BandTile({ Icon, style, variant, stroke, offset, 
     >
       {/* Keyed by style and line variant, so a switch fades the new drawing in. */}
       <span key={style === "line" ? `line-${variant}` : style} className="swap-pop grid [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]">
-        <Icon size={36} color={COLOR} trigger="none" hover={turn || held} {...(style === "line" ? { strokeWidth: stroke, variant } : {})} />
+        <Icon size={36} color={style === "line" ? lineTone(COLOR) : COLOR} trigger="none" hover={turn || held} {...(style === "line" ? { strokeWidth: stroke, variant } : {})} />
       </span>
     </div>
   );
@@ -109,9 +110,6 @@ export function StyleBand({ className }: { className?: string }) {
     <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-10", className)}>
       <div className="space-y-6">
         <div className="space-y-3">
-          <span className={cn("inline-flex h-8 items-center rounded-pill px-3 text-caption font-medium whitespace-nowrap", raised)}>
-            {tr("3 styles", "3 种风格")}
-          </span>
           <h2 id="style-band" className="font-heading text-title font-semibold text-balance">{tr("One name. Three styles.", "一套图标，三种风格")}</h2>
           <p className="max-w-md text-body text-muted-foreground text-pretty">
             {tr(
@@ -125,15 +123,7 @@ export function StyleBand({ className }: { className?: string }) {
             <>
               {styleSwitch}
               <div className="flex items-center gap-2">
-                {/* The four line variants as small samples of themselves; their names show on hover. */}
-                <Segmented
-                  fill
-                  value={line.variant}
-                  onChange={(variant) => setLineSettings({ variant })}
-                  label={tr("Variant", "变体")}
-                  dense
-                  options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-                />
+                <LineVariantSwitch />
                 <WallPause />
               </div>
             </>

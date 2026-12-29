@@ -9,7 +9,9 @@ import { useLineSettings } from "@/lib/line-settings";
 import { Segmented } from "@/components/kit/segmented";
 import { Swatches } from "@/components/kit/swatches";
 import { tile } from "@/components/kit/styles";
-import { SWATCHES } from "@/lib/palette";
+import { colorFor, pickColor, swatchesFor } from "@/components/browser/prefs";
+import { SWATCHES, lineTone } from "@/lib/palette";
+import { useDark } from "@/lib/use-dark";
 import { MODULE_DEMO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
@@ -23,18 +25,18 @@ const BADGES: Icons = { layered: [FolderPlus, FolderCheck, FolderX, FolderLock],
 /** In the order of MODULE_DEMO. */
 const MODULES: Icons = { layered: [Folder, Bell, Lock, Mail], duotone: [Duo.Folder, Duo.Bell, Duo.Lock, Duo.Mail], line: [Line.Folder, Line.Bell, Line.Lock, Line.Mail] } as unknown as Icons;
 
-/** The style the cards draw in, and the props a line icon takes for the chosen variant and stroke. */
+/** The style the cards draw in, the props a line icon takes for the chosen variant and stroke, and how the style shows a colour. */
 function useLook() {
   const style = useBandStyle();
   const line = useLineSettings();
-  return { style, extra: style === "line" ? { strokeWidth: line.s, variant: line.variant } : {} };
+  return { style, ink: (color: string) => (style === "line" ? lineTone(color) : color), extra: style === "line" ? { strokeWidth: line.s, variant: line.variant } : {} };
 }
 
 const ICON = 36;
 
 function Card({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-6 bg-background p-panel">
+    <div className="flex flex-col gap-6 bg-background dark:bg-box p-panel">
       <div className="space-y-1">
         <h2 className="text-body font-medium">{title}</h2>
         <p className="text-body text-muted-foreground">{body}</p>
@@ -51,11 +53,11 @@ const MOTION_COLORS = ["#5393FF", "#F43F5E", "#22C55E", "#F97316"];
 
 function MotionCard() {
   const tr = useTr();
-  const { style, extra } = useLook();
+  const { style, extra, ink } = useLook();
   return (
     <Card title={tr("On-demand motion", "交互动效")} body={tr("Plays on hover, focus, or trigger. Honors reduced motion.", "悬停或聚焦触发，支持减弱动效")}>
       <Row>
-        {MOTION[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={MOTION_COLORS[i]} {...extra} />)}
+        {MOTION[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={ink(MOTION_COLORS[i])} {...extra} />)}
       </Row>
       <p className="flex h-8 items-center text-body text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
     </Card>
@@ -64,14 +66,15 @@ function MotionCard() {
 
 function ColorCard() {
   const tr = useTr();
-  const [color, setColor] = useState(SWATCHES[0].value);
-  const { style, extra } = useLook();
+  const [picked, setPicked] = useState(() => pickColor(SWATCHES[0].value, "layered", false));
+  const { style, extra, ink } = useLook();
+  const dark = useDark(), color = colorFor(picked, style, dark);
   return (
     <Card title={tr("One accent color", "单色配色")} body={tr("Set one color — shadows, highlights, and dark mode follow.", "设一个主色，明暗层次自动生成")}>
       <Row>
-        {COLOR[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={color} {...extra} />)}
+        {COLOR[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={picked.exact ? color : ink(color)} {...extra} />)}
       </Row>
-      <Swatches className="min-h-8" value={color} options={SWATCHES.slice(0, 4)} onChange={setColor} label={tr("Accent color", "主色")} customLabel={tr("Custom color", "自定义颜色")} hexLabel={tr("Hex color", "十六进制颜色")} />
+      <Swatches className="min-h-8" value={color} options={swatchesFor(style, dark).slice(0, 4)} onChange={(next) => setPicked(pickColor(next, style, dark))} label={tr("Accent color", "主色")} customLabel={tr("Custom color", "自定义颜色")} hexLabel={tr("Hex color", "十六进制颜色")} />
     </Card>
   );
 }
@@ -80,11 +83,11 @@ function BadgesCard() {
   const tr = useTr();
   const [tone, setTone] = useState<"mono" | "semantic">("semantic");
   const badgeColor = tone === "semantic" ? "semantic" : undefined;
-  const { style, extra } = useLook();
+  const { style, extra, ink } = useLook();
   return (
     <Card title={tr("Built-in badges", "状态角标")} body={tr("Add, check, and lock states in mono or semantic color.", "内置常用状态，支持单色与彩色")}>
       <Row>
-        {BADGES[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color="#5393FF" badgeColor={style === "duotone" ? undefined : badgeColor} {...extra} />)}
+        {BADGES[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={ink("#5393FF")} badgeColor={style === "duotone" ? undefined : badgeColor} {...extra} />)}
       </Row>
       {/* Layered and line badges take their own colour; two-tone draws the mark in the icon's colours. */}
       {style !== "duotone" ? (
@@ -98,7 +101,7 @@ function BadgesCard() {
 
 function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
   const tr = useTr();
-  const { style, extra } = useLook();
+  const { style, extra, ink } = useLook();
   // Sizes per style; a missing entry shows the count without a size instead of failing.
   const bytes = (Array.isArray(sizes) ? sizes : sizes?.[style]) ?? [];
   const [picked, setPicked] = useState([0]);
@@ -114,7 +117,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
           const on = picked.includes(i);
           return (
             <button key={i} type="button" aria-pressed={on} aria-label={tr("Import {name}", "引入 {name}", { name: MODULE_DEMO[i] })} data-kubai-trigger onClick={() => toggle(i)} className={cn(tile({ active: on }), "size-11 rounded-card")}>
-              <Icon key={style} size={26} color="#8B5CF6" trigger="parent" {...extra} />
+              <Icon key={style} size={26} color={ink("#8B5CF6")} trigger="parent" {...extra} />
             </button>
           );
         })}
@@ -127,7 +130,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
 /** What sets the library apart, each point with something to try. */
 export function FeatureCards({ moduleBytes, className }: { moduleBytes: Record<IconStyle, number[]>; className?: string }) {
   return (
-    <section className={cn("grid gap-px overflow-hidden rounded-panel border bg-border sm:grid-cols-2 xl:grid-cols-4", className)}>
+    <section className={cn("grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding sm:grid-cols-2 xl:grid-cols-4", className)}>
       <MotionCard />
       <ColorCard />
       <BadgesCard />

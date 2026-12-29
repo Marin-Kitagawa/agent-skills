@@ -21,6 +21,7 @@ import { retryShapes, useEngineState, warmShapes } from "@/lib/line-shape";
 import { track } from "@/lib/analytics";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
+import { textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
 /** One value of the shape: its name, a slider and a number to type. */
@@ -68,7 +69,7 @@ function Alpha() {
       <PopoverContent side="top" className="w-fit max-w-xs gap-0 rounded-md px-3 py-1.5">
         <PopoverDescription className="text-caption text-popover-foreground">
           <span className="font-medium tabular-nums">{ENGINE_VERSION}</span> · {tr("The style engine is in alpha; rendering details may still change.", "风格引擎尚处测试阶段，部分绘制细节仍在调优。")}{" "}
-          <FeedbackLink className="underline underline-offset-4">{tr("Feedback is welcome", "欢迎反馈")}</FeedbackLink>
+          <FeedbackLink className={textLink}>{tr("Feedback is welcome", "欢迎反馈")}</FeedbackLink>
         </PopoverDescription>
       </PopoverContent>
     </Popover>
@@ -151,7 +152,7 @@ export function LineShapeControls({ className }: { className?: string }) {
       </div>
       {engine === "failed" && (
         <p role="status" className="pt-2 text-caption text-muted-foreground">
-          {tr("Could not load the style engine.", "风格引擎加载失败。")} <button type="button" onClick={retryShapes} className="text-foreground underline underline-offset-4">{tr("Try again", "重试")}</button>
+          {tr("Could not load the style engine.", "风格引擎加载失败。")} <button type="button" onClick={retryShapes} className={textLink}>{tr("Try again", "重试")}</button>
         </p>
       )}
       {/* The row opens by its height, so the icons below slide instead of jumping. */}

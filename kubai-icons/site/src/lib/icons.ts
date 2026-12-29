@@ -14,7 +14,7 @@ export type IconMeta = {
   by?: string;
   /** The release the icon first shipped in; absent until it is released. */
   since?: string;
-  /** Added in the latest release that added icons, or not released yet. */
+  /** One of its style's latest icons, or not released yet. */
   new?: boolean;
   /** The two-tone style (kubai-icons/duotone) or the line style (kubai-icons/line); absent for the layered icons. */
   style?: "duotone" | "line";
@@ -25,7 +25,7 @@ export type IconMeta = {
 };
 export type IconStyle = "layered" | "duotone" | "line";
 export type Category = { id: string; en: string; zh?: string };
-export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
+export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; firstLine: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
 
 let indexPromise: Promise<IconIndex> | null = null;
 export function loadIndex(): Promise<IconIndex> {
@@ -68,11 +68,16 @@ function loadChunk(chunk: string, hash: string): Promise<void> {
 }
 
 let firstScreens: Set<string> | null = null;
+let lineChunks: Map<string, string> | null = null;
 /** Loads the chunk holding an icon, whose data is then available from peekIcon. */
 export function loadIcon(meta: IconMeta): Promise<void> {
-  return loadIndex().then(({ first, hashes }) => {
+  return loadIndex().then(({ first, firstLine, line, hashes }) => {
     if (meta.style === "duotone") return loadChunk("_duotone", hashes._duotone);
-    if (meta.style === "line") return loadChunk("_line", hashes._line);
+    if (meta.style === "line") {
+      lineChunks ??= new Map([...line.map((m) => [m.name, `line.${m.category}`] as const), ...firstLine.map((name) => [name, "_line"] as const)]);
+      const chunk = lineChunks.get(meta.name);
+      return chunk ? loadChunk(chunk, hashes[chunk]) : undefined;
+    }
     firstScreens ??= new Set(first);
     const chunk = firstScreens.has(meta.name) ? "_first" : meta.base ? `${meta.category}.badged` : meta.category;
     return loadChunk(chunk, hashes[chunk]);
@@ -192,6 +197,7 @@ const BADGE_ZH: Record<string, string[]> = {
   sparkles: ["智能", "星光"],
   share: ["分享", "转发"],
   crash: ["故障", "崩溃"],
+  ai: ["智能", "AI", "人工智能"],
 };
 
 /** What each badge shows, as it reads in an icon's name. */
@@ -231,6 +237,7 @@ const BADGE_NAME: Record<string, string> = {
   sparkles: msg("Sparkle"),
   share: msg("Share"),
   crash: msg("Crash"),
+  ai: msg("AI"),
 };
 
 const BADGE_NAME_ZH: Record<string, string> = {
@@ -269,6 +276,7 @@ const BADGE_NAME_ZH: Record<string, string> = {
   sparkles: "星光",
   share: "分享",
   crash: "故障",
+  ai: "AI",
 };
 
 /** Whether a badge has its name and its Chinese search words. The tests check every badge in the index. */
@@ -383,6 +391,28 @@ export function swiftCase(name: string) {
   if (/^[0-9]/.test(id)) id = "_" + id;
   return SWIFT_KEYWORDS.has(id) ? `\`${id}\`` : id;
 }
+
+/** Words that cannot name a Dart constant. Kept in step with tools/flutter.mjs. */
+const DART_RESERVED = new Set(["assert", "await", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum",
+  "extends", "false", "final", "finally", "for", "if", "in", "is", "new", "null", "rethrow", "return", "super", "switch", "this",
+  "throw", "true", "try", "var", "void", "while", "with", "yield", "hashCode", "runtimeType", "toString", "noSuchMethod"]);
+/** An icon's constant in the Flutter package: alarm-clock → alarmClock. */
+export function dartCase(name: string) {
+  const id = camel(name);
+  if (/^[0-9]/.test(id)) return `n${id}`;
+  return DART_RESERVED.has(id) ? `${id}_` : id;
+}
+
+/** Words that cannot name a function of the Rust package. Kept in step with packages/rust/names.mjs. */
+const RUST_RESERVED = new Set(["paint", "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "crate", "do", "dyn",
+  "else", "enum", "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut",
+  "override", "priv", "pub", "ref", "return", "self", "static", "struct", "super", "trait", "true", "try", "type", "typeof", "union", "unsafe",
+  "unsized", "use", "virtual", "where", "while", "yield"]);
+/** An icon's function in the Rust package: alarm-clock → alarm_clock. */
+export function rustCase(name: string) {
+  const id = name.replaceAll("-", "_").replace(/^[0-9]/, "_$&");
+  return RUST_RESERVED.has(id) ? `${id}_` : id;
+}
 export const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 /** Splits an unspaced Chinese query into known keywords, longest first: 下载文件 becomes 下载 文件. */
@@ -405,6 +435,13 @@ export function searchObjects(all: Searchable[], query: string, category = ""): 
   if (found.length || !HAN.test(query)) return found;
   const parts = segment(query.trim().toLowerCase(), all);
   return parts ? findObjects(all, parts.join(" "), category) : found;
+}
+
+/** The icons marked new. A new badged icon stands for itself, unless its object is new too. */
+export function latestIn(all: Searchable[], query: string): Searchable[] {
+  const byName = new Map(all.filter((i) => i.new).map((i) => [i.name, i]));
+  const own = [...byName.values()].map((i) => (i.base && !byName.has(i.base) ? { ...i, base: undefined } : i));
+  return searchObjects(own, query).flatMap((i) => byName.get(i.name) ?? []);
 }
 
 /**

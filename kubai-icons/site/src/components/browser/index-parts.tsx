@@ -34,8 +34,8 @@ export function IndexSection({ zh, total, count, cards, names }: { zh: boolean; 
   );
 }
 
-/** One category as a card: its name, its count and a row of its icons. */
-export function IndexCard({ href, name, count, zh, onClick, icons }: { href: string; name: string; count: number; zh: boolean; onClick?: (e: React.MouseEvent) => void; icons: ReactNode[] }) {
+/** One category or icon set as a card: its name, its count and a row of its icons. `wide` is for a card that spans the page on phones. */
+export function IndexCard({ href, name, count, zh, onClick, icons, wide }: { href: string; name: string; count: number; zh: boolean; onClick?: (e: React.MouseEvent) => void; icons: ReactNode[]; wide?: boolean }) {
   return (
     <li>
       <IntentLink
@@ -43,9 +43,9 @@ export function IndexCard({ href, name, count, zh, onClick, icons }: { href: str
         onClick={onClick}
         // With a click handler, the card filters the page it is on.
         data-in-page={onClick ? true : undefined}
-        // A white card with a light border, so its grey icon tiles stand out. Hover lifts it with a
+        // A white card with a light border, or a dark filled one, so its grey icon tiles stand out. Hover lifts it with a
         // soft shadow, and its icons rise in turn, left to right.
-        className="group flex h-full flex-col gap-4 rounded-card border border-border/60 bg-background p-4 transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-sm motion-reduce:hover:translate-y-0"
+        className="group flex h-full flex-col gap-4 rounded-card border border-border/60 p-4 dark:border-box-edge dark:bg-box transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-sm dark:hover:border-box-edge dark:hover:bg-popover motion-reduce:hover:translate-y-0"
       >
         <span className="flex items-baseline justify-between gap-3">
           <span className="min-w-0 text-sm font-semibold">{name}</span>
@@ -54,8 +54,8 @@ export function IndexCard({ href, name, count, zh, onClick, icons }: { href: str
             <ChevronRightIcon aria-hidden className="-me-1 size-4 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:opacity-100 rtl:rotate-180 motion-reduce:transition-none" />
           </span>
         </span>
-        {/* Phones fit three, so the rest hide there. */}
-        <span className="mt-auto grid grid-cols-3 gap-1.5 max-sm:[&>:nth-child(n+4)]:hidden sm:grid-cols-6" aria-hidden>
+        {/* Phones fit four in a wide card and three in a narrow one, so the rest hide there. */}
+        <span className={cn("mt-auto grid gap-1.5 sm:grid-cols-6", wide ? "grid-cols-4 max-sm:[&>:nth-child(n+5)]:hidden" : "grid-cols-3 max-sm:[&>:nth-child(n+4)]:hidden")} aria-hidden>
           {icons.map((icon, k) => (
             <span key={k} style={{ transitionDelay: `${k * 35}ms` }} className="grid aspect-square place-items-center rounded-control bg-surface transition-transform duration-200 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
               {icon}
@@ -72,7 +72,7 @@ export function IndexNames({ title, children }: { title: ReactNode; children: Re
   return (
     <div className="mb-6 break-inside-avoid space-y-2">
       <h3 className="text-sm font-semibold">{title}</h3>
-      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted-foreground [&_a:hover]:text-foreground [&_a:hover]:underline">{children}</ul>
+      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted-foreground">{children}</ul>
     </div>
   );
 }

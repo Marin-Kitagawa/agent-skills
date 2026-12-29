@@ -22,9 +22,9 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
 import { useSmoothHeight } from "@/components/kit/use-smooth-height";
-import { quietLink, tile } from "@/components/kit/styles";
+import { quietLink, tagLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, peekKeywords, dartCase, goName, pascal, rustCase, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { highlightSnippet } from "@/lib/highlight-snippet";
 import { track } from "@/lib/analytics";
@@ -36,7 +36,8 @@ import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
-import { PREVIEW_SIZE, SWATCHES, type Badge as BadgeMode } from "./prefs";
+import { PREVIEW_SIZE, swatchesFor, type Badge as BadgeMode } from "./prefs";
+import { useDark } from "@/lib/use-dark";
 import { useIcon, useLocalName } from "./icon-tile";
 
 type Props = {
@@ -97,6 +98,32 @@ function swiftColor(color: string, defaultHex?: string) {
   return `, color: Color(red: ${r}, green: ${g}, blue: ${b})`;
 }
 
+/**
+ * An icon's code in the Flutter package. The color is left out when it is the default hex color:
+ * a line icon's follows the text there too.
+ */
+function flutterSnippet(style: "" | "Duotone" | "Line", name: string, color: string, defaultHex: string | undefined, args: string[]) {
+  const hex = color.replace("#", "").toUpperCase();
+  const all = ["size: 32", ...(/^[0-9A-F]{6}$/.test(hex) && hex !== defaultHex ? [`color: Color(0xFF${hex})`] : []), ...args];
+  return `import 'package:kubai_icons/kubai_icons.dart';\n\nKubai${style}Icon(Kubai${style}Icons.${dartCase(name)}, ${all.join(", ")})`;
+}
+
+/** An icon's code in the Rust package, with its colour as red, green and blue. */
+function rustSnippet(style: "layered" | "duotone" | "line", name: string, color: string, defaultHex: string, { look = "", soft, badge }: { look?: string; soft?: boolean; badge?: boolean }) {
+  const hex = color.replace("#", "").toUpperCase(), rgb = (/^[0-9A-F]{6}$/.test(hex) ? hex : defaultHex).match(/../g)!.map((c) => `0x${c}`).join(", ");
+  const paint = `${style}::paint([${rgb}])`, icon = `${style}::${rustCase(name)}()`;
+  const fields = [...(soft ? ["variant: Variant::Soft"] : []), ...(badge ? [`badge: icon.tone()${style === "line" ? ".unwrap_or_default().into()" : ""}`] : [])];
+  if (!fields.length) return `use kubai_icons::${style};\n\nlet svg = ${icon}${look}.svg(&${paint});`;
+  const names = style === "line" ? "{line, Paint}" : `${style}::{self, Paint${soft ? ", Variant" : ""}}`;
+  return `use kubai_icons::${names};\n\nlet icon = ${icon};\nlet paint = Paint { ${fields.join(", ")}, ..${paint} };\nlet svg = icon${look}.svg(&paint);`;
+}
+
+/** An icon's TSX in the package for Native Shell apps, without the props that are the defaults. */
+function nshSnippet(style: "layered" | "duotone" | "line", name: string, color: string, props: string[]) {
+  const component = `${pascal(style)}Icon`, icon = `${pascal(name)}Icon`;
+  return `import { ${component}, ${icon} } from "kubai-icons-nsh/${style}";\n\n<${[component, `icon={${icon}}`, "size={32}", `color="${color}"`, ...props].join(" ")} />`;
+}
+
 /** How long a touch preview holds the hover pose, including the move there. */
 const PLAY_MS = 1100;
 /** Lets the panel finish appearing before a touch preview starts. */
@@ -154,7 +181,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     setLang(next);
     try { localStorage.setItem(LANG_KEY, next); } catch { /* storage may be blocked */ }
   };
-  const hex = color.toUpperCase();
+  const hex = color.toUpperCase(), dark = useDark();
   const P = pascal(meta.name);
   const cat = categories.find((c) => c.id === meta.category);
   const catName = cat ? tr(cat.en, cat.zh ?? cat.en) : undefined;
@@ -178,10 +205,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         // The web component draws the default shape only: another is the drawing itself.
         html: shaped && still ? still : `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
-        // The Swift and Go packages have the default shape only.
+        // The Swift, Flutter, Rust, NSH and Go packages have the default shape only.
         ...(shaped ? {} : {
           // Swift leaves out its defaults: a stroke of 2 and the outline variant.
           swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
+          flutter: flutterSnippet("Line", meta.name, color, "000000", [...(stroke !== 2 ? [`strokeWidth: ${stroke}`] : []), ...(v ? [`variant: KubaiLineVariant.${dartCase(v)}`] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
+          rust: rustSnippet("line", meta.name, color, "000000", { look: `.look(line::Variant::${pascal(v || "outline")}, ${Number.isInteger(stroke) ? stroke.toFixed(1) : stroke})`, badge: Boolean(mainBc) }),
+          nsh: nshSnippet("line", meta.name, color, [`strokeWidth={${stroke}}`, ...(v ? [`variant="${v}"`] : []), ...(mainBc ? ["semanticBadge"] : [])]),
           // Go leaves out its defaults too.
           ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
         }),
@@ -196,6 +226,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
+      flutter: flutterSnippet("Duotone", meta.name, color, undefined, mainBc ? ["semanticBadge: true"] : []),
+      rust: rustSnippet("duotone", meta.name, color, "5A76F2", {}),
+      nsh: nshSnippet("duotone", meta.name, color, []),
       ...goSnippets((pkg) => goSnippet(pkg, "duotone", meta.name, goColor(pkg, color, "5A76F2"))),
     };
     const soft = (variant === "soft" ? ' variant="soft"' : "") + (mainBc ? ' badgeColor="semantic"' : "");
@@ -207,15 +240,18 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
+      flutter: flutterSnippet("", meta.name, color, undefined, [...(variant === "soft" ? ["variant: KubaiIconVariant.soft"] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
+      rust: rustSnippet("layered", meta.name, color, "5393FF", { soft: variant === "soft", badge: Boolean(mainBc) }),
+      nsh: nshSnippet("layered", meta.name, color, [...(variant === "soft" ? ['variant="soft"'] : []), ...(mainBc ? ["semanticBadge"] : [])]),
       ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, still]);
   // A drawing is long: it scrolls in a block of a usual height.
-  const tall = (k: string) => (shaped && k === "html" ? "[&_pre]:h-36 [&_pre]:overflow-y-auto" : undefined);
+  const tall = (k: string) => shaped && k === "html";
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
   const samples = useSmoothHeight<HTMLDivElement>(snippets[shownLang]);
-  const npm = shownLang !== "swift" && !shownLang.endsWith("go");
+  const npm = shownLang !== "swift" && shownLang !== "flutter" && shownLang !== "rust" && shownLang !== "nsh" && !shownLang.endsWith("go");
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
@@ -269,7 +305,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         {/* Equal tiles along the panel's foot, every sample centred on one line and every label on another. */}
         <div className="m-2 grid grid-cols-4 gap-2 max-sm:hidden">
           {[16, 24, 32, 48].map((s) => (
-            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2">
+            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2 dark:bg-foreground/5">
               <div className="grid h-12 place-items-center">
                 {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
               </div>
@@ -285,9 +321,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         <header key={meta.name} className="flex flex-col">
           <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
             <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
-            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
-              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className="tap relative inline-flex h-6 items-center rounded-control bg-muted px-2 transition-colors hover:text-foreground">{catName}</a>}
-              {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative", quietLink)}>by @{meta.by}</a>}
+            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground", !onCategory && !meta.by && "sr-only")}>
+              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={tagLink}>{catName}</a>}
+              {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative inline-flex items-center gap-1", quietLink)}><GithubIcon className="size-3.5" />{meta.by}</a>}
             </Description>
           </div>
           {/* The two values to copy: the name used in code, and the colour, which also opens its panel. */}
@@ -297,7 +333,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
               </CopyField>
               <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
-                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: SWATCHES, label: tr("Accent color", "主色") }}>
+                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark), label: tr("Accent color", "主色") }}>
                   <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
                     <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
                     {hex}
@@ -374,6 +410,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
               {"swift" in snippets && <TabsTrigger value="swift">Swift</TabsTrigger>}
+              {"flutter" in snippets && <TabsTrigger value="flutter">Flutter</TabsTrigger>}
+              {"rust" in snippets && <TabsTrigger value="rust">Rust</TabsTrigger>}
+              {"nsh" in snippets && <TabsTrigger value="nsh">NSH</TabsTrigger>}
               {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. On phones,
@@ -381,11 +420,11 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 height eases from one to the next. */}
             <div ref={samples} className="grid grid-rows-[minmax(0,1fr)]">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1] max-sm:hidden", tall(k))} />
+                <CodeBlock key={k} code={snippets[k]} short={tall(k)} className="invisible [grid-area:1/1] max-sm:hidden" />
               ))}
               {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className={cn("[grid-area:1/1] inert:hidden", tall(k) && "relative sm:[grid-area:1/1/3/2]")}>
-                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className={cn("h-full overflow-hidden", tall(k), tall(k) && "sm:absolute sm:inset-0 sm:[&_pre]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} short={tall(k)} className={cn("h-full overflow-hidden", tall(k) && "sm:absolute sm:inset-0 sm:[&_[data-slot=scroll-area]]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
               {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}
@@ -407,7 +446,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装")}
             </p>
-            {/* Swift and Go have no npm package to update, so the command folds away for them. */}
+            {/* Swift, Flutter, Rust, NSH and Go have no npm package to update, so the command folds away for them. */}
             {meta.since && (
               <div className={cn("grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", npm ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                 <div className="min-h-0 overflow-hidden" inert={!npm}>
@@ -444,7 +483,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                               href={asset(loc(`/icons/?q=${encodeURIComponent(word)}`))}
                               data-in-page
                               onClick={(e) => { if (onKeyword && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onKeyword(word); } }}
-                              className="inline-flex h-6 items-center rounded-control bg-surface px-2 text-caption text-muted-foreground no-underline transition-colors hover:bg-surface-hover hover:text-foreground pointer-coarse:h-8"
+                              className={tagLink}
                             />
                           }
                         >
@@ -472,7 +511,7 @@ const splitPart = "tap focus-inset relative flex items-center justify-center tra
 /** A value in a frame, with a button that copies it. */
 function CopyField({ text, label, className, onCopy, children }: { text: string; label: string; className?: string; onCopy: () => void; children: ReactNode }) {
   return (
-    <div className={cn("flex h-8 min-w-0 items-center rounded-control border font-mono text-caption text-muted-foreground", className)}>
+    <div className={cn("flex h-8 min-w-0 items-center rounded-control border border-input-edge bg-input-fill font-mono text-caption text-muted-foreground", className)}>
       {children}
       <span aria-hidden className="h-full border-s" />
       <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-(--radius-in-1) border-0" onCopy={onCopy} />

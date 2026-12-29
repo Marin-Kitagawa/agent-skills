@@ -6,16 +6,15 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { KubaiIcon } from "kubai-icons-react";
 import type { KubaiIconData } from "kubai-icons";
 import { loadIcon, loadIndex, peekIcon, type IconMeta } from "@/lib/icons";
-import { LINE_STROKES, LINE_VARIANTS, type LineVariant } from "@/lib/line";
-import { setLineSettings, useLineSettings } from "@/lib/line-settings";
-import { LineVariantSample } from "@/components/kit/line-variant-sample";
-import { Segmented } from "@/components/kit/segmented";
-import { useTr } from "@/lib/use-locale";
+import { type LineVariant } from "@/lib/line";
+import { useLineSettings } from "@/lib/line-settings";
+import { LineStrokeField, LineVariantSwitch } from "@/components/browser/line-look";
 import { TilesWait } from "@/components/kit/skeleton";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import { cn } from "@/lib/utils";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
+import { lineTone } from "@/lib/palette";
 
 /** Time in the hover pose, the delay from one diagonal to the next, and the rest after a wave, in milliseconds. */
 const HOLD = 1400;
@@ -85,7 +84,7 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
     let live = true;
     loadIndex().then(async (index) => {
       const list = index[iconStyle].filter((m) => !m.base);
-      if (list[0]) await loadIcon(list[0]);
+      await Promise.all(list.map(loadIcon));
       if (live) setIcons(list.flatMap((meta) => { const icon = peekIcon(meta.name, iconStyle); return icon ? [{ meta, icon }] : []; }));
     }).catch(() => { if (live) setIcons([]); /* the page reads without it */ });
     return () => { live = false; };
@@ -109,25 +108,13 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
 /** Every two-tone icon. `count`: how many there are, as for the line wall. */
 export const DuotoneWall = ({ count, color }: { count: number; color?: string }) => <StyleWall iconStyle="duotone" count={count} color={color} />;
 /** Every line icon, with switches for the variant and the stroke width; the choice is the icon browser's. */
-export function LineWall({ count, color }: { count: number; color?: string }) {
-  const tr = useTr();
+export function LineWall({ count, color = "#5A76F2" }: { count: number; color?: string }) {
   const settings = useLineSettings();
   const controls = (
-    <div className="flex flex-wrap items-center gap-3">
-      <Segmented
-        value={settings.variant}
-        onChange={(variant) => setLineSettings({ variant })}
-        label={tr("Variant", "变体")}
-        dense
-        options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-      />
-      <Segmented
-        value={String(settings.s)}
-        onChange={(v) => setLineSettings({ s: Number(v) })}
-        label={tr("Stroke width", "粗细")}
-        options={LINE_STROKES.map((w) => ({ value: String(w), label: String(w) }))}
-      />
+    <div className="flex flex-wrap items-center gap-3 max-sm:flex-1 max-sm:flex-col max-sm:items-stretch">
+      <LineVariantSwitch />
+      <LineStrokeField />
     </div>
   );
-  return <StyleWall iconStyle="line" count={count} color={color} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
+  return <StyleWall iconStyle="line" count={count} color={lineTone(color)} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
 }

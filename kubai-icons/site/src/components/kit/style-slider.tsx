@@ -209,13 +209,13 @@ export function StyleSlider({ value, stops, off = false, onChange, label, weight
             {width > 0 && (
               <svg aria-hidden className="absolute inset-0 size-full overflow-visible text-foreground rtl:-scale-x-100" fill="none">
                 <linearGradient ref={glow} id={id} gradientUnits="userSpaceOnUse" x1={-GLOW} x2={GLOW} y1={0} y2={0}>
-                  <stop offset="0" stopColor="currentColor" stopOpacity=".24" />
+                  <stop offset="0" stopColor="currentColor" className="[stop-opacity:.24] dark:[stop-opacity:.42]" />
                   <stop offset=".5" stopColor="currentColor" />
-                  <stop offset="1" stopColor="currentColor" stopOpacity=".24" />
+                  <stop offset="1" stopColor="currentColor" className="[stop-opacity:.24] dark:[stop-opacity:.42]" />
                 </linearGradient>
                 <path d={wire} transform={`translate(${BEAD / 2} ${RAIL / 2})`} stroke={`url(#${id})`} strokeWidth={stroke} strokeMiterlimit={10} style={{ transition: "stroke-width 150ms" }} />
                 {/* The soft end has a round cap, the pointed one is cut flat. */}
-                <circle cx={BEAD / 2} cy={RAIL / 2 - SWING} r={stroke / 2} className="fill-foreground/25" />
+                <circle cx={BEAD / 2} cy={RAIL / 2 - SWING} r={stroke / 2} className="fill-foreground/25 dark:fill-foreground/42" />
               </svg>
             )}
             <SliderPrimitive.Thumb

@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/use-locale";
 import { useWallLoop } from "@/lib/wall-motion";
 import { HERO_TITLE_ZH } from "@/components/hero-title-zh";
+import { lineTone } from "@/lib/palette";
 
 /**
  * The headline as each language would say it: the words before and after the playing icon.
@@ -65,7 +66,7 @@ export function HeroHeadline({ className }: { className?: string }) {
         {STORY.map(({ Icon, Duo, Line, color }, i) => {
           // The headline's icon follows the wall's style.
           const Shown = style === "duotone" ? Duo : style === "line" ? Line : Icon;
-          return <Shown key={`${style}${i}`} size={48} color={color} trigger="none" hover={beat === i} className={cn("size-full", (beat ?? 0) === i ? "swap-pop" : "invisible")} />;
+          return <Shown key={`${style}${i}`} size={48} color={style === "line" ? lineTone(color) : color} trigger="none" hover={beat === i} className={cn("size-full", (beat ?? 0) === i ? "swap-pop" : "invisible")} />;
         })}
       </span>
   );

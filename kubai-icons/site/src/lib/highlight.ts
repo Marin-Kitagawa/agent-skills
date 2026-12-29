@@ -4,7 +4,7 @@
 import { createHighlighter, type BundledLanguage, type Highlighter, type ThemeRegistration } from "shiki";
 
 /** Every language the site's code samples are written in. Anything else, such as "text", stays plain. */
-const LANGS = ["astro", "bash", "css", "go", "html", "js", "json", "svelte", "swift", "ts", "tsx", "vue"] as const satisfies BundledLanguage[];
+const LANGS = ["astro", "bash", "css", "dart", "go", "html", "js", "json", "rust", "svelte", "swift", "ts", "tsx", "vue"] as const satisfies BundledLanguage[];
 type Lang = (typeof LANGS)[number];
 
 // TextMate scopes, grouped into the few kinds the site colours. A token takes the kind of its most

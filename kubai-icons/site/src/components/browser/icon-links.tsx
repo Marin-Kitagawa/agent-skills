@@ -1,5 +1,6 @@
 import { IntentLink } from "@/components/kit/intent-link";
 import { tile } from "@/components/kit/styles";
+import { TileName } from "@/components/kit/tile-name";
 import { localNameOf } from "@/lib/catalog";
 import type { IconMeta } from "@/lib/icons";
 import { iconLabel } from "@/lib/seo";
@@ -20,7 +21,7 @@ export function IconLinks({ icons, locale = "en", style = "layered" }: { icons: 
         const name = locale === "en" ? undefined : localNameOf(i, locale);
         return (
           <li key={i.name}>
-            <IntentLink href={localize(iconHref(style, i.name), locale)} data-tip={name ? `${name} ${i.name}` : undefined} data-kubai-trigger={style === "line" || undefined} className={cn(tile(), "aspect-[4/3] w-full content-center sm:aspect-square gap-2 p-2 text-center")}>
+            <IntentLink href={localize(iconHref(style, i.name), locale)} data-tip={name ?? i.name} data-kubai-trigger={style === "line" || undefined} className={cn(tile({ named: true }), "aspect-[4/3] w-full sm:aspect-square")}>
               {style === "line" ? (
                 // Live, at the line variant and stroke width chosen on the page or in the browser.
                 <LinePreview name={i.name} size={40} src={previewPath(style, i.name)} alt={`${name ?? iconLabel(i.name)}${STYLE_ALT.line[locale === "zh" ? 1 : 0]}`} />
@@ -28,7 +29,7 @@ export function IconLinks({ icons, locale = "en", style = "layered" }: { icons: 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={asset(previewPath(style, i.name))} alt={style === "layered" ? pick(locale, "{label} icon", "{label}图标", { label: name ?? iconLabel(i.name) }) : `${name ?? iconLabel(i.name)}${STYLE_ALT[style][locale === "zh" ? 1 : 0]}`} width={40} height={40} loading="lazy" decoding="async" />
               )}
-              <span className={cn("w-full truncate text-caption text-muted-foreground", !name && "font-mono")}>{name ?? i.name}</span>
+              <TileName>{name ?? i.name}</TileName>
             </IntentLink>
           </li>
         );

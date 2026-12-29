@@ -27,7 +27,7 @@ export function BottomNav({ label, title, progress, trailing, raised = false, cl
       <div
         inert={footer}
         className={cn(
-          "pointer-events-auto flex max-w-full items-center gap-1 rounded-pill border bg-popover/90 p-1 shadow-lg backdrop-blur-xl transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+          "pointer-events-auto flex max-w-full items-center gap-1 rounded-pill border border-float-edge bg-popover/90 p-1 shadow-lg backdrop-blur-xl transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
           raised && "-translate-y-14",
           footer && "pointer-events-none translate-y-3 opacity-0",
         )}

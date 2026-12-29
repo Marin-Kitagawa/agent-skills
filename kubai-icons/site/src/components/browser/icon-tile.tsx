@@ -6,6 +6,7 @@ import { LineIcon } from "@/components/kit/line-icon";
 import { IconWait } from "@/components/kit/skeleton";
 import { PREVIEW_SIZE } from "./prefs";
 import { tile } from "@/components/kit/styles";
+import { TileName } from "@/components/kit/tile-name";
 import { toggleSaved, useSaved } from "@/lib/collection";
 import { useIconSeen } from "@/lib/seen-new";
 import { loadIcon, loadKeywordsLater, localName, onKeywords, peekIcon, peekKeywords, type IconMeta } from "@/lib/icons";
@@ -53,13 +54,6 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
   const toggle = () => toggleSaved({ name: meta.name, color, variant });
   const name = local ?? meta.name;
   const activeState = Boolean((selecting && saved) || opened);
-  const badgeClass = cn(
-    // 8px (0.5rem) inset + rounded-pill (10px radius) stays concentric inside the 18px-equivalent tile curve.
-    "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption font-medium text-muted-foreground ring-1 ring-foreground/[0.06] group-hover:bg-background group-hover:text-foreground/85 group-focus-visible:bg-background group-focus-visible:text-foreground/85 group-active:bg-background group-active:text-foreground/85",
-    activeState && "bg-background text-foreground/85",
-    "transition-[opacity,color,background-color] duration-150",
-    activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100",
-  );
   return (
     <div className="group/tile relative">
       <button
@@ -69,8 +63,8 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         // The detail preview is drawn while the pointer rests here, so it is ready on click.
         onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant }, PREVIEW_SIZE); }}
         data-kubai-trigger
-        data-tip={meta.name}
-        className={cn(tile({ active: activeState }), "group relative aspect-square w-full")}
+        data-tip={name}
+        className={cn(tile({ active: activeState, named: true }), "aspect-square w-full")}
       >
         {line ? (
           <LineIcon name={meta.name} size={size} color={color} />
@@ -79,9 +73,8 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : (
           <IconWait size={size} />
         )}
-        {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
-        {/* The name badge appears on hover, focus, press, select, and open. */}
-        <span data-name className={badgeClass}>{name}</span>
+        {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white dark:text-background">{tr("New", "新")}</span>}
+        <TileName shown={activeState}>{name}</TileName>
       </button>
       {meta.style ? null : selecting ? (
         <span aria-hidden className="pointer-events-none absolute top-2 end-2">

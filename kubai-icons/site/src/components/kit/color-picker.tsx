@@ -47,7 +47,8 @@ const Knob = ({ color, style }: { color: string; style: React.CSSProperties }) =
 // Applying a colour redraws every icon on screen, so a drag applies it a few times a second.
 const APPLY_EVERY = 90;
 
-export type Swatch = { value: string; name: string; fill?: string };
+/** `fill`: what the button shows, if not the colour itself. `dark`: what it shows on a dark page. */
+export type Swatch = { value: string; name: string; fill?: string; dark?: string };
 
 /** One round colour button. Its edge is where the selection ring sits. */
 export function SwatchButton({ swatch, on, onPick, className }: { swatch: Swatch; on: boolean; onPick: (value: string) => void; className?: string }) {
@@ -59,8 +60,9 @@ export function SwatchButton({ swatch, on, onPick, className }: { swatch: Swatch
       aria-label={swatch.name}
       data-tip={swatch.name}
       onClick={() => onPick(swatch.value)}
-      className={cn("focus-inset shrink-0 rounded-pill p-1 ring-inset transition-shadow", on ? "ring-2 ring-foreground/60 in-[[data-glide]]:ring-0" : "hover:ring-2 hover:ring-foreground/20", className)}
-      style={{ background: `${swatch.fill ?? swatch.value} content-box` }}
+      // CSS picks the tone, so the page shows the right one before its script runs.
+      className={cn("focus-inset shrink-0 rounded-pill p-1 ring-inset transition-shadow [background:var(--tone)_content-box] dark:[background:var(--tone-dark)_content-box]", on ? "ring-2 ring-foreground/60 in-[[data-glide]]:ring-0" : "hover:ring-2 hover:ring-foreground/20", className)}
+      style={{ "--tone": swatch.fill ?? swatch.value, "--tone-dark": swatch.dark ?? swatch.fill ?? swatch.value } as React.CSSProperties}
     />
   );
 }
@@ -152,7 +154,7 @@ export function ColorPicker({ value, active, onChange, label, hexLabel }: {
         data-tip={label}
         className={cn("focus-inset grid size-8 shrink-0 place-items-center rounded-pill text-muted-foreground ring-inset transition-shadow hover:ring-2 hover:ring-foreground/20 pointer-coarse:size-9", active && "ring-2 ring-foreground/60 hover:ring-foreground/60")}
       >
-        <span className={cn("grid size-6 place-items-center rounded-pill pointer-coarse:size-7", !active && "border")} style={active ? { background: value } : undefined}>
+        <span className={cn("grid size-6 place-items-center rounded-pill pointer-coarse:size-7", !active && "border border-input-edge bg-input-fill")} style={active ? { background: value } : undefined}>
           {!active && <PlusIcon className="size-3.5" />}
         </span>
       </PopoverTrigger>
