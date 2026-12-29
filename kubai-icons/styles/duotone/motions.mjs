@@ -34,6 +34,16 @@ const inWindow = (x, y, w, h, c) => {
 };
 const WINDOW = inWindow(1, 2, 14, 12, R3);
 
+// Lines of aligned text set anew: each moves smoothly from its rest value to `to` and stays, wait
+// steps after the first. The last key holds, so nothing swings past its place.
+const settleAt = (to, wait = 0, rest = 0) => [0, 1, 2, 3, 4, 5].map((i) => +(rest + (to - rest) * Math.min(1, Math.max(0, (i + 1 - wait) / 3))).toFixed(3));
+// A line drawn from its aligned end keeps share w of its length: only the free end moves.
+const keep = (w, wait) => ({ w: settleAt(w, wait, 1) });
+// A drawn line moved along itself, for one that stays centred.
+const along = (x, wait) => ({ x: settleAt(x, wait) });
+// A hover-only stroke that grows out of a line's end cap, from its first point.
+const grow = (wait) => ({ rest: { w: 0 }, w: settleAt(1, wait) });
+
 export const MOTION = {
   folder: { say: '从文件夹里抽出一张纸', moves: { 0: { y: [-5.5, -4.5] } } },
   'file-text': {
@@ -101,23 +111,18 @@ export const MOTION = {
   upload: { say: '箭头从盒子里往上一送，再落回原位', moves: { 1: { y: [-1.25, 0.25, 0] } } },
   share: {
     say: '箭杆从盒子里画出来，画到头箭头弹出',
-    moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [11, 4.15] } }
+    moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [9.95, 5.05] } }
   },
   'pencil': { say: '笔尖来回书写', moves: { all: { r: [-7, 5, -3, 1, 0], o: [2, 14] } } },
   heart: { say: '心跳', moves: { all: { s: [1.1, 0.94, 1.06, 1.06], o: [8, 8.5] } } },
   play: { say: '按下播放，三角向前一推', moves: { all: { s: [0.85, 1.05, 1] }, 1: { x: [1.5, 0] } } },
   phone: {
-    say: '来电振动，两侧出现振动线',
-    ms: 900,
-    add: [{ layer: L('M1 5.5V10.5M15 5.5V10.5', { sw: K }) }],
-    moves: { all: { r: [-12, 12, -10, 10, -6, 6, 0] }, a0: { ...hidden, a: [1, 1, 1, 1, 1, 1, 0] } }
+    say: '来电：听筒振动',
+    ms: 800,
+    moves: { all: { r: [-8, 8, -6, 6, 0], o: [8, 8] } }
   },
   laptop: { say: '屏幕合上一点再打开', moves: { 0: { sy: [0.25, 1.06, 1], o: [8, 10.5] } } },
-  'map-pin': {
-    say: '准星收紧锁定，波纹向外扩散',
-    add: [{ layer: L(circ(8, 8, 2.75), { sw: D }), at: 2 }],
-    moves: { 1: { s: 0.75 }, 2: { s: [1.5, 1.2] }, a0: { ...hidden, s: [1, 2.2], a: [1, 0] } }
-  },
+  'map-pin': { say: '定位针跳起，又落回原处', moves: { all: { y: [-0.9, 0, -0.35, 0] } } },
   music: { say: '音符随节拍跳起', moves: { all: { y: [-0.75, -0.6], r: [-6, -5] } } },
   link: { say: '链环拉开，连杆再接上', moves: { 0: { sx: [1.08, 1] }, 1: { sx: [0, 1] } } },
   'shopping-cart': { say: '向前推，车筐颠一下', moves: { all: { x: [0.75, -0.4, 0] }, 0: { y: [-0.75, 0] } } },
@@ -149,7 +154,7 @@ export const MOTION = {
   users: { say: '后面的人探出身来', moves: { 0: { x: [1, 0.75], y: [-1.25, -1] } } },
   globe: { say: '地球自转一圈', moves: { 1: { sx: [-1, 1] } } },
   calculator: { say: '按下按键，屏幕刷新', moves: { 2: { y: [0.5, 0] }, 1: { a: [0.3, 1, 0.3, 1] } } },
-  history: { say: '箭头往回一拨，分针倒退一圈，时针倒退一格', moves: { ...same([0, 1], { r: [-20, 0] }), 2: { r: -360 }, 3: { r: -30 } } },
+  history: { say: '箭头往回一拨，分针倒退一圈，时针倒退一格', moves: { ...same([0, 1], { r: [-14, 0] }), 2: { r: -360 }, 3: { r: -30 } } },
   'log-out': { say: '箭头从门里往右一送，再回到原位', moves: { 1: { x: [1, -0.25, 0] } } },
   database: { say: '顶层弹开，又合上', moves: { 1: { y: [-0.9, 0] } } },
   server: { say: '硬盘读写，指示灯闪烁', moves: { 2: { x: [1, 0] }, 3: { a: [0.1, 1, 0.1, 1] } } },
@@ -197,7 +202,7 @@ export const MOTION = {
   sun: { say: '光芒先收拢，再向外放出，转过一格', moves: same([1, 2], { s: [0.75, 1], r: [0, 45] }) },
   'rotate-cw': {
     say: '圆弧顺时针画一圈，画到头箭头弹出',
-    moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [12.243, 3.757] } }
+    moves: { 0: { w: [0.3, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [12.168, 3.684] } }
   },
   'chart-bar': {
     say: '柱子从底部依次长起来',
@@ -232,31 +237,32 @@ export const MOTION = {
   appearance: { say: '深色的一半转到另一边，切换外观', moves: { 1: { r: 180, o: [8, 8] } } },
   'rotate-ccw': {
     say: '圆弧逆时针画一圈，画到头箭头弹出',
-    moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.757, 3.757] } }
+    moves: { 0: { w: [0.3, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.832, 3.684] } }
   },
   'log-in': { say: '箭头往右一送进门里，再回到原位', moves: { 1: { x: [1.25, -0.25, 0] } } },
   sidebar: { say: '侧栏向左收进窗口边缘，页面跟着变宽，再拉出来', add: [WINDOW], moves: { 1: { x: [-3, 0, 0] } } },
   undo: {
     say: '箭杆从尾部画出，转回来后箭头弹出',
-    moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [5.5, 4.25] } }
+    moves: { 0: { w: [0.3, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [6.4, 5.2] } }
   },
   redo: {
     say: '箭杆从尾部画出，转回来后箭头弹出',
-    moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [10.5, 4.25] } }
+    moves: { 0: { w: [0.3, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [9.6, 5.2] } }
   },
   'arrow-left-right': { say: '上面的箭头向右、下面的向左各推一下', moves: { 1: { x: [0.75, 0] }, 2: { x: [-0.75, 0] } } },
   'arrow-up-down': { say: '左边的箭头向上、右边的向下各推一下', moves: { 1: { y: [-0.75, 0] }, 2: { y: [0.75, 0] } } },
   'align-left': {
-    say: '三行从左边依次写出',
-    moves: { 0: { w: [0, 1, 1, 1] }, 1: { w: [0, 0, 1, 1] }, 2: { w: [0, 0, 0, 1] } }
+    say: '左边始终对齐不动，各行右端依次伸缩成新的长度',
+    add: [{ layer: L('M9 8H14', { sw: 2 }) }], moves: { 0: keep(0.7), a0: grow(1), 2: keep(0.5, 2) }, ms: 840
   },
   'align-center': {
-    say: '三行从中间依次向两边展开',
-    moves: { 0: { sx: [0, 1, 1, 1], o: [8, 3.5] }, 1: { sx: [0, 0, 1, 1], o: [8, 8] }, 2: { sx: [0, 0, 0, 1], o: [8, 12.5] } }
+    say: '中线始终不动，各行依次向两边对称伸缩成新的长度',
+    add: [{ layer: L('M4.5 8H2', { sw: 2 }) }, { layer: L('M11.5 8H14', { sw: 2 }) }],
+    moves: { 0: { ...keep(0.7), ...along(1.8) }, ...same(['a0', 'a1'], grow(1)), 2: { ...keep(0.5, 2), ...along(3, 2) } }, ms: 840
   },
   'align-right': {
-    say: '三行从右边依次写出',
-    moves: { 0: { w: [0, 1, 1, 1] }, 1: { w: [0, 0, 1, 1] }, 2: { w: [0, 0, 0, 1] } }
+    say: '右边始终对齐不动，各行左端依次伸缩成新的长度',
+    add: [{ layer: L('M7 8H2', { sw: 2 }) }], moves: { 0: keep(0.7), a0: grow(1), 2: keep(0.5, 2) }, ms: 840
   },
   table: {
     say: '表头下面的两行依次铺开',
@@ -418,7 +424,7 @@ export const MOTION = {
     moves: { 0: { y: [0.75, -0.5, 0], a: [0.3, 1, 1] }, 1: { s: [1, 0.5, 1.15, 1], r: [0, 0, 90, 90], o: [10.75, 5.25] } }
   },
   tag: { say: '吊牌绕着孔晃一晃', moves: { all: { r: [6, -4, 2, 0], o: [5.5, 8] } } },
-  megaphone: { say: '喊话，喇叭口随声音振动', moves: { 1: { sy: [1.06, 1, 1.06, 1], o: [4, 8] }, 2: { x: [0.5, 0, 0.5, 0] } } },
+  megaphone: { say: '喊话，喇叭口随声音振动', moves: same([0, 1], { sy: [1.04, 1, 1.04, 1], o: [4, 7] }) },
   crown: { say: '戴上王冠', moves: { all: { y: [-1, 0.25, 0], r: [-6, 2, 0], o: [8, 14] } } },
   gem: {
     // A glint (sparkles' small sparkle) on the upper right corner, a gap cut round it.
@@ -636,9 +642,9 @@ Object.assign(MOTION, {
     // the 45° slope while on it and level again at the end.
     say: '两条交叉的路线收回再伸出，箭头沿路线走到两端',
     moves: {
-      ...same([0, 2], { w: [0.3, 0.9, 1] }),
-      1: { x: [-6.6, -1.094, 0], y: [-6, -0.494, 0], r: [45, 45, 0], o: [12.5, 12.2] },
-      3: { x: [-6.6, -1.094, 0], y: [6, 0.494, 0], r: [-45, -45, 0], o: [12.5, 3.8] }
+      ...same([0, 2], { w: [0.3, 0.84, 1] }),
+      1: { x: [-6.297, -1.897, 0], y: [-4.997, -0.597, 0], r: [45, 45, 0], o: [11.5, 11.5] },
+      3: { x: [-6.297, -1.897, 0], y: [4.997, 0.597, 0], r: [-45, -45, 0], o: [11.5, 4.5] }
     }
   },
   film: { say: '放映中，画面闪动', moves: { 1: { a: [0.3, 1, 0.3, 1] } } },
@@ -965,7 +971,7 @@ Object.assign(MOTION, {
 Object.assign(MOTION, {
   'external-link': {
     say: '箭杆从盒子里画出，画到头箭头弹出',
-    moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [12.75, 3.25] } }
+    moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [11.3, 4.7] } }
   },
   ban: { say: '斜线重新划过', moves: { 1: { w: [0, 1] } } },
   sort: {
@@ -1024,9 +1030,9 @@ Object.assign(MOTION, {
   sync: {
     say: '两段圆弧同时画出，画到头箭头弹出',
     moves: {
-      ...same([0, 2], { w: [0, 1, 1] }),
-      1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [12.243, 3.757] },
-      3: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.757, 12.243] }
+      ...same([0, 2], { w: [0.3, 1, 1] }),
+      1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [12.168, 3.684] },
+      3: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.832, 12.316] }
     }
   },
   'cloud-fog': { say: '两层雾气向两边飘开，又飘回来', moves: { 1: { x: [1, 0] }, 2: { x: [-1, 0] } } },
@@ -1094,7 +1100,7 @@ Object.assign(MOTION, {
   'sticky-notes': { say: '最上面一张便签揭起，又贴回去', moves: same([1, 2], { y: [-0.75, 0], r: [-6, 0], o: [2, 5.5] }) },
   'cloud-moon': { say: '云飘开，月亮露出来', moves: { 0: { x: [0.5, 0.5], y: [-0.5, -0.5] }, 1: { x: [-0.75, -0.75] } } },
   'file-diff': { say: '先写加号，再写减号', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
-  'git-pull-request': { say: '右边的线向上画出，转向主干，箭头随后弹出', moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [8.5, 4] } } }
+  'git-pull-request': { say: '右边的线向上画出，转向主干，箭头随后弹出', moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [9.8, 4.65] } } }
 });
 
 // Group D3 of the 2026-11 batch.
@@ -1139,8 +1145,8 @@ Object.assign(MOTION, {
   'rotary-phone': { say: '拨号：转盘被拨过去，再转回原位', moves: { 2: { r: [150, 0], o: [8, 10] } } },
   'users-round': { say: '后面的头像探出来', moves: same([0, 1], { x: [0.6, 0.5], y: [-0.6, -0.5] }) },
   'user-group': { say: '后面两个人向两边让开', moves: { 0: { x: -0.75 }, 1: { x: 0.75 } } },
-  'phone-incoming': { say: '来电：箭头指向听筒推一下', moves: same([1, 2], { x: [-0.6, 0], y: [0.6, 0] }) },
-  'phone-outgoing': { say: '拨出：箭头离开听筒推一下', moves: same([1, 2], { x: [0.6, 0], y: [-0.6, 0] }) },
+  'phone-incoming': { say: '来电：箭头指向听筒推一下', moves: { 1: { x: [-0.6, 0], y: [0.6, 0] } } },
+  'phone-outgoing': { say: '拨出：箭头离开听筒推一下', moves: { 1: { x: [0.6, 0], y: [-0.6, 0] } } },
   accessibility: { say: '举起双臂', moves: { 2: { r: 30, o: [8, 6.5] }, 3: { r: -30, o: [8, 6.5] } } },
   'person-standing': { say: '举起一只手挥一挥', moves: { 3: { y: [-4, -4, -4, -4], r: [-10, 8, -5, 0], o: [12.25, 10.25] } } },
   'user-minus': { say: '减号重新划过，移除用户', moves: draw('user-minus') },
@@ -1207,7 +1213,12 @@ Object.assign(MOTION, {
   scroll: { say: '卷轴向下再展开一截', moves: { 0: { sy: 12 / 11, o: [8, 2.5] }, 3: { y: 1 } } },
   'notebook-pen': { say: '笔尖在本子上来回书写', moves: { 2: { r: [-7, 5, -3, 1, 0], o: [6.22, 12.78] } } },
   pen: { say: '笔尖抵住纸面，左右摆动着书写', moves: { all: { r: [-6, 5, -3, 0], o: [1.74, 14.26] } } },
-  'align-justify': { say: '每行向中间收拢，再撑满两端', moves: { 0: { sx: [0.6, 1, 1, 1, 1], o: [8, 3.5] }, 1: { sx: [1, 0.6, 1, 1, 1], o: [8, 6.5] }, 2: { sx: [1, 1, 0.6, 1, 1], o: [8, 9.5] }, 3: { sx: [1, 1, 1, 0.6, 1], o: [8, 12.5] } } },
+  'align-justify': {
+    // Each second word grows in from the right margin as its line draws back ahead of it.
+    say: '两端始终对齐不动，中间两行的词距依次拉开',
+    add: [{ layer: L('M14 6.5H11', { sw: 2 }) }, { layer: L('M14 9.5H8', { sw: 2 }) }],
+    moves: { 1: keep(0.46), a0: grow(0), 2: keep(0.21, 1), a1: grow(1) }, ms: 840
+  },
   'list-ordered': { say: '前两项交换位置，编号不动', moves: { 2: { y: 7 }, 3: { y: -7 } } },
   'clipboard-paste': { say: '箭头往下一按，下面的一行铺开', moves: { 2: { y: [1, 0] }, 3: { sx: [0, 1], o: [8, 11.875] } } },
   'heading-1': { say: '先重写 H，再重写 1，始终留着一部分', moves: { 1: { w: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
@@ -1434,8 +1445,8 @@ Object.assign(MOTION, {
   handbag: { say: '包盖掀起，又盖回去', moves: { 2: { sy: [0.4, 1], o: [8, 6] } } },
   'calendar-days': {
     say: '今天的标记移到下一天',
-    add: [{ layer: L(circ(6.875, 9.25, 0.625)), at: 2 }],
-    moves: { 3: { x: 2.25 }, a0: { ...hidden, a: 1 } }
+    add: [{ layer: L(circ(8, 9, 0.625)), at: 2 }],
+    moves: { 2: { x: 3.125 }, a0: { ...hidden, a: 1 } }
   },
   wristwatch: { say: '指针往前走：分针走一圈，时针走一格', moves: { 2: { r: 360, o: [8, 8] }, 3: { r: 30, o: [8, 8] } } },
   stopwatch: { say: '按下表冠，指针扫过一圈', moves: { 0: { y: [0.5, 0, 0] }, 2: { r: [0, 360, 360], o: [8, 9] } } },
@@ -1625,8 +1636,8 @@ Object.assign(MOTION, {
     // The two halves take turns, so one of them always shows.
     say: '两条线先后重新画出，各自画完后箭头弹出',
     moves: {
-      0: { w: [0, 1, 1, 1] }, 1: { a: [0, 0, 1, 1], s: [0.4, 0.4, 1, 1], o: [8.5, 4] },
-      2: { w: [1, 0, 1, 1] }, 3: { a: [1, 0, 0, 1], s: [1, 0.4, 0.4, 1], o: [7.5, 12] }
+      0: { w: [0, 1, 1, 1] }, 1: { a: [0, 0, 1, 1], s: [0.4, 0.4, 1, 1], o: [9.85, 4.65] },
+      2: { w: [1, 0, 1, 1] }, 3: { a: [1, 0, 0, 1], s: [1, 0.4, 0.4, 1], o: [6.15, 11.35] }
     }
   },
   'database-plus': { say: '加号转一圈，添加一个', moves: spin('database-plus') },

@@ -53,18 +53,28 @@ const camLens = (w, rad, f = 1) => {
   return `M15 ${8 + hh}V${8 - hh}A${f} ${f} 0 0 0 ${tx} ${8 - ty}A${rad} ${rad} 0 0 0 ${tx} ${8 + ty}A${f} ${f} 0 0 0 15 ${8 + hh}Z`;
 };
 
-// The history arrow: a light ring (stroke 2, centre line radius 6, outer edge on the keyline)
-// running clockwise from the upper left (225°) round to just below the left (170°), open at the
-// upper left. Its blue head sits on the open end and points back, down and to the left
-// (counterclockwise): a right-angled head whose edges lie at 45°, tip 0.41 out so the rounded
-// tip lands where it is drawn.
-const HIST = (() => {
-  const c = 8, rc = 6, hw = 3.5, s = Math.SQRT1_2, P = c - rc * s, end = (170 * Math.PI) / 180;
-  const pt = (u, v) => [+(P + u * s).toFixed(3), +(P + v * s).toFixed(3)];
+// A solid arrow head: a triangle whose base is centred on (x, y), 2 x hw wide, and whose point lies
+// len on from it at deg (0 to the right). Its base corners are rounded at 0.6 and its point at 0.75,
+// small enough that it stays a triangle and doesn't soften into a drop.
+const arrowHead = (x, y, deg, len, hw) => {
+  const a = (deg * Math.PI) / 180, u = [Math.cos(a), Math.sin(a)], p = (k, s) => [f3(x + k * u[0] - s * u[1]), f3(y + k * u[1] + s * u[0])];
+  return polygon([p(0, -hw), p(len, 0), p(0, hw)], [0.6, 0.75, 0.6]);
+};
+// Round arrows (rotate, history, sync): a light arc (stroke 2, centre line radius 6) about (8, 8),
+// drawn clockwise from a0 to a1 (degrees, 0 to the right), where its blue head points on round.
+// flip mirrors the arrow left to right (counterclockwise), turn turns it.
+const roundArrow = (a0, a1, { flip = false, turn = 0 } = {}) => {
+  const rc = 6, at = (deg) => { const a = ((deg + turn) * Math.PI) / 180, x = 8 + rc * Math.cos(a); return [f3(flip ? 16 - x : x), f3(8 + rc * Math.sin(a))]; };
+  const [sx, sy] = at(a0), [x, y] = at(a1), on = a1 + turn + 90 + 8;
   return {
-    arc: `M${P.toFixed(3)} ${P.toFixed(3)}A${rc} ${rc} 0 1 1 ${(c + rc * Math.cos(end)).toFixed(3)} ${(c + rc * Math.sin(end)).toFixed(3)}`,
-    head: polygon([pt(-hw, -hw), pt(hw, hw), pt(-hw - 0.41, hw + 0.41)], 1)
+    arc: `M${sx} ${sy}A${rc} ${rc} 0 ${a1 - a0 > 180 ? 1 : 0} ${flip ? 0 : 1} ${x} ${y}`,
+    head: arrowHead(x, y, flip ? 180 - on : on, 4.5, 3.45)
   };
+};
+const ROTATE = roundArrow(12, 314), HIST = roundArrow(12, 314, { flip: true });
+const SYNC = (() => {
+  const a = roundArrow(189.4, 314), b = roundArrow(189.4, 314, { turn: 180 });
+  return { arc: a.arc, head: a.head, arc2: b.arc, head2: b.head };
 })();
 
 // The iOS-style wifi fan: a wedge and bands around (8, cy), between the radii at ±deg from
@@ -161,6 +171,26 @@ const AXIS = (cx, cy, deg, t0, t1, w, _ = null, point = false) => {
   const P = (t, s) => [f3(cx + t * u[0] + s * v[0]), f3(cy + t * u[1] + s * v[1])];
   return point ? [P(t0, -w / 2), P(t1, 0), P(t0, w / 2)] : [P(t0, -w / 2), P(t1, -w / 2), P(t1, w / 2), P(t0, w / 2)];
 };
+
+// A map pin: a circle (cx, cy, rad) with two straight sides running down to a point at (cx, tip),
+// the point rounded at f (dropPath turned upside down).
+const mapPin = (cx, cy, rad, tip, f) => {
+  const d = tip - cy, al = Math.asin(rad / d), b = Math.acos(rad / d), k = f / Math.tan(al);
+  const P = (s) => [cx + s * rad * Math.sin(b), cy + rad * Math.cos(b)];
+  const Q = (s) => { const [px, py] = P(s), l = Math.hypot(px - cx, py - tip); return [cx + ((px - cx) * k) / l, tip + ((py - tip) * k) / l]; };
+  const p = (pt) => `${f3(pt[0])} ${f3(pt[1])}`;
+  return `M${p(Q(1))}A${f} ${f} 0 0 1 ${p(Q(-1))}L${p(P(-1))}A${rad} ${rad} 0 1 1 ${p(P(1))}Z`;
+};
+const MAP_PIN = mapPin(8, 7, 6, 15.4, 1);
+
+// A note's head printed on a face: an oval rx x ry tilted up to the right.
+const oval = (cx, cy, rx, ry, deg = -20) => {
+  const a = (deg * Math.PI) / 180, dx = f3(rx * Math.cos(a)), dy = f3(rx * Math.sin(a));
+  return `M${f3(cx - dx)} ${f3(cy - dy)}A${rx} ${ry} ${deg} 1 1 ${f3(cx + dx)} ${f3(cy + dy)}A${rx} ${ry} ${deg} 1 1 ${f3(cx - dx)} ${f3(cy - dy)}Z`;
+};
+
+// A megaphone's horn: a short straight back, then two slopes out to the rim on the right.
+const HORN = polygon([[1, 4.75], [5, 4.75], [15, 1.4], [15, 12.6], [5, 9.25], [1, 9.25]], [r, 0, r, r, 0, r]);
 
 // A sticky note with its lower right corner folded along a 45° line.
 const NOTE = polygon([[2, 2], [14, 2], [14, 10], [10, 14], [2, 14]], [R, R, 1, 1, R]);
@@ -512,32 +542,32 @@ export const ICONS = {
     label: '下载',
     key: 'square',
     layers: [
-      // A light box and a blue arrow coming down into it. The arrow's head is the allowed 45°
-      // slope; the tip sits 0.41 low so its rounded end lands where the drawn tip would be.
-      L(rr(2, 6.5, 12, 7.5, M), Bt),
-      L(polygon([[7.25, 2], [8.75, 2], [8.75, 7.5], [11.5, 7.5], [8, 11.41], [4.5, 7.5], [7.25, 7.5]], [0.75, 0.75, 0, 1, 1, 1, 0]), { gap: W })
+      // A light box and a blue arrow coming down into it, with a solid head about as wide as half the
+      // box. The arrow cuts a gap of W round itself.
+      L(rr(2, 7.25, 12, 6.75, M), Bt),
+      L(pill(7.25, 1.95, 1.5, 6.5) + arrowHead(8, 6.75, 90, 4.8, 4), { gap: W })
     ]
   },
   upload: {
     label: '上传',
     key: 'square',
     layers: [
-      L(rr(2, 6.5, 12, 7.5, M), Bt),
-      L(polygon([[8, 1.59], [11.5, 5.5], [8.75, 5.5], [8.75, 11.5], [7.25, 11.5], [7.25, 5.5], [4.5, 5.5]], [1, 1, 0, 0.75, 0.75, 0, 1]), { gap: W })
+      // download's box and arrow, the arrow rising out of the box: its head is clear of the box.
+      L(rr(2, 7.25, 12, 6.75, M), Bt),
+      L(pill(7.25, 4.65, 1.5, 6.5) + arrowHead(8, 6.25, -90, 4.7, 4), { gap: W })
     ]
   },
   share: {
     label: '分享',
     key: 'square',
     layers: [
-      // A light box and a blue arrow rising out of it and turning right. The box is as tall as
-      // upload's and the arrow spans the same height (its foot level with upload's shaft, its head
-      // as high as upload's tip). The shaft stands on the box's centre line (x 7); the arrow cuts
-      // a gap of W out of the box where it crosses it. The shaft is drawn from the foot up, so the
-      // hover motion can grow it.
-      L(rr(2, 6.5, 10, 7.5, M), Bt),
-      L('M7 10.75V7.65A3.5 3.5 0 0 1 10.5 4.15H11.5', { sw: K, gap: W, part: 'arrow' }),
-      L(polygon([[11, 0.65], [14.5, 4.15], [11, 7.65]], 1), { gap: W, part: 'arrow' })
+      // A light box and a blue arrow rising out of it and turning right. The shaft stands on the
+      // box's centre line and is drawn from the foot up, so the hover motion can grow it; the arrow
+      // cuts a gap of W out of the box where it crosses it. The box stops short of the head, which
+      // would otherwise bite its corner off.
+      L(rr(2, 6.5, 7.2, 7.5, M), Bt),
+      L('M5.75 10.4V8.05A3 3 0 0 1 8.75 5.05H10.5', { sw: K, gap: W, part: 'arrow' }),
+      L(arrowHead(9.95, 5.05, 0, 4.5, 3.75), { gap: W, part: 'arrow' })
     ]
   },
   'pencil': {
@@ -571,14 +601,6 @@ export const ICONS = {
       L(polygon([[5.75, 4], [12, 8], [5.75, 12]], 1))
     ]
   },
-  phone: {
-    label: '手机',
-    key: 'tall',
-    layers: [
-      L(rr(3, 1, 10, 14, R), Bt),
-      L(pill(6.5, 3, 3, D) + pill(6, 11.75, 4, D))
-    ]
-  },
   laptop: {
     label: '电脑',
     key: 'wide',
@@ -591,13 +613,12 @@ export const ICONS = {
   },
   'map-pin': {
     label: '定位',
-    key: 'circle',
+    key: 'portrait',
     layers: [
-      // The locate-me crosshair (a map pin needs slopes outside the allowed list): a light disc,
-      // four blue ticks laid over its rim out to the keyline, and a blue centre.
-      L(circ(8, 8, 5.25), Bt),
-      L(pill(7.25, 1, K, 3) + pill(7.25, 12, K, 3) + pill(1, 7.25, 3, K) + pill(12, 7.25, 3, K), { gap: W }),
-      L(circ(8, 8, 2))
+      // A light map pin: a circle whose sides run down to a rounded point (the point is what a pin
+      // is known by, GUIDE §1), with a blue centre.
+      L(MAP_PIN, Bt),
+      L(circ(8, 7, 2.25))
     ]
   },
   music: {
@@ -799,11 +820,11 @@ export const ICONS = {
     label: '历史记录',
     key: 'circle',
     layers: [
-      // The circular arrow is the light body; its blue head meets it directly (one element, one
-      // part). The blue hands stand exactly one gap inside the ring.
+      // The circular arrow is the light body; its blue head lies over the ring's end (one element,
+      // one part). The blue hands stand one gap or more inside
+      // the ring and clear of the head.
       L(HIST.arc, { ...Bt, sw: 2, part: 'arrow' }),
       L(HIST.head, { part: 'arrow' }),
-      // The hour hand is the shorter one, 2 clear of the ring.
       L('M8 4.75V8', { sw: K }),
       L('M8 8H10.25', { sw: K })
     ]
@@ -812,8 +833,9 @@ export const ICONS = {
     label: '退出登录',
     key: 'square',
     layers: [
-      L(rr(2, 2, 7.5, 12, M), Bt),
-      L(polygon([[5, 7.25], [10.5, 7.25], [10.5, 4.5], [14.41, 8], [10.5, 11.5], [10.5, 8.75], [5, 8.75]], [0.75, 0, 1, 1, 1, 0, 0.75]), { gap: W })
+      // A light door and a blue arrow leaving it to the right, its head (upload's) clear of the door.
+      L(rr(2, 2, 6.75, 12, M), Bt),
+      L(pill(4.85, 7.25, 6.5, 1.5) + arrowHead(9.75, 8, 0, 4.7, 4), { gap: W })
     ]
   },
   database: {
@@ -998,11 +1020,10 @@ export const ICONS = {
     label: '顺时针旋转',
     key: 'circle',
     layers: [
-      // history's arrow turned the other way, without the hands: a light ring open at the upper
-      // right, drawn clockwise from just below the right up to the opening, where the blue head
-      // points on round, down and to the right.
-      L('M13.909 9.042A6 6 0 1 1 12.243 3.757', { ...Bt, sw: 2, part: 'arrow' }),
-      L(polygon([[15.008, 6.522], [9.768, 6.232], [14.718, 1.282]], 1), { part: 'arrow' })
+      // A light ring open at the right, drawn clockwise from the right round to the upper right,
+      // where the blue head points on round, down and to the right. It is history's arrow mirrored.
+      L(ROTATE.arc, { ...Bt, sw: 2, part: 'arrow' }),
+      L(ROTATE.head, { part: 'arrow' })
     ]
   },
   'chart-bar': {
@@ -1144,10 +1165,10 @@ export const ICONS = {
     label: '逆时针旋转',
     key: 'circle',
     layers: [
-      // rotate-cw mirrored: the ring opens at the upper left and the head points on round
+      // rotate-cw mirrored: the ring opens at the left and the head points on round
       // counterclockwise, down and to the left.
-      L('M2.091 9.042A6 6 0 1 0 3.757 3.757', { ...Bt, sw: 2, part: 'arrow' }),
-      L(polygon([[1.282, 1.282], [6.232, 6.232], [0.992, 6.522]], 1), { part: 'arrow' })
+      L(HIST.arc, { ...Bt, sw: 2, part: 'arrow' }),
+      L(HIST.head, { part: 'arrow' })
     ]
   },
   'log-in': {
@@ -1156,8 +1177,8 @@ export const ICONS = {
     layers: [
       // log-out turned round: the light door on the right and the blue arrow coming in from the
       // left, its head on the door, cutting a gap of W round itself.
-      L(rr(6.5, 2, 7.5, 12, M), Bt),
-      L(polygon([[2, 7.25], [7.5, 7.25], [7.5, 4.5], [11.41, 8], [7.5, 11.5], [7.5, 8.75], [2, 8.75]], [0.75, 0, 1, 1, 1, 0, 0.75]), { gap: W })
+      L(rr(7.25, 2, 6.75, 12, M), Bt),
+      L(pill(1.95, 7.25, 6.5, 1.5) + arrowHead(6.75, 8, 0, 4.8, 4), { gap: W })
     ]
   },
   sidebar: {
@@ -1176,12 +1197,11 @@ export const ICONS = {
     label: '撤销',
     key: 'square',
     layers: [
-      // rotate-ccw's ring and head as a U-turn: a light band (stroke 2) runs from the tail at the
-      // bottom round the right and back along the top, where the blue head points left. Drawn
-      // from the tail, so the motion can draw it on toward the head. The head's base corners
-      // sit 1.25 out, so its rounded top still reaches the keyline.
-      L('M5 13H8.625A4.375 4.375 0 0 0 8.625 4.25H5.5', { ...Bt, sw: 2, part: 'arrow' }),
-      L(polygon([[5.5, 0.75], [5.5, 7.75], [1.59, 4.25]], 1), { part: 'arrow' })
+      // A U-turn: a light band (stroke 2) runs from the tail at the bottom round the right and
+      // back along the top, where the blue head points left. Drawn from the tail, so the motion
+      // can draw it on toward the head.
+      L('M5 13H9.1A3.9 3.9 0 0 0 9.1 5.2H6', { ...Bt, sw: 2, part: 'arrow' }),
+      L(arrowHead(6.4, 5.2, 180, 4.8, 3.9), { part: 'arrow' })
     ]
   },
   redo: {
@@ -1189,8 +1209,8 @@ export const ICONS = {
     key: 'square',
     layers: [
       // undo mirrored.
-      L('M11 13H7.375A4.375 4.375 0 0 1 7.375 4.25H10.5', { ...Bt, sw: 2, part: 'arrow' }),
-      L(polygon([[10.5, 0.75], [14.41, 4.25], [10.5, 7.75]], 1), { part: 'arrow' })
+      L('M11 13H6.9A3.9 3.9 0 0 1 6.9 5.2H10', { ...Bt, sw: 2, part: 'arrow' }),
+      L(arrowHead(9.6, 5.2, 0, 4.8, 3.9), { part: 'arrow' })
     ]
   },
   'arrow-left-right': {
@@ -1198,11 +1218,11 @@ export const ICONS = {
     key: 'circle',
     layers: [
       // The status-mark family: a light disc and two blue arrows, right above and left below,
-      // their heads the allowed 45°. Two marks share the central 8, so they take the lighter D
-      // line and small heads, leaving clear light between each head and the other shaft.
+      // their heads the allowed 45°. Two marks share the disc, so they take the lighter D line;
+      // the shafts sit 4.5 apart, which leaves clear light between each head and the other shaft.
       L(circ(8, 8, 7), Bt),
-      L('M5 6H11M9.75 4.75L11 6L9.75 7.25', { sw: D }),
-      L('M11 10H5M6.25 8.75L5 10L6.25 11.25', { sw: D })
+      L('M4.75 5.75H11.25M9.25 3.75L11.25 5.75L9.25 7.75', { sw: D }),
+      L('M11.25 10.25H4.75M6.75 8.25L4.75 10.25L6.75 12.25', { sw: D })
     ]
   },
   'arrow-up-down': {
@@ -1211,8 +1231,8 @@ export const ICONS = {
     layers: [
       // arrow-left-right turned a quarter: up on the left, down on the right.
       L(circ(8, 8, 7), Bt),
-      L('M6 11V5M4.75 6.25L6 5L7.25 6.25', { sw: D }),
-      L('M10 5V11M8.75 9.75L10 11L11.25 9.75', { sw: D })
+      L('M5.75 11.25V4.75M3.75 6.75L5.75 4.75L7.75 6.75', { sw: D }),
+      L('M10.25 4.75V11.25M8.25 9.25L10.25 11.25L12.25 9.25', { sw: D })
     ]
   },
   'align-left': {
@@ -1421,10 +1441,10 @@ export const ICONS = {
     key: 'wide',
     allow: CLOUD_ALLOW,
     layers: [
-      // The light cloud of the cloud-sync family, and an upload arrow (file-up's) standing on the
+      // The light cloud of the cloud-sync family, and an upload arrow with a solid head standing on the
       // middle of its base, half in the cloud and half below it, cutting a gap of W round itself.
       L(CLOUD2, Bt),
-      L('M8 13.75V9.75M5.75 12L8 9.75L10.25 12', { sw: K, gap: W, part: 'mark' })
+      L(pill(7.25, 11.5, 1.5, 3) + arrowHead(8, 12.5, -90, 3.95, 3.4), { gap: W, part: 'mark' })
     ]
   },
   'text-cursor': {
@@ -2130,11 +2150,11 @@ export const ICONS = {
     label: '喇叭',
     key: 'landscape',
     layers: [
-      // A light horn widening to the right (two slopes), a blue mouthpiece and a blue rim, each one
-      // gap from the horn.
-      L(rr(1, 5.25, 2, 5.5, [r, 0.5, 0.5, r])),
-      L(polygon([[4, 5.25], [12, 2], [12, 14], [4, 10.75]], [0.5, 1, 1, 0.5]), Bt),
-      L(pill(13, 2, 2, 12))
+      // A light horn widening to the right (two slopes) from a short straight back, its rim clipped
+      // in blue, and a blue grip one gap below the back.
+      L(HORN, Bt),
+      L(HORN, { clip: rr(12, 0, 4, 16) }),
+      L(rr(2.5, 10.25, 3, 3.75, [0.5, 0.5, 1.5, 1.5]))
     ]
   },
   crown: {
@@ -2274,10 +2294,10 @@ export const ICONS = {
     label: '快进',
     key: 'circle',
     layers: [
-      // Two of play's triangles in a row, one gap apart, centred on the disc.
+      // Two of play's triangles in a row, about one gap apart, centred on the disc.
       L(circ(8, 8, 7), Bt),
-      L(polygon([[4, 5.25], [7.5, 8], [4, 10.75]], 0.75)),
-      L(polygon([[8.5, 5.25], [12, 8], [8.5, 10.75]], 0.75))
+      L(polygon([[3.7, 4.6], [8.1, 8], [3.7, 11.4]], 0.75)),
+      L(polygon([[8.35, 4.6], [12.75, 8], [8.35, 11.4]], 0.75))
     ]
   },
   rewind: {
@@ -2286,8 +2306,8 @@ export const ICONS = {
     layers: [
       // fast-forward turned round.
       L(circ(8, 8, 7), Bt),
-      L(polygon([[12, 5.25], [12, 10.75], [8.5, 8]], 0.75)),
-      L(polygon([[7.5, 5.25], [7.5, 10.75], [4, 8]], 0.75))
+      L(polygon([[12.3, 4.6], [12.3, 11.4], [7.9, 8]], 0.75)),
+      L(polygon([[7.65, 4.6], [7.65, 11.4], [3.25, 8]], 0.75))
     ]
   },
   eject: {
@@ -2297,8 +2317,8 @@ export const ICONS = {
       // A blue triangle pointing up and, one gap below, a blue bar of the same width, centred on
       // the disc.
       L(circ(8, 8, 7), Bt),
-      L(polygon([[8, 4.1], [11.25, 8.25], [4.75, 8.25]], 1)),
-      L(rr(4.75, 9.25, 6.5, 1.5, 0.75))
+      L(polygon([[8, 3.2], [12, 8.5], [4, 8.5]], 1)),
+      L(rr(4.25, 9.5, 7.5, 1.5, 0.75))
     ]
   },
   italic: {
@@ -2402,7 +2422,7 @@ Object.assign(ICONS, {
   'eye-off': badge(ICONS.eye, 'off', { label: '隐藏' }),
   'zoom-in': badge(ICONS.search, 'plus', { at: [6.75, 6.75], drop: [2], label: '放大' }),
   'zoom-out': badge(ICONS.search, 'minus', { at: [6.75, 6.75], drop: [2], label: '缩小' }),
-  unlink: badge(ICONS.link, 'off', { label: '取消链接' })
+  unlink: badge(ICONS.link, 'off', { drop: [1], label: '取消链接' })
 });
 
 // Batch: home and tools
@@ -2986,8 +3006,8 @@ Object.assign(ICONS, {
 
 // A right-angled arrow head pointing right (or left) with its tip at (tx, cy), half-height 2.5;
 // the tip is drawn 0.41 past tx so the rounded tip lands on it (as history's head).
-const headR = (tx, cy) => polygon([[tx - 2.09, cy - 2.5], [tx + 0.41, cy], [tx - 2.09, cy + 2.5]], [0.5, 1, 0.5]);
-const headL = (tx, cy) => polygon([[tx + 2.09, cy + 2.5], [tx - 0.41, cy], [tx + 2.09, cy - 2.5]], [0.5, 1, 0.5]);
+const headR = (x, y) => arrowHead(x, y, 0, 4.1, 3.2);
+const headL = (x, y) => arrowHead(x, y, 180, 4.1, 3.2);
 
 
 // Batch: devices and media
@@ -3061,11 +3081,11 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // Three blue pins on each side running under a light chip, which cuts a gap of W round
-      // itself, and a blue core 2.25 in from the chip's edges.
+      // itself, and a blue core 2 in from the chip's edges.
       L([5.75, 8, 10.25].map((c) => rr(c - 0.625, 2, D, 2.25, [0.625, 0.625, 0, 0]) + rr(c - 0.625, 11.75, D, 2.25, [0, 0, 0.625, 0.625]) +
         rr(2, c - 0.625, 2.25, D, [0.625, 0, 0, 0.625]) + rr(11.75, c - 0.625, 2.25, D, [0, 0.625, 0.625, 0])).join('')),
       L(rr(4.25, 4.25, 7.5, 7.5, M), { ...Bt, gap: W }),
-      L(rr(6.5, 6.5, 3, 3, 1))
+      L(rr(6.25, 6.25, 3.5, 3.5, 1))
     ]
   },
   'hard-drive': {
@@ -3145,10 +3165,10 @@ Object.assign(ICONS, {
       // A light loop in two halves, each ending in a blue arrow head (top running right, bottom
       // running left); each half starts a gap of 1 past the other's head. The four layers are
       // one loop, so they share a part.
-      L('M3 8.61V6.3A2.5 2.5 0 0 1 5.5 3.8H12', { sw: 2, ...Bt, part: 'loop' }),
-      L(headR(14, 3.8), { part: 'loop' }),
-      L('M13 7.39V9.7A2.5 2.5 0 0 1 10.5 12.2H4', { sw: 2, ...Bt, part: 'loop' }),
-      L(headL(2, 12.2), { part: 'loop' })
+      L('M3 8.1V6.75A2.25 2.25 0 0 1 5.25 4.5H11', { sw: 2, ...Bt, part: 'loop' }),
+      L(headR(10.35, 4.5), { part: 'loop' }),
+      L('M13 7.9V9.25A2.25 2.25 0 0 1 10.75 11.5H5', { sw: 2, ...Bt, part: 'loop' }),
+      L(headL(5.65, 11.5), { part: 'loop' })
     ]
   },
   shuffle: {
@@ -3158,10 +3178,10 @@ Object.assign(ICONS, {
       // Two light paths that cross on 45° slopes (the crossing is what reads as shuffle, GUIDE
       // §1), each ending in a blue head pointing right; the rising one is in front and cuts a
       // gap of W round itself.
-      L('M3 3.8H3.5L11.9 12.2H12.5', { sw: 2, ...Bt, part: 'down' }),
-      L(headR(14, 12.2), { part: 'down' }),
-      L('M3 12.2H3.5L11.9 3.8H12.5', { sw: 2, ...Bt, part: 'up', gap: W }),
-      L(headR(14, 3.8), { part: 'up', gap: W })
+      L('M3 4.5H3.2L10.2 11.5H11.5', { sw: 2, ...Bt, part: 'down' }),
+      L(headR(10.35, 11.5), { part: 'down' }),
+      L('M3 11.5H3.2L10.2 4.5H11.5', { sw: 2, ...Bt, part: 'up', gap: W }),
+      L(headR(10.35, 4.5), { part: 'up', gap: W })
     ]
   },
   film: {
@@ -3609,11 +3629,11 @@ Object.assign(ICONS, {
     label: '音乐库',
     key: 'square',
     layers: [
-      // Two light album sleeves, the front one cutting a gap of W round itself, and a blue
-      // eighth note on the front one.
+      // Two light album sleeves, the front one cutting a gap of W round itself, and file-audio's
+      // blue eighth note, smaller, on the front one.
       L(rr(5, 2, 9, 9, M), Bt),
       L(rr(2, 5, 9, 9, M), { ...Bt, gap: W, part: 'front' }),
-      L(circ(6, 10.75, 1.25) + rr(6, 7, D, 3.75, [0.625, 0, 0, 0]) + pill(6, 7, 3, D), { part: 'front', gap: W })
+      L(oval(5.65, 11.1, 1.5, 1.2) + polygon([[6.05, 6.5], [8.75, 7.65], [8.75, 9.6], [7.15, 8.9], [7.15, 11.1], [6.05, 11.1]], [0.5, 0.5, 0.5, 0, 0, 0]), { part: 'front', gap: W })
     ]
   },
   'paper-shredder': {
@@ -5174,13 +5194,11 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // A light box and a blue arrow leaving it at 45° from its centre to the upper right. The
-      // head is a right-angled corner whose legs run along the grid (the allowed 45° arrow head);
-      // the arrow cuts a gap of W where it crosses the box, as share's does. The head's side
-      // corners are the small arrow's 0.5, or the head rounds off into a pen. The box is sized so
-      // its corner stays one gap from the head, and the shaft starts at its centre.
-      L(rr(2, 4.48, 9.52, 9.52, R), Bt),
-      L('M6.76 9.24L12 4', { sw: K, gap: W, part: 'arrow' }),
-      L(polygon([[9, 2], [14, 2], [14, 7]], [0.5, 1, 0.5]), { gap: W, part: 'arrow' })
+      // head is a solid right-angled triangle whose legs run along the grid; the arrow cuts a gap of
+      // W where it crosses the box, as share's does.
+      L(rr(2, 4.8, 9.2, 9.2, R), Bt),
+      L('M7.25 8.75L11.5 4.5', { sw: K, gap: W, part: 'arrow' }),
+      L(polygon([[8.2, 2], [14, 2], [14, 7.8]], [0.6, 0.75, 0.6]), { gap: W, part: 'arrow' })
     ]
   },
   'adult-content': {
@@ -5212,10 +5230,10 @@ Object.assign(ICONS, {
       // menu's light bars getting shorter from top to bottom, and a blue arrow pointing down on
       // the right, one gap from the longest bar. One layer per bar, so the motion can lay them
       // out in order.
-      L('M2 3.5H9.75', { sw: 2, ...Bt }),
-      L('M2 8H7.25', { sw: 2, ...Bt }),
-      L('M2 12.5H4.75', { sw: 2, ...Bt }),
-      L('M12.5 3.25V12.75M10.75 11L12.5 12.75L14.25 11', { sw: K })
+      L('M2 3.5H8.75', { sw: 2, ...Bt }),
+      L('M2 8H6.85', { sw: 2, ...Bt }),
+      L('M2 12.5H4.5', { sw: 2, ...Bt }),
+      L('M11.5 3.25V12.75M8.75 10L11.5 12.75L14.25 10', { sw: K })
     ]
   },
   'list-checks': {
@@ -5304,18 +5322,19 @@ Object.assign(ICONS, {
     layers: [
       // file-text's sheet with play's triangle (width 0.78 of its height), centred by its centroid.
       L(SHEET, Bt),
-      L(polygon([[6.7, 5.5], [10.6, 8], [6.7, 10.5]], 1))
+      L(polygon([[6.2, 4.5], [11.65, 8], [6.2, 11.5]], 1))
     ]
   },
   'file-audio': {
     label: '音频文件',
     key: 'portrait',
     layers: [
-      // file-text's sheet with a blue note: a round head, and a stem rising from its right side
-      // that turns right into a short flag. Head and stem are one element.
+      // file-text's sheet with a blue eighth note: an oval head tilted up to the right, a stem from
+      // its right side, and a flag heavier than the stem that falls away to the right (the slope
+      // tells a note from a hook). Head and stem are one element.
       L(SHEET, Bt),
-      L(circ(6.75, 10.25, 1.75), { part: 'note' }),
-      L('M7.75 10.25V5H10.5', { sw: K, part: 'note' })
+      L(oval(6.85, 10.6, 2.1, 1.65), { part: 'note' }),
+      L(polygon([[7.7, 4], [11.25, 5.5], [11.25, 8], [9.075, 7.1], [9.075, 10.6], [7.7, 10.6]], [0.6, 0.6, 0.6, 0, 0, 0]), { part: 'note' })
     ]
   }
 });
@@ -5454,10 +5473,6 @@ const ARROW_IN = {
   left: 'M11.25 8H4.75M7.5 5.25L4.75 8L7.5 10.75'
 };
 const squareArrow = (dir, label) => ({ label, key: 'square', layers: [L(rr(2, 2, 12, 12, R), Bt), L(ARROW_IN[dir], { sw: K })] });
-// sync's two arrows: rotate-cw's light ring split into two arcs about (8, 8), each with its
-// blue head at the clockwise end; the second is the first turned half round.
-const SYNC_HEAD = [[15.008, 6.522], [9.768, 6.232], [14.718, 1.282]];
-const half = (pts) => pts.map(([x, y]) => [f3(16 - x), f3(16 - y)]);
 // layers' outlines: a diamond whose sides rise 2.75 over 7 (the stack's slope), and V-shaped
 // bands under it that run parallel to its lower sides, each a gap of 1 below the last.
 const LAYER_RISE = 2.75, LAYER_GAP = f3(1 / Math.cos(Math.atan2(2.75, 7)));
@@ -5471,13 +5486,12 @@ Object.assign(ICONS, {
     label: '同步',
     key: 'circle',
     layers: [
-      // Two light arcs of rotate-cw's ring, each running 130° clockwise to its blue head (the
-      // same head as rotate-cw's), one arrow over the top and one under the bottom. Each arc
-      // starts one gap clear of the other arrow's head.
-      L('M2.023 7.477A6 6 0 0 1 12.243 3.757', { ...Bt, sw: 2, part: 'a0' }),
-      L(polygon(SYNC_HEAD, 1), { part: 'a0' }),
-      L('M13.977 8.523A6 6 0 0 1 3.757 12.243', { ...Bt, sw: 2, part: 'a1' }),
-      L(polygon(half(SYNC_HEAD), 1), { part: 'a1' })
+      // rotate-cw's ring split into two light arcs, each running clockwise to its blue head, one
+      // arrow over the top and one under the bottom. Each arc starts clear of the other's head.
+      L(SYNC.arc, { ...Bt, sw: 2, part: 'a0' }),
+      L(SYNC.head, { part: 'a0' }),
+      L(SYNC.arc2, { ...Bt, sw: 2, part: 'a1' }),
+      L(SYNC.head2, { part: 'a1' })
     ]
   },
   'cloud-fog': {
@@ -5552,15 +5566,15 @@ Object.assign(ICONS, {
     label: '移动',
     key: 'circle',
     layers: [
-      // A light disc with a blue D cross whose four ends carry small heads (the allowed 45°),
-      // kept inside the central 8 so neighbouring heads stay well apart and clear of the rim.
+      // A light disc with a blue D cross whose four ends carry open heads (the allowed 45°), as
+      // large as they can be with neighbouring heads clear of each other and about 1.75 in from the rim.
       // Each head is its own layer (top, right, bottom, left).
       L(circ(8, 8, 7), Bt),
-      L('M8 4.25V11.75M4.25 8H11.75', { sw: D }),
-      L('M7 5.25L8 4.25L9 5.25', { sw: D }),
-      L('M10.75 7L11.75 8L10.75 9', { sw: D }),
-      L('M9 10.75L8 11.75L7 10.75', { sw: D }),
-      L('M5.25 9L4.25 8L5.25 7', { sw: D })
+      L('M8 3.375V12.625M3.375 8H12.625', { sw: D }),
+      L('M6.5 4.875L8 3.375L9.5 4.875', { sw: D }),
+      L('M11.125 6.5L12.625 8L11.125 9.5', { sw: D }),
+      L('M9.5 11.125L8 12.625L6.5 11.125', { sw: D }),
+      L('M4.875 9.5L3.375 8L4.875 6.5', { sw: D })
     ]
   },
   'contact-book': {
@@ -5774,8 +5788,8 @@ Object.assign(ICONS, {
       // message-square's bubble with a blue reply arrow centred on it: a stroke that comes up and
       // turns left on a quarter arc, ending in a 45° head. Shaft and head are one element.
       L(rr(1, 2, 14, 12, [R3, R3, R3, 0]), Bt),
-      L('M11 11.25V9.5A2.5 2.5 0 0 0 8.5 7H5.5', { sw: K, part: 'arrow' }),
-      L('M7 5L5 7L7 9', { sw: K, part: 'arrow' })
+      L('M11.25 11.25V9.75A2.5 2.5 0 0 0 8.75 7.25H5', { sw: K, part: 'arrow' }),
+      L('M7.25 4.75L4.75 7.25L7.25 9.75', { sw: K, part: 'arrow' })
     ]
   },
   rainbow: {
@@ -5804,9 +5818,9 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // code's tile with a blue arrow that runs down, turns on a quarter arc and points right
-      // (the allowed 45° head), as wide as it is tall and evenly inset from the tile's edges.
+      // (the allowed 45° head), inset evenly from the tile's edges.
       L(rr(2, 2, 12, 12, R), Bt),
-      L('M4.8125 4.8125V7.5625A2 2 0 0 0 6.8125 9.5625H11.1875M9.5625 7.9375L11.1875 9.5625L9.5625 11.1875', { sw: K })
+      L('M4.75 4.75V6.5A2.25 2.25 0 0 0 7 8.75H11.25M8.75 6.25L11.25 8.75L8.75 11.25', { sw: K })
     ]
   },
   'corner-up-left': {
@@ -5815,7 +5829,7 @@ Object.assign(ICONS, {
     layers: [
       // corner-down-right turned half round: up, then left.
       L(rr(2, 2, 12, 12, R), Bt),
-      L('M11.1875 11.1875V8.4375A2 2 0 0 0 9.1875 6.4375H4.8125M6.4375 8.0625L4.8125 6.4375L6.4375 4.8125', { sw: K })
+      L('M11.25 11.25V9.5A2.25 2.25 0 0 0 9 7.25H4.75M7.25 9.75L4.75 7.25L7.25 4.75', { sw: K })
     ]
   },
   'badge-verified': {
@@ -5877,11 +5891,11 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // git-branch's light lines and blue nodes: a trunk between two nodes on the left, and on the
-      // right a line that rises from a node, turns left on a quarter arc and ends in a blue head
-      // (the allowed 45°) pointing at the trunk. Line and head are one element.
+      // right a line that rises from a node, turns left on a quarter arc and ends in a solid blue
+      // head pointing at the trunk. Line and head are one element.
       L('M3.5 3.5V12.5', { sw: 2, ...Bt }),
-      L('M12.5 12.5V6A2 2 0 0 0 10.5 4H8.75', { sw: 2, ...Bt, part: 'arrow' }),
-      L('M9.75 2.75L8.5 4L9.75 5.25', { sw: K, part: 'arrow' }),
+      L('M12.5 12.5V6.9A2.25 2.25 0 0 0 10.25 4.65H9.5', { sw: 2, ...Bt, part: 'arrow' }),
+      L(arrowHead(9.85, 4.65, 180, 3.75, 3), { part: 'arrow' }),
       L(circ(3.5, 3.5, 1.5) + circ(3.5, 12.5, 1.5), { gap: W }),
       L(circ(12.5, 12.5, 1.5), { gap: W })
     ]
@@ -5936,11 +5950,22 @@ Object.assign(ICONS, {
       L(rr(1, 5.5, 11, 8.5, M), { clip: flap(6.5, 5.5, 2.55, 4.3), part: 'front' })
     ]
   },
+  phone: {
+    label: '电话',
+    key: 'square',
+    layers: [
+      // phone-call's light handset on its own, its two ends clipped in blue in line with the ear
+      // and mouth pieces.
+      L(HANDSET, Bt),
+      L(HANDSET, { clip: rr(0, 0, 9, 5.5) }),
+      L(HANDSET, { clip: rr(10.5, 7, 5, 9) })
+    ]
+  },
   'phone-call': {
     label: '来电',
     key: 'square',
     layers: [
-      // A light handset, and in the corner it curls round two blue sound waves going out from
+      // phone's light handset, and in the corner it curls round two blue sound waves going out from
       // it, a gap of 1 apart and a gap clear of the ear and mouth pieces. One layer per wave.
       L(HANDSET, Bt),
       L(arcD(8.5, 7.5, 2, -82, -8), { sw: K }),
@@ -6034,7 +6059,7 @@ Object.assign(ICONS, {
       // a gap of 1 above the blue front.
       L(rr(1, 2, 14, 12, R3), Bt),
       L(rr(1, 2, 14, 12, R3), { clip: polygon([[-1, 8.5], [5, 8.5], [5, 10.5], [11, 10.5], [11, 8.5], [17, 8.5], [17, 17], [-1, 17]], [0, 1, 1, 1, 1, 0, 0, 0]) }),
-      L('M8 4V8.75M5.5 6.25L8 8.75L10.5 6.25', { sw: K })
+      L(pill(7.25, 3.25, 1.5, 3.5) + arrowHead(8, 5.9, 90, 4, 3.5))
     ]
   }
 });
@@ -6057,7 +6082,16 @@ const POPPER = polygon(AXIS(5, 11, -45, 4.75, -5.55, 6.5, null, true), [0.75, 0.
 const LENSES = rr(1, 4, 6.25, 8, [1.5, 1.5, 3.125, 3.125]) + rr(8.75, 4, 6.25, 8, [1.5, 1.5, 3.125, 3.125]);
 const TEE = polygon([[5.5, 2], [10.5, 2], [14, 4.6], [14, 8], [11.75, 8], [11.75, 14], [4.25, 14], [4.25, 8], [2, 8], [2, 4.6]], [0.5, 0.5, 1, 1, 0, M, M, 0, 1, 1]);
 Object.assign(ICONS, {
-  'phone-off': badge(ICONS['phone-call'], 'off', { drop: [1, 2], label: '电话关闭' }),
+  'phone-off': {
+    label: '电话关闭',
+    key: 'square',
+    layers: [
+      // The handset lies along the usual slash, which would leave only slivers of it, so here the
+      // slash runs the other way, from the upper right to the lower left, across its waist.
+      ICONS['phone-call'].layers[0],
+      L('M13.3 2.7L2.7 13.3', { sw: K, gap: W, part: 'badge', badge: 'off', at: [8, 8] })
+    ]
+  },
   'message-square-plus': badge(ICONS['message-square'], 'plus', { at: [8, 8], drop: [1, 2], label: '新建消息' }),
   'message-circle-heart': {
     label: '暖心消息',
@@ -6084,7 +6118,7 @@ Object.assign(ICONS, {
   // bell with its knob and clapper as separate layers, so the corner notch can take the
   // clapper whole.
   'bell-plus': badge({ ...ICONS.bell, layers: [ICONS.bell.layers[0], L(circ(8, 3.25, 1.25), { gap: W }), L(rr(6.25, 12.25, 3.5, 1.75, [0.5, 0.5, 1.75, 1.75]), { gap: W })] }, 'plus', { drop: [2], label: '添加提醒' }),
-  'megaphone-off': badge(ICONS.megaphone, 'off', { label: '关闭广播' }),
+  'megaphone-off': badge(ICONS.megaphone, 'off', { drop: [1], label: '关闭广播' }),
   sticker: {
     label: '贴纸',
     key: 'square',
@@ -6115,8 +6149,8 @@ Object.assign(ICONS, {
       // reply turned the other way: message-square's bubble with a blue arrow that comes up and
       // turns right on a quarter arc, ending in a 45° head. Shaft and head are one element.
       L(rr(1, 2, 14, 12, [R3, R3, R3, 0]), Bt),
-      L('M5 11.25V9.5A2.5 2.5 0 0 1 7.5 7H10.5', { sw: K, part: 'arrow' }),
-      L('M9 5L11 7L9 9', { sw: K, part: 'arrow' })
+      L('M4.75 11.25V9.75A2.5 2.5 0 0 1 7.25 7.25H11', { sw: K, part: 'arrow' }),
+      L('M8.75 4.75L11.25 7.25L8.75 9.75', { sw: K, part: 'arrow' })
     ]
   },
   'share-2': {
@@ -6181,12 +6215,10 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // phone-call's handset with, in the corner it curls round, a blue arrow coming in towards
-      // it at 45°: its head a right-angled corner whose legs run along the grid (the allowed 45°
-      // head, as external-link's), a gap of 1 clear of the ear and mouth pieces. Shaft and head
-      // are one element.
+      // it at 45°: its head an open right-angled corner whose legs run along the
+      // grid, a gap of 1 clear of the ear and mouth pieces.
       L(HANDSET, Bt),
-      L('M9.75 6.25L13.25 2.75', { sw: K, part: 'arrow' }),
-      L(polygon([[8.5, 3], [8.5, 7.5], [13, 7.5]], [0.5, 1, 0.5]), { part: 'arrow' })
+      L('M13.3 2.7L9.3 6.7M9.3 3.2V6.7H12.8', { sw: K })
     ]
   },
   'phone-outgoing': {
@@ -6196,8 +6228,7 @@ Object.assign(ICONS, {
       // phone-incoming's arrow turned round: it leaves the handset for the corner, its head at
       // the top right.
       L(HANDSET, Bt),
-      L('M8.875 7.125L12.5 3.5', { sw: K, part: 'arrow' }),
-      L(polygon([[9.5, 2], [14, 2], [14, 6.5]], [0.5, 1, 0.5]), { part: 'arrow' })
+      L('M8.85 7.15L13.3 2.7M9.8 2.7H13.3V6.2', { sw: K })
     ]
   },
   accessibility: {
@@ -6484,7 +6515,7 @@ Object.assign(ICONS, {
     layers: [
       // file's page with a blue arrow pointing down on its face (the allowed 45° head).
       ...ICONS.file.layers,
-      L('M8 5.75V11.25M5.75 9L8 11.25L10.25 9', { sw: K })
+      L('M8 5.75V11.75M5.25 9L8 11.75L10.75 9', { sw: K })
     ]
   },
   'file-up': {
@@ -6492,7 +6523,7 @@ Object.assign(ICONS, {
     key: 'portrait',
     layers: [
       ...ICONS.file.layers,
-      L('M8 11.25V5.75M5.75 8L8 5.75L10.25 8', { sw: K })
+      L('M8 11.75V5.75M5.25 8.5L8 5.75L10.75 8.5', { sw: K })
     ]
   },
   'file-warning': {
@@ -6552,9 +6583,9 @@ Object.assign(ICONS, {
     key: 'wide',
     allow: CLOUD_ALLOW,
     layers: [
-      // cloud-upload with its arrow turned to point down (file-down's), in the same place.
+      // cloud-upload with its arrow turned to point down, in the same place.
       L(CLOUD2, Bt),
-      L('M8 9.75V13.75M5.75 11.5L8 13.75L10.25 11.5', { sw: K, gap: W, part: 'mark' })
+      L(pill(7.25, 9, 1.5, 3) + arrowHead(8, 11, 90, 3.95, 3.4), { gap: W, part: 'mark' })
     ]
   },
   'cloud-check': {
@@ -6801,10 +6832,11 @@ Object.assign(ICONS, {
     label: '编写',
     key: 'square',
     layers: [
-      // A light square at the lower left and a blue pen laid across its upper right at 45°,
-      // point down and to the left, cutting a gap of W round itself.
+      // A light square at the lower left and pencil's pen, all blue, laid across its upper right at
+      // 45°, its right-angled point down and to the left and a seam before its cap, cutting a gap of W round
+      // itself.
       L(rr(2, 4, 10, 10, R), Bt),
-      L(penAt(13.36, 2.64, 135, 8.5, 6.5, 0, 3), { gap: W })
+      L(polygon([[6.25, 9.75], [6.25, 7], [11.66, 1.59], [14.41, 4.34], [9, 9.75]], [0.5, 0.5, 1, 1, 0.5]), { gap: W, cut: [C('M9.2 3.35L12.65 6.8', 1)] })
     ]
   },
   'list-todo': {
@@ -7280,9 +7312,10 @@ Object.assign(ICONS, {
 
 // Group D4 of the 2026-11 batch.
 // battery-charging's bolt (slopes the bolt needs, GUIDE §1), scaled by k about its middle and
-// centred on (cx, cy); its points stay rounded at 0.5.
+// centred on (cx, cy); its points stay rounded at 0.5 and its two inner corners are square, or the
+// small bolt closes up into a blob.
 const BOLT = [[9.25, 3.6], [8.5, 7], [10.5, 7], [5.25, 12.4], [6, 9], [4, 9]];
-const bolt = (cx, cy, k) => polygon(BOLT.map(([x, y]) => [f3(cx + (x - 7.25) * k), f3(cy + (y - 8) * k)]), 0.5);
+const bolt = (cx, cy, k) => polygon(BOLT.map(([x, y]) => [f3(cx + (x - 7.25) * k), f3(cy + (y - 8) * k)]), [0.5, 0, 0.5, 0.5, 0, 0.5]);
 // Scales a path drawn with absolute M, L, H, V, A and Z by k about (ox, oy) and moves it to (cx, cy).
 const scaleDevicePath = (d, k, ox, oy, cx, cy) => d.replace(/([MLHVAZ])([^MLHVAZ]*)/g, (_, c, a) => {
   const v = a.trim() ? a.trim().split(/[\s,]+/).map(Number) : [];
@@ -7322,10 +7355,9 @@ Object.assign(ICONS, {
     label: '电池',
     key: 'wide',
     layers: [
-      // An empty battery: battery-full's light body a little shorter, and one gap to its right the
-      // blue terminal on its centre line.
-      L(rr(1, 2.5, 11.5, 11, R), Bt),
-      L(pill(13.5, 5.75, 1.5, 4.5))
+      // An empty battery: battery-full's light outline, its terminal clipped in blue.
+      L(rr(1, 2.5, 12.5, 11, R) + rr(13.5, 6, 1.5, 4, [0, 0.75, 0.75, 0]), Bt),
+      L(rr(13.5, 6, 1.5, 4, [0, 0.75, 0.75, 0]), { clip: rr(13.5, 6, 1.5, 4, [0, 0.75, 0.75, 0]) })
     ]
   },
   'monitor-check': badge(ICONS.monitor, 'check', { at: [8, 6.25], label: '显示器已连接' }),
@@ -7336,7 +7368,7 @@ Object.assign(ICONS, {
       // monitor with play's blue triangle (its usual proportions, centred by its centroid) in the
       // middle of the screen.
       ...ICONS.monitor.layers,
-      L(polygon([[6.833, 4], [10.333, 6.25], [6.833, 8.5]], 0.75))
+      L(polygon([[6.55, 3.375], [11, 6.25], [6.55, 9.125]], 0.75))
     ]
   },
   'smartphone-charging': {
@@ -7345,7 +7377,7 @@ Object.assign(ICONS, {
     layers: [
       // smartphone's light body and home bar, with the bolt in place of the notification card.
       L(rr(3, 1, 10, 14, R), Bt),
-      L(bolt(8, 6.6, 0.8)),
+      L(bolt(8, 6.375, 0.85)),
       L(pill(6, 11.75, 4, D))
     ]
   },
@@ -7365,10 +7397,10 @@ Object.assign(ICONS, {
     key: 'portrait',
     layers: [
       // plug's two blue prongs one gap above a deep light brick with the blue bolt on its face,
-      // 2 in from its edges.
+      // 1.5 or more in from its edges.
       L(pill(5.25, 1, 1.5, 2.5) + pill(9.25, 1, 1.5, 2.5)),
       L(rr(2, 4.5, 12, 10.5, R), Bt),
-      L(bolt(8, 9.75, 0.74))
+      L(bolt(8, 9.75, 0.85))
     ]
   },
   'wireless-charger': {
@@ -7377,8 +7409,8 @@ Object.assign(ICONS, {
     layers: [
       // A light round pad with its blue magnet ring and the blue bolt inside it.
       L(circ(8, 8, 7), Bt),
-      L(circ(8, 8, 5.25), { sw: D }),
-      L(bolt(8, 8, 0.7))
+      L(circ(8, 8, 5.5), { sw: D }),
+      L(bolt(8, 8, 0.8))
     ]
   },
   'fitness-band': {
@@ -7398,11 +7430,11 @@ Object.assign(ICONS, {
     layers: [
       // download's blue arrow, shorter, pointing down at a light drive one gap below it, which
       // has hard-drive's blue slot and two blue lights along its middle.
-      L(polygon([[7.25, 2], [8.75, 2], [8.75, 4], [10.5, 4], [8, 6.91], [5.5, 4], [7.25, 4]], [0.75, 0.75, 0, 0.5, 1, 0.5, 0])),
-      L(rr(1, 7.5, 14, 6.5, M), Bt),
-      L(pill(3.25, 10.125, 4, D)),
-      L(circ(9.75, 10.75, 0.625)),
-      L(circ(12, 10.75, 0.625))
+      L(pill(7.25, 2, 1.5, 3) + arrowHead(8, 4, 90, 3.95, 3.5)),
+      L(rr(1, 8.5, 14, 5.5, M), Bt),
+      L(pill(3.25, 10.625, 4, D)),
+      L(circ(10, 11.25, 0.625)),
+      L(circ(12.25, 11.25, 0.625))
     ]
   },
   'monitor-smartphone': {
@@ -7471,10 +7503,10 @@ Object.assign(ICONS, {
     label: '调制解调器',
     key: 'landscape',
     layers: [
-      // An up and a down arrow (the allowed 45° heads), one gap above a low light box with a row
+      // An up and a down arrow with solid heads, one gap above a low light box with a row
       // of four blue status lights. One layer per arrow and per light.
-      L(polygon([[5.75, 1.59], [7.5, 3.5], [6.5, 3.5], [6.5, 7.5], [5, 7.5], [5, 3.5], [4, 3.5]], [1, 0.5, 0, 0.75, 0.75, 0, 0.5])),
-      L(polygon([[9.5, 2], [11, 2], [11, 6], [12, 6], [10.25, 7.91], [8.5, 6], [9.5, 6]], [0.75, 0.75, 0, 0.5, 1, 0.5, 0])),
+      L(pill(4, 4.4, 1.5, 3.1) + arrowHead(4.75, 5.25, -90, 3.7, 3.2)),
+      L(pill(10.5, 2, 1.5, 3.1) + arrowHead(11.25, 4.25, 90, 3.7, 3.2)),
       L(rr(1, 8.5, 14, 5.5, r), Bt),
       L(circ(3.75, 11.25, 0.75)),
       L(circ(6.583, 11.25, 0.75)),
@@ -7523,18 +7555,19 @@ Object.assign(ICONS, {
       // play's disc with a smaller play triangle and, one gap past its tip, pause's two bars,
       // thinner; the three together are centred on the disc.
       L(circ(8, 8, 7), Bt),
-      L(polygon([[4, 5.75], [7.5, 8], [4, 10.25]], 0.75)),
-      L(rr(8.5, 5.75, D, 4.5, 0.625)),
-      L(rr(10.75, 5.75, D, 4.5, 0.625))
+      L(polygon([[3.5, 5], [8.1, 8], [3.5, 11]], 0.75)),
+      L(rr(8.75, 5.25, D, 5.5, 0.625)),
+      L(rr(11.125, 5.25, D, 5.5, 0.625))
     ]
   },
   'repeat-1': {
     label: '单曲循环',
     key: 'square',
     layers: [
-      // repeat's loop with a blue 1 in the middle: a short stem and its flag at 45°.
+      // repeat's loop with a blue 1 in the middle, one gap from both lines: a short stem and its
+      // flag at 45°.
       ...ICONS.repeat.layers,
-      L('M7 7.33L8 6.33V9.69', { sw: D })
+      L('M7.15 7.8L8 6.95V9.05', { sw: D })
     ]
   },
   'volume-1': {
@@ -7565,10 +7598,11 @@ Object.assign(ICONS, {
     label: '音符',
     key: 'square',
     layers: [
-      // One eighth note: a blue stem 1.5 wide (as music's) with a flag 3.5 deep running right
-      // from its top to the keyline, one outline with corners r and a square inner joint; a
-      // light head over the stem's foot, cutting a gap of W round itself (as music's heads).
-      L(polygon([[6.5, 2], [14, 2], [14, 5.5], [8, 5.5], [8, 11], [6.5, 11]], [r, r, r, 0, 0, 0])),
+      // One eighth note: a blue stem 1.5 wide (as music's) with a flag 3.75 deep that falls away to
+      // the right from its top to the keyline (the slope tells a note from a hook), one outline
+      // with a square inner joint; a light head over the stem's foot, cutting a gap of W round
+      // itself (as music's heads).
+      L(polygon([[6.5, 1.35], [14, 4.1], [14, 7.85], [8, 5.65], [8, 11], [6.5, 11]], [1, 1, 1, 0, 0, 0])),
       L(circ(5, 11, 3), { ...Bt, gap: W })
     ]
   },
@@ -7580,7 +7614,7 @@ Object.assign(ICONS, {
       // the note.
       L(rr(5, 2, 9, 9, M), Bt),
       L(rr(2, 5, 9, 9, M), { ...Bt, gap: W, part: 'front' }),
-      L(polygon([[5.467, 7.5], [8.567, 9.5], [5.467, 11.5]], 0.75), { gap: W, part: 'front' })
+      L(polygon([[5.2, 6.95], [9.15, 9.5], [5.2, 12.05]], 0.75), { gap: W, part: 'front' })
     ]
   },
   'audio-waveform': {
@@ -7611,10 +7645,10 @@ Object.assign(ICONS, {
     label: '共享屏幕',
     key: 'landscape',
     layers: [
-      // monitor with upload's blue arrow, smaller, standing in the middle of the screen, 2 from
-      // its top and bottom edges.
+      // monitor with upload's blue arrow, smaller, standing in the middle of the screen, 1.25 or
+      // more from its top and bottom edges.
       ...ICONS.monitor.layers,
-      L(polygon([[8, 3.59], [10.25, 6.25], [8.625, 6.25], [8.625, 8.5], [7.375, 8.5], [7.375, 6.25], [5.75, 6.25]], [1, 0.5, 0, 0.625, 0.625, 0, 0.5]))
+      L(pill(7.25, 5.5, 1.5, 3.75) + arrowHead(8, 6.75, -90, 4, 3.5))
     ]
   },
   'square-play': {
@@ -7926,11 +7960,11 @@ Object.assign(ICONS, {
     label: '月历',
     key: 'square',
     layers: [
-      // calendar with a month of days: four columns of blue dots in three rows, and today a blue
-      // rounded square in place of one dot.
+      // calendar with a month of days: three columns of blue dots in three rows, and today a blue
+      // rounded square in place of the middle one.
       CAL,
-      L([4.625, 6.875, 9.125, 11.375].flatMap((x) => [7, 9.25, 11.5].map((y) => (x === 6.875 && y === 9.25 ? '' : circ(x, y, 0.625)))).join('')),
-      L(rr(5.875, 8.25, 2, 2, 0.75)),
+      L([4.875, 8, 11.125].flatMap((x) => [6.75, 9, 11.25].map((y) => (x === 8 && y === 9 ? '' : circ(x, y, 0.625)))).join('')),
+      L(rr(6.875, 7.875, 2.25, 2.25, 0.75)),
       CAL_POSTS
     ]
   },
@@ -8289,15 +8323,6 @@ const d6Pear = (y1, r1, y2, r2) => {
   return `M${p(8 - r1 * cs, y1 - r1 * sn)}A${r1} ${r1} 0 0 1 ${p(8 + r1 * cs, y1 - r1 * sn)}` +
     `L${p(8 + r2 * cs, y2 - r2 * sn)}A${r2} ${r2} 0 1 1 ${p(8 - r2 * cs, y2 - r2 * sn)}Z`;
 };
-// A map pin: a circle (cx, cy, rad) with two straight sides running down to a point at (cx, tip),
-// the point rounded at f (dropPath turned upside down).
-const d6Pin = (cx, cy, rad, tip, f) => {
-  const d = tip - cy, al = Math.asin(rad / d), b = Math.acos(rad / d), k = f / Math.tan(al);
-  const P = (s) => [cx + s * rad * Math.sin(b), cy + rad * Math.cos(b)];
-  const Q = (s) => { const [px, py] = P(s), l = Math.hypot(px - cx, py - tip); return [cx + ((px - cx) * k) / l, tip + ((py - tip) * k) / l]; };
-  const p = (pt) => `${f3(pt[0])} ${f3(pt[1])}`;
-  return `M${p(Q(1))}A${f} ${f} 0 0 1 ${p(Q(-1))}L${p(P(-1))}A${rad} ${rad} 0 1 1 ${p(P(1))}Z`;
-};
 // location-arrow: navigation's arrow turned 45° to point up and to the right, scaled by k and
 // centred on (8, 8). Its points: tip, right foot, notch, left foot.
 const d6Loc = (() => {
@@ -8477,11 +8502,11 @@ Object.assign(ICONS, {
     layers: [
       // A hair dryer from the side: a light round motor housing with a barrel running forward to
       // the left, a blue fan in the housing, a blue nozzle one gap ahead of the barrel and a blue
-      // handle one gap below the housing. The round housing tells it from drill.
-      L(circ(11, 6, 4) + rr(3.5, 3.75, 5.5, 4.5, [0.5, 0, 0, 0.5]), Bt),
-      L(rr(1, 3.75, 1.5, 4.5, [0.5, 0, 0, 0.5])),
-      L(circ(11, 6, 1.5)),
-      L(rr(9.5, 11, 3, 3, [S, S, 1.5, 1.5]))
+      // handle one gap below the housing, long enough to hold. The round housing tells it from drill.
+      L(circ(11.25, 5.75, 3.75) + rr(3.5, 3.75, 5.5, 4, [0.5, 0, 0, 0.5]), Bt),
+      L(rr(1, 3.75, 1.5, 4, [0.5, 0, 0, 0.5])),
+      L(circ(11.25, 5.75, 1.5)),
+      L(rr(9.5, 10.5, 3.5, 3.5, [S, S, 1.5, 1.5]))
     ]
   },
   'smart-bulb': {
@@ -8603,7 +8628,7 @@ Object.assign(ICONS, {
       // map's folded outline, all light, with a blue pin standing on it (a circle running down to
       // a point, with a white hole), cutting a gap of W round itself.
       L(MAP, Bt),
-      L(d6Pin(8, 5.75, 3.5, 12.9, 0.75), { gap: W, cut: [C(circ(8, 5.75, 1.25))] })
+      L(mapPin(8, 5.75, 3.5, 12.9, 0.75), { gap: W, cut: [C(circ(8, 5.75, 1.25))] })
     ]
   },
   'boarding-pass': {
@@ -8629,8 +8654,8 @@ Object.assign(ICONS, {
       L(rr(6.5, 11, 3, 3, [1.5, 1.5, 0, 0]))
     ]
   },
-  'map-pin-plus': badge(ICONS['map-pin'], 'plus', { at: [8, 8], drop: [2], label: '添加位置' }),
-  'map-pin-check': badge(ICONS['map-pin'], 'check', { at: [7.9, 8.3], drop: [2], label: '已到达' }),
+  'map-pin-plus': badge(ICONS['map-pin'], 'plus', { at: [8, 7], drop: [1], label: '添加位置' }),
+  'map-pin-check': badge(ICONS['map-pin'], 'check', { at: [8, 7.375], drop: [1], label: '已到达' }),
   'location-arrow': {
     label: '当前位置',
     key: 'circle',
@@ -8661,8 +8686,8 @@ Object.assign(ICONS, {
       // A light road sign turned 45° (a diamond), with a blue arrow that goes up, turns right on a
       // quarter arc and ends in a 45° head.
       L(rot(8, 8, 9.4, 9.4, 45, 2), Bt),
-      L('M6.55 10.85V8.6A1.75 1.75 0 0 1 8.3 6.85H11.05', { sw: K, part: 'arrow' }),
-      L('M9.55 5.35L11.05 6.85L9.55 8.35', { sw: K, part: 'arrow' })
+      L('M6.05 10.85V8.85A1.75 1.75 0 0 1 7.8 7.1H10.8', { sw: K, part: 'arrow' }),
+      L('M8.8 5L10.9 7.1L8.8 9.2', { sw: K, part: 'arrow' })
     ]
   },
   bridge: {
@@ -9085,10 +9110,10 @@ Object.assign(ICONS, {
       // Two of git-pull-request's right halves, the second turned half round: a light line rises
       // from a blue node at the lower right and turns left to a blue head, and a line falls from
       // a node at the upper left and turns right to a head. Line and head are one element.
-      L('M12.5 12.5V6A2 2 0 0 0 10.5 4H8.75', { sw: 2, ...Bt, part: 'right' }),
-      L('M9.75 2.75L8.5 4L9.75 5.25', { sw: K, part: 'right' }),
-      L('M3.5 3.5V10A2 2 0 0 0 5.5 12H7.25', { sw: 2, ...Bt, part: 'left' }),
-      L('M6.25 13.25L7.5 12L6.25 10.75', { sw: K, part: 'left' }),
+      L('M12.5 12.5V6.9A2.25 2.25 0 0 0 10.25 4.65H9.5', { sw: 2, ...Bt, part: 'right' }),
+      L(arrowHead(9.85, 4.65, 180, 3.75, 3), { part: 'right' }),
+      L('M3.5 3.5V9.1A2.25 2.25 0 0 0 5.75 11.35H6.5', { sw: 2, ...Bt, part: 'left' }),
+      L(arrowHead(6.15, 11.35, 0, 3.75, 3), { part: 'left' }),
       L(circ(12.5, 12.5, 1.5), { gap: W }),
       L(circ(3.5, 3.5, 1.5), { gap: W })
     ]
