@@ -25,7 +25,8 @@ const MORE = [
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <nav aria-label={title} className="space-y-2">
-      <p className="text-caption font-medium text-foreground">{title}</p>
+      {/* As tall as the logo, so the columns and the text beside them share their lines. */}
+      <p className="text-control leading-6 font-semibold text-foreground">{title}</p>
       <div className="text-control">{children}</div>
     </nav>
   );
@@ -40,14 +41,15 @@ export function SiteFooter() {
       {/* The description on the left and the link columns on the right, stacked below 1280px so the columns keep their width. */}
       <Container className="grid gap-x-16 gap-y-10 py-12 xl:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="space-y-3">
-          <Link href={loc("/")} className="flex w-fit items-center gap-2 text-subheading font-semibold">
+          <Link href={loc("/")} className="flex w-fit items-center gap-2 text-body leading-snug font-semibold">
             <Logo size={24} />
             Kubai Icons
           </Link>
           <p className="max-w-64 text-control text-pretty text-muted-foreground">{tr("Open-source animated SVG icons, each with its own motion.", "开源动态 SVG 图标，各有专属动效")}</p>
           <p className="pt-1 text-caption text-muted-foreground">
-            © {new Date().getFullYear()}{" "}
-            <AuthorLink place="footer" className={cn(ghostLink, "tap relative font-medium text-foreground")}>{authorName(locale)}</AuthorLink>
+            {/* The page is built in UTC, so around New Year its year can differ from the visitor's; the built one stays. */}
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+            <AuthorLink place="footer" className={cn(ghostLink, "tap relative font-semibold text-foreground")}>{authorName(locale)}</AuthorLink>
           </p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">

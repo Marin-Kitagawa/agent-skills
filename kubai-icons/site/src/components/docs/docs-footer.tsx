@@ -3,13 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GithubIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { AuthorLink } from "@/components/author-link";
-import { docLabel, useDocs } from "@/components/docs/docs-nav";
+import { useDocs } from "@/components/docs/docs-nav";
+import { docLabel } from "@/lib/docs-list";
 import { FeedbackLink } from "@/components/feedback-link";
 import { SkillPrompt } from "@/components/skill-prompt";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { localize } from "@/lib/i18n";
 import { useLocalize, useTr } from "@/lib/use-locale";
+import { cardLink, heading, strip } from "@/components/kit/styles";
 
 const HOME = { href: "/", label: "Kubai Icons", zh: "Kubai Icons" };
 const norm = (p: string) => p.replace(/\/$/, "") || "/";
@@ -18,7 +20,7 @@ const action = buttonVariants({
   size: "sm",
   className: "w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto",
 });
-const pagerLink = "tap relative grid gap-0.5 rounded-card border border-box-edge bg-box px-4 py-3 transition-colors hover:bg-muted/50";
+const pagerLink = cn("tap relative grid gap-0.5 p-card", cardLink);
 
 /** Closes every article: where to ask for help, then the pages on either side of this one. */
 export function DocsFooter() {
@@ -33,8 +35,8 @@ export function DocsFooter() {
   return (
     <div className="mt-12 max-w-3xl space-y-3">
       {path === "/skill" ? null : <SkillPrompt />}
-      <aside className="flex flex-col gap-3 rounded-card border border-box-edge bg-box px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5">
-        <p className="text-body">{tr("Have a question or a suggestion?", "使用中有问题或建议？")}</p>
+      <aside className={strip}>
+        <p className={heading}>{tr("Have a question or a suggestion?", "使用中有问题或建议？")}</p>
         <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
           <FeedbackLink className={action}><GithubIcon data-icon="inline-start" />{tr("Open an issue", "提交 Issue")}</FeedbackLink>
           <AuthorLink place="docs_footer" className={action}><XBrandIcon data-icon="inline-start" />{tr("Message on X", "在 X 上联系")}</AuthorLink>
@@ -43,12 +45,12 @@ export function DocsFooter() {
       <nav aria-label={tr("Previous and next pages", "上一页和下一页")} className="grid grid-cols-2 gap-3 pt-3">
         <Link href={loc(previous.href)} className={pagerLink}>
           <span className="text-caption text-muted-foreground">{previous === HOME ? tr("Home", "首页") : tr("Previous", "上一页")}</span>
-          <span className="font-medium">{docLabel(previous, tr)}</span>
+          <span className="font-semibold">{docLabel(previous, tr)}</span>
         </Link>
         {next ? (
           <Link href={loc(next.href)} className={cn(pagerLink, "col-start-2 text-end")}>
             <span className="text-caption text-muted-foreground">{tr("Next", "下一页")}</span>
-            <span className="font-medium">{docLabel(next, tr)}</span>
+            <span className="font-semibold">{docLabel(next, tr)}</span>
           </Link>
         ) : null}
       </nav>
