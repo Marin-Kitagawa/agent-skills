@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { localize, type Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
-import { box } from "@/components/kit/styles";
+import { heading } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import type { Collection } from "./collections";
 import { IndexCard, PREVIEWS } from "@/components/browser/index-parts";
@@ -13,7 +13,7 @@ export function PageSection({ title, action, className, children }: { title: str
   return (
     <section className={cn("space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-heading text-heading font-semibold">{title}</h2>
+        <h2 className={heading}>{title}</h2>
         {action}
       </div>
       {children}
@@ -21,14 +21,14 @@ export function PageSection({ title, action, className, children }: { title: str
   );
 }
 
-/** Label and value rows, such as an icon's category, motion and versions. `stackAtXl` puts each label above its value from xl, where the block sits in a side column; `bare` leaves out the border, for rows inside a card. */
-export function Facts({ rows, stackAtXl = false, bare = false }: { rows: { label: string; value: ReactNode }[]; stackAtXl?: boolean; bare?: boolean }) {
+/** Label and value rows, such as an icon's category, motion and versions. From xl, where they sit in a side column, each label goes above its value. */
+export function Facts({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   return (
-    <dl className={cn("divide-y text-body", !bare && cn("rounded-card", box))}>
+    <dl className="grid gap-gutter text-control">
       {rows.map((r) => (
-        <div key={r.label} className={cn("grid gap-1.5 px-4 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4", stackAtXl && "xl:grid-cols-1 xl:gap-1.5")}>
-          <dt className={cn("text-control text-muted-foreground sm:pt-0.5", stackAtXl && "xl:pt-0")}>{r.label}</dt>
-          <dd className="min-w-0 text-foreground/90">{r.value}</dd>
+        <div key={r.label} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-4 xl:grid-cols-1 xl:gap-2">
+          <dt className="text-caption text-muted-foreground">{r.label}</dt>
+          <dd className="min-w-0">{r.value}</dd>
         </div>
       ))}
     </dl>

@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
-import { box } from "@/components/kit/styles";
+import { card } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { PageSection } from "./ui";
 
@@ -14,7 +14,7 @@ export function Inline({ text }: { text: string }) {
   return (
     <>
       {text.split("`").map((part, i) =>
-        i % 2 ? <code key={i} className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-code [overflow-wrap:anywhere]">{part}</code> : <Fragment key={i}>{part}</Fragment>,
+        i % 2 ? <code key={i} className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-control [overflow-wrap:anywhere]">{part}</code> : <Fragment key={i}>{part}</Fragment>,
       )}
     </>
   );
@@ -31,11 +31,11 @@ export function Faq({ items, heading, className, grid = false }: { items: Qa[]; 
           mainEntity: items.map((i) => ({ "@type": "Question", name: plain(i.q), acceptedAnswer: { "@type": "Answer", text: plain(i.a) } })),
         }}
       />
-      <div className={grid ? "grid gap-3 md:grid-cols-2" : cn("divide-y rounded-card", box)}>
+      <div className={grid ? "grid gap-3 md:grid-cols-2" : cn("divide-y", card)}>
         {items.map((i) => (
-          <div key={i.q} className={cn("space-y-1.5 p-4", grid && cn("rounded-card", box))}>
-            <h3 className="!mt-0 text-body font-semibold text-foreground"><Inline text={i.q} /></h3>
-            <p className="text-body text-muted-foreground"><Inline text={i.a} /></p>
+          <div key={i.q} className={cn("space-y-1.5 p-card", grid && card)}>
+            <h3 className="text-control font-semibold"><Inline text={i.q} /></h3>
+            <p className="text-control text-muted-foreground"><Inline text={i.a} /></p>
           </div>
         ))}
       </div>

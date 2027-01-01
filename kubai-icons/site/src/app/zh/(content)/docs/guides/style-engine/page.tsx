@@ -46,7 +46,7 @@ export default function Page() {
       </table>
       <p>在 Monorepo 中可通过 <code>--dir packages/web</code> 指定子项目目录；如需更改生成文件的位置，可通过 <code>--out src/icons/kubai-line</code> 指定输出路径（文件名须保留为 <code>kubai-line</code>）。</p>
       <h2>支持范围</h2>
-      <p>命令行重绘目前面向线性图标，支持 React、Vue、Svelte、Solid 与原生 JavaScript 项目。在网页端的<Link href="/zh/icons/?style=line">图标库</Link>中切换风格后，直接复制或下载的 SVG、PNG 以及 HTML 代码片段同样会按当前所选风格输出，可直接用于 Figma 等设计工具或静态页面。分层图标、双色图标、<code>&lt;kubai-icon&gt;</code> Web Component、<code>kubai-icons-static</code> 静态包以及 Swift、Flutter、Rust、NSH、Go 软件包暂不支持风格重绘，仍保持默认造型。</p>
+      <p>命令行重绘目前面向线性图标，支持 React、Vue、Svelte、Solid、React Native 与原生 JavaScript 项目。在网页端的<Link href="/zh/icons/?style=line">图标库</Link>中切换风格后，直接复制或下载的 SVG、PNG 以及 HTML 代码片段同样会按当前所选风格输出，可直接用于 Figma 等设计工具或静态页面。分层图标、双色图标、<code>&lt;kubai-icon&gt;</code> Web Component、<code>kubai-icons-static</code> 静态包以及 Swift、Flutter、Rust、NSH、Go 软件包暂不支持风格重绘，仍保持默认造型。</p>
       <p>由于 CLI 通过静态分析按名导入来收集图标，采用 <code>import * as</code>、动态 <code>import()</code> 或 <code>line/dynamic</code> 加载的图标无法在构建前静态改写，运行时仍显示默认的圆润造型；命令执行结束后会列出涉及此类写法的文件位置，方便排查。</p>
       <h2>版本演进与反馈</h2>
       <p>风格引擎目前处于 Alpha 阶段。随着几何与视觉补偿算法持续精进，同一组参数在后续版本中的局部造型可能会有细微优化。为此引擎维护独立的版本号——在图标库中悬停或点击 alpha 标签即可查看，也会写入生成文件的头部注释，便于随时核对项目中图标对应的引擎版本。若在某个数值下发现图标造型不理想，欢迎前往 <a href="https://github.com/kubai087/kubai-icons/issues">GitHub Issues</a> 反馈。</p>

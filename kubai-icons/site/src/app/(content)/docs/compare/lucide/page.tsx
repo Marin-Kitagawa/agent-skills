@@ -10,10 +10,10 @@ export const metadata = learnMeta(HREF, "en");
 const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Outline icons drawn with a 2px stroke on a 24×24 grid"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 1,600"],
+  ["Icons", "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)", "More than 1,600"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, with any stroke width above 0. Layered: color and soft, plus badged versions", "One style, with adjustable stroke width"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color for the stroke"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
   ["License", "MIT", "ISC"],
 ];
 
@@ -43,7 +43,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Lucide</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>
@@ -51,7 +51,7 @@ export default function Page() {
       <ul>
         <li>Your interface uses thin line icons, and icons should stay quiet next to text.</li>
         <li>You need an object that only a very large set has, or many icons for niche technical topics.</li>
-        <li>You build for a framework that Kubai Icons has no package for, such as React Native or Angular. Kubai&apos;s web component covers the web ones.</li>
+        <li>You build for a framework that Kubai Icons has no package for, such as Angular or Preact. Kubai&apos;s web component works in both.</li>
         <li>You want the smallest possible markup per icon: a Lucide icon is a few stroked paths with no runtime.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>

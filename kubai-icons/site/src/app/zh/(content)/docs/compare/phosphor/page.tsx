@@ -10,10 +10,10 @@ export const metadata = learnMeta(HREF, "zh");
 const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "扁平图标，有六种字重"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，文件夹会打开", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "1,500 个以上，每个都有全部字重"],
+  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "1,500 个以上，每个都有全部字重"],
   ["变体", "线性：粗细可调，并提供 outline、line-duo、fill 和 solid-tint。分层：color 和 soft", "thin、light、regular、bold、fill 和 duotone"],
   ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "一种颜色；duotone 会加一层同色的浅色填充"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter、Rust 和 Go", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
   ["许可证", "MIT", "MIT"],
 ];
 
@@ -43,7 +43,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Phosphor</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>

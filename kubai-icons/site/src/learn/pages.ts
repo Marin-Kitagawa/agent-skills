@@ -121,8 +121,8 @@ export const GUIDES: LearnPage[] = [
     zh: "风格引擎",
     title: "Style engine: line icons from round to sharp",
     zhTitle: "风格引擎：从圆润到锐利的线性图标",
-    description: "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid or JavaScript project with one command.",
-    zhDescription: "在圆润与锐利之间自由重塑 Kubai 线性图标的转角与线条，一条命令即可同步到 React、Vue、Svelte、Solid 或 JavaScript 项目。",
+    description: "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid, React Native or JavaScript project with one command.",
+    zhDescription: "在圆润与锐利之间自由重塑 Kubai 线性图标的转角与线条，一条命令即可同步到 React、Vue、Svelte、Solid、React Native 或 JavaScript 项目。",
   },
 ];
 

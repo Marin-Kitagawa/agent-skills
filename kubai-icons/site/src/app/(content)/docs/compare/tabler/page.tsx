@@ -11,10 +11,10 @@ const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Line icons, with filled versions of some"],
   ["Grid & stroke", "Line: 24 grid, rounded strokes, any width above 0 (default 2). Two-tone: 16 grid, solid", "24 grid, rounded strokes, 2 wide by default and adjustable"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; icons are static SVG"],
-  ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 5,000 outline icons, about 1,000 of them also filled"],
+  ["Icons", "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)", "More than 5,000 outline icons, about 1,000 of them also filled"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, for every icon", "Outline, and a separate filled icon where one exists"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color for the stroke or the fill"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
   ["License", "MIT", "MIT"],
 ];
 
@@ -47,7 +47,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Tabler Icons</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>
@@ -55,7 +55,7 @@ export default function Page() {
       <ul>
         <li>You need a very wide range of objects in one line style, including niche technical and business topics.</li>
         <li>You need brand logos: Tabler has several hundred <code>brand-</code> icons, and Kubai Icons has none.</li>
-        <li>You build for a framework that Kubai Icons has no native package for, such as Angular or React Native.</li>
+        <li>You build for a framework that Kubai Icons has no native package for, such as Angular or Preact.</li>
         <li>You want an icon font, or the smallest possible markup: a Tabler icon is a few stroked paths with no runtime.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>

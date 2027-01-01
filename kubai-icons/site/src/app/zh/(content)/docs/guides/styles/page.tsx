@@ -41,6 +41,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
           <tr><td>Vue</td><td><code>kubai-icons-vue</code></td><td><code>kubai-icons-vue/duotone</code></td><td><code>kubai-icons-vue/line</code></td></tr>
           <tr><td>Svelte</td><td><code>kubai-icons-svelte</code></td><td><code>kubai-icons-svelte/duotone</code></td><td><code>kubai-icons-svelte/line</code></td></tr>
           <tr><td>Solid</td><td><code>kubai-icons-solid</code></td><td><code>kubai-icons-solid/duotone</code></td><td><code>kubai-icons-solid/line</code></td></tr>
+          <tr><td>React Native</td><td><code>kubai-icons-react-native/layered</code></td><td><code>kubai-icons-react-native/duotone</code></td><td><code>kubai-icons-react-native/line</code></td></tr>
           <tr><td>JavaScript</td><td><code>kubai-icons</code></td><td><code>kubai-icons/duotone</code></td><td><code>kubai-icons/line</code></td></tr>
           <tr><td>Web Component</td><td>不写 <code>icon-style</code></td><td><code>icon-style=&quot;duotone&quot;</code></td><td><code>icon-style=&quot;line&quot;</code></td></tr>
           <tr><td>静态 SVG</td><td><code>svg/folder.svg</code></td><td><code>svg-duotone/folder.svg</code></td><td><code>svg-line/folder.svg</code></td></tr>

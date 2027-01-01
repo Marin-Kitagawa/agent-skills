@@ -12,8 +12,8 @@ const FACTS: [string, string, string][] = [
   ["网格", "线性：24 网格，圆角描边。双色：16 网格，实心", "默认尺寸下为 24 网格，光学尺寸可在 20 到 48 之间调整"],
   ["调整方式", "线性：粗细可取大于 0 的任意值，有四种变体，都通过 props 设置", "可变字体的轴：填充、字重（100 到 700）、等级和光学尺寸"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效；轴数值之间的变化可以用 CSS 过渡实现"],
-  ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "3,000 个以上，每个都有三种风格"],
-  ["提供方式", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter、Rust 和 Go", "Google Fonts 提供的可变图标字体和 SVG 文件；各框架的封装由社区软件包提供"],
+  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "3,000 个以上，每个都有三种风格"],
+  ["提供方式", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "Google Fonts 提供的可变图标字体和 SVG 文件；各框架的封装由社区软件包提供"],
   ["许可证", "MIT", "Apache 2.0"],
 ];
 
@@ -46,7 +46,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Material Symbols</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>

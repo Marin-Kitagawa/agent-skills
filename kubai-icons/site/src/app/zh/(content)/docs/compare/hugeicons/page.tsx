@@ -11,10 +11,10 @@ const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标；免费版只有 Stroke Rounded 一种风格"],
   ["网格与描边", "线性：24 网格，圆角描边，粗细可取大于 0 的任意值（默认 2）。双色：16 网格，实心", "24 网格，圆角描边，默认粗细 1.5，可调整"],
   ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
+  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，全部免费", "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "一种颜色；Pro 版的双色风格可设置主色和辅色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter、Rust 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
   ["许可证", "MIT", "免费版为 MIT；Pro 版使用 Hugeicons 的付费许可"],
 ];
 
@@ -46,7 +46,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Hugeicons</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>
@@ -54,7 +54,7 @@ export default function Page() {
       <ul>
         <li>需要在大量不同物件上保持同一种线性风格。</li>
         <li>希望同一物件有几种画法可选：很多名称带编号，例如 <code>Home01Icon</code>、<code>Home02Icon</code>、<code>Home03Icon</code> 等。</li>
-        <li>项目使用 React Native 或 Angular，Hugeicons 有对应的软件包，Kubai Icons 没有。在网页端，Angular 也可以使用 Kubai 的 Web Component。</li>
+        <li>项目使用 Angular，Hugeicons 有对应的软件包，Kubai Icons 没有。Angular 也可以使用 Kubai 的 Web Component。</li>
         <li>已购买 Pro 版，需要同一套图标的实心、双色等其他风格。</li>
       </ul>
       <h2>适合选择 Kubai Icons 的情况</h2>

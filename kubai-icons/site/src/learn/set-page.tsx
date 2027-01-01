@@ -102,14 +102,14 @@ export function SetsIndex({ locale, style = "layered" }: { locale: Locale; style
   const t = INDEX[style];
   const sets = setsOf(style);
   return (
-    <Container className="space-y-8 pt-8 pb-section">
+    <Container className="space-y-8 pt-page pb-section">
       <PageHeader
         trail={crumbs(style, locale)}
         title={zh ? t.zhTitle : t.title}
         lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en}
         count={zh ? `${sets.length} 个合集` : `${sets.length} sets`}
         actions={
-          <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants({ variant: "outline" })}>
+          <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants()}>
             <SearchIcon data-icon="inline-start" />{zh ? "搜索全部图标" : "Search all icons"}
           </IntentLink>
         }
@@ -133,7 +133,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
   const code = `import { ${c.icons.slice(0, 6).map(pascal).join(", ")} } from "kubai-icons-react${pkg.path}";`;
   const styleName = zh ? pkg.zh : pkg.en.toLowerCase();
   return (
-    <Container className="space-y-12 pt-8 pb-section">
+    <Container className="space-y-12 pt-page pb-section">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -156,7 +156,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
                 <BookmarkIcon data-icon="inline-start" />{zh ? "全部加入收藏夹" : "Add all to my collection"}
               </a>
             )}
-            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: "outline" })}>
+            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants()}>
               <SearchIcon data-icon="inline-start" />{zh ? "在图标库中打开" : "Open in the icon browser"}
             </IntentLink>
           </>}
@@ -165,7 +165,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         <IconLinks icons={icons} locale={locale} style={style} />
       </div>
       <PageSection title={zh ? "在代码中使用" : "Use them in code"}>
-        <p className="max-w-3xl text-body text-foreground/90">
+        <p className="max-w-3xl text-body">
           {zh ? "每个图标都是独立的组件，按名称导入即可，未导入的图标不会进入打包结果。以 React 为例：" : "Each icon is its own component. Import the ones you need by name; icons you don't import stay out of the bundle. In React:"}
         </p>
         <Code code={code} lang="tsx" />

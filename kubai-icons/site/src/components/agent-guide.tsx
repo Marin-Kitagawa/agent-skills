@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CopyIcon } from "@/components/kit/ui-icons";
 import { copyText } from "@/components/copy-button";
 import { Segmented } from "@/components/kit/segmented";
-import { card } from "@/components/kit/styles";
+import { sample } from "@/components/kit/styles";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
@@ -44,7 +44,7 @@ export function AgentGuide({ className }: { className?: string }) {
       {/* Both prompts hold their space, so the panel keeps its height between them. */}
       <div className="grid *:[grid-area:1/1]">
         {(Object.keys(prompts) as Use[]).map((key) => (
-          <pre key={key} className={cn(card, "px-4 py-3.5 font-mono text-code whitespace-pre-wrap [overflow-wrap:anywhere] [unicode-bidi:plaintext]", key !== use && "invisible")}>
+          <pre key={key} className={cn(sample, "px-4 py-3.5 font-mono text-control leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] [unicode-bidi:plaintext]", key !== use && "invisible")}>
             {prompts[key]}
           </pre>
         ))}
@@ -65,7 +65,7 @@ export function AgentGuide({ className }: { className?: string }) {
         <DrawerContent>
           <DrawerBody className="flex flex-col gap-4 px-panel pt-5 pb-4">
             <div className="flex flex-col gap-1 pe-10">
-              <DrawerTitle className="font-semibold">{name}</DrawerTitle>
+              <DrawerTitle>{name}</DrawerTitle>
               <DrawerDescription>{lead}</DrawerDescription>
             </div>
             {choice}
@@ -82,7 +82,7 @@ export function AgentGuide({ className }: { className?: string }) {
       <DialogContent className="gap-0 p-0 sm:max-w-xl">
         <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="grid gap-4 p-panel [--scrollbar-ends:12px]">
           <DialogHeader>
-            <DialogTitle className="text-subheading font-semibold">{name}</DialogTitle>
+            <DialogTitle>{name}</DialogTitle>
             <DialogDescription>{lead}</DialogDescription>
           </DialogHeader>
           {choice}

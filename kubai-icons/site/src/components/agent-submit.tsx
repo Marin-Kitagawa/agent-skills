@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { submitPrompt } from "@/lib/site";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import { heading, strip } from "@/components/kit/styles";
 
 const MOBILE_XL_BUTTON = "w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto";
 
@@ -16,9 +17,9 @@ export function AgentSubmit() {
   const tr = useTr();
   const loc = useLocalize();
   return (
-    <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border border-box-edge bg-box px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <p className="text-body">
-        {tr("Hand it to an AI agent", "交给 AI / Agent")}
+    <aside className={strip}>
+      <p>
+        <span className={heading}>{tr("Hand it to an AI agent", "交给 AI / Agent")}</span>
         <DocLink href="/docs/contributing/#submit-an-icon" about={tr("Hand it to an AI agent", "交给 AI / Agent")} className="ms-3" />
       </p>
       <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">

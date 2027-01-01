@@ -10,11 +10,11 @@ export const metadata = learnMeta(HREF, "en");
 const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Outline icons with a 1.5px stroke, and solid icons"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 300"],
+  ["Icons", "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)", "More than 300"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint. Two-tone: 16-grid solid. Layered: color and soft", "24px outline, 24px solid, 20px solid and 16px solid"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color, through currentColor"],
   ["Sizing", "A size prop", "CSS classes on the SVG, such as size-6"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React and Vue, plus SVG and JSX to copy from the website"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React and Vue, plus SVG and JSX to copy from the website"],
   ["License", "MIT", "MIT"],
 ];
 
@@ -44,7 +44,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Heroicons</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>

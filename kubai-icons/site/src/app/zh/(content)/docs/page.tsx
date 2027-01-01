@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI、Flutter、Rust、Go 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
+export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、React Native、SwiftUI、Flutter、Rust、Go 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
 
 export default function Page() {
   return (
@@ -28,6 +28,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-solid</code></td><td>Solid 1.9+ 和 SolidStart</td><td><Link href="/zh/docs/solid/">Solid 包</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>原生 JavaScript 和 <code>&lt;kubai-icon&gt;</code> Web Component</td><td><Link href="/zh/docs/javascript/">JavaScript 包</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG 文件，用于 <code>&lt;img&gt;</code> 标签、设计工具和不使用 JavaScript 的页面</td><td><Link href="/zh/docs/static/">静态 SVG 包</Link></td></tr>
+              <tr><td><code>kubai-icons-react-native</code></td><td>React Native 0.79+ 和 Expo，提供全部三种风格</td><td><Link href="/zh/docs/react-native/">React Native 包</Link></td></tr>
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
               <tr><td><code>kubai_icons</code>（Flutter）</td><td>Flutter 支持的所有平台，提供全部三种风格</td><td><Link href="/zh/docs/flutter/">Flutter 包</Link></td></tr>
               <tr><td><code>kubai-icons</code>（Rust）</td><td>为任何 Rust 程序输出 SVG 画面，提供全部三种风格</td><td><Link href="/zh/docs/rust/">Rust 包</Link></td></tr>
@@ -73,7 +74,8 @@ npm install kubai-icons-vue@latest      # Vue
 npm install kubai-icons-svelte@latest   # Svelte
 npm install kubai-icons-solid@latest    # Solid
 npm install kubai-icons@latest          # JavaScript and the web component
-npm install kubai-icons-static@latest   # static SVG files`} />
+npm install kubai-icons-static@latest   # static SVG files
+npm install kubai-icons-react-native@latest   # React Native`} />
       <div className="my-5 space-y-5">
           <p>
             Swift 软件包在 Xcode 中选择 <strong>File › Packages › Update to Latest Package Versions</strong> 更新。

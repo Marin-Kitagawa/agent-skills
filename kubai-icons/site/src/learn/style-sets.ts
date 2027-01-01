@@ -27,8 +27,8 @@ const WORDS: Record<Exclude<SetStyle, "layered">, StyleWords> = {
   },
 };
 
-/** "Dashboard & …" becomes "dashboard & …"; a leading acronym such as "AI" stays. */
-const lowerFirst = (s: string) => (/^[A-Z][A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+/** "Dashboard & …" becomes "dashboard & …"; a leading acronym such as "AI" or "IoT" stays. */
+const lowerFirst = (s: string) => (/^[A-Z]\w*[A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
 
 /** A set's titles with the style's name in front. */
 const styledTitles = (c: Collection, w: StyleWords) => ({

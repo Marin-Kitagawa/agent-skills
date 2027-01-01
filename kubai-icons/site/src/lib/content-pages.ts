@@ -18,6 +18,7 @@ import * as page15 from "@/app/(content)/docs/solid/page";
 import * as page16 from "@/app/(content)/docs/mygo/page";
 import * as page17 from "@/app/(content)/docs/nsgo/page";
 import * as page18 from "@/app/(content)/docs/flutter/page";
+import * as page22 from "@/app/(content)/docs/react-native/page";
 import * as page19 from "@/app/(content)/docs/rust/page";
 import * as page21 from "@/app/(content)/docs/nsh/page";
 import * as page20 from "@/app/(content)/docs/community/page";
@@ -63,6 +64,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/mygo": page16,
   "docs/nsgo": page17,
   "docs/flutter": page18,
+  "docs/react-native": page22,
   "docs/rust": page19,
   "docs/nsh": page21,
   "docs/community": page20,
