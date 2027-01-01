@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>An agent skill that draws animated icons in one consistent style.</strong><br />
-  It comes with more than 5,600 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
+  It comes with more than 6,000 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check behind every icon in the library. With the skill installed, Claude Code, Codex or another coding agent can draw the icons a product needs in the same style. |
-| **Icon library** | More than 5,600 icons in three styles, covering over 1,550 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Icon library** | More than 6,000 icons in three styles, covering over 1,600 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Icons can be searched by name, shape or meaning, recolored and reshaped, copied as code or as a prompt for an agent, downloaded as SVG or PNG, and saved as a collection in a ZIP file. |
 
 ## Install the skill
@@ -89,7 +89,7 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
 git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
 ```
 
-Alternatively, download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it there:
+Alternatively, download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.13.0) and unzip it there:
 
 ```bash
 unzip kubai-icons-v*.zip -d ~/.claude/skills/
@@ -138,7 +138,7 @@ The skill draws in any of three styles and asks which one to use when the reques
   </picture>
 </p>
 
-The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 822 icons, of which the image shows a selection.
+The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 934 icons, of which the image shows a selection.
 
 <p align="center">
   <picture>
@@ -148,7 +148,7 @@ The skill uses the two-tone style for requests that mention "solid", "filled", "
   </picture>
 </p>
 
-The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,663 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
+The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,770 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
   <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north" />
@@ -164,6 +164,7 @@ The skill uses the line style for requests that mention "line", "outline" or "st
 | [`kubai-icons-vue`](packages/vue) | Vue 3 and Nuxt |
 | [`kubai-icons-svelte`](packages/svelte) | Svelte 5.20+ and SvelteKit |
 | [`kubai-icons-solid`](packages/solid) | Solid 1.9+ and SolidStart |
+| [`kubai-icons-react-native`](packages/react-native) | React Native 0.79+ and Expo: the layered, two-tone and line styles and their motion |
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
@@ -218,7 +219,7 @@ High-density screens show every size sharply. On 1x screens, where one CSS pixel
 
 Icons and their code can be found on the [website](https://icons.kubai.design/icons/). Guides for every package are in the [documentation](https://icons.kubai.design/docs/).
 
-**Line style.** For the line icons (`kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line` and `kubai-icons/line`), the [style engine](https://icons.kubai.design/docs/guides/style-engine/) reshapes the set anywhere from `round` (0) through `neutral` and `crisp` to `sharp` (100). Choose a look in the [icon browser](https://icons.kubai.design/icons/?style=line) and run `npx kubai-icons-style@latest sharp` in your project root to redraw the icons you import.
+**Line style.** For the line icons (`kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line`, `kubai-icons-react-native/line` and `kubai-icons/line`), the [style engine](https://icons.kubai.design/docs/guides/style-engine/) reshapes the set anywhere from `round` (0) through `neutral` and `crisp` to `sharp` (100). Choose a look in the [icon browser](https://icons.kubai.design/icons/?style=line) and run `npx kubai-icons-style@latest sharp` in your project root to redraw the icons you import.
 
 **Iconify.** The line and two-tone icons are available on Iconify as [`kubai-line`](https://icon-sets.iconify.design/kubai-line/) and [`kubai-duotone`](https://icon-sets.iconify.design/kubai-duotone/), updated after each release, and in Iconify's plugin for Figma. They are static; the packages above add the motion. The [Iconify guide](https://icons.kubai.design/docs/guides/iconify/) covers the components, Tailwind CSS, UnoCSS, the Iconify API and the Figma plugin.
 
@@ -281,9 +282,9 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 <br />
 
-Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 934 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-duotone`. To install this style alone, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-duotone`. To install this style alone, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.13.0) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-duotone-v*.zip -d ~/.claude/skills/
@@ -306,9 +307,9 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,663 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,770 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-line`. To install this style alone, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-line`. To install this style alone, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.13.0) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-line-v*.zip -d ~/.claude/skills/
@@ -394,7 +395,7 @@ Thanks to everyone who has contributed code and icons:
 - [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
 - [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
 - [@yuyinws](https://github.com/yuyinws): search by sketch on the website ([#297](https://github.com/kubai087/kubai-icons/pull/297), merged in [#333](https://github.com/kubai087/kubai-icons/pull/333))
-- [@oneo-me](https://github.com/oneo-me): support for NSGo 0.7 ([#267](https://github.com/kubai087/kubai-icons/pull/267))
+- [@oneo-me](https://github.com/oneo-me): support for NSGo 0.7 and 0.8 ([#267](https://github.com/kubai087/kubai-icons/pull/267), [#404](https://github.com/kubai087/kubai-icons/pull/404))
 - [@Visualizeit](https://github.com/Visualizeit): `trigger="auto"` for the options of a list box ([#228](https://github.com/kubai087/kubai-icons/pull/228))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))
 - [@GptsApp](https://github.com/GptsApp): finding Chrome on Windows in the skill scripts ([#46](https://github.com/kubai087/kubai-icons/pull/46))
