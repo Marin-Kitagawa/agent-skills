@@ -42,7 +42,8 @@ if (!/^[a-z0-9-]+$/.test(names.join(''))) throw new Error('Icon names are kebab-
 fs.mkdirSync(out, { recursive: true });
 
 const FIELDS = ['d', 'k', 'key', 'part', 'on', 'gap', 'occ', 'cutD', 'cut', 'cap', 'ghost', 'tf', 'sc', 'vc', 'lit', 'clip', 'tint'];
-const keep = (l) => { const o = {}; for (const k of FIELDS) if (l[k] !== undefined && l[k] !== false && l[k] !== null) o[k] = l[k]; return o; };
+// (a slash's cut is kept as it is drawn: the packages have no other use for it)
+const keep = (l) => { const o = {}; for (const k of FIELDS) if (l[k] !== undefined && l[k] !== false && l[k] !== null) o[k] = k === 'cut' ? kit.drawnCut(l) : l[k]; return o; };
 const numbered = (L) => L.map((l, i) => ({ ...l, key: l.n ?? String(i), part: l.part ?? `#${i}` }));
 
 function snapshot(icon, s) {
@@ -96,6 +97,7 @@ for (const name of names) {
   const tags = twin?.tags ?? [entry?.sf].filter(Boolean);
   const def = {
     name, zh: icon.label, key: icon.key, category, tags,
+    ...(icon.by ? { by: icon.by } : {}),
     fx: icon.fx ?? null,
     ...(icon.enter ? { enter: icon.enter } : {}),
     ...(toneOf(name, icon) ? { tone: toneOf(name, icon) } : {}),
