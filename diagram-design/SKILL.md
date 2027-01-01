@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.
+description: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid (punch card), heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.
 license: MIT
 metadata:
   version: "2.6"
@@ -12,7 +12,11 @@ Create diagrams as self-contained HTML files with inline SVG and an editorial de
 
 Fifty-four visual types. Semantic patterns describe behavior; type references describe layout.
 
-**Two script locations.** Twelve helpers ship *inside* this skill, and their commands say "from the installed skill directory": `self_check.py`, `verify_geometry.py`, `verify_problem_investigation.py`, `export_svg.py`, `export_png.py`, `export_pdf.py`, `report_issue.py`, `drawio_extract.py`, `mermaid_extract.py`, `excalidraw_extract.py`, `plantuml_extract.py`, and `mcp_server.py`, all under `scripts/`. Other helpers a reference names — the per-type `verify-*` checkers, their `test-verify-*` suites, and the `lint-*` and `build-*` helpers — live only in the **repository checkout**. Never type a bare one of those paths from a skill directory.
+**Two script locations.** The twelve helpers in the installed skill's `scripts/` directory are `self_check.py`, `verify_geometry.py`, `verify_problem_investigation.py`, `export_svg.py`, `export_png.py`, `export_pdf.py`, `report_issue.py`, `drawio_extract.py`, `mermaid_extract.py`, `excalidraw_extract.py`, `plantuml_extract.py`, and `mcp_server.py`. Run them from the installed skill directory.
+
+The per-type `verify-*` checkers, their `test-verify-*` suites, and the `lint-*` and `build-*` commands run only from the **repository checkout**.
+
+On Windows, if `python3` opens the Store or selects the wrong interpreter, use `python` (3.10+) from your active environment for these commands.
 
 ---
 
