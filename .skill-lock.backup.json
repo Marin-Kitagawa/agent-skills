@@ -53,21 +53,23 @@
       "commit": "16a0e6525bb5c6dea16b696a42ec0836fd89711c",
       "installMode": "copy",
       "installedAt": "2026-12-20T05:58:48.672Z",
+      "pluginName": "agent-reach",
       "skillFolderHash": "07cdd656cfe1216f493dfa602875c8fedc865e31",
       "skillPath": "agent_reach/skill/SKILL.md",
       "source": "Panniantong/Agent-Reach",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Panniantong/Agent-Reach.git",
-      "updatedAt": "2026-12-22T04:21:49.635Z"
+      "updatedAt": "2026-12-30T02:36:18.575Z"
     },
     "algorithmic-art": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "4aef6bcad51d058ec32b1acb9da436851863e56e",
       "skillPath": "skills/algorithmic-art/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-11-26T04:23:39.477Z"
+      "updatedAt": "2026-12-30T02:36:18.590Z"
     },
     "alphagenome": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -129,23 +131,25 @@
       "commit": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
+      "pluginName": "archify",
       "skillFolderHash": "773b39bc84f300ccfeed319abd138aac99f6ac64",
       "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-29T03:18:04.329Z"
+      "updatedAt": "2026-12-30T02:36:18.653Z"
     },
     "archify-pr": {
       "commit": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
       "installMode": "copy",
       "installedAt": "2026-12-16T13:03:58.743Z",
+      "pluginName": "archify",
       "skillFolderHash": "c61ed953709d7a2ee4334925cba581f20d243eb7",
       "skillPath": "archify-pr/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-29T03:18:05.159Z"
+      "updatedAt": "2026-12-30T02:36:18.664Z"
     },
     "astropy": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -279,22 +283,24 @@
     },
     "canvas-design": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "95095faaee2ea943e85a5d1d562fde06841e835e",
       "skillPath": "skills/canvas-design/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-11-26T04:23:39.477Z"
+      "updatedAt": "2026-12-30T02:36:18.600Z"
     },
     "card-game": {
       "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:26.828Z",
+      "pluginName": "gamedev",
       "skillFolderHash": "f65d0d04c665310eeec771960d7be876bd1d0836",
       "skillPath": "skills/genres/card-game/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-29T03:18:05.336Z"
+      "updatedAt": "2026-12-30T02:36:20.166Z"
     },
     "cellprofiler": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -525,12 +531,13 @@
       "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "taste-skill",
       "skillFolderHash": "de5b177299737cfe1239e655fc0f38251b01bd3e",
       "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "updatedAt": "2026-12-18T03:47:18.470Z"
+      "updatedAt": "2026-12-30T02:36:22.366Z"
     },
     "dhdna-profiler": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -552,15 +559,15 @@
       "updatedAt": "2026-12-12T01:51:13.214Z"
     },
     "diagram-design": {
-      "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
+      "commit": "d11bed3ec1e1da14d7c35999b493090a4f28f69a",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "f231ab0d76ce51704a9695b2935cccc5deb75f4d",
+      "skillFolderHash": "6eb50e8f281c8e3c33fef9a70b2921f80fb41ee5",
       "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-29T03:18:07.464Z"
+      "updatedAt": "2027-01-01T03:00:11.341Z"
     },
     "diffdock": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -675,8 +682,8 @@
       "sourceBaseUrl": "https://fframes.studio",
       "sourceType": "well-known",
       "sourceUrl": "https://fframes.studio/.well-known/agent-skills/fframes-video/SKILL.md",
-      "updatedAt": "2026-12-29T03:17:50.888Z",
-      "wellKnownDigest": "sha256:9ef6763efa853284cd896d0b2f57731cf6e12e41f6275e79fb4023f70a4a5e36"
+      "updatedAt": "2027-01-01T02:56:03.290Z",
+      "wellKnownDigest": "sha256:6c6b28e1eec0c776f6e43cc34af98ec8cdeae20641f1198613e452f8332394ca"
     },
     "fictiv": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -690,12 +697,13 @@
     "figma": {
       "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "a3fc04ca5681a0e1d9eb80ce4f99851ff64b550f",
       "skillPath": "skills/figma/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:13.793Z"
+      "updatedAt": "2026-12-30T02:36:23.691Z"
     },
     "find-skills": {
       "commit": "453c86879262c11330751db558240efc0ecf2867",
@@ -766,12 +774,13 @@
     },
     "frontend-design": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-11-26T04:23:39.477Z"
+      "updatedAt": "2026-12-30T02:36:18.611Z"
     },
     "game-developer": {
       "installedAt": "2026-12-02T11:20:04.566Z",
@@ -785,12 +794,13 @@
     "game-feel": {
       "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:43.038Z",
+      "pluginName": "gamedev",
       "skillFolderHash": "adb5ddb750c8bc2897c5e00dd716ea711a0bb801",
       "skillPath": "skills/disciplines/game-feel/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-29T03:18:05.348Z"
+      "updatedAt": "2026-12-30T02:36:20.178Z"
     },
     "general-video": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
@@ -909,12 +919,13 @@
       "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "mattpocock-skills",
       "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:24.656Z"
     },
     "grilling": {
       "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
@@ -938,12 +949,13 @@
     },
     "hallmark": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "hallmark",
       "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
       "skillPath": "skills/hallmark/SKILL.md",
       "source": "nutlope/hallmark",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nutlope/hallmark.git",
-      "updatedAt": "2026-11-26T04:23:39.477Z"
+      "updatedAt": "2026-12-30T02:36:24.677Z"
     },
     "high-end-visual-design": {
       "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
@@ -985,108 +997,117 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "hyperframes": {
-      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
+      "commit": "f746940e7ea5a25228d6b6e67555a53e29f0b9ae",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "2297565d930e1d9184e2a42571e37eae313d9f3d",
+      "pluginName": "hyperframes",
+      "skillFolderHash": "55748bfb37a7f7119d1e27d5843f62d4e14111f4",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-29T03:18:08.165Z"
+      "updatedAt": "2027-01-01T03:00:12.335Z"
     },
     "hyperframes-animation": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "284a8f10bb196a6087d52ff6e0e13827602d10ed",
       "skillPath": "skills/hyperframes-animation/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.689Z"
     },
     "hyperframes-audio": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "a0f60ce0e9bfc8f7b406b8f366cd899150b3f765",
       "skillPath": "skills/hyperframes-audio/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.700Z"
     },
     "hyperframes-cli": {
       "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "101f9579e27fbbc2ab59e08b54538408c19b8263",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-29T03:18:08.976Z"
+      "updatedAt": "2026-12-30T02:36:23.703Z"
     },
     "hyperframes-core": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "2585691179d4e90b29fc406fb6cac55ff30b6699",
       "skillPath": "skills/hyperframes-core/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.710Z"
     },
     "hyperframes-creative": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "9f6199a8f8cceeb215e1d97129079c80383be4eb",
       "skillPath": "skills/hyperframes-creative/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.721Z"
     },
     "hyperframes-keyframes": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "3f631bbe5e46e487c9d73af4cbc60a0cc4f48cd3",
       "skillPath": "skills/hyperframes-keyframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.729Z"
     },
     "hyperframes-registry": {
       "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "c01fe79b374506e4f65c20009332cf771989082c",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:13.899Z"
+      "updatedAt": "2026-12-30T02:36:23.713Z"
     },
     "hyperframes-studio": {
       "commit": "207c8a4daf6480d697f203784f1fd422727569e3",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "core-skills",
       "ref": "207c8a4daf6480d697f203784f1fd422727569e3",
       "skillFolderHash": "d6839000fac37b56ff86526e115074f8d7ecc2bd",
       "skillPath": "skills/hyperframes-studio/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:22.739Z"
     },
     "hypogenic": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1186,15 +1207,15 @@
       "updatedAt": "2026-12-24T03:48:15.063Z"
     },
     "kubai-icons": {
-      "commit": "f4626906cb39d9cf68f9c6803480968450e79387",
+      "commit": "3bfae2c6444eeed70632df7b8e27e55a6bfedde6",
       "installMode": "copy",
       "installedAt": "2026-12-19T03:06:59.283Z",
-      "skillFolderHash": "f4626906cb39d9cf68f9c6803480968450e79387",
+      "skillFolderHash": "3bfae2c6444eeed70632df7b8e27e55a6bfedde6",
       "skillPath": "SKILL.md",
       "source": "kubai087/kubai-icons",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kubai087/kubai-icons.git",
-      "updatedAt": "2026-12-29T03:18:17.984Z"
+      "updatedAt": "2027-01-01T03:03:02.290Z"
     },
     "lab-hardware-cad": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1352,15 +1373,16 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "media-use": {
-      "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
+      "commit": "f746940e7ea5a25228d6b6e67555a53e29f0b9ae",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "9162600e586ed07ca2fa0a1ad2dfee0444219943",
+      "pluginName": "hyperframes",
+      "skillFolderHash": "ae74bc2f38240364fecdb18eaff1a25dddb6ea01",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-29T03:18:09.756Z"
+      "updatedAt": "2027-01-01T03:00:13.200Z"
     },
     "mempalace": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -1503,6 +1525,17 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/k-dense-ai/scientific-agent-skills.git",
       "updatedAt": "2026-11-26T03:36:45.925Z"
+    },
+    "noodle": {
+      "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+      "installMode": "copy",
+      "installedAt": "2027-01-01T03:06:12.325Z",
+      "skillFolderHash": "43f7b6944cf0e55d10851ef478fb32dbec2ae068",
+      "skillPath": ".agents/skills/noodle/SKILL.md",
+      "source": "poteto/noodle",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/poteto/noodle.git",
+      "updatedAt": "2027-01-01T03:06:12.325Z"
     },
     "nwb-conversion": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2003,12 +2036,13 @@
     "remotion-to-hyperframes": {
       "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "10737f8ddd37452b52e25ba24cfba130ade59aa8",
       "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-29T03:18:12.273Z"
+      "updatedAt": "2026-12-30T02:36:23.723Z"
     },
     "requesting-code-review": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -2022,12 +2056,13 @@
     },
     "research": {
       "installedAt": "2026-12-02T11:53:39.850Z",
+      "pluginName": "mattpocock-skills",
       "skillFolderHash": "2f8f36af48796faed5c687c75bb650071631a984",
       "skillPath": "skills/engineering/research/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-02T11:53:39.850Z"
+      "updatedAt": "2026-12-30T02:36:24.667Z"
     },
     "research-grants": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2062,33 +2097,35 @@
       "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "9d98b08e15344707d7022ba51c35a32afa22f203",
       "skillPath": "skills/reverse-any-video/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:14.055Z"
+      "updatedAt": "2026-12-30T02:36:23.732Z"
     },
     "reverse-engineer-anything": {
-      "commit": "be0fa3bdab7a9db490bc1abb3423768e30b725c7",
+      "commit": "ec47190da03da0f7022cb23c2f8bcf3c95c120a9",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
-      "skillFolderHash": "bd0a91119ab4764cac33e9e18252b887284fc473",
+      "skillFolderHash": "d22fe1f957c6439e0b11b214e481c8a47b4eadc4",
       "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
       "source": "morluto/rea",
       "sourceType": "github",
       "sourceUrl": "https://github.com/morluto/rea.git",
-      "updatedAt": "2026-12-29T03:18:19.008Z"
+      "updatedAt": "2026-12-31T16:05:49.072Z"
     },
     "router": {
       "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:11.107Z",
+      "pluginName": "gamedev",
       "skillFolderHash": "104050cc77118fc14058989a0a54acebd6fef069",
       "skillPath": "router/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-29T03:18:05.364Z"
+      "updatedAt": "2026-12-30T02:36:20.188Z"
     },
     "rowan": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2100,15 +2137,15 @@
       "updatedAt": "2026-11-26T03:36:45.925Z"
     },
     "rust-anything": {
-      "commit": "c4ad38a26e3771751c878139c6ba3a62e093d43b",
+      "commit": "5c93a37715144c1d4d3118708d57c91214abbec1",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:50:18.093Z",
-      "skillFolderHash": "e3d7df4b7cf3226be50606745ecca256a261e67f",
+      "skillFolderHash": "42b70a63a46d6e9533b902d5e81796155e88c61c",
       "skillPath": "skills/rust-anything/SKILL.md",
       "source": "erkamyaman/rust-anything",
       "sourceType": "github",
       "sourceUrl": "https://github.com/erkamyaman/rust-anything.git",
-      "updatedAt": "2026-12-29T03:18:19.785Z"
+      "updatedAt": "2027-01-01T03:03:03.800Z"
     },
     "sap-extension-creator": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2277,12 +2314,13 @@
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
       "skillPath": "skills/skill-creator/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-12-16T12:48:56.003Z"
+      "updatedAt": "2026-12-30T02:36:18.620Z"
     },
     "sleek-design-mobile-apps": {
       "commit": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
@@ -2309,12 +2347,13 @@
       "commit": "368cc09054650d2027cf3bfdf539c83ce23a1fa2",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "b6eff9a7e087a4b6e259cdeebe204dbd6ba2d8fd",
       "skillPath": "skills/slideshow/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-22T01:55:14.066Z"
+      "updatedAt": "2026-12-30T02:36:23.742Z"
     },
     "stable-baselines3": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2356,12 +2395,13 @@
       "commit": "3deabdbf5b1e0cb2cffa74d4053546c803ac6c66",
       "installMode": "copy",
       "installedAt": "2026-12-16T12:48:56.003Z",
+      "pluginName": "hyperframes",
       "skillFolderHash": "1a9209ede29127a8c6215de8aa8ed6596ebde570",
       "skillPath": "skills/style-sampling/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-25T02:43:55.086Z"
+      "updatedAt": "2026-12-30T02:36:23.754Z"
     },
     "subagent-driven-development": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
@@ -2433,32 +2473,35 @@
     },
     "theme-factory": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "e05534d132fb1b21f9917840874758e30f0a9b1a",
       "skillPath": "skills/theme-factory/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-11-26T04:23:39.477Z"
+      "updatedAt": "2026-12-30T02:36:18.632Z"
     },
     "threejs-materials-lighting": {
       "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:38.081Z",
+      "pluginName": "gamedev",
       "skillFolderHash": "7fbe76ea409296e11e5cddfef22762e397636857",
       "skillPath": "skills/web-engines/threejs-materials-lighting/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-29T03:18:05.380Z"
+      "updatedAt": "2026-12-30T02:36:20.199Z"
     },
     "threejs-scene-setup": {
       "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
       "installedAt": "2026-12-02T11:20:32.599Z",
+      "pluginName": "gamedev",
       "skillFolderHash": "783acf98f3042f562c78da95848e24f197e0464f",
       "skillPath": "skills/web-engines/threejs-scene-setup/SKILL.md",
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-      "updatedAt": "2026-12-29T03:18:06.479Z"
+      "updatedAt": "2026-12-30T02:36:20.209Z"
     },
     "tiledbvcf": {
       "installedAt": "2026-11-26T03:36:45.925Z",
@@ -2620,12 +2663,13 @@
     },
     "web-artifacts-builder": {
       "installedAt": "2026-11-26T03:36:45.925Z",
+      "pluginName": "example-skills",
       "skillFolderHash": "821b94f16c123d5f12e4e72eda9f7a162e2698f6",
       "skillPath": "skills/web-artifacts-builder/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-11-26T03:36:45.925Z"
+      "updatedAt": "2026-12-30T02:36:18.642Z"
     },
     "web-design-guidelines": {
       "installedAt": "2026-11-26T03:36:45.925Z",
