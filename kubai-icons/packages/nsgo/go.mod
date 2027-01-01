@@ -2,7 +2,7 @@ module github.com/kubai087/kubai-icons/packages/nsgo
 
 go 1.27.5
 
-require github.com/nsgo-dev/nsgo v0.7.0
+require github.com/nsgo-dev/nsgo v0.8.0
 
 require (
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect

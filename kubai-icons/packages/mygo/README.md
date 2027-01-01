@@ -7,7 +7,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,168 layered, 1,663 line and 822 two-tone, for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
+The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,352 layered, 1,770 line and 934 two-tone, for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
 
 ![Icons playing their hover motion, drawn by MyGo](assets/motion.gif)
 
@@ -65,7 +65,7 @@ Unused icons are left out of the executable. A base icon and its composites shar
 
 ## Line and two-tone icons
 
-The `line` and `duotone` packages hold the 1,663 line icons and 822 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
+The `line` and `duotone` packages hold the 1,770 line icons and 934 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
 
 ```go
 import (

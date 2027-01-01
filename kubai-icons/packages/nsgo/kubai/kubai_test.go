@@ -83,7 +83,14 @@ func drawing(app *nsgotest.App) string {
 	var sb strings.Builder
 	var visit func(v *nsgotest.View)
 	visit = func(v *nsgotest.View) {
-		sb.WriteString(fmt.Sprint(v.Ops))
+		for i := range v.Ops {
+			op := &v.Ops[i]
+			fmt.Fprint(&sb, *op, v.Drawing.OpText(op))
+			// An op names its gradient by its place in the drawing, which says nothing of its colours.
+			if g := v.Drawing.OpGradient(op); g != nil {
+				fmt.Fprint(&sb, *g)
+			}
+		}
 		for _, c := range v.Children {
 			visit(c)
 		}
@@ -103,7 +110,7 @@ func page(o kubai.Options) func(*core.Scope) core.Node {
 func TestHoverMoves(t *testing.T) {
 	app := nsgotest.Start(t, page(kubai.Options{Size: 48}), nsgotest.Size(80, 80))
 	rest := drawing(app)
-	if rest == "[]" {
+	if rest == "" {
 		t.Fatal("the icon draws nothing")
 	}
 	app.Hover("id:icon")
@@ -220,5 +227,30 @@ func TestHighlight(t *testing.T) {
 	}
 	if lit < len(all.Entries)*99/100 {
 		t.Fatalf("%d of %d icons have the highlight", lit, len(all.Entries))
+	}
+}
+
+// Theme colours draw as the literal colours they are in the theme shown, and follow it as it changes.
+func TestThemeColors(t *testing.T) {
+	palette := func(dark bool) core.Palette {
+		var p core.Palette
+		nsgotest.Start(t, func(cx *core.Scope) core.Node { p = cx.Palette(); return core.View{} }, nsgotest.Environment(core.Environment{Dark: dark}))
+		return p
+	}
+	show := func(accent, badge core.Color, dark bool) *nsgotest.App {
+		return nsgotest.Start(t, func(*core.Scope) core.Node {
+			return kubai.FolderPlus().View(kubai.Options{Size: 48, ColorFunc: func() core.Color { return accent }, BadgeColor: badge, TestID: "icon"})
+		}, nsgotest.Size(80, 80), nsgotest.Environment(core.Environment{Dark: dark}))
+	}
+	light, dark := palette(false), palette(true)
+	app := show(core.ColorText, core.ColorDanger, false)
+	rest := drawing(app)
+	if rest != drawing(show(light.Text, light.Danger, false)) {
+		t.Fatal("the icon is not in the light theme's colours")
+	}
+	app.SetEnvironment(core.Environment{Dark: true})
+	app.Advance(kubai.Motion)
+	if got := drawing(app); got == rest || got != drawing(show(dark.Text, dark.Danger, true)) {
+		t.Fatal("the icon did not follow the theme to its dark colours")
 	}
 }

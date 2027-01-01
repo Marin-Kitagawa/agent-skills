@@ -32,7 +32,7 @@ const (
 type Options struct {
 	// Size is the side of the icon's canvas in points; 24 when 0. The shadow reaches a little past it.
 	Size core.Points
-	// Color is the accent every colour of the icon derives from; DefaultColor when zero. ColorFunc, when set, is followed instead.
+	// Color is the accent every colour of the icon derives from; DefaultColor when zero. ColorFunc, when set, is followed instead. Either may be a theme colour such as core.ColorAccent, which View follows as the theme changes.
 	Color     core.Color
 	ColorFunc func() core.Color
 	// Variant is Color or Soft.
@@ -225,7 +225,8 @@ func (ic *Icon) track(v float64, active float64, out bool) pose {
 	return pick.at(v)
 }
 
-func (ic *Icon) paint(o Options) paint {
+// accent is the accent o asks for, a theme colour not yet resolved.
+func (o Options) accent() core.Color {
 	accent := o.Color
 	if o.ColorFunc != nil {
 		accent = o.ColorFunc()
@@ -233,6 +234,18 @@ func (ic *Icon) paint(o Options) paint {
 	if accent == 0 {
 		accent = DefaultColor
 	}
+	return accent
+}
+
+// resolved is o with its colours, ColorFunc's included, as the literal ones they are in cx's theme.
+func (o Options) resolved(cx *core.Scope) Options {
+	o.Color, o.ColorFunc = cx.ResolveColor(o.accent()), nil
+	o.BadgeColor = cx.ResolveColor(o.BadgeColor)
+	return o
+}
+
+// paint takes literal colours: a theme colour's channels are unknown until resolved gives them.
+func (ic *Icon) paint(o Options) paint {
 	badge := ""
 	switch {
 	case o.SemanticBadge && ic.tone != "":
@@ -240,10 +253,10 @@ func (ic *Icon) paint(o Options) paint {
 	case o.BadgeColor != 0:
 		badge = colorRGB(o.BadgeColor).hex()
 	}
-	return newPaint(colorRGB(accent), o.Variant == Soft, badge)
+	return newPaint(colorRGB(o.accent()), o.Variant == Soft, badge)
 }
 
-// SVG returns the icon as an SVG in its own colours, at rest or at the end of its hover, without the shadow: for core.SVGView, a canvas, a menu or a tray icon. Its viewBox has room for the shadow round the 31-unit canvas, so the artwork fills about 86% of it. o.Active, when set, is read once.
+// SVG returns the icon as an SVG in its own colours, at rest or at the end of its hover, without the shadow: for core.SVGView, a canvas, a menu or a tray icon. Its viewBox has room for the shadow round the 31-unit canvas, so the artwork fills about 86% of it. o.Active, when set, is read once. Its colours must be literal: pass a theme colour through core.Scope.ResolveColor first.
 func (ic *Icon) SVG(o Options, hovered bool) *core.SVG {
 	v, a := 0.0, 0.0
 	if hovered {
@@ -314,6 +327,7 @@ func (ic *Icon) View(o Options) core.Node {
 		})
 
 		box := side * unit
+		paint := func() paint { return ic.paint(o.resolved(cx)) }
 		// The icon is drawn as a stack of its layers, each in a view of its own, so that the canvas casts each shadowed layer's shadow over the layers below it, as upstream casts the shadow of each part it marks.
 		place := core.Style{Position: core.Absolute, Left: core.Pt(-pad * unit), Top: core.Pt(-pad * unit),
 			Width: core.Pt(box), Height: core.Pt(box), PointerEvents: core.PointerEventsNone}
@@ -322,7 +336,7 @@ func (ic *Icon) View(o Options) core.Node {
 			v := core.SVGView{
 				SVGFunc: func() *core.SVG {
 					s := pose.Get()
-					return ic.layer(ic.paint(o), s.v, s.a, s.out, i)
+					return ic.layer(paint(), s.v, s.a, s.out, i)
 				},
 				Style: place,
 			}
@@ -331,7 +345,7 @@ func (ic *Icon) View(o Options) core.Node {
 					if o.NoShadow {
 						return core.Style{}
 					}
-					return shadowStyle(ic.paint(o), unit)
+					return shadowStyle(paint(), unit)
 				}
 			}
 			if i == 0 {

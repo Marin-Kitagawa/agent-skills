@@ -2,8 +2,10 @@ package line
 
 import (
 	"bytes"
+	"fmt"
 	"github.com/kubai087/kubai-icons/packages/nsgo/internal/flat"
 	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/nsgo/nsgotest"
 	"testing"
 	"time"
 )
@@ -52,5 +54,39 @@ func TestCatalog(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// Theme colors draw as the literal colors they are in the theme shown, and follow it as it changes, at rest and while the icon moves.
+func TestThemeColors(t *testing.T) {
+	palette := func(dark bool) core.Palette {
+		var p core.Palette
+		nsgotest.Start(t, func(cx *core.Scope) core.Node { p = cx.Palette(); return core.View{} }, nsgotest.Environment(core.Environment{Dark: dark}))
+		return p
+	}
+	show := func(ink, fill core.Color, dark bool) *nsgotest.App {
+		return nsgotest.Start(t, func(*core.Scope) core.Node {
+			return Camera().View(Options{Size: 48, Variant: SolidTint, Color: ink, FillColor: fill, TestID: "icon"})
+		}, nsgotest.Size(80, 80), nsgotest.Environment(core.Environment{Dark: dark}))
+	}
+	drawing := func(app *nsgotest.App) string { return fmt.Sprint(app.Find("id:icon").Children[0].Ops) }
+	light, dark := palette(false), palette(true)
+	app := show(core.ColorText, core.ColorAccent, false)
+	rest := drawing(app)
+	if rest == "[]" || rest != drawing(show(light.Text, light.Accent, false)) {
+		t.Fatal("the icon is not in the light theme's colors")
+	}
+	app.SetEnvironment(core.Environment{Dark: true})
+	app.Advance(0)
+	want := show(dark.Text, dark.Accent, true)
+	if got := drawing(app); got == rest || got != drawing(want) {
+		t.Fatal("the icon did not follow the theme to its dark colors")
+	}
+	for _, a := range []*nsgotest.App{app, want} {
+		a.Hover("id:icon")
+		a.Advance(175 * time.Millisecond)
+	}
+	if drawing(app) != drawing(want) {
+		t.Fatal("the moving icon is not in the dark theme's colors")
 	}
 }

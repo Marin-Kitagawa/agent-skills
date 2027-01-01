@@ -5,7 +5,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,168 layered, 1,663 line and 822 two-tone, for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
+The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,352 layered, 1,770 line and 934 two-tone, for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
 
 It shares its generator and the core of its runtime with [Kubai Icons for MyGo](../mygo), written by [@houko](https://github.com/houko). The line and two-tone packages were written by [@Peek-A-Booo](https://github.com/Peek-A-Booo) (Ethan), who ported the library's motion code to Go ([#243](https://github.com/kubai087/kubai-icons/pull/243)).
 
@@ -15,7 +15,7 @@ It shares its generator and the core of its runtime with [Kubai Icons for MyGo](
 go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest
 ```
 
-Requires Go 1.27.5 and NSGo v0.7.0 or later. The module's versions are those of the npm packages (tags `packages/nsgo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release.
+Requires Go 1.27.5 and NSGo v0.8.0 or later. The module's versions are those of the npm packages (tags `packages/nsgo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release.
 
 ## Use
 
@@ -42,7 +42,7 @@ Names follow the icons' ids in MixedCaps: `folder-plus` is `FolderPlus`, `wifi-o
 | Field | Effect |
 |---|---|
 | `Size` | Side of the icon's canvas in points, 24 by default. The shadow reaches a little past it without taking space in the layout. |
-| `Color`, `ColorFunc` | The accent every colour of the icon derives from, `kubai.DefaultColor` (#5393FF) by default. `ColorFunc` is followed as it changes, for a theme. |
+| `Color`, `ColorFunc` | The accent every colour of the icon derives from, `kubai.DefaultColor` (#5393FF) by default. `ColorFunc` is followed as it changes. Either may be a theme color such as `core.ColorAccent`, which `View` follows as the theme changes. |
 | `Variant` | `kubai.Color`, or `kubai.Soft` for the clear look. |
 | `BadgeColor`, `SemanticBadge` | Ink of a corner badge's disc, or each badge's own colour: green for add, red for remove. |
 | `Hovered` | A function the motion follows as if hovered, so a parent can drive it, such as a button the mouse is over. |
@@ -52,13 +52,13 @@ Names follow the icons' ids in MixedCaps: `folder-plus` is `FolderPlus`, `wifi-o
 | `Label` | Names the icon for assistive technology; without one it is a decoration. |
 | `TestID` | Names the icon's view for `nsgotest`. |
 
-The motion steps on the display's frames and jumps straight to its end when the system asks for less motion. For a canvas, a menu or a tray icon, `Icon.SVG(options, hovered)` returns a `*core.SVG` of the rest pose or the end of the hover, without the shadow.
+The motion steps on the display's frames and jumps straight to its end when the system asks for less motion. For a canvas, a menu or a tray icon, `Icon.SVG(options, hovered)` returns a `*core.SVG` of the rest pose or the end of the hover, without the shadow. It takes literal colors only: pass a theme color through `cx.ResolveColor` first.
 
 Unused icons are left out of the executable. A base icon and its composites share one compressed blob, decoded the first time one of them is shown. Package `all` lists every icon by name for galleries and pickers; importing it keeps all of them.
 
 ## Line and two-tone icons
 
-The `line` and `duotone` packages hold the 1,663 line icons and 822 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
+The `line` and `duotone` packages hold the 1,770 line icons and 934 two-tone icons. They work like `kubai`: each icon is a function named as on the website, and `View` plays its motion on hover.
 
 ```go
 import (

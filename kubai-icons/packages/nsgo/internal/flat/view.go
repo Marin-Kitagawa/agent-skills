@@ -18,6 +18,7 @@ func rgb(c color) (int, int, int) {
 
 func hex(c color) string { r, g, b := rgb(c); return fmt.Sprintf("#%02X%02X%02X", r, g, b) }
 
+// Options says how an icon is shown. View takes theme colors such as core.ColorAccent and follows them as the theme changes; SVG takes literal ones.
 type Options struct {
 	Size core.Points
 	// Color is a line icon's lines (black by default) or a two-tone icon's accent (#5A76F2 by default).
@@ -41,6 +42,15 @@ type Options struct {
 	Label, TestID string
 }
 
+// resolved is o with its colors as the literal ones they are in cx's theme.
+func (o Options) resolved(cx *core.Scope) Options {
+	for _, c := range []*core.Color{&o.Color, &o.Light, &o.FillColor, &o.BadgeColor} {
+		*c = cx.ResolveColor(*c)
+	}
+	return o
+}
+
+// SVG returns the icon at rest or in its hover pose. The colors of o must be literal: pass a theme color through core.Scope.ResolveColor first.
 func (ic *Icon) SVG(o Options, hovered bool) *core.SVG {
 	var p Player
 	p.Set(ic, o.variant(), o.StrokeWidth, hovered, true, time.Time{})
@@ -54,8 +64,8 @@ func (ic *Icon) View(o Options) core.Node {
 			size = 24
 		}
 		mouse := core.NewSignal(cx, false)
-		shown := core.NewSignal(cx, ic.SVG(o, false))
-		paint := ic.paint(o)
+		shown := core.NewSignal(cx, core.Untracked(cx, func() *core.SVG { return ic.SVG(o.resolved(cx), false) }))
+		var paint Paint
 		var p Player
 		var stop func()
 		var step func(time.Time)
@@ -69,6 +79,7 @@ func (ic *Icon) View(o Options) core.Node {
 		}
 		cx.Effect(func() {
 			on := (!o.Still && mouse.Get()) || (o.Hovered != nil && o.Hovered())
+			paint = ic.paint(o.resolved(cx))
 			now := cx.Now()
 			p.Set(ic, o.variant(), o.StrokeWidth, on, cx.Env().ReduceMotion(), now)
 			if stop != nil {
