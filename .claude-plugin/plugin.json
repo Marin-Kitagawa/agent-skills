@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A curated collection of versioned agent skills spanning research, engineering, design, game development, and media production.",
   "author": {
     "name": "Marin Kitagawa",
@@ -172,6 +172,7 @@
     "./neuropixels-analysis",
     "./nextflow",
     "./nmrglue",
+    "./noodle",
     "./nwb-conversion",
     "./officeCLI",
     "./omero-integration",

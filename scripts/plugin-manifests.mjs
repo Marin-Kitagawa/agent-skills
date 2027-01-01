@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
 const pluginDir = path.join(root, ".claude-plugin");
 const pluginName = "agent-skills";
-const version = "1.0.0";
+const version = "1.1.0";
 const description =
   "A curated collection of versioned agent skills spanning research, engineering, design, game development, and media production.";
 
