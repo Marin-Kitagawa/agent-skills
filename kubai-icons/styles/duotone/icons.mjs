@@ -2419,10 +2419,10 @@ Object.assign(ICONS, {
   'search-sparkle': badge(ICONS.search, 'sparkle', { drop: [2], label: 'AI 搜索' }),
   'image-sparkle': badge(ICONS.image, 'sparkle', { drop: [2], label: 'AI 生成图片' }),
   'bell-off': badge(ICONS.bell, 'off', { label: '免打扰' }),
-  'eye-off': badge(ICONS.eye, 'off', { label: '隐藏' }),
+  'eye-off': badge(ICONS.eye, 'off', { half: 5.25, label: '隐藏' }),
   'zoom-in': badge(ICONS.search, 'plus', { at: [6.75, 6.75], drop: [2], label: '放大' }),
   'zoom-out': badge(ICONS.search, 'minus', { at: [6.75, 6.75], drop: [2], label: '缩小' }),
-  unlink: badge(ICONS.link, 'off', { drop: [1], label: '取消链接' })
+  unlink: badge(ICONS.link, 'off', { half: 5, drop: [1], label: '取消链接' })
 });
 
 // Batch: home and tools
@@ -6388,7 +6388,7 @@ Object.assign(ICONS, {
       L(circ(8, 10.75, 1.125))
     ]
   },
-  'shield-off': badge(ICONS.shield, 'off', { drop: [1], label: '防护关闭' }),
+  'shield-off': badge(ICONS.shield, 'off', { half: 6.25, drop: [1], label: '防护关闭' }),
   'shield-plus': badge(ICONS.shield, 'plus', { at: [8, 7.5], drop: [1], label: '添加防护' }),
   'shield-x': badge(ICONS.shield, 'x', { at: [8, 7.5], drop: [1], label: '防护失败' }),
   'shield-user': {
@@ -6608,7 +6608,7 @@ Object.assign(ICONS, {
       L('M6.25 10L9.75 13.5M9.75 10L6.25 13.5', { sw: K, gap: W, part: 'mark' })
     ]
   },
-  'cloud-off': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'off', { label: '云同步关闭' }),
+  'cloud-off': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'off', { half: 5.75, label: '云同步关闭' }),
   'cloud-alert': {
     label: '同步异常',
     key: 'wide',
@@ -7449,7 +7449,7 @@ Object.assign(ICONS, {
     ]
   },
   'wifi-off': {
-    ...badge(ICONS.wifi, 'off', { label: '网络断开' }),
+    ...badge(ICONS.wifi, 'off', { half: 5.75, label: '网络断开' }),
     allow: { size: '斜线切下的是内圈信号带的一端，属于整条信号带，不是单独的小标记' }
   },
   'action-camera': {
@@ -7660,8 +7660,8 @@ Object.assign(ICONS, {
       L(polygon([[6.18, 4.5], [11.65, 8], [6.18, 11.5]], 1))
     ]
   },
-  'video-off': badge(ICONS.video, 'off', { label: '关闭摄像' }),
-  'image-off': badge(ICONS.image, 'off', { label: '无图片' }),
+  'video-off': badge(ICONS.video, 'off', { half: 6.25, label: '关闭摄像' }),
+  'image-off': badge(ICONS.image, 'off', { half: 6.25, label: '无图片' }),
   'image-plus': badge(ICONS.image, 'plus', { drop: [2], label: '添加图片' }),
   camcorder: {
     label: '摄像机',
@@ -7768,7 +7768,7 @@ const xform = (d, k, deg, tx, ty, ox = 8, oy = 8) => {
 // to two tongues, a tall one leaning left and a short one at the right, with a dip between them.
 // The foot is traced as many short sides, so the whole flame is one outline whose tips and dip
 // are rounded by polygon.
-const FLAME = (() => {
+const flameAt = (k = 1, x0 = 0, y0 = 0) => {
   const c = [8, 10], rad = 5, T1 = [6.4, 0.25], V = [9.4, 5.1], T2 = [12.9, 2.9];
   // The angle of the point where a line from P touches the circle: s = 1 on the far side going
   // clockwise from P's direction, s = -1 going anticlockwise.
@@ -7783,8 +7783,9 @@ const FLAME = (() => {
     const a = aR + ((aL - aR) * i) / n;
     pts.push([f3(c[0] + rad * Math.cos(a)), f3(c[1] + rad * Math.sin(a)), 0]);
   }
-  return polygon(pts.map(([x, y]) => [x, y]), pts.map((p) => p[2]));
-})();
+  return polygon(pts.map(([x, y]) => (k === 1 ? [x, y] : [f3(x0 + x * k), f3(y0 + y * k)])), pts.map((p) => (k === 1 ? p[2] : p[2] && Math.max(0.5, p[2] * k))));
+};
+const FLAME = flameAt();
 // heart's outline, its tip at (8, 14).
 const D5_HEART = 'M8 3.354A4 4 0 0 1 14.695 7.531A12 12 0 0 1 8.511 13.891A1.25 1.25 0 0 1 7.489 13.891A12 12 0 0 1 1.305 7.531A4 4 0 0 1 8 3.354Z';
 Object.assign(ICONS, {
@@ -8271,7 +8272,7 @@ Object.assign(ICONS, {
 // Variants of icons drawn in this block.
 Object.assign(ICONS, {
   // The slash runs through the wedge, so the wedge is left out (GUIDE 12).
-  'timer-off': badge(ICONS.timer, 'off', { drop: [2], label: '计时关闭' })
+  'timer-off': badge(ICONS.timer, 'off', { half: 5.75, drop: [2], label: '计时关闭' })
 });
 
 // Group D6 of the 2026-11 batch.
@@ -9533,6 +9534,1193 @@ Object.assign(ICONS, {
       L(circ(5.25, 10.75, 0.875)),
       L(circ(8, 10.75, 0.875)),
       L(circ(10.75, 10.75, 0.875))
+    ]
+  }
+});
+
+// Internet of things: the idea itself, a plain connected device, and the devices of a smart home.
+// The signal is smart-bulb's, a dot and two arcs a gap apart, centred on (x, y).
+const iotWave = (x, y, rad, a, sw = D) => L(arcD(x, y, rad, -90 - a, -90 + a), { sw });
+const at45 = (rad, deg) => [f3(8 + rad * Math.cos((deg * Math.PI) / 180)), f3(8 + rad * Math.sin((deg * Math.PI) / 180))];
+
+Object.assign(ICONS, {
+  iot: {
+    label: '物联网',
+    key: 'circle',
+    layers: [
+      // Four blue things on the edge of one light disc, each cutting a gap of W round itself, and
+      // a blue wireless signal in the middle. One layer per thing.
+      L(circ(8, 8, 7), Bt),
+      ...[-135, -45, 45, 135].map((a) => L(circ(...at45(5.75, a), 1.5), { gap: W })),
+      L(circ(8, 11.25, 1.125)),
+      iotWave(8, 11.25, 2.75, 42),
+      iotWave(8, 11.25, 5, 30)
+    ]
+  },
+  'iot-device': {
+    label: '物联网设备',
+    key: 'square',
+    layers: [
+      // A light device with a blue status light, and two blue arcs of signal round its top right
+      // corner, concentric with it and a gap of 1 apart.
+      L(rr(2, 7, 7, 7, M), Bt),
+      L(circ(5.5, 10.5, 1.25)),
+      L(arcD(7, 9, 3.75, -90, 0), { sw: K }),
+      L(arcD(7, 9, 6.25, -90, 0), { sw: K })
+    ]
+  },
+  'smart-home': {
+    label: '智能家居',
+    key: 'square',
+    layers: [
+      // home's light house with a blue wireless signal in place of the door.
+      L(polygon([[8, 1.38], [14, 7.38], [14, 14], [2, 14], [2, 7.38]], [1.5, 1, M, M, 1]), Bt),
+      L(circ(8, 11, 1.125)),
+      iotWave(8, 11, 2.75, 42),
+      iotWave(8, 11, 5, 36)
+    ]
+  },
+  'iot-cloud': {
+    label: '设备上云',
+    key: 'live',
+    layers: [
+      // A light cloud and, one gap below it, a blue line that branches to three blue devices.
+      L(circ(6.75, 4.75, 3.75) + rr(2, 3.75, 12, 4.75, 2.375), Bt),
+      L('M8 10.125V13.25M2.75 13.25V12.5A1 1 0 0 1 3.75 11.5H12.25A1 1 0 0 1 13.25 12.5V13.25', { sw: D, part: 'net' }),
+      L(circ(2.75, 13.25, 1.75), { part: 'net' }),
+      L(circ(8, 13.25, 1.75), { part: 'net' }),
+      L(circ(13.25, 13.25, 1.75), { part: 'net' })
+    ]
+  },
+  'iot-module': {
+    label: '物联网模组',
+    key: 'landscape',
+    layers: [
+      // A light chip with three blue pins a gap of 1 off each side, and a blue wireless signal
+      // on its face.
+      L([4.25, 8, 11.75].map((y) => pill(1, y - 0.625, 1.5, D) + pill(13.5, y - 0.625, 1.5, D)).join('')),
+      L(rr(3.5, 2, 9, 12, M), Bt),
+      L(circ(8, 10.75, 1.125)),
+      iotWave(8, 10.75, 2.75, 40),
+      iotWave(8, 10.75, 5, 28)
+    ]
+  }
+});
+
+// Sound or signal to one side of (x, y): arcs of the given radii, a degrees to each side of right
+// (dir 0) or left (dir 180).
+const iotSide = (x, y, radii, a, dir = 0) => radii.map((rad) => L(arcD(x, y, rad, dir - a, dir + a), { sw: K }));
+// flame's outline (centre 8, 7.75) at scale k, centred on (cx, cy); its tips keep a radius of 0.5.
+const iotFlame = (cx, cy, k) => flameAt(k, cx - 8 * k, cy - 7.75 * k);
+
+Object.assign(ICONS, {
+  'motion-sensor': {
+    label: '人体传感器',
+    key: 'landscape',
+    layers: [
+      // A light ball with a blue eye on a blue foot, one gap below it, and two blue arcs of
+      // sensing to the right, concentric with the ball and a gap of 1 apart.
+      L(circ(5.5, 6.5, 4.5), Bt),
+      L(circ(5.5, 6.5, 1.75)),
+      L(rr(2.5, 12, 6, 2, [0.75, 0.75, 0.75, 0.75])),
+      ...iotSide(5.5, 6.5, [6.25, 8.75], 25)
+    ]
+  },
+  'door-sensor': {
+    label: '门窗传感器',
+    key: 'live',
+    layers: [
+      // A light door with a blue sensor near its top right and a blue handle, and two blue arcs of
+      // signal off its edge.
+      L(rr(1, 1, 8.5, 14, M), Bt),
+      L(rr(5.5, 3, 2, 4, 0.75)),
+      L(pill(4.5, 9.5, 3, D)),
+      ...iotSide(6.85, 5, [4.9, 7.4], 26)
+    ]
+  },
+  'water-leak-sensor': {
+    label: '水浸传感器',
+    key: 'square',
+    layers: [
+      // A blue drop (its point is what makes it a drop) one gap above a low light sensor, with a
+      // blue arc of alarm on each side.
+      L(rr(2, 10, 12, 4, r), Bt),
+      L(dropPath(6.25, 2.75, 1.6, 0.5)),
+      ...iotSide(8, 6, [4.75], 29.3),
+      ...iotSide(8, 6, [4.75], 29.3, 180)
+    ]
+  },
+  'gas-detector': {
+    label: '燃气报警器',
+    key: 'landscape',
+    layers: [
+      // A light alarm with a blue flame on its face and a blue arc of alarm on each side.
+      L(rr(4, 2, 8, 12, M), Bt),
+      L(iotFlame(8, 8, 0.45)),
+      ...iotSide(8, 8, [6.25], 23),
+      ...iotSide(8, 8, [6.25], 23, 180)
+    ]
+  },
+  'air-quality-monitor': {
+    label: '空气检测仪',
+    key: 'square',
+    layers: [
+      // A light monitor with two blue streams of air on its face, each curling round at its end.
+      L(rr(2, 2, 12, 12, R), Bt),
+      L('M4.5 7H10.25A1.25 1.25 0 1 0 9 5.75', { sw: D }),
+      L('M4.5 9.25H10.375A1.125 1.125 0 1 1 9.25 10.375', { sw: D })
+    ]
+  },
+  'smart-hub': {
+    label: '智能网关',
+    key: 'wide',
+    layers: [
+      // A round light hub seen from above with a blue ring of light, and a blue arc of signal on
+      // each side, concentric with it.
+      L(circ(8, 8, 4.5), Bt),
+      L(circ(8, 8, 1.75), { sw: K }),
+      ...iotSide(8, 8, [6.25], 49.5),
+      ...iotSide(8, 8, [6.25], 49.5, 180)
+    ]
+  },
+  'control-panel': {
+    label: '智能中控屏',
+    key: 'landscape',
+    layers: [
+      // A light wall panel with two blue sliders, one knob to the left and one to the right.
+      L(rr(1, 2, 14, 12, R3), Bt),
+      L(pill(4, 5.375, 8, D)),
+      L(pill(4, 9.375, 8, D)),
+      L(circ(6, 6, 1.5)),
+      L(circ(10, 10, 1.5))
+    ]
+  },
+  'smart-plug': {
+    label: '智能插头',
+    key: 'square',
+    allow: { inset: '电源标记的竖线伸出圆环，按整个标记在插头上居中' },
+    layers: [
+      // plug's two blue prongs one gap above a deeper light body with a blue power mark on it.
+      L(pill(5.25, 2, 1.5, 3.5) + pill(9.25, 2, 1.5, 3.5)),
+      L(rr(2, 6.5, 12, 7.5, [1, 1, R3, R3]), Bt),
+      L('M6.655 8.93A2 2 0 1 0 9.345 8.93M8 8.095V9.72', { sw: D })
+    ]
+  },
+  humidifier: {
+    label: '加湿器',
+    key: 'tall',
+    layers: [
+      // Two blue wisps of mist one gap above a light tank with a blue drop on its front.
+      L('M6 1.625A1.25 1.25 0 0 0 6 3.5A1.25 1.25 0 0 1 6 5.375', { sw: D }),
+      L('M10 1.625A1.25 1.25 0 0 0 10 3.5A1.25 1.25 0 0 1 10 5.375', { sw: D }),
+      L(rr(3, 7, 10, 8, M), Bt),
+      L(dropPath(11.5, 1.625, 8.5, 0.5))
+    ]
+  },
+  'robot-mower': {
+    label: '割草机器人',
+    key: 'landscape',
+    layers: [
+      // A light mower, low at the front (one slope), on a large blue rear wheel and a small front
+      // one that cut a gap of W round themselves, and two blue blades of grass in front of it.
+      L(polygon([[1, 2], [6.5, 2], [11, 6.5], [11, 12], [1, 12]], [R, 1.5, M, 1, 1]), Bt),
+      L(circ(4, 11, 3), { gap: W }),
+      L(circ(9.5, 12.25, 1.75), { gap: W }),
+      L(pill(12, 10, D, 4)),
+      L(pill(13.75, 6.5, D, 7.5))
+    ]
+  },
+  'pet-feeder': {
+    label: '自动喂食器',
+    key: 'portrait',
+    layers: [
+      // A light food bin with a blue paw print, and one gap below it a blue bowl.
+      L(rr(3, 1, 10, 9.5, R), Bt),
+      L(circ(8, 7.1, 1.5)),
+      L(circ(5.5, 5.4, 0.8) + circ(8, 4.2, 0.8) + circ(10.5, 5.4, 0.8)),
+      L(rr(2, 11.5, 12, 3.5, [0.5, 0.5, 1.5, 1.5]))
+    ]
+  },
+  'electricity-meter': {
+    label: '智能电表',
+    key: 'portrait',
+    layers: [
+      // A light meter with a blue reading window that shows a light bar, and a blue bolt.
+      L(rr(2, 1, 12, 14, M), Bt),
+      L(rr(4, 3, 8, 3.5, 1)),
+      L(pill(5.125, 4.125, 5.75, D), Bt),
+      L(bolt(8, 10.25, 0.7))
+    ]
+  }
+});
+
+// A drop at (cx, cy) of radius rad with its rounded tip at y tip.
+const iotDrop = (cx, cy, rad, tip) => scaleDevicePath(dropPath(cy, rad, tip, 0.5), 1, 8, 0, cx, 0);
+// litter-box's scoop: a point t along its handle and u across it, from the top of the handle.
+const SCOOP = [12.5, 2.7, 125];
+const scoopBar = (t0, t1, w, u = 0) => { const a = (SCOOP[2] * Math.PI) / 180; return AXIS(SCOOP[0] - u * Math.sin(a), SCOOP[1] + u * Math.cos(a), SCOOP[2], t0, t1, w); };
+// robot-arm's link from one joint to the next, 3.5 wide with round ends centred on the joints.
+const armLink = (x0, y0, x1, y1) => polygon(AXIS(x0, y0, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, -1.75, Math.hypot(x1 - x0, y1 - y0) + 1.75, 3.5), 1.75);
+// curtains' left half; the right one mirrors it.
+const curtain = (m) => polygon([[1.5, 3.5], [7.8, 3.5], [4.75, 9.5], [6.25, 15], [1.5, 15]].map(([x, y]) => [m ? 16 - x : x, y]), [0.75, 0.5, 1, 0.75, 0.75]);
+
+Object.assign(ICONS, {
+  thermostat: {
+    label: '温控器',
+    key: 'circle',
+    layers: [
+      // A light round dial with a blue arc for the setting and a blue knob one gap past its end.
+      L(circ(8, 8, 7), Bt),
+      L(arcD(8, 8, 4, 135, 267), { sw: K }),
+      L(circ(10.83, 5.17, 1.5))
+    ]
+  },
+  'smoke-detector': {
+    label: '烟雾报警器',
+    key: 'square',
+    layers: [
+      // A blue ceiling mount, a light half-round alarm one gap below it with a blue vent, and a
+      // blue arc of sound under it, concentric with the alarm.
+      L(rr(4.5, 2, 7, 1.5, 0.5)),
+      L(rr(2, 4.5, 12, 7, [1, 1, 6, 6]), Bt),
+      L(pill(5.5, 7, 5, D)),
+      L(arcD(8, 5.5, 7.75, 66, 114), { sw: K })
+    ]
+  },
+  'robot-vacuum': {
+    label: '扫地机',
+    key: 'circle',
+    layers: [
+      // A light round robot from above with its blue sensor turret (a light lens in it) and a blue
+      // button.
+      L(circ(8, 8, 7), Bt),
+      L(circ(8, 6.25, 2.5)),
+      L(circ(8, 6.25, 1), Bt),
+      L(pill(6.25, 10.75, 3.5, D))
+    ]
+  },
+  'smart-speaker': {
+    label: '智能音箱',
+    key: 'live',
+    layers: [
+      // A light speaker with a blue light bar and a blue driver, and a blue arc of sound on each
+      // side.
+      L(rr(4, 1, 8, 14, M), Bt),
+      L(pill(6, 3, 4, D)),
+      L(circ(8, 11, 2)),
+      ...iotSide(8, 8, [6.25], 23),
+      ...iotSide(8, 8, [6.25], 23, 180)
+    ]
+  },
+  heater: {
+    label: '取暖器',
+    key: 'square',
+    layers: [
+      // A light radiator with three blue fins, on two blue feet one gap below it.
+      L(rr(2, 2, 12, 9.5, M), Bt),
+      ...[4.625, 7.375, 10.125].map((x) => L(pill(x, 4.5, D, 4.5))),
+      L(rr(4, 12.5, 2, 1.5, 0.5) + rr(10, 12.5, 2, 1.5, 0.5))
+    ]
+  },
+  curtains: {
+    label: '窗帘',
+    key: 'live',
+    layers: [
+      // A blue rail, two light curtains drawn in to the sides (their slopes are what makes them
+      // curtains) and a blue tie across each, which cuts a gap of W round itself.
+      L(pill(1, 1, 14, 1.5)),
+      L(curtain(false), Bt),
+      L(curtain(true), Bt),
+      L(rr(1.5, 8.75, 3.5, 1.5, 0.5), { gap: W }),
+      L(rr(11, 8.75, 3.5, 1.5, 0.5), { gap: W })
+    ]
+  },
+  'solar-panel': {
+    label: '太阳能板',
+    key: 'landscape',
+    layers: [
+      // A light panel with two rows of three blue cells, on a blue post and foot one gap below.
+      L(rr(1, 2, 14, 8, r), Bt),
+      ...[2.5, 6.5, 10.5].map((x) => L(rr(x, 3.5, 3, 2, 0.5) + rr(x, 6.5, 3, 2, 0.5))),
+      L(body(4.5, 12.5, 7, 1.5, 0.5, [{ x: 7.25, w: 1.5, h: 1.5, c: 0 }]))
+    ]
+  },
+  'item-tracker': {
+    label: '防丢器',
+    key: 'portrait',
+    layers: [
+      // A light round tag with a blue button, and a blue key ring through its top that cuts a gap
+      // of W round itself.
+      L(circ(8, 9, 6), Bt),
+      L(circ(8, 10, 1.75)),
+      L(circ(8, 3.25, 1.625), { sw: D, gap: W })
+    ]
+  },
+  dishwasher: {
+    label: '洗碗机',
+    key: 'square',
+    layers: [
+      // A blue control panel with two buttons cut out of it, and a light door one gap below it
+      // with a blue handle.
+      L(rr(2, 2, 12, 3.5, [R, R, 0.5, 0.5]), { cut: [C(circ(4.75, 3.75, 0.7)), C(circ(7.25, 3.75, 0.7))] }),
+      L(rr(2, 6.5, 12, 7.5, [0.5, 0.5, R, R]), Bt),
+      L(pill(5, 8.5, 6, D))
+    ]
+  },
+  'lamp-ceiling': {
+    label: '吊灯',
+    key: 'live',
+    layers: [
+      // A blue cord, a light half-round shade one gap below it, and a blue bulb one gap under that.
+      L(pill(7.25, 1, 1.5, 3)),
+      L(rr(1, 5, 14, 6.5, [6, 6, 1, 1]), Bt),
+      L(rr(5.75, 12.5, 4.5, 2.5, [0.5, 0.5, 2, 2]))
+    ]
+  },
+  faucet: {
+    label: '水龙头',
+    key: 'square',
+    layers: [
+      // A blue lever one gap above a light tap in one outline (foot, column and spout), and a blue
+      // drop one gap below the spout.
+      L(pill(2.5, 2, 6.5, 1.5)),
+      L(rr(3.5, 4.5, 10.5, 3.25, [1, M, 0, 0]) + rr(3.5, 6, 3.5, 7, 0) + rr(10.75, 6, 3.25, 3.25, [0, 0, 0.5, 0.5]) + rr(2, 12, 6.5, 2, 0.75), Bt),
+      L(iotDrop(12.375, 12.5, 1.5, 9.85))
+    ]
+  },
+  'satellite-dish': {
+    label: '卫星天线',
+    key: 'live',
+    layers: [
+      // A light half-round dish aimed up to the right, a blue receiver one gap off its face, and
+      // two blue arcs of signal round the receiver, a gap of 1 apart.
+      L(`M${f3(7.16 - 6.16 * Math.SQRT1_2)} ${f3(8.84 - 6.16 * Math.SQRT1_2)}A6.16 6.16 0 0 0 ${f3(7.16 + 6.16 * Math.SQRT1_2)} ${f3(8.84 + 6.16 * Math.SQRT1_2)}Z`, Bt),
+      L(circ(8.75, 7.25, 1.25)),
+      L(arcD(8.75, 7.25, 3, -80, -10), { sw: K }),
+      L(arcD(8.75, 7.25, 5.5, -80, -10), { sw: K })
+    ]
+  },
+  'air-purifier': {
+    label: '空气净化器',
+    key: 'tall',
+    layers: [
+      // A light tower with a blue fan and a blue vent below it.
+      L(rr(3, 1, 10, 14, R), Bt),
+      L(d6Blades(8, 6.25, 2, 1.7) + circ(8, 6.25, 1)),
+      L(pill(5.5, 11.25, 5, D))
+    ]
+  },
+  'ceiling-fan': {
+    label: '吊扇',
+    key: 'wide',
+    layers: [
+      // Light blades to both sides behind a blue motor on its rod (which cuts a gap of W round
+      // itself), and a light lamp one gap below it.
+      L(rr(1, 8, 14, 2, 1), Bt),
+      L(rr(5.5, 2.5, 5, 1.5, 0.5) + rr(7.25, 3.5, 1.5, 3.5, 0) + rr(5.5, 6.5, 5, 3.5, 1), { gap: W }),
+      L(rr(6, 11, 4, 2.5, [0.5, 0.5, 2, 2]), Bt)
+    ]
+  },
+  'smart-glasses': {
+    label: '智能眼镜',
+    key: 'flat',
+    layers: [
+      // Light glasses with a blue camera in one lens and two blue lines of a readout in the other.
+      L(rr(1, 4, 6.5, 8, M) + rr(8.5, 4, 6.5, 8, M) + rr(6.5, 5.5, 3, 1.75, 0), Bt),
+      L(circ(4.25, 8, 1.15)),
+      L(pill(10, 5.5, 3.5, D)),
+      L(pill(10, 9.25, 3.5, D))
+    ]
+  },
+  'robot-arm': {
+    label: '机械臂',
+    key: 'live',
+    allow: { inset: '关节的销钉落在两节手臂的圆头正中，手臂是斜的' },
+    layers: [
+      // A light arm of two links with a blue pin at each joint, a blue gripper one gap below its
+      // wrist, and a blue foot one gap below its shoulder. The arm needs its slopes.
+      L(armLink(4.75, 10.25, 7.5, 2.75) + armLink(7.5, 2.75, 12.5, 6.5), Bt),
+      L(circ(4.75, 10.25, 1) + circ(7.5, 2.75, 1) + circ(12.5, 6.5, 1)),
+      L('M10.6 12.5V9.875H14.4V12.5', { sw: D }),
+      L(rr(1, 13, 7.5, 2, [1, 1, 0.5, 0.5]))
+    ]
+  },
+  'litter-box': {
+    label: '猫砂盆',
+    key: 'landscape',
+    layers: [
+      // A blue slotted scoop on its handle, dipping behind a light tray that cuts a gap of W round
+      // itself. The scoop leans, as it is held.
+      L(polygon(scoopBar(-0.6, 4, 1.75), 0.75) + polygon(scoopBar(3, 9.5, 5), 1), { cut: [C(polygon(scoopBar(4.4, 6.4, 0.75, 0.85), 0.37)), C(polygon(scoopBar(4.4, 6.4, 0.75, -0.85), 0.37))] }),
+      L(rr(1, 9, 14, 5, [1, 1, M, M]), { ...Bt, gap: W })
+    ]
+  },
+  'battery-backup': {
+    label: '不间断电源',
+    key: 'portrait',
+    layers: [
+      // A light power unit with a blue battery on it and a blue outlet with two light slots below.
+      L(rr(2, 1, 12, 14, M), Bt),
+      L(rr(4, 3, 7, 3.5, 1) + rr(10.5, 4, 1.5, 1.5, 0.5)),
+      L(circ(8, 10.75, 2.25), { cut: [C(rr(6.625, 9.85, 0.75, 1.8, 0.375)), C(rr(8.625, 9.85, 0.75, 1.8, 0.375))] })
+    ]
+  }
+});
+
+// What an IoT platform's back office does (the icons above are the devices themselves).
+// A device lying flat with two blue status lights; an arrow stands over it.
+const iotCase = (y, h) => [L(rr(2, y, 12, h, M), Bt), L(circ(2 + h / 2, y + h / 2, 1)), L(circ(5 + h / 2, y + h / 2, 1))];
+// A pair of light curly braces at the sides, their points on the key shape's edges.
+const IOT_BRACES = [
+  L('M5.25 1.75A2 2 0 0 0 3.25 3.75V6.5A1.5 1.5 0 0 1 1.75 8A1.5 1.5 0 0 1 3.25 9.5V12.25A2 2 0 0 0 5.25 14.25', { sw: K, ...Bt }),
+  L('M10.75 1.75A2 2 0 0 1 12.75 3.75V6.5A1.5 1.5 0 0 0 14.25 8A1.5 1.5 0 0 0 12.75 9.5V12.25A2 2 0 0 1 10.75 14.25', { sw: K, ...Bt })
+];
+// A light chip with two blue pins above and two below.
+const IOT_CHIP = [L([5, 9.75].map((x) => pill(x, 1, D, 1.5) + pill(x, 13.5, D, 1.5)).join('')), L(rr(2, 3.5, 12, 9, M), Bt)];
+const IOT_HOUSE = polygon([[8, 1.38], [14, 7.38], [14, 14], [2, 14], [2, 7.38]], [1.5, 1, M, M, 1]);
+const IOT_PEAK = polygon([[8, -0.75], [13.5, 14], [2.5, 14]], [1.5, 1, 1]);
+const IOT_CLOUD = circ(5.75, 6.5, 4.5) + rr(1, 4, 13.5, 7, 3.5);
+
+Object.assign(ICONS, {
+  'device-provisioning': {
+    label: '设备配网', key: 'live',
+    layers: [
+      // A light device with a blue plus, joining the network, and a blue signal at each side.
+      L(rr(3.5, 1, 9, 14, R), Bt),
+      L(pill(5.75, 7.375, 4.5, D) + pill(7.375, 5.75, D, 4.5)),
+      L(arcD(8, 8, 6.375, 166, 194), { sw: D }),
+      L(arcD(8, 8, 6.375, -14, 14), { sw: D })
+    ]
+  },
+  'device-pairing': {
+    label: '设备配对', key: 'landscape',
+    layers: [
+      // Two light devices, a blue status light on each, and a blue link between them.
+      L(rr(1, 2, 4.5, 12, M), Bt),
+      L(rr(10.5, 2, 4.5, 12, M), Bt),
+      L(circ(3.25, 11.75, 1)),
+      L(circ(12.75, 11.75, 1)),
+      L(pill(6.5, 7.25, 3, K))
+    ]
+  },
+  'device-group': {
+    label: '设备分组', key: 'square',
+    layers: [
+      // One light device in front, the blue tops of two more behind it.
+      L(pill(5.25, 2, 5.5, D)),
+      L(pill(3.5, 4.25, 9, D)),
+      L(rr(2, 6.5, 12, 7.5, M), Bt),
+      L(circ(5, 10.25, 1.125)),
+      L(pill(7.5, 9.625, 4, D))
+    ]
+  },
+  'sub-device': {
+    label: '子设备', key: 'square',
+    layers: [
+      // The light main device, and a blue one hanging from it by a blue wire.
+      ...iotCase(2, 6),
+      L('M4.25 9.625V10.5A1.5 1.5 0 0 0 5.75 12H6.375', { sw: D }),
+      L(rr(8, 10, 6, 4, r))
+    ]
+  },
+  'device-shadow': {
+    label: '设备影子', key: 'square',
+    layers: [
+      // A light device and its shadow at the lower right, three blue dashes.
+      L(rr(2, 2, 9.8, 9.8, R), Bt),
+      L(circ(6.9, 6.9, 1.25)),
+      L(pill(12.75, 5.5, D, 3.25)),
+      L(arcD(9.3, 9.3, 4.075, 15, 75), { sw: D }),
+      L(pill(5.5, 12.75, 3.25, D))
+    ]
+  },
+  'digital-twin': {
+    label: '数字孪生', key: 'live',
+    layers: [
+      // Half a light device, a blue axis, and the other half made of blue dots: its digital copy.
+      L(rr(1, 1.5, 5.375, 13, [R, 0, 0, R]), Bt),
+      L(pill(7.375, 1, D, 14)),
+      ...[2.75, 6.25, 9.75, 13.25].map((y) => L(circ(10.75, y, 1) + circ(14, y, 1)))
+    ]
+  },
+  'thing-model': {
+    label: '物模型', key: 'live',
+    layers: [
+      // Light braces round a blue thing: a device described as data.
+      ...IOT_BRACES,
+      L(rr(5, 5, 6, 6, r))
+    ]
+  },
+  'device-key': {
+    label: '设备密钥', key: 'landscape',
+    layers: [
+      // A light device with a blue key lying on its face.
+      L(rr(1, 2, 14, 12, R3), Bt),
+      L(circ(5.75, 8, 1.625), { sw: D, part: 'key' }),
+      L(polygon([[7.25, 7.375], [12.25, 7.375], [12.25, 10.25], [11, 10.25], [11, 8.625], [7.25, 8.625]], [0, 0.5, 0.5, 0.5, 0, 0]), { part: 'key' })
+    ]
+  },
+  'device-simulator': {
+    label: '设备模拟器', key: 'square',
+    layers: [
+      // Four light corners outline a device that isn't there; the blue triangle runs it.
+      L('M2.75 5.5L2.75 4.75A2 2 0 0 1 4.75 2.75L5.5 2.75', { sw: K, ...Bt }),
+      L('M10.5 2.75L11.25 2.75A2 2 0 0 1 13.25 4.75L13.25 5.5', { sw: K, ...Bt }),
+      L('M13.25 10.5L13.25 11.25A2 2 0 0 1 11.25 13.25L10.5 13.25', { sw: K, ...Bt }),
+      L('M5.5 13.25L4.75 13.25A2 2 0 0 1 2.75 11.25L2.75 10.5', { sw: K, ...Bt }),
+      L(polygon([[5.9, 4.5], [11.4, 8], [5.9, 11.5]], 1))
+    ]
+  },
+  'device-map': {
+    label: '设备分布', key: 'live',
+    layers: [
+      // A light map pin with a blue device in it, and a blue signal at each side.
+      L(mapPin(8, 5.75, 4.75, 15.9, 1), Bt),
+      L(rr(6.5, 4.25, 3, 3, t)),
+      L(arcD(8, 5.75, 6.375, 162, 198), { sw: D }),
+      L(arcD(8, 5.75, 6.375, -18, 18), { sw: D })
+    ]
+  },
+  firmware: {
+    label: '固件', key: 'portrait',
+    layers: [
+      // A chip with two blue lines of code on it.
+      ...IOT_CHIP,
+      L(pill(4.5, 6, 7, D)),
+      L(pill(4.5, 8.75, 4, D))
+    ]
+  },
+  'firmware-update': {
+    label: '固件升级', key: 'portrait',
+    layers: [
+      // The same chip with a blue arrow pointing up.
+      ...IOT_CHIP,
+      L(pill(7.25, 6.5, K, 4.5) + arrowHead(8, 8, -90, 3.2, 2.75))
+    ]
+  },
+  telemetry: {
+    label: '数据上报', key: 'square',
+    layers: [
+      // A light device and a blue arrow rising from it.
+      ...iotCase(8.5, 5.5),
+      L(pill(7.25, 4, K, 3.5) + arrowHead(8, 5, -90, 3.35, 3))
+    ]
+  },
+  'command-downlink': {
+    label: '指令下发', key: 'square',
+    layers: [
+      // The same device with a blue arrow coming down to it.
+      ...iotCase(8.5, 5.5),
+      L(pill(7.25, 2, K, 3.7) + arrowHead(8, 4.6, 90, 3.35, 3))
+    ]
+  },
+  'time-series': {
+    label: '时序数据', key: 'landscape',
+    layers: [
+      // A blue line of readings over a light strip of time with three blue moments on it.
+      L('M1.75 7.5L5.5 4L9.25 6.25L14.25 2.75', { sw: K }),
+      L(rr(1, 9.05, 14, 4.95, M), Bt),
+      ...[3.475, 8, 12.525].map((x) => L(circ(x, 11.525, 1.2)))
+    ]
+  },
+  threshold: {
+    label: '阈值', key: 'landscape',
+    layers: [
+      // A light peak that rises past a blue limit; the part above the limit is blue too.
+      L(IOT_PEAK, { ...Bt, cut: [C('M1 7H15', W)] }),
+      L(IOT_PEAK, { clip: rr(0, 0, 16, 6.5) }),
+      L(pill(1, 6.375, 3.05, D)),
+      L(pill(11.95, 6.375, 3.05, D))
+    ]
+  },
+  payload: {
+    label: '数据报文', key: 'landscape',
+    layers: [
+      // A message frame: its blue header, and the light body with two blue lines.
+      L(rr(1, 2, 3.5, 12, [R3, 0, 0, R3])),
+      L(rr(5.5, 2, 9.5, 12, [0, R3, R3, 0]), Bt),
+      L(pill(7.75, 5.25, 5, D)),
+      L(pill(7.75, 9.5, 3, D))
+    ]
+  },
+  'data-forwarding': {
+    label: '数据流转', key: 'landscape',
+    layers: [
+      // database's cylinder, narrower, its top tier blue, and a blue arrow flowing out of it.
+      L(rr(1, 2, 7.5, 12, M), { ...Bt, cut: [C(arcD(4.75, -3.25, 9, 130, 50), W)] }),
+      L(rr(1, 2, 7.5, 12, M), { clip: circ(4.75, -3.25, 8.5) }),
+      L(pill(9.5, 7.25, 3.25, K) + arrowHead(12.02, 8, 0, 3.35, 3))
+    ]
+  },
+  'message-broker': {
+    label: '消息代理', key: 'square',
+    layers: [
+      // A light message with three blue dots, and a blue arrow that goes both ways.
+      L(rr(2, 2, 12, 6.7, R), Bt),
+      ...[5.45, 8, 10.55].map((x) => L(circ(x, 5.35, 0.8))),
+      L(pill(4, 11.2, 8, D) + arrowHead(4.95, 11.825, 180, 3.1, 3) + arrowHead(11.05, 11.825, 0, 3.1, 3))
+    ]
+  },
+  'message-queue': {
+    label: '消息队列', key: 'landscape',
+    layers: [
+      // Three light messages in a row between the two blue walls of their lane.
+      L(pill(1, 2, 14, D)),
+      L(pill(1, 12.75, 14, D)),
+      ...[1, 6, 11].map((x) => L(rr(x, 6, 4, 4, S), Bt))
+    ]
+  },
+  'message-topic': {
+    label: '消息主题', key: 'landscape',
+    layers: [
+      // message-square's bubble with two blue dots and a slash between them: the levels of a topic.
+      L(rr(1, 2, 14, 12, [R3, R3, R3, 0]), Bt),
+      L(circ(4.5, 8, 1.125)),
+      L(rot(8, 8, D, 5, 25, 0.6)),
+      L(circ(11.5, 8, 1.125))
+    ]
+  },
+  'protocol-adapter': {
+    label: '协议转换', key: 'live',
+    layers: [
+      // Two light shapes, one round and one square, and two blue arrows from each to the other.
+      L(circ(4.5, 4.5, 3.5), Bt),
+      L(rr(8, 8, 7, 7, M), Bt),
+      L('M9.1 2.125L10.25 2.125A1.5 1.5 0 0 1 11.75 3.625L11.75 4.5', { sw: D, part: 'go' }),
+      L(arrowHead(11.75, 4.6, 90, 2.85, 2.25), { part: 'go' }),
+      L('M6.53 13.875L5.75 13.875A1.5 1.5 0 0 1 4.25 12.375L4.25 11.5', { sw: D, part: 'back' }),
+      L(arrowHead(4.25, 11.4, -90, 2.85, 2.25), { part: 'back' })
+    ]
+  },
+  'api-gateway': {
+    label: 'API 网关', key: 'live',
+    layers: [
+      // Light braces for the interface and a blue arrow passing through.
+      ...IOT_BRACES,
+      L(pill(4.75, 7.25, 4.75, K) + arrowHead(8.3, 8, 0, 3.35, 2.75))
+    ]
+  },
+  'rule-engine': {
+    label: '规则引擎', key: 'circle',
+    layers: [
+      // settings' light gear with a blue check: a rule that is met.
+      L(circ(8, 8, 5.25) + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => rot(8 + 5.6 * Math.cos((a * Math.PI) / 180), 8 + 5.6 * Math.sin((a * Math.PI) / 180), 2.8, 2.6, a, 0.75)).join(''), Bt),
+      L('M5.65 8.1L7.2 9.65L10.15 6.7', { sw: K })
+    ]
+  },
+  'condition-branch': {
+    label: '条件分支', key: 'live',
+    layers: [
+      // A light diamond for the test and a blue line that parts to two blue results.
+      L(rot(8, 4.75, 5.9, 5.9, 45, S), Bt),
+      L('M2.75 13.25L2.75 12.5A1 1 0 0 1 3.75 11.5L12.25 11.5A1 1 0 0 1 13.25 12.5L13.25 13.25', { sw: D, part: 'net' }),
+      L('M8 10.1L8 11.5', { sw: D, part: 'net' }),
+      L(circ(2.75, 13.25, 1.75), { part: 'net' }),
+      L(circ(13.25, 13.25, 1.75), { part: 'net' })
+    ]
+  },
+  'scene-automation': {
+    label: '场景联动', key: 'square',
+    layers: [
+      // home's light house with a blue triangle that runs a scene.
+      L(IOT_HOUSE, Bt),
+      L(polygon([[6, 6], [11, 9.25], [6, 12.5]], 1))
+    ]
+  },
+  'scheduled-task': {
+    label: '定时任务', key: 'live',
+    layers: [
+      // A light clock with blue hands, and a blue triangle in front that starts the task.
+      L(circ(7.25, 7.25, 6.25), Bt),
+      L('M7.25 4.25L7.25 7.25L5 8.25', { sw: D }),
+      L(polygon([[9.85, 8.5], [15.95, 12.15], [9.85, 15.8]], 1), { gap: W })
+    ]
+  },
+  'remote-debug': {
+    label: '远程调试', key: 'square',
+    layers: [
+      // A light terminal with a blue prompt, and a blue signal round its top right corner.
+      L(rr(2, 4.5, 9.5, 9.5, R), Bt),
+      L('M5.75 7.25L7.75 9.25L5.75 11.25', { sw: K }),
+      L(arcD(8.5, 7.5, 4.75, -90, 0), { sw: K })
+    ]
+  },
+  'remote-config': {
+    label: '远程配置', key: 'square',
+    allow: { spacing: '滑块比滑杆粗，1 的间距量在滑块和相邻的滑杆之间' },
+    layers: [
+      // Two light sliders with blue knobs, and a blue signal above them.
+      iotWave(8, 7.5, 4.875, 44),
+      iotWave(8, 7.5, 2.375, 44),
+      L(pill(2, 8.08, 12, 2), Bt),
+      L(pill(2, 11.5, 12, 2), Bt),
+      L(circ(5.25, 9.08, 1.5), { gap: W }),
+      L(circ(10.75, 12.5, 1.5), { gap: W })
+    ]
+  },
+  'version-rollback': {
+    label: '版本回滚', key: 'landscape',
+    layers: [
+      // The light earlier version, the blue current one, and a blue arrow that jumps back.
+      L(circ(3.75, 11.25, 2.75), Bt),
+      L(pill(7.5, 10.625, 2.5, D), Bt),
+      L(circ(13, 11.25, 2)),
+      L('M13 7.625L13 5.125A2.5 2.5 0 0 0 10.5 2.625L6.25 2.625A2.5 2.5 0 0 0 3.75 5.125', { sw: D, part: 'jump' }),
+      L(arrowHead(3.75, 4.92, 90, 3, 2.5), { part: 'jump' })
+    ]
+  },
+  geofence: {
+    label: '电子围栏', key: 'circle',
+    layers: [
+      // A broken light ring for the fence and a blue map pin inside it.
+      ...[45, 135, 225, 315].map((a) => L(arcD(8, 8, 6.25, a - 33.4, a + 33.4), { sw: K, ...Bt })),
+      L(mapPin(8, 6.9, 3.55, 13.4, 0.75), { cut: [C(circ(8, 6.9, 1.25))] })
+    ]
+  },
+  'energy-analysis': {
+    label: '能耗分析', key: 'square',
+    layers: [
+      // Four light bars that rise, and a blue bolt in the room above the low ones.
+      ...[[2, 11.5], [5.25, 10], [8.5, 7], [11.75, 2]].map(([x, y]) => L(rr(x, y, 2.25, 14 - y, S), Bt)),
+      L(bolt(4.9, 5, 0.86))
+    ]
+  },
+  'edge-computing': {
+    label: '边缘计算', key: 'landscape',
+    layers: [
+      // A light cloud and, at its edge, a blue node with a hole for its light.
+      L(IOT_CLOUD, Bt),
+      L(rr(8.5, 7.5, 6.5, 6.5, r), { gap: W, cut: [C(circ(11.75, 10.75, 1.25))] })
+    ]
+  },
+  'multi-tenant': {
+    label: '多租户', key: 'landscape',
+    layers: [
+      // Two tenants, blue heads over light shoulders, on one blue platform.
+      ...[4.25, 11.75].flatMap((x) => [L(circ(x, 3.75, 1.75)), L(rr(x - 3.25, 6.5, 6.5, 5, [3.25, 3.25, S, S]), Bt)]),
+      L(pill(1, 12.5, 14, K))
+    ]
+  },
+  'data-screen': {
+    label: '数据大屏', key: 'landscape',
+    layers: [
+      // A wide light screen with three blue bars, on a blue stand.
+      L(rr(1, 2, 14, 9.75, R), Bt),
+      ...[[4.5, 6.25], [7.25, 4.25], [10, 5.25]].map(([x, y]) => L(pill(x, y, K, 9.5 - y))),
+      L(pill(5, 12.75, 6, D))
+    ]
+  },
+  'event-log': {
+    label: '事件日志', key: 'square',
+    layers: [
+      // Three blue lines of a log, and a light clock in front of them.
+      L(pill(2, 2, 12, D)),
+      L(pill(2, 5.375, 4.72, D)),
+      L(pill(2, 8.75, 3.05, D)),
+      L(circ(10, 10, 4), Bt),
+      L('M10 8.5L10 10L11.5 10', { sw: D })
+    ]
+  }
+});
+
+// More devices of a connected home, building and garden.
+Object.assign(ICONS, {
+  hygrometer: {
+    label: '温湿度计', key: 'live',
+    layers: [
+      // A light thermometer with blue mercury, and a blue drop for the humidity.
+      L('M2 3.5A2.5 2.5 0 0 1 7 3.5V9.051A3.5 3.5 0 1 1 2 9.051Z', Bt),
+      L('M3.875 5.625A0.625 0.625 0 0 1 5.125 5.625V9.865A1.75 1.75 0 1 1 3.875 9.865Z'),
+      L(iotDrop(11.5, 7, 3.5, 1))
+    ]
+  },
+  'smart-knob': {
+    label: '旋钮开关', key: 'circle',
+    allow: { keyline: '刻度弧在下方断开，是旋钮的行程' },
+    layers: [
+      // A light knob with a blue mark, in a blue arc of scale open at the bottom.
+      L(circ(8, 8, 4.5), Bt),
+      L(pill(7.25, 4.75, K, 3.5)),
+      L(arcD(8, 8, 6.25, 140, 400), { sw: K })
+    ]
+  },
+  'video-intercom': {
+    label: '可视对讲', key: 'live',
+    layers: [
+      // A blue handset beside a light screen with a blue visitor on it.
+      L('M3.25 2.625L2.625 2.625A1 1 0 0 0 1.625 3.625L1.625 12.375A1 1 0 0 0 2.625 13.375L3.25 13.375', { sw: D }),
+      L(rr(4.7, 1, 10.3, 14, R), Bt),
+      L(circ(9.85, 5.75, 1.75)),
+      L(rr(6.85, 8.5, 6, 3.5, [3, 3, S, S]))
+    ]
+  },
+  dehumidifier: {
+    label: '除湿机', key: 'portrait',
+    layers: [
+      // A light body with a blue drop, and its blue water tank below.
+      L(rr(2, 1, 12, 9, [R, R, 0, 0]), Bt),
+      L(iotDrop(8, 6.25, 1.75, 2.5)),
+      L(rr(2, 11, 12, 4, [0, 0, R, R]))
+    ]
+  },
+  'water-heater': {
+    label: '热水器', key: 'portrait',
+    layers: [
+      // A light tank with a blue flame on it and two blue pipes a gap of 1 below.
+      L(rr(2, 1, 12, 10.5, R3), Bt),
+      L(iotFlame(8, 6.25, 0.42)),
+      L(pill(5, 12.5, K, 2.5)),
+      L(pill(9.5, 12.5, K, 2.5))
+    ]
+  },
+  'water-purifier': {
+    label: '净水器', key: 'live',
+    layers: [
+      // A light filter cup with a blue drop, under its blue cap with a port on each side.
+      L(pill(1, 2.125, 14, D) + rr(4, 1, 8, 3.5, S)),
+      L(rr(3.25, 5.5, 9.5, 9.5, [S, S, R3, R3]), Bt),
+      L(iotDrop(8, 11.1, 1.65, 7.9))
+    ]
+  },
+  'range-hood': {
+    label: '油烟机', key: 'live',
+    layers: [
+      // A light hood and flue in one outline, a blue row of light on it, and blue smoke below.
+      L(polygon([[5.25, 1], [10.75, 1], [10.75, 4.25], [15, 7.5], [15, 10.5], [1, 10.5], [1, 7.5], [5.25, 4.25]], [S, S, 1, 1, S, S, 1, 1]), Bt),
+      L(pill(5.5, 7.25, 5, D)),
+      ...[5, 11].map((x) => L(`M${x} 14.375A1.2 1.2 0 0 0 ${x} 13.25A1.2 1.2 0 0 1 ${x} 12.125`, { sw: D }))
+    ]
+  },
+  'rice-cooker': {
+    label: '电饭煲', key: 'square',
+    layers: [
+      // A blue lid over a light pot with a blue key.
+      L(rr(2.75, 2, 10.5, 3.75, [3.25, 3.25, S, S])),
+      L(rr(2, 6.75, 12, 7.25, [S, S, R3, R3]), Bt),
+      L(pill(6, 9.75, 4, D))
+    ]
+  },
+  'air-fryer': {
+    label: '空气炸锅', key: 'portrait',
+    layers: [
+      // A light body in two parts, the basket below; a blue dial above and a blue grip on the basket.
+      L(rr(2, 1, 12, 5.75, [4.5, 4.5, 0, 0]), Bt),
+      L(rr(2, 7.75, 12, 7.25, [0, 0, R3, R3]), Bt),
+      L(circ(8, 3.9, 1.25)),
+      L(pill(7.25, 9.6, K, 3.5))
+    ]
+  },
+  'light-strip': {
+    label: '灯带', key: 'square',
+    layers: [
+      // A light strip bent back and forth, with five blue lamps on it.
+      L('M3.25 3.25L10.625 3.25A2.375 2.375 0 0 1 10.625 8L5.375 8A2.375 2.375 0 0 0 5.375 12.75L12.75 12.75', { sw: 2.5, ...Bt }),
+      ...[[4.5, 3.25], [9, 3.25], [8, 8], [7, 12.75], [11.5, 12.75]].map(([x, y]) => L(circ(x, y, 0.75)))
+    ]
+  },
+  'pet-fountain': {
+    label: '宠物饮水机', key: 'square',
+    layers: [
+      // Blue water falling to both sides into a light bowl with a blue plate.
+      L('M8 6.375L8 5.125A2.5 2.5 0 0 0 3 5.125L3 6.375', { sw: D, part: 'water' }),
+      L('M8 6.375L8 5.125A2.5 2.5 0 0 1 13 5.125L13 6.375', { sw: D, part: 'water' }),
+      L(rr(2, 8, 12, 6, [S, S, R3, R3]), Bt),
+      L(pill(6, 10.375, 4, D))
+    ]
+  },
+  'water-meter': {
+    label: '智能水表', key: 'live',
+    layers: [
+      // A light dial with a blue drop, standing on a blue pipe.
+      L(circ(8, 6.5, 5.5), Bt),
+      L(iotDrop(8, 7.25, 1.75, 3.5)),
+      L(pill(1, 12.5, 1.5, 2.5) + pill(13.5, 12.5, 1.5, 2.5) + rr(1.5, 13, 13, K, 0))
+    ]
+  },
+  'smart-valve': {
+    label: '智能水阀', key: 'live',
+    layers: [
+      // A light valve body of two triangles, a blue stem and a blue signal above it.
+      L(polygon([[1, 7.3], [8.6, 11.5], [1, 15.7]], [1, 0.5, 1]) + polygon([[15, 7.3], [15, 15.7], [7.4, 11.5]], [1, 1, 0.5]), Bt),
+      L(circ(8, 6.9, 1.25)),
+      iotWave(8, 6.9, 3, 42),
+      iotWave(8, 6.9, 5.3, 34)
+    ]
+  },
+  'circuit-breaker': {
+    label: '断路器', key: 'live',
+    layers: [
+      // Two light breakers side by side, one blue lever up and one down.
+      L(rr(1, 1, 6.5, 14, M), Bt),
+      L(rr(8.5, 1, 6.5, 14, M), Bt),
+      L(rr(3.25, 3.25, 2, 4.25, t)),
+      L(rr(10.75, 8.5, 2, 4.25, t))
+    ]
+  },
+  sprinkler: {
+    label: '灌溉喷头', key: 'live',
+    layers: [
+      // A light head on a stand, and blue water going up and out to both sides.
+      L(rr(5, 7, 6, 3, S) + rr(7, 9, 2, 5, 0) + rr(4.5, 13, 7, 2, [1, 1, S, S]), Bt),
+      L(pill(7.375, 1, D, 5)),
+      L(arcD(5, 6.375, 3.375, 180, 290), { sw: D }),
+      L(arcD(11, 6.375, 3.375, 250, 360), { sw: D }),
+      L(circ(2, 9.5, 1)),
+      L(circ(14, 9.5, 1))
+    ]
+  },
+  'soil-sensor': {
+    label: '土壤传感器', key: 'live',
+    layers: [
+      // A light sensor with a blue light, two blue probes below it and the blue ground at each side.
+      L(rr(3, 1, 10, 7, R), Bt),
+      L(circ(8, 4.5, 1.25)),
+      L(pill(4.75, 9, K, 6)),
+      L(pill(9.75, 9, K, 6)),
+      L(pill(1, 11.25, 2.75, K)),
+      L(pill(12.25, 11.25, 2.75, K))
+    ]
+  },
+  'weather-station': {
+    label: '气象站', key: 'live',
+    layers: [
+      // Light wind cups at both sides of a blue bar on a post, and a blue signal over them.
+      L('M4.25 3A3.25 3.25 0 0 0 4.25 9.5Z', Bt),
+      L('M15 3A3.25 3.25 0 0 0 15 9.5Z', Bt),
+      L(pill(5.25, 5.625, 5.5, D) + pill(7.375, 5.625, D, 9) + pill(4.75, 13.75, 6.5, D)),
+      L(arcD(8, 6.25, 4.625, 240, 300), { sw: D })
+    ]
+  }
+});
+
+// The day-to-day work in an IoT platform's back office: upkeep, alarms, data and access.
+// A small wrench laid at 45°, its jaw at (x, y) open to the upper right.
+const iotSpanner = (x, y, rad, len, sw) => [L(arcD(x, y, rad, 5, 265), { sw, part: 'tool' }), L(`M${(x - rad * SQ).toFixed(3)} ${(y + rad * SQ).toFixed(3)}L${x - len} ${y + len}`, { sw, part: 'tool' })];
+Object.assign(ICONS, {
+  'device-online': {
+    label: '设备在线', key: 'square',
+    layers: [
+      // A light device and a blue check over it.
+      ...iotCase(8.5, 5.5),
+      L('M5.25 4.75L7.25 6.75L11.25 2.75', { sw: K })
+    ]
+  },
+  'device-offline': {
+    label: '设备离线', key: 'square',
+    layers: [
+      // The same device with a blue cross over it.
+      ...iotCase(8.5, 5.5),
+      L('M6 2.75L10 6.75M10 2.75L6 6.75', { sw: K })
+    ]
+  },
+  'device-restart': {
+    label: '设备重启', key: 'circle',
+    layers: [
+      // rotate-cw's light ring and blue head, turning round a blue device.
+      L(ROTATE.arc, { ...Bt, sw: 2, part: 'arrow' }),
+      L(ROTATE.head, { part: 'arrow' }),
+      L(rr(5.5, 6, 5, 4, S))
+    ]
+  },
+  'factory-reset': {
+    label: '恢复出厂', key: 'circle',
+    layers: [
+      // history's light ring and blue head, turning back round a blue factory.
+      L(HIST.arc, { ...Bt, sw: 2, part: 'arrow' }),
+      L(HIST.head, { part: 'arrow' }),
+      L(polygon([[5.8, 10.1], [5.8, 5.9], [8, 7.3], [8, 5.9], [10.2, 7.3], [10.2, 10.1]], [0.6, 0.4, 0.2, 0.4, 0.4, 0.6]))
+    ]
+  },
+  'device-inspection': {
+    label: '设备巡检', key: 'square',
+    layers: [
+      // A light device with its two lights, and a blue magnifier over its lower right corner.
+      L(rr(2, 2, 12, 8, M), Bt),
+      L(circ(4.75, 4.75, 1)),
+      L(circ(7.75, 4.75, 1)),
+      L(circ(10, 10, 3) + rot(12.375, 12.375, 3.975, K, 45, 0.75), { gap: W })
+    ]
+  },
+  'maintenance-plan': {
+    label: '维保计划', key: 'square',
+    layers: [
+      // A calendar with a blue head and a light page, and a blue wrench on the page.
+      L(rr(2, 2, 12, 3, [R, R, 0, 0])),
+      L(rr(2, 6, 12, 8, [0, 0, R, R]), Bt),
+      ...iotSpanner(8.9, 9.1, 1.3, 2.4, D)
+    ]
+  },
+  'device-calibration': {
+    label: '设备校准', key: 'square',
+    layers: [
+      // A light arc of scale with a blue needle, over a light slider with a blue knob.
+      L('M3 9V8A5 5 0 0 1 13 8V9', { ...Bt, sw: 2 }),
+      L(pill(7.25, 5, K, 4)),
+      L(pill(2, 11, 12, 2), Bt),
+      L(circ(8, 12, 2), { gap: W })
+    ]
+  },
+  'device-diagnosis': {
+    label: '设备诊断', key: 'square',
+    layers: [
+      // A light device and a blue pulse running over it.
+      ...iotCase(8.5, 5.5),
+      L('M2.625 5.125H5L6.75 2.625L9.5 6.875L10.75 5.125H13.375', { sw: D })
+    ]
+  },
+  'alarm-rule': {
+    label: '告警规则', key: 'square',
+    layers: [
+      // A light alarm lamp with a blue ray at each side, over a light slider with a blue knob.
+      L(rr(5, 2, 6, 7, [3, 3, S, S]), Bt),
+      L(arcD(8, 5.5, 4.9, 158, 202), { sw: D }),
+      L(arcD(8, 5.5, 4.9, -22, 22), { sw: D }),
+      L(pill(2, 11, 12, 2), Bt),
+      L(circ(6, 12, 2), { gap: W })
+    ]
+  },
+  'alarm-log': {
+    label: '告警记录', key: 'square',
+    layers: [
+      // Four blue lines of a log, and a light bell with a blue clapper in front of them.
+      L(pill(2, 2, 12, D)),
+      L(pill(2, 5.625, 4.5, D)),
+      L(pill(2, 9.125, 3.8, D)),
+      L(pill(2, 12.625, 5.65, D)),
+      L(rr(7.5, 4.25, 5.5, 7, [2.75, 2.75, 0, 0]) + pill(6.5, 10.125, 7.5, K), Bt),
+      L(pill(8.65, 12.625, 3.2, 1.375))
+    ]
+  },
+  'work-order': {
+    label: '工单', key: 'portrait',
+    layers: [
+      // clipboard's light board and blue clip, with a blue wrench on it.
+      L(rr(2, 2.5, 12, 12.5, M), Bt),
+      L(rr(5, 1, 6, 3, 1), { gap: W }),
+      ...iotSpanner(9, 8.5, 1.6, 3, K)
+    ]
+  },
+  approval: {
+    label: '审批', key: 'live',
+    allow: { spacing: '节点比连线粗，1 的间距量在圆环和中间的节点之间' },
+    layers: [
+      // A light seal with a blue check, over the three blue steps it passed.
+      L(circ(8, 6, 5), Bt),
+      L('M5.95 6.15L7.35 7.55L9.95 4.7', { sw: K }),
+      L(rr(2.5, 12.875, 11, D, 0), { part: 'steps' }),
+      ...[2.5, 8, 13.5].map((x) => L(circ(x, 13.5, 1.5), { part: 'steps' }))
+    ]
+  },
+  'data-collection': {
+    label: '数据采集', key: 'landscape',
+    layers: [
+      // Three blue points whose lines run together into a light host.
+      L('M2.5 3.5H4.25A1.5 1.5 0 0 1 5.75 5V11A1.5 1.5 0 0 1 4.25 12.5H2.5M2.5 8H7.375', { sw: D, part: 'in' }),
+      ...[3.5, 8, 12.5].map((y) => L(circ(2.5, y, 1.5), { part: 'in' })),
+      L(rr(9, 2, 6, 12, M), Bt),
+      L(circ(12, 11, 1.15))
+    ]
+  },
+  'point-table': {
+    label: '点位表', key: 'square',
+    layers: [
+      // A table with a blue head over a light body, two blue points with their lines in it.
+      L(rr(2, 2, 12, 3, [R, R, 0, 0])),
+      L(rr(2, 6, 12, 8, [0, 0, R, R]), Bt),
+      ...[8.8, 11.2].flatMap((y, i) => [L(circ(4.85, y, 0.75)), L(pill(6.75, y - D / 2, i ? 3.25 : 5.05, D))])
+    ]
+  },
+  'serial-port': {
+    label: '串口', key: 'landscape',
+    allow: { keyline: '上宽下窄的接口，高度按实物比例' },
+    layers: [
+      // A light connector shell, wider at the top, with five blue pins.
+      L(polygon([[0.8, 3], [15.2, 3], [13.2, 13], [2.8, 13]], [R, R, R, R]), Bt),
+      ...[[4.75, 6.25], [8, 6.25], [11.25, 6.25], [6.4, 9.6], [9.6, 9.6]].map(([x, y]) => L(circ(x, y, 1)))
+    ]
+  },
+  fieldbus: {
+    label: '总线', key: 'square',
+    layers: [
+      // Three light devices, two over and one under the blue bus they share.
+      L(pill(2, 7, 12, 2)),
+      L(rr(2, 2, 5, 4, S), Bt),
+      L(rr(9, 2, 5, 4, S), Bt),
+      L(rr(5.5, 10, 5, 4, S), Bt)
+    ]
+  },
+  'mesh-network': {
+    label: 'Mesh 组网', key: 'square',
+    layers: [
+      // Four light nodes joined along the sides and across by blue links.
+      L('M4 4H12V12H4ZM4 4L12 12', { sw: D }),
+      ...[[4, 4], [12, 4], [12, 12], [4, 12]].map(([x, y]) => L(circ(x, y, 2), { ...Bt, gap: W }))
+    ]
+  },
+  'driver-manager': {
+    label: '驱动管理', key: 'circle',
+    layers: [
+      // rule-engine's light gear, turning round a blue device.
+      L(circ(8, 8, 5.25) + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => rot(8 + 5.6 * Math.cos((a * Math.PI) / 180), 8 + 5.6 * Math.sin((a * Math.PI) / 180), 2.8, 2.6, a, 0.75)).join(''), Bt),
+      L(rr(5.875, 5.875, 4.25, 4.25, S))
+    ]
+  },
+  'product-management': {
+    label: '产品管理', key: 'square',
+    layers: [
+      // A box with a blue lid in two flaps over a light body, and a blue signal on it.
+      L(rr(2, 2, 5.5, 3, [R, 0, 0, 0])),
+      L(rr(8.5, 2, 5.5, 3, [0, R, 0, 0])),
+      L(rr(2, 6, 12, 8, [0, 0, R, R]), Bt),
+      L(circ(8, 11.3, 1.15)),
+      iotWave(8, 11.3, 2.8, 46)
+    ]
+  },
+  'role-permission': {
+    label: '角色权限', key: 'square',
+    layers: [
+      // A person, blue head over light shoulders, and a blue key standing beside them.
+      L(circ(5.25, 4.5, 2.5)),
+      L(rr(2, 8, 6.5, 6, [3.25, 3.25, S, S]), Bt),
+      L(circ(11.75, 8.25, 2.25) + rr(11, 10, K, 4, [0, 0, 0.5, 0.5]) + rr(9.5, 12.5, 2.25, K, 0.5), { cut: [C(circ(11.75, 8.25, 0.8))] })
+    ]
+  },
+  allowlist: {
+    label: '白名单', key: 'portrait',
+    layers: [
+      // A light shield with two blue entries on it.
+      L(shieldPath(10, 1.25), Bt),
+      ...[5.75, 8.75].flatMap((y, i) => [L(circ(5.4, y, 0.75)), L(pill(7.15, y - D / 2, i ? 3.05 : 4, D))])
+    ]
+  },
+  'canary-release': {
+    label: '灰度发布', key: 'landscape',
+    layers: [
+      // Three groups of devices, the first one blue, and the blue arrow of the release.
+      L(rr(1, 10, 4, 4, S)),
+      L(rr(6, 10, 4, 4, S), Bt),
+      L(rr(11, 10, 4, 4, S), Bt),
+      L(pill(7.25, 4, K, 5) + arrowHead(8, 5, -90, 3.35, 3))
+    ]
+  },
+  'data-usage': {
+    label: '流量用量', key: 'circle',
+    allow: { keyline: '量表在下方断开' },
+    layers: [
+      // A light gauge open at the bottom, with a blue arrow up and one down in it.
+      L(arcD(8, 8, 6, 130, 410), { ...Bt, sw: 2 }),
+      L('M6.2 10.7V5.3M4.9 6.6L6.2 5.3L7.5 6.6', { sw: D }),
+      L('M9.8 5.3V10.7M8.5 9.4L9.8 10.7L11.1 9.4', { sw: D })
+    ]
+  },
+  'scada-screen': {
+    label: '组态画面', key: 'landscape',
+    layers: [
+      // A light screen with a blue tank, a pipe and a pump drawn on it.
+      L(rr(1, 2, 14, 12, R), Bt),
+      L(rr(3.5, 4.5, 3.25, 7, S), { part: 'flow' }),
+      L(rr(6, 8.875, 5, D, 0), { part: 'flow' }),
+      L(circ(11, 9.5, 1.5), { part: 'flow' })
     ]
   }
 });

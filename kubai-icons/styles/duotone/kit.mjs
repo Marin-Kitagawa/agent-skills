@@ -198,6 +198,8 @@ export function render(icon, { size = 16, a = TONES.a, b = TONES.b, id = 'i', mo
 //   [x, y]  centred on that point of the object's face, in the primary with no gap, in place of
 //           the object's own detail (drop it)
 // 'off' is a 45° slash from the top left to the bottom right across the key shape, with a W gap.
+// Both of its ends stand clear of the object: where the key shape's length leaves one inside or
+// barely out, half makes it longer (6.25 at most: its ink then reaches the edge of the live area).
 // Positions are given as seen; on a square icon (drawn small, then scaled by FIT) they are
 // converted, so the mark lands in the same place and keeps its size.
 const H = 2.25, NOTCH = 4;
@@ -236,14 +238,15 @@ function place(d, cx, cy, k) {
  *   at     'corner', 'top' or [x, y] on the object's face; default 'corner' ('top' for sparkle)
  *   drop   indexes of the object's layers to leave out (the detail the mark replaces, or a part
  *          the notch would leave as a sliver)
+ *   half   'off' only: half of what the slash's centre line spans across and down
  *   label  the variant's Chinese name
  */
-export function badge(icon, mark, { at, drop = [], label } = {}) {
+export function badge(icon, mark, { at, drop = [], half, label } = {}) {
   const k = FIT[icon.key] || 1, inv = (v) => 8 + (v - 8) / k;
   let layers = icon.layers.filter((_, i) => !drop.includes(i));
   const [x0, y0, x1, y1] = keyBox(icon.key), reach = 3;
   if (mark === 'off') {
-    const h = Math.min(x1 - x0, y1 - y0) / 2 - K / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const h = half ?? Math.min(x1 - x0, y1 - y0) / 2 - K / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const [a, b, c, d] = [inv(cx - h), inv(cy - h), inv(cx + h), inv(cy + h)];
     layers.push({ d: `M${n(a)} ${n(b)}L${n(c)} ${n(d)}`, sw: K, gap: W, part: 'badge', badge: 'off', at: [n(inv(cx)), n(inv(cy))] });
   } else {

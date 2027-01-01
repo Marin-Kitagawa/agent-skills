@@ -215,7 +215,9 @@ const findings = [], allowed = [];
 checked.forEach((name, i) => {
   const icon = ICONS[name], m = measured[i], found = [];
   const box = keyBox(icon.key), off = m.box.map((v, j) => +(v - box[j]).toFixed(2));
-  if (off.some((v) => Math.abs(v) > KEY_TOL)) found.push(['keyline', `outline ${m.box.join(', ')} against the ${icon.key} shape ${box.join(', ')} (off ${off.join(', ')})`]);
+  // (a slash comes out of the object, and with it out of the key shape: only a side that falls short counts)
+  const slashed = icon.layers.some((l) => l.badge === 'off');
+  if (off.some((v, j) => (slashed ? (j < 2 ? v : -v) : Math.abs(v)) > KEY_TOL)) found.push(['keyline', `outline ${m.box.join(', ')} against the ${icon.key} shape ${box.join(', ')} (off ${off.join(', ')})`]);
   const share = m.a / (m.a + m.b);
   if (m.a < 0.002 || m.b < 0.002) found.push(['tones', `uses only the ${m.a < 0.002 ? 'secondary' : 'primary'} tone`]);
   else if (share > MAX_PRIMARY) found.push(['primary', `primary is ${(share * 100).toFixed(0)}% of the ink (at most ${MAX_PRIMARY * 100}%)`]);
