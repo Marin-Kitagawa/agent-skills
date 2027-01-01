@@ -12,6 +12,9 @@ import { Folder as layeredFolder } from 'kubai-icons';
 import { loadIcon, names } from 'kubai-icons/duotone/dynamic';
 import { Folder as ReactFolder, SearchSparkle } from 'kubai-icons-react/duotone';
 import { Folder as VueFolder } from 'kubai-icons-vue/duotone';
+import { ICONS } from '../styles/duotone/icons.mjs';
+import { FIT } from '../styles/duotone/kit.mjs';
+import { distance, flatten, inside } from '../styles/line/ends.mjs';
 
 const root = path.resolve(__dirname, '..');
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'packages/core/dist/duotone/icons.json'), 'utf8'));
@@ -142,5 +145,29 @@ describe('kubai-icons-static svg-duotone', () => {
       expect(svg, f).not.toContain('data-l');
     }
     expect(fs.readFileSync(path.join(dir, 'lightbulb.svg'), 'utf8')).toContain('opacity="0.4"');
+  });
+});
+
+// styles/duotone/GUIDE.md section 12: a slash crosses its object right out, by enough to be seen.
+describe('two-tone slashes', () => {
+  const slashed = Object.entries(ICONS).filter(([, icon]) => icon.layers.some((l) => l.badge === 'off'));
+  // how far the slash's ink reaches past the object at each end, along the slash, as drawn
+  const past = (icon) => {
+    const k = FIT[icon.key] || 1, slash = icon.layers.find((l) => l.badge === 'off'), h = slash.sw / k / 2;
+    const [a, b] = flatten(slash.d)[0], len = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    const parts = icon.layers.filter((l) => l !== slash).map((l) => ({ P: flatten(l.d), r: l.sw ? l.sw / k / 2 : 0 }));
+    const ink = (p) => parts.some(({ P, r }) => (r ? distance(p, P) <= r : inside(p, P)));
+    return [[a, -1], [b, 1]].map(([e, side]) => {
+      for (let t = 9; t > -len; t -= 0.05) for (let o = -4; o <= 4; o++) if (ink([e[0] + u[0] * side * t - (u[1] * h * o) / 4, e[1] + u[1] * side * t + (u[0] * h * o) / 4])) return (h - t) * k;
+      return Infinity;
+    });
+  };
+  it('come out of the object at both ends, inside the live area', () => {
+    expect(slashed.length).toBeGreaterThan(10);
+    for (const [name, icon] of slashed) {
+      const k = FIT[icon.key] || 1, slash = icon.layers.find((l) => l.badge === 'off');
+      expect(Math.min(...past(icon)), name).toBeGreaterThan(1.2);
+      for (const v of flatten(slash.d)[0].flat()) expect(Math.abs(v - 8) * k + slash.sw / 2, name).toBeLessThan(7.01);
+    }
   });
 });

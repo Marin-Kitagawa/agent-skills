@@ -13,7 +13,7 @@ describe('third-party notices', () => {
     expect(text).toContain('Lucide Icons and Contributors');
     expect(text).toContain('Cole Bemis');
   });
-  it.each(['core', 'react', 'vue', 'svelte', 'solid', 'static', 'style'])('ships with packages/%s', (p) => {
+  it.each(['core', 'react', 'vue', 'svelte', 'solid', 'react-native', 'static', 'style'])('ships with packages/%s', (p) => {
     expect(JSON.parse(read(`packages/${p}/package.json`)).files).toContain(NOTICES);
   });
   it.each(['packages/mygo/licenses/third-party-notices.txt', `packages/nsgo/${NOTICES}`])('is the same in %s', (f) => {

@@ -6,6 +6,8 @@ import { createApp, h } from 'vue';
 import { animate, bindTrigger, createIcon, triggerHost, Folder as folder } from 'kubai-icons';
 import { Folder as ReactFolder, Check as ReactCheck } from 'kubai-icons-react/line';
 import { Folder as VueFolder } from 'kubai-icons-vue/line';
+import { Folder as duotoneFolder } from 'kubai-icons/duotone';
+import { Folder as lineFolder } from 'kubai-icons/line';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -105,6 +107,79 @@ describe('bindTrigger', () => {
     expect(controller.hovered).toBe(false);
     unbind();
     controller.destroy();
+  });
+});
+
+// Chromium makes an <svg> with focus listeners focusable, so a click draws a focus ring around it.
+describe('focus on the icon itself', () => {
+  const FOCUS = ['focusin', 'focusout', 'focus', 'blur'];
+  const listening = (el) => {
+    const types = new Set();
+    const add = el.addEventListener.bind(el), remove = el.removeEventListener.bind(el);
+    el.addEventListener = (type, ...rest) => { types.add(type); add(type, ...rest); };
+    el.removeEventListener = (type, ...rest) => { types.delete(type); remove(type, ...rest); };
+    return { focus: () => FOCUS.filter((type) => types.has(type)), all: () => [...types] };
+  };
+  const bound = (icon, attrs = '') => {
+    const { byId } = page('<div id="d"></div>');
+    const svg = createIcon(icon, { trigger: 'none' });
+    if (attrs) svg.setAttribute('tabindex', attrs);
+    byId('d').append(svg);
+    const types = listening(svg);
+    const ctl = animate(svg, icon);
+    return { svg, types, ctl, unbind: bindTrigger(svg, ctl, icon) };
+  };
+  const changed = () => new Promise((r) => setTimeout(r));
+
+  it.each([['layered', folder], ['two-tone', duotoneFolder], ['line', lineFolder]])('a %s icon without tabindex has no focus listeners and still plays on hover', (_, icon) => {
+    const { svg, types, ctl, unbind } = bound(icon);
+    expect(types.focus()).toEqual([]);
+    svg.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    expect(ctl.hovered).toBe(true);
+    unbind();
+    ctl.destroy();
+  });
+
+  it('an icon with a tabindex plays on focus', () => {
+    const { svg, ctl, unbind } = bound(folder, '0');
+    svg.focus();
+    expect(ctl.hovered).toBe(true);
+    svg.blur();
+    expect(ctl.hovered).toBe(false);
+    unbind();
+    ctl.destroy();
+  });
+
+  it('follows a tabindex set or removed later', async () => {
+    const { svg, types, ctl, unbind } = bound(folder);
+    svg.setAttribute('tabindex', '0');
+    await changed();
+    svg.focus();
+    expect(ctl.hovered).toBe(true);
+    svg.removeAttribute('tabindex');
+    await changed();
+    expect(ctl.hovered).toBe(false);
+    expect(types.focus()).toEqual([]);
+    unbind();
+    svg.setAttribute('tabindex', '0');
+    await changed();
+    expect(types.all()).toEqual([]);
+    ctl.destroy();
+  });
+
+  it('keeps the focus listeners on a parent', () => {
+    const { byId } = page('<button id="b"></button>');
+    const svg = createIcon(folder, { trigger: 'none' });
+    byId('b').append(svg);
+    const onButton = listening(byId('b')), onIcon = listening(svg);
+    const ctl = animate(svg, folder);
+    const unbind = bindTrigger(byId('b'), ctl, folder);
+    expect(onButton.focus()).toEqual(['focusin', 'focusout']);
+    expect(onIcon.all()).toEqual([]);
+    byId('b').focus();
+    expect(ctl.hovered).toBe(true);
+    unbind();
+    ctl.destroy();
   });
 });
 

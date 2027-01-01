@@ -11,6 +11,7 @@ import { createKubaiIcon } from 'kubai-icons-react';
 import { lineMarkup, lineStill } from '../packages/core/src/line.js';
 import { drawShaped } from '../packages/style/src/engine.js';
 import { ENGINE_VERSION, isRound, LINE_SHAPES, pointOf, ROUND, shapeAt, shapeCommand } from '../site/src/lib/line.ts';
+import { awayFrom, flatten } from '../styles/line/ends.mjs';
 import { cutPoints, dropEmpty } from '../styles/line/kit.mjs';
 import { ENGINE_VERSION as engineVersion, PRESETS, shapeAt as engineShapeAt } from '../styles/line/styles.mjs';
 
@@ -94,6 +95,33 @@ describe('line icon shapes', () => {
     expect(shapeCommand(shapeAt(50))).toBe('npx kubai-icons-style@latest 50');
     expect(shapeCommand({ ...ROUND, corner: 0.4 })).toBe('npx kubai-icons-style@latest --corners 40 --curves 100 --spacing 100 --ends round');
     expect(pointOf({ ...ROUND, corner: 0.4 })).toBe(null);
+  });
+
+  it('holds a line end back evenly as the stroke grows', () => {
+    // the end of one line beside the part in front of it: followed over the strokes, it moves without jumping
+    const jump = (name, layer, at) => {
+      const xs = [];
+      for (let s = 2; s <= 3.001; s += 0.05) {
+        const d = [...drawShaped({ name, variant: 'outline', s: +s.toFixed(2), geo: 2.5, shape: SHARP }).matchAll(new RegExp(`<g data-l="${layer}"><path d="([^"]+)"`, 'g'))].at(-1)[1];
+        xs.push(+d.match(/-?[\d.]+/g).at(at));
+      }
+      return Math.max(...xs.slice(1).map((x, i) => Math.abs(x - xs[i])));
+    };
+    expect(jump('landmark-ai', 'base', -2)).toBeLessThan(0.25);
+    expect(jump('folder-output', 'folder', 0)).toBeLessThan(0.25);
+    expect(jump('server-crash', 'rack', 0)).toBeLessThan(0.25);
+  });
+
+  it('keeps a line end off the sides of a sharp point beside it', () => {
+    // from the corners of the line's flat end to the side of the badge that faces it, past the badge's own stroke
+    const space = (name, layer, last, from, to) => {
+      const m = drawShaped({ name, variant: 'outline', s: 3, shape: SHARP }), r = +m.match(/stroke-width="([\d.]+)"/)[1] / 2;
+      const d = m.match(new RegExp(`<g data-l="${layer}"[^>]*><path d="([^"]+)"`))[1], [x, y] = last ? flatten(d)[0].at(-1) : flatten(d)[0][0], [ux, uy] = awayFrom(d)[last ? 1 : 0];
+      const [nx, ny] = [to[1] - from[1], from[0] - to[0]].map((v) => v / Math.hypot(to[0] - from[0], to[1] - from[1]));
+      return Math.min(...[-1, 1].map((k) => Math.abs((x - uy * r * k - from[0]) * nx + (y + ux * r * k - from[1]) * ny) - r));
+    };
+    expect(space('bug-play', 'body', true, [16, 14.7], [21.4, 18])).toBeGreaterThan(0.2);
+    expect(space('volume-ai', 'w2', false, [18, 9.691], [16.515, 7.485])).toBeGreaterThan(0.2);
   });
 
   it('closes the joins of sharp icons', () => {

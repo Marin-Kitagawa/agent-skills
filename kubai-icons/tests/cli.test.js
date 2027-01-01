@@ -1,5 +1,5 @@
 // npx kubai-icons-style: the icons it writes, and what it does to a project's files.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -27,11 +27,12 @@ function project(files) {
 const style = async (p, ...args) => { const out = []; await run([...args, '--dir', p.dir], (x) => out.push(x)); return out.join('\n'); };
 
 describe('icons kept in a shape', () => {
-  it('are what the engine draws, in every variant and between the kept strokes', () => {
-    const off = [];
-    for (const [i, name] of names.entries()) {
-      if (i % 9) continue;
-      const shape = shapeAt([100, 50, 84, 20][(i / 9) % 4]), icon = shapeIcon(name, shape);
+  // every ninth icon, split by shape so that no one test grows with the library past its time limit
+  it.each([[100, 0], [50, 1], [84, 2], [20, 3]])('are what the engine draws, in every variant and between the kept strokes: shape %i', (v, part) => {
+    const off = [], shape = shapeAt(v), mine = names.filter((_, i) => i % 9 === 0 && (i / 9) % 4 === part);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const name of mine) {
+      const icon = shapeIcon(name, shape);
       for (const variant of VARIANTS) for (const s of [1, 1.75, 2, 3]) {
         const a = shapedMarkup(icon, { s, variant }), b = drawShaped({ name, variant, s, shape });
         const na = a.match(/-?\d+(\.\d+)?/g), nb = b.match(/-?\d+(\.\d+)?/g);
@@ -39,6 +40,19 @@ describe('icons kept in a shape', () => {
       }
     }
     expect(off).toEqual([]);
+  }, 120000);
+
+  // near a kept stroke an end of these is held back all the way to its end point, so the drawing has a
+  // point less on one side of it, and no pair of strokes across it is drawn alike
+  it('are learnt on one side of a stroke where a line end stops short', () => {
+    for (const name of ['cloud-sun-rain', 'cloud-upload', 'folder-output', 'server-crash', 'landmark-ai', 'audio-lines-ai', 'briefcase-ai']) for (const v of [100, 91]) {
+      const shape = shapeAt(v), icon = shapeIcon(name, shape);
+      for (const variant of VARIANTS) for (const s of Object.keys(icon.t[variant]).map(Number)) {
+        const [a, b] = [shapedMarkup(icon, { s, variant }), drawShaped({ name, variant, s, shape })].map((m) => m.match(/-?\d+(\.\d+)?/g).map(Number));
+        expect(a.length, `${name} ${v} ${variant} ${s}`).toBe(b.length);
+        expect(Math.max(...a.map((x, i) => Math.abs(x - b[i]))), `${name} ${v} ${variant} ${s}`).toBeLessThan(0.05);
+      }
+    }
   }, 120000);
 
   it('go by the names of the components', async () => {
@@ -55,7 +69,7 @@ describe('the license of the engine', () => {
   const all = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(path.join(d, e.name)) : /\.[cm]?js$/.test(e.name) ? [path.join(d, e.name)] : []));
   it('keeps it out of the MIT packages', () => {
     expect(text('packages/style/dist/engine.js')).toContain('shapeIcon');
-    for (const p of ['core', 'react', 'vue', 'svelte', 'solid']) {
+    for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'react-native']) {
       const dir = path.join(root, 'packages', p, 'dist');
       if (!fs.existsSync(dir)) continue;
       expect(JSON.parse(text(`packages/${p}/package.json`)).license).toBe('MIT');
@@ -133,6 +147,28 @@ describe('npx kubai-icons-style', () => {
     expect(js.read('main.js')).toBe(`import { Folder } from "./kubai-line.js";\nimport { createIcon } from "kubai-icons/line";\n`);
   });
 
+  it('works for React Native, and puts imports of one icon each back as they were', async () => {
+    const Screen = `import Lock from 'kubai-icons-react-native/line/icons/lock';\nimport Letter from 'kubai-icons-react-native/line/icons/mail';\nimport Bell from 'kubai-icons-react-native/duotone/icons/bell';\n`;
+    const Tabs = `export { default as Home } from 'kubai-icons-react-native/line/icons/home';\n`;
+    const p = project({ 'tsconfig.json': '{}', 'App.tsx': Screen, 'tabs.ts': Tabs });
+    expect(await style(p, 'sharp')).toContain('Drew 3 line icons in kubai-line.ts');
+    expect(p.read('App.tsx')).toBe(`import { Lock } from './kubai-line';\nimport { Mail as Letter } from './kubai-line';\nimport Bell from 'kubai-icons-react-native/duotone/icons/bell';\n`);
+    expect(p.read('tabs.ts')).toBe(`export { Home } from './kubai-line';\n`);
+    expect(p.read('kubai-line.ts')).toContain('import { createKubaiIcon } from "kubai-icons-react-native";');
+    await style(p, '50');
+    await style(p, 'round');
+    expect(p.read('App.tsx')).toBe(Screen);
+    expect(p.read('tabs.ts')).toBe(Tabs);
+    expect(p.has('kubai-line.ts')).toBe(false);
+    // imports by name stay by name
+    const named = `import { Lock, MailIcon as Letter } from "kubai-icons-react-native/line";\n`;
+    const q = project({ 'App.jsx': named });
+    await style(q, 'sharp');
+    expect(q.read('App.jsx')).toBe(named.replace('kubai-icons-react-native/line', './kubai-line.js'));
+    await style(q, 'round');
+    expect(q.read('App.jsx')).toBe(named);
+  });
+
   it('writes TypeScript in a TypeScript project, with the extension Node asks for', async () => {
     const files = (config) => ({ 'tsconfig.json': config, 'src/App.tsx': `import { Folder } from "kubai-icons-react/line";\n` });
     const p = project(files('{ "compilerOptions": { "moduleResolution": "bundler" } }'));
@@ -142,6 +178,19 @@ describe('npx kubai-icons-style', () => {
     const node = project(files('{ "compilerOptions": { "module": "nodenext" } }'));
     await style(node, '50');
     expect(node.read('src/App.tsx')).toContain('"./kubai-line.js"');
+  });
+
+  it('keeps an icon round that the engine fails to draw, names it, and draws the others', async () => {
+    const engine = await import('../packages/style/dist/engine.js');
+    vi.doMock('../packages/style/dist/engine.js', () => ({ ...engine, shapeIcon: (name, shape) => { if (name === 'lock' && shape.corner < 1) throw new Error('lock is not drawn alike at any two strokes'); return engine.shapeIcon(name, shape); } }));
+    try {
+      const p = project({ 'src/App.jsx': `import { Folder, Lock } from "kubai-icons-react/line";\n` });
+      expect(await style(p, 'sharp')).toMatch(/Drew 1 line icon in src\/kubai-line\.js[\s\S]*keep the round one:\n  Lock\n/);
+      expect(p.read('src/App.jsx')).toBe(`import { Folder, Lock } from "./kubai-line.js";\n`);
+      const text = p.read('src/kubai-line.js');
+      expect(text).toContain(JSON.stringify(shapeIcon('lock', shapeAt(0))).slice(1, -1));
+      expect(text).toContain(JSON.stringify(shapeIcon('folder', shapeAt(100))).slice(1, -1));
+    } finally { vi.doUnmock('../packages/style/dist/engine.js'); }
   });
 
   it('says what it cannot do, and then changes nothing', async () => {
