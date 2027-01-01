@@ -5,6 +5,7 @@
 //   packages/vue/dist      kubai-icons-vue: one component per icon
 //   packages/svelte/dist   kubai-icons-svelte: one Svelte component per icon
 //   packages/solid/dist    kubai-icons-solid: one component per icon
+//   packages/react-native/dist  kubai-icons-react-native: one component per icon, in layered/, duotone/ and line/
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
 //   packages/style/dist    kubai-icons-style: the command that redraws line icons, and its engine
 //   packages/flutter       kubai_icons: the Flutter package's icon constants and catalogue
@@ -12,7 +13,7 @@
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,flutter,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,solid,react-native,static,style,swift,flutter,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +32,7 @@ import { lineStrokes, packStrokes, shapeStrokes } from './sketch-strokes.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,flutter,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,react-native,static,style,swift,flutter,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -113,7 +114,7 @@ const lineIcons = lineDefs.map((d) => {
   if (!categories.some((c) => c.id === d.category)) throw new Error(`icons-line/${d.name}.json: unknown category "${d.category}"`);
   const { name, w, fx, enter, tone } = d;  // base and badge go to the site's metadata only
   const badge = d.base ? { base: d.base, badge: d.badge } : {};
-  return { def: { name, w, fx, ...(enter ? { enter } : {}), ...(tone ? { tone } : {}) }, meta: { name, category: d.category, tags: (d.tags || []).filter((t) => !HAN.test(t)), ...badge, ...(layeredNames.has(name) ? {} : { only: true }) } };
+  return { def: { name, w, fx, ...(enter ? { enter } : {}), ...(tone ? { tone } : {}) }, meta: { name, category: d.category, tags: (d.tags || []).filter((t) => !HAN.test(t)), ...badge, ...(d.by ? { by: d.by } : {}), ...(layeredNames.has(name) ? {} : { only: true }) } };
 });
 const lineMeta = lineIcons.map((x) => x.meta);
 const lineModule = (x, kit) => `import{line as i}from'${kit}';export default/*@__PURE__*/i(${JSON.stringify(x.def.name)},${JSON.stringify(x.def)});\n`;
@@ -295,6 +296,30 @@ if (targets.has('svelte')) {
   console.log('kubai-icons-svelte → packages/svelte/dist (and duotone/, line/)');
 }
 
+// ---------- kubai-icons-react-native ----------
+// Each style has an entry of its own: Metro keeps all that an entry lists.
+if (targets.has('react-native')) {
+  const pkg = path.join(root, 'packages/react-native');
+  const dist = path.join(pkg, 'dist');
+  clean(dist);
+  fs.cpSync(path.join(pkg, 'src'), dist, { recursive: true });
+  const shared = 'createKubaiIcon, KubaiIcon, KubaiMotionArea';
+  write(path.join(dist, 'index.js'), `export { ${shared} } from './create.js';\n`);
+  write(path.join(dist, 'index.d.ts'), "export * from './create.js';\n");
+  for (const [style, type, module, names] of [
+    ['layered', 'KubaiLayeredIconComponent', 'layered-icon-module', icons.map((ic) => ic.name)],
+    ['duotone', 'KubaiIconComponent', 'icon-module', duo.map((x) => x.def.name)],
+    ['line', 'KubaiLineIconComponent', 'line-icon-module', lineIcons.map((x) => x.def.name)]
+  ]) {
+    const dir = path.join(dist, style);
+    write(path.join(dist, `${module}.d.ts`), `import type { ${type} } from './create.js';\ndeclare const icon: ${type};\nexport default icon;\n`);
+    for (const name of names) write(path.join(dir, 'icons', `${name}.js`), `'use client';\nimport data from 'kubai-icons/${style === 'layered' ? '' : `${style}/`}icons/${name}';\nimport { createKubaiIcon } from '../../create.js';\nexport default /* @__PURE__ */ createKubaiIcon('${pascal(name)}', data);\n`);
+    write(path.join(dir, 'index.js'), `export { ${shared} } from '../create.js';\n${names.map((name) => `export { default as ${pascal(name)}, default as ${pascal(name)}Icon } from './icons/${name}.js';`).join('\n')}\n`);
+    write(path.join(dir, 'index.d.ts'), `export * from '../create.js';\nimport type { ${type} } from '../create.js';\n${names.map((name) => `/** ${name} */\nexport declare const ${pascal(name)}: ${type};\nexport declare const ${pascal(name)}Icon: ${type};`).join('\n')}\n`);
+  }
+  console.log('kubai-icons-react-native → packages/react-native/dist (layered/, duotone/, line/)');
+}
+
 // ---------- kubai-icons-style ----------
 // The style engine is not open source (licenses/LICENSE-ENGINE), so it has a package of its own and no
 // MIT package may carry it (tests/cli.test.js checks). The notice stays on every file it is built into.
@@ -385,7 +410,7 @@ if (targets.has('site')) {
   });
   // The showcase page's icon wall, in one small chunk of its own: every icon the listed
   // projects use (plus any duotone/line styles those projects use), then base icons to fill rows.
-  const SHOWCASE_ICONS = 330;
+  const SHOWCASE_ICONS = 370;
   const plainByName = new Map(icons.filter((ic) => !ic.base).map((ic) => [ic.name, ic]));
   const duoNames = new Set(duo.filter((x) => !x.def.base).map((x) => x.def.name));
   const lineNames = new Set(lineIcons.filter((x) => !x.def.base).map((x) => x.def.name));
@@ -739,7 +764,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
   fs.cpSync(path.join(root, 'assets', 'og.png'), path.join(pub, 'assets', 'og.png'));
   console.log(`site data → site/public/data, site/src/generated`);
 }
-for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
+for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'react-native', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
 fs.cpSync(path.join(root, 'licenses', 'LICENSE-ENGINE'), path.join(root, 'packages/style/LICENSE'));
-for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static', 'style']) fs.cpSync(path.join(root, 'licenses', NOTICES), path.join(root, 'packages', p, NOTICES));
+for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'react-native', 'static', 'style']) fs.cpSync(path.join(root, 'licenses', NOTICES), path.join(root, 'packages', p, NOTICES));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

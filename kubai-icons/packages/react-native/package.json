@@ -1,0 +1,29 @@
+{
+  "name": "kubai-icons-react-native",
+  "version": "0.41.1",
+  "description": "Kubai Icons for React Native and Expo: layered, two-tone and line icons drawn with react-native-svg, animated on touch.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./layered": { "types": "./dist/layered/index.d.ts", "default": "./dist/layered/index.js" },
+    "./layered/icons/*": { "types": "./dist/layered-icon-module.d.ts", "default": "./dist/layered/icons/*.js" },
+    "./duotone": { "types": "./dist/duotone/index.d.ts", "default": "./dist/duotone/index.js" },
+    "./duotone/icons/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/duotone/icons/*.js" },
+    "./line": { "types": "./dist/line/index.d.ts", "default": "./dist/line/index.js" },
+    "./line/icons/*": { "types": "./dist/line-icon-module.d.ts", "default": "./dist/line/icons/*.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.txt"],
+  "peerDependencies": { "react": ">=18", "react-native": ">=0.79", "react-native-svg": ">=15" },
+  "peerDependenciesMeta": { "react-native": { "optional": true }, "react-native-svg": { "optional": true } },
+  "dependencies": { "kubai-icons": "0.41.1" },
+  "keywords": ["icons", "react-native", "expo", "svg", "animated-icons", "kubai"],
+  "homepage": "https://icons.kubai.design/",
+  "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/react-native" },
+  "publishConfig": { "access": "public", "provenance": true }
+}
