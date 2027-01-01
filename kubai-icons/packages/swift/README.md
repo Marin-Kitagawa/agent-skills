@@ -25,7 +25,7 @@ Then `import KubaiIcons` where you use an icon. Versions follow the npm packages
 
 ## Layered
 
-The default style: 3,168 icons, badged (`.folderPlus`) and slashed (`.wifiOff`) ones included.
+The default style: 3,352 icons, badged (`.folderPlus`) and slashed (`.wifiOff`) ones included.
 
 ```swift
 import KubaiIcons

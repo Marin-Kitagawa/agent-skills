@@ -1,6 +1,6 @@
 [package]
 name = "kubai-icons-nsh"
-version = "0.36.1"
+version = "0.41.1"
 edition = "2024"
 rust-version = "1.97"
 description = "Kubai Icons for Native Shell (NSH) apps, in Rust and TSX: every style, drawn as vectors, with its hover motion"
@@ -18,7 +18,7 @@ include = ["/src/**/*.rs", "/tsx/*.ts", "/nsh.json", "/README.md", "/LICENSE", "
 tested = "0.11.1"
 
 [dependencies]
-kubai-icons = { path = "../rust", version = "0.36.1" }
+kubai-icons = { path = "../rust", version = "0.41.1" }
 # Open, so that an app can take a new version of NSH before this package says it was tested with it.
 nsh-core = ">=0.11"
 roxmltree = "0.21"

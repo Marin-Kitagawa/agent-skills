@@ -383,13 +383,14 @@ export function attach(svg, fx) {
     for (const [p, d] of rest) if (!bend.has(p) && p.getAttribute('d') !== d) p.setAttribute('d', d);
   }
 
-  let frame = 0, t0 = 0, running = false, hovered = false;
+  let frame = 0, t0 = 0, left = 0, running = false, hovered = false;
   const stop = () => { caf(frame); running = false; paint(0, true); };
   const tick = (now) => {
     const t = now - t0;
     if (loops) {
       const P = span;
-      if (!hovered && t >= Math.ceil(Math.max(t, 1) / P) * P - 16) { stop(); return; }
+      // Let go, a loop runs to the end of the cycle it was in then, however late the frame comes.
+      if (!hovered && t >= Math.max(left, Math.ceil(Math.max(left, 1) / P) * P - 16)) { stop(); return; }
       paint(t, false);
     } else {
       if (t >= span) { stop(); return; }
@@ -401,9 +402,10 @@ export function attach(svg, fx) {
     play() {
       if (reduced || !parts.length) return;
       if (running && loops) return;
-      caf(frame); running = true; t0 = performance.now(); frame = raf(tick);
+      caf(frame); running = true; left = 0; t0 = performance.now(); frame = raf(tick);
     },
     hover(on) {
+      if (hovered && !on) left = performance.now() - t0;
       hovered = Boolean(on);
       if (hovered) this.play();
     },

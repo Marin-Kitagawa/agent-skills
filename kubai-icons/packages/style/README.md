@@ -6,7 +6,7 @@ The Kubai style engine: one command that redraws the Kubai line icons your proje
 npx kubai-icons-style@latest sharp
 ```
 
-Run it in the root folder of a project that imports line icons from `kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line` or `kubai-icons/line`, version 0.32.0 or later. It writes the redrawn icons to `src/kubai-line` and points your imports at them. The components keep their names, props and hover motion, and still need the icon package.
+Run it in the root folder of a project that imports line icons from `kubai-icons-react/line`, `kubai-icons-vue/line`, `kubai-icons-svelte/line`, `kubai-icons-solid/line`, `kubai-icons-react-native/line` or `kubai-icons/line`, version 0.32.0 or later. It writes the redrawn icons to `src/kubai-line` and points your imports at them. The components keep their names, props and hover motion, and still need the icon package.
 
 | Argument | What it does |
 | --- | --- |

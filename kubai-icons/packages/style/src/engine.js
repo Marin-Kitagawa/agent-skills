@@ -41,6 +41,10 @@ const BETWEEN = [
   [1.75, 2, [[1.75, 1.95], [1.7, 1.75], [1.75, 1.8]]],
   [3, 2.5, [[2.75, 3], [3, 3.25], [2.95, 3.05]]]
 ];
+/** How far from a kept stroke it is drawn when none of its pairs is alike: a line's end held back to its end
+ * point has a point less from some stroke on, and where that is right beside the kept one every pair spans it.
+ * The numbers are then learnt on one side of the stroke, ever closer to it. */
+const BESIDE = [0.1, 0.05, 0.025, 0.01];
 const NUMBER = /-?\d+(?:\.\d+)?(?:e-?\d+)?/g;
 const short = (v) => String(+(+v).toFixed(3));
 
@@ -57,9 +61,9 @@ export function shapeIcon(name, shape) {
   const slotted = (at, stroke, pairs) => {
     const is = at(stroke), v0 = is.match(NUMBER).map(Number), plain = is.replace(NUMBER, "0");
     let best = null, least = Infinity;
-    for (const [lo, hi] of pairs) {
+    const learn = ([lo, hi]) => {
       const A = at(lo), b = at(hi);
-      if (A.replace(NUMBER, "0") !== b.replace(NUMBER, "0")) continue;
+      if (A.replace(NUMBER, "0") !== b.replace(NUMBER, "0")) return false;
       const B = b.match(NUMBER);
       let i = 0, off = A.replace(NUMBER, "0") === plain ? 0 : 1e6;
       const made = A.replace(NUMBER, (v) => {
@@ -69,8 +73,9 @@ export function shapeIcon(name, shape) {
         return w === v ? (v.includes(".") ? short(v) : v) : `{${short(v - k * lo)},${short(k)}}`;
       });
       if (off < least) [best, least] = [made, off];
-      if (off <= 0.02) break;
-    }
+      return off <= 0.02;
+    };
+    if (!pairs.some(learn) && best === null) BESIDE.some((d) => learn([stroke - d, stroke]) || learn([stroke, stroke + d]));
     if (best === null) throw new Error(`${name} is not drawn alike at any two strokes`);
     return best;
   };

@@ -1,6 +1,6 @@
 [package]
 name = "kubai-icons"
-version = "0.36.1"
+version = "0.41.1"
 edition = "2021"
 rust-version = "1.82"
 description = "Kubai Icons in every style, with their hover motion, as SVG for any Rust renderer"

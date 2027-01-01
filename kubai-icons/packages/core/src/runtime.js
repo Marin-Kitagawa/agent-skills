@@ -121,7 +121,8 @@ const disabled = (el) => { try { return el.matches(':disabled, [aria-disabled="t
 /**
  * Wires hover, focus and touch on `target` (the icon itself, or a parent such as a button)
  * to a controller. Tap icons toggle `active` on click. A disabled parent does not play the
- * motion. Returns a cleanup function.
+ * motion, and focus on the icon itself plays it only when the icon has a tabindex. Returns a
+ * cleanup function.
  */
 export function bindTrigger(target, ctl, icon, onToggle) {
   let count = 0;
@@ -150,11 +151,26 @@ export function bindTrigger(target, ctl, icon, onToggle) {
     // Touch has no hover: a tap plays the motion forward and back.
     if (e.pointerType && e.pointerType !== 'mouse') { ctl.hover(true); setTimeout(() => ctl.hover(false), DURATION + 240); }
   };
-  const handlers = { pointerenter: enter, pointerleave: leave, focusin: focus, focusout: blur, click };
-  const off = () => { for (const type in handlers) target.removeEventListener(type, run); };
+  const handlers = { pointerenter: enter, pointerleave: leave, click, focusin: focus, focusout: blur };
+  const listen = (types, add) => { for (const type of types) target[add ? 'addEventListener' : 'removeEventListener'](type, run); };
+  let watch;
+  const off = () => { watch?.disconnect(); listen(Object.keys(handlers), false); };
   // An icon taken off the page stops listening to the parent it was bound to.
   const run = (e) => { if (ctl.svg && !ctl.svg.isConnected) off(); else handlers[e.type](e); };
-  for (const type in handlers) target.addEventListener(type, run);
+  // Chromium makes an <svg> with focus listeners focusable: a click draws a focus ring around it
+  // and Tab stops at it. The icon itself listens for focus only while it has a tabindex.
+  const own = target === ctl.svg;
+  const listenFocus = () => {
+    const add = !own || target.hasAttribute('tabindex');
+    listen(['focusin', 'focusout'], add);
+    if (!add) blur();
+  };
+  listen(['pointerenter', 'pointerleave', 'click'], true);
+  listenFocus();
+  if (own) {
+    watch = new MutationObserver(listenFocus);
+    watch.observe(target, { attributeFilter: ['tabindex'] });
+  }
   return off;
 }
 export { badgeStyle, uid } from './icon.js';

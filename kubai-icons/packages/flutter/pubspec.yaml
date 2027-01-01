@@ -2,7 +2,7 @@ name: kubai_icons
 description: >-
   Kubai Icons for Flutter: thousands of animated icons in three styles (layered, two-tone and
   line), drawn and animated natively. No SVG, no fonts, no dependencies.
-version: 0.36.1
+version: 0.41.1
 homepage: https://icons.kubai.design
 repository: https://github.com/kubai087/kubai-icons/tree/master/packages/flutter
 issue_tracker: https://github.com/kubai087/kubai-icons/issues

@@ -3,7 +3,9 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use kubai_icons_nsh::{duotone, duotone_icon, layered, layered_icon, line, line_icon};
+use kubai_icons_nsh::{
+    LayeredVariant, LineVariant, duotone, duotone_icon, layered, layered_icon, line, line_icon,
+};
 use nsh_core::MountItem;
 use nsh_core::canvas::Drawing;
 use nsh_core::platform::{Environment, Idiom, Os};
@@ -263,4 +265,38 @@ fn an_app_in_tsx() {
     app.press("Close").unwrap();
     app.run_for(SECOND).unwrap();
     assert!(!taken(&drawings).is_empty(), "another icon");
+}
+
+/// Written as the website writes an icon's code.
+#[component]
+fn Styled() -> impl IntoElement {
+    view()
+        .child(
+            line_icon()
+                .icon(line::trash())
+                .size(32.0)
+                .stroke_width(1.5)
+                .variant(LineVariant::LineDuo)
+                .color(Some(Hsla::from(rgb(0x22C55E)))),
+        )
+        .child(
+            duotone_icon()
+                .icon(duotone::trash())
+                .size(32.0)
+                .color(Some(Hsla::from(rgb(0x22C55E)))),
+        )
+        .child(
+            layered_icon()
+                .icon(layered::folder_plus())
+                .size(32.0)
+                .variant(LayeredVariant::Soft)
+                .color(Some(Hsla::from(rgb(0x22C55E))))
+                .semantic_badge(true),
+        )
+}
+
+#[test]
+fn icons_take_a_colour_and_a_variant() {
+    let (mut app, _) = start::<Styled>();
+    app.run_for(SECOND).unwrap();
 }
