@@ -5428,5 +5428,398 @@
 "cadeado",
 "código",
 "combinação"
+],
+"iot": [
+"Internet das coisas",
+"IoT",
+"Dispositivos conectados"
+],
+"iot-device": [
+"Dispositivo IoT",
+"Dispositivo conectado",
+"Dispositivo inteligente"
+],
+"smart-home": [
+"Casa inteligente",
+"Automação residencial",
+"Casa conectada"
+],
+"iot-cloud": [
+"Nuvem IoT",
+"Plataforma IoT",
+"Dispositivos na nuvem"
+],
+"iot-module": [
+"Módulo IoT",
+"Módulo sem fio",
+"Módulo wifi"
+],
+"motion-sensor": [
+"Sensor de movimento",
+"Detector de presença",
+"Sensor PIR"
+],
+"door-sensor": [
+"Sensor de porta",
+"Sensor de janela",
+"Sensor de contato"
+],
+"water-leak-sensor": [
+"Sensor de vazamento de água",
+"Detector de inundação",
+"Alarme de água"
+],
+"gas-detector": [
+"Detector de gás",
+"Alarme de gás",
+"Monóxido de carbono"
+],
+"air-quality-monitor": [
+"Monitor de qualidade do ar",
+"Medidor de CO2",
+"Poluição"
+],
+"smart-hub": [
+"Central da casa inteligente",
+"Gateway inteligente",
+"Hub"
+],
+"control-panel": [
+"Painel de controle",
+"Tela de parede",
+"Painel de toque"
+],
+"smart-plug": [
+"Tomada inteligente",
+"Plugue wifi",
+"Tomada wifi"
+],
+"humidifier": [
+"Umidificador",
+"Difusor",
+"Umidade"
+],
+"robot-mower": [
+"Robô cortador de grama",
+"Cortador de grama",
+"Gramado"
+],
+"pet-feeder": [
+"Alimentador automático",
+"Comedouro automático",
+"Pets"
+],
+"electricity-meter": [
+"Medidor de energia",
+"Relógio de luz",
+"Consumo de energia"
+],
+"device-provisioning": [
+"Provisionar dispositivo",
+"Configurar rede"
+],
+"device-pairing": [
+"Parear dispositivos",
+"Vincular"
+],
+"device-group": [
+"Grupo de dispositivos",
+"Frota"
+],
+"sub-device": [
+"Subdispositivo",
+"Dispositivo filho"
+],
+"device-shadow": [
+"Sombra do dispositivo",
+"Estado do dispositivo"
+],
+"digital-twin": [
+"Gêmeo digital",
+"Réplica virtual"
+],
+"thing-model": [
+"Modelo do dispositivo",
+"Esquema de dados"
+],
+"device-key": [
+"Chave do dispositivo",
+"Credencial"
+],
+"device-simulator": [
+"Simulador de dispositivos",
+"Dispositivo virtual"
+],
+"device-map": [
+"Mapa de dispositivos",
+"Localização de dispositivos"
+],
+"firmware": [
+"Firmware",
+"Software embarcado"
+],
+"firmware-update": [
+"Atualização de firmware",
+"OTA"
+],
+"telemetry": [
+"Telemetria",
+"Enviar dados"
+],
+"command-downlink": [
+"Comando ao dispositivo",
+"Downlink"
+],
+"time-series": [
+"Série temporal",
+"Dados históricos"
+],
+"threshold": [
+"Limiar",
+"Valor limite"
+],
+"payload": [
+"Carga útil",
+"Pacote de dados"
+],
+"data-forwarding": [
+"Encaminhamento de dados",
+"Fluxo de dados"
+],
+"message-broker": [
+"Broker de mensagens",
+"MQTT"
+],
+"message-queue": [
+"Fila de mensagens",
+"Fila"
+],
+"message-topic": [
+"Tópico de mensagens",
+"Assinatura"
+],
+"protocol-adapter": [
+"Conversão de protocolo",
+"Adaptador"
+],
+"api-gateway": [
+"Gateway de API",
+"Interface"
+],
+"rule-engine": [
+"Motor de regras",
+"Regras"
+],
+"condition-branch": [
+"Ramificação condicional",
+"Decisão"
+],
+"scene-automation": [
+"Automação de cenas",
+"Cena"
+],
+"scheduled-task": [
+"Tarefa agendada",
+"Cron"
+],
+"remote-debug": [
+"Depuração remota",
+"Diagnóstico remoto"
+],
+"remote-config": [
+"Configuração remota",
+"Parâmetros"
+],
+"version-rollback": [
+"Reverter versão",
+"Restaurar versão"
+],
+"geofence": [
+"Cerca virtual",
+"Geofence"
+],
+"energy-analysis": [
+"Análise de energia",
+"Consumo de energia"
+],
+"edge-computing": [
+"Computação de borda",
+"Nó de borda"
+],
+"multi-tenant": [
+"Multilocatário",
+"Locatários"
+],
+"data-screen": [
+"Telão de dados",
+"Tela grande"
+],
+"event-log": [
+"Registro de eventos",
+"Histórico de atividades"
+],
+"hygrometer": [
+"Higrômetro",
+"Sensor de umidade"
+],
+"smart-knob": [
+"Botão giratório",
+"Dimmer"
+],
+"video-intercom": [
+"Videoporteiro",
+"Interfone com vídeo"
+],
+"dehumidifier": [
+"Desumidificador",
+"Remover umidade"
+],
+"water-heater": [
+"Aquecedor de água",
+"Boiler"
+],
+"water-purifier": [
+"Purificador de água",
+"Filtro de água"
+],
+"range-hood": [
+"Coifa",
+"Exaustor de cozinha"
+],
+"rice-cooker": [
+"Panela de arroz",
+"Panela elétrica"
+],
+"air-fryer": [
+"Fritadeira a ar",
+"Fritadeira sem óleo"
+],
+"light-strip": [
+"Fita de LED",
+"Fita luminosa"
+],
+"pet-fountain": [
+"Fonte para pets",
+"Bebedouro para gatos"
+],
+"water-meter": [
+"Hidrômetro",
+"Consumo de água"
+],
+"smart-valve": [
+"Válvula de água inteligente",
+"Registro de água"
+],
+"circuit-breaker": [
+"Disjuntor",
+"Quadro elétrico"
+],
+"sprinkler": [
+"Aspersor",
+"Irrigação"
+],
+"soil-sensor": [
+"Sensor de solo",
+"Umidade do solo"
+],
+"weather-station": [
+"Estação meteorológica",
+"Anemômetro"
+],
+"device-online": [
+"Dispositivo online",
+"Status online"
+],
+"device-offline": [
+"Dispositivo offline",
+"Dispositivo desconectado"
+],
+"device-restart": [
+"Reiniciar dispositivo",
+"Reinicialização"
+],
+"factory-reset": [
+"Restauração de fábrica",
+"Configurações de fábrica"
+],
+"device-inspection": [
+"Inspeção de dispositivo",
+"Verificação de rotina"
+],
+"maintenance-plan": [
+"Plano de manutenção",
+"Manutenção preventiva"
+],
+"device-calibration": [
+"Calibração do dispositivo",
+"Calibrar"
+],
+"device-diagnosis": [
+"Diagnóstico do dispositivo",
+"Saúde do dispositivo"
+],
+"alarm-rule": [
+"Regra de alarme",
+"Condição de alarme"
+],
+"alarm-log": [
+"Registro de alarmes",
+"Histórico de alarmes"
+],
+"work-order": [
+"Ordem de serviço",
+"Ordem de reparo"
+],
+"approval": [
+"Aprovação",
+"Fluxo de aprovação"
+],
+"data-collection": [
+"Aquisição de dados",
+"Coleta de dados"
+],
+"point-table": [
+"Tabela de pontos",
+"Lista de tags"
+],
+"serial-port": [
+"Porta serial",
+"Porta COM"
+],
+"fieldbus": [
+"Barramento de campo",
+"Modbus"
+],
+"mesh-network": [
+"Rede Mesh",
+"Rede em malha"
+],
+"driver-manager": [
+"Gerenciamento de drivers",
+"Driver do dispositivo"
+],
+"product-management": [
+"Gestão de produtos",
+"Catálogo de produtos"
+],
+"role-permission": [
+"Permissões de função",
+"Controle de acesso"
+],
+"allowlist": [
+"Lista de permissões",
+"Lista branca"
+],
+"canary-release": [
+"Lançamento canário",
+"Implantação gradual"
+],
+"data-usage": [
+"Uso de dados",
+"Consumo de dados"
+],
+"scada-screen": [
+"Tela SCADA",
+"Tela de processo"
 ]
 }

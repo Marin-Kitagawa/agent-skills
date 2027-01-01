@@ -15,6 +15,9 @@ const BY_CODE = new Map(LANGUAGES.map((l) => [l.code as string, l]));
 /** The languages whose text comes from src/i18n. */
 export const CATALOG_LOCALES = LANGUAGES.map((l) => l.code).filter((c) => c !== "en" && c !== "zh");
 
+/** Languages whose nav labels fill a narrow header. There, some of what is beside the nav is left out or put in the menu. */
+export const LONG_NAV: ReadonlySet<Locale> = new Set<Locale>(["de", "ru", "tr", "id", "vi", "ja", "ar"]);
+
 export const languageOf = (locale: Locale) => BY_CODE.get(locale)!;
 /** Only English and Simplified Chinese have a page per icon. Elsewhere an icon opens in the browser. */
 export const hasIconPages = (locale: Locale) => locale === "en" || locale === "zh";

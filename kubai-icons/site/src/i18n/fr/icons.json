@@ -5930,5 +5930,398 @@
 "cadenas",
 "combinaison",
 "code"
+],
+"iot": [
+"Internet des objets",
+"IoT",
+"Objets connectés"
+],
+"iot-device": [
+"Appareil IoT",
+"Objet connecté",
+"Appareil intelligent"
+],
+"smart-home": [
+"Maison connectée",
+"Domotique",
+"Maison intelligente"
+],
+"iot-cloud": [
+"Cloud IoT",
+"Plateforme IoT",
+"Appareils dans le cloud"
+],
+"iot-module": [
+"Module IoT",
+"Module sans fil",
+"Module wifi"
+],
+"motion-sensor": [
+"Détecteur de mouvement",
+"Détecteur de présence",
+"Capteur PIR"
+],
+"door-sensor": [
+"Capteur de porte",
+"Capteur de fenêtre",
+"Capteur d'ouverture"
+],
+"water-leak-sensor": [
+"Détecteur de fuite d'eau",
+"Capteur d'inondation",
+"Alarme d'eau"
+],
+"gas-detector": [
+"Détecteur de gaz",
+"Alarme gaz",
+"Monoxyde de carbone"
+],
+"air-quality-monitor": [
+"Capteur de qualité de l'air",
+"Mesure du CO2",
+"Pollution"
+],
+"smart-hub": [
+"Box domotique",
+"Passerelle connectée",
+"Hub"
+],
+"control-panel": [
+"Panneau de commande",
+"Écran mural",
+"Panneau tactile"
+],
+"smart-plug": [
+"Prise connectée",
+"Prise wifi",
+"Prise intelligente"
+],
+"humidifier": [
+"Humidificateur",
+"Diffuseur",
+"Humidité"
+],
+"robot-mower": [
+"Robot tondeuse",
+"Tondeuse",
+"Pelouse"
+],
+"pet-feeder": [
+"Distributeur de croquettes",
+"Gamelle automatique",
+"Animaux"
+],
+"electricity-meter": [
+"Compteur électrique",
+"Compteur communicant",
+"Consommation"
+],
+"device-provisioning": [
+"Mise en service d'un appareil",
+"Configuration réseau"
+],
+"device-pairing": [
+"Association d'appareils",
+"Appairage"
+],
+"device-group": [
+"Groupe d'appareils",
+"Flotte"
+],
+"sub-device": [
+"Sous-appareil",
+"Appareil enfant"
+],
+"device-shadow": [
+"Ombre d'appareil",
+"État de l'appareil"
+],
+"digital-twin": [
+"Jumeau numérique",
+"Réplique virtuelle"
+],
+"thing-model": [
+"Modèle d'objet",
+"Schéma de données"
+],
+"device-key": [
+"Clé d'appareil",
+"Certificat d'appareil"
+],
+"device-simulator": [
+"Simulateur d'appareil",
+"Appareil virtuel"
+],
+"device-map": [
+"Carte des appareils",
+"Position des appareils"
+],
+"firmware": [
+"Micrologiciel",
+"Firmware"
+],
+"firmware-update": [
+"Mise à jour du micrologiciel",
+"OTA"
+],
+"telemetry": [
+"Télémétrie",
+"Envoi de données"
+],
+"command-downlink": [
+"Commande vers l'appareil",
+"Liaison descendante"
+],
+"time-series": [
+"Série temporelle",
+"Données historiques"
+],
+"threshold": [
+"Seuil",
+"Limite"
+],
+"payload": [
+"Charge utile",
+"Paquet de données"
+],
+"data-forwarding": [
+"Transfert de données",
+"Flux de données"
+],
+"message-broker": [
+"Courtier de messages",
+"MQTT"
+],
+"message-queue": [
+"File de messages",
+"File d'attente"
+],
+"message-topic": [
+"Sujet de message",
+"Abonnement"
+],
+"protocol-adapter": [
+"Conversion de protocole",
+"Adaptateur"
+],
+"api-gateway": [
+"Passerelle API",
+"Interface"
+],
+"rule-engine": [
+"Moteur de règles",
+"Règles"
+],
+"condition-branch": [
+"Branche conditionnelle",
+"Décision"
+],
+"scene-automation": [
+"Automatisation de scène",
+"Scénario"
+],
+"scheduled-task": [
+"Tâche planifiée",
+"Cron"
+],
+"remote-debug": [
+"Débogage à distance",
+"Diagnostic à distance"
+],
+"remote-config": [
+"Configuration à distance",
+"Paramètres"
+],
+"version-rollback": [
+"Retour de version",
+"Restaurer une version"
+],
+"geofence": [
+"Géorepérage",
+"Clôture virtuelle"
+],
+"energy-analysis": [
+"Analyse énergétique",
+"Consommation d'énergie"
+],
+"edge-computing": [
+"Informatique en périphérie",
+"Nœud de périphérie"
+],
+"multi-tenant": [
+"Multi-locataire",
+"Locataires"
+],
+"data-screen": [
+"Mur de données",
+"Grand écran"
+],
+"event-log": [
+"Journal d'événements",
+"Historique d'activité"
+],
+"hygrometer": [
+"Hygromètre",
+"Capteur d'humidité"
+],
+"smart-knob": [
+"Bouton rotatif",
+"Variateur"
+],
+"video-intercom": [
+"Interphone vidéo",
+"Visiophone"
+],
+"dehumidifier": [
+"Déshumidificateur",
+"Absorbeur d'humidité"
+],
+"water-heater": [
+"Chauffe-eau",
+"Chaudière"
+],
+"water-purifier": [
+"Purificateur d'eau",
+"Filtre à eau"
+],
+"range-hood": [
+"Hotte aspirante",
+"Hotte de cuisine"
+],
+"rice-cooker": [
+"Cuiseur à riz",
+"Rice cooker"
+],
+"air-fryer": [
+"Friteuse à air",
+"Friteuse sans huile"
+],
+"light-strip": [
+"Ruban lumineux",
+"Bande LED"
+],
+"pet-fountain": [
+"Fontaine pour animaux",
+"Fontaine à chat"
+],
+"water-meter": [
+"Compteur d'eau",
+"Consommation d'eau"
+],
+"smart-valve": [
+"Vanne d'eau connectée",
+"Vanne d'arrêt"
+],
+"circuit-breaker": [
+"Disjoncteur",
+"Tableau électrique"
+],
+"sprinkler": [
+"Arroseur",
+"Irrigation"
+],
+"soil-sensor": [
+"Capteur de sol",
+"Humidité du sol"
+],
+"weather-station": [
+"Station météo",
+"Anémomètre"
+],
+"device-online": [
+"Appareil en ligne",
+"État en ligne"
+],
+"device-offline": [
+"Appareil hors ligne",
+"Appareil déconnecté"
+],
+"device-restart": [
+"Redémarrer l'appareil",
+"Redémarrage"
+],
+"factory-reset": [
+"Réinitialisation d'usine",
+"Paramètres d'usine"
+],
+"device-inspection": [
+"Inspection d'appareil",
+"Contrôle de routine"
+],
+"maintenance-plan": [
+"Plan de maintenance",
+"Maintenance préventive"
+],
+"device-calibration": [
+"Étalonnage de l'appareil",
+"Calibrage"
+],
+"device-diagnosis": [
+"Diagnostic de l'appareil",
+"État de santé de l'appareil"
+],
+"alarm-rule": [
+"Règle d'alarme",
+"Condition d'alarme"
+],
+"alarm-log": [
+"Journal des alarmes",
+"Historique des alarmes"
+],
+"work-order": [
+"Ordre de travail",
+"Bon d'intervention"
+],
+"approval": [
+"Approbation",
+"Validation"
+],
+"data-collection": [
+"Acquisition de données",
+"Collecte de données"
+],
+"point-table": [
+"Table des points",
+"Liste des variables"
+],
+"serial-port": [
+"Port série",
+"Port COM"
+],
+"fieldbus": [
+"Bus de terrain",
+"Modbus"
+],
+"mesh-network": [
+"Réseau Mesh",
+"Réseau maillé"
+],
+"driver-manager": [
+"Gestion des pilotes",
+"Pilote de périphérique"
+],
+"product-management": [
+"Gestion des produits",
+"Catalogue de produits"
+],
+"role-permission": [
+"Autorisations de rôle",
+"Contrôle d'accès"
+],
+"allowlist": [
+"Liste d'autorisation",
+"Liste blanche"
+],
+"canary-release": [
+"Déploiement canary",
+"Déploiement progressif"
+],
+"data-usage": [
+"Consommation de données",
+"Trafic de données"
+],
+"scada-screen": [
+"Écran SCADA",
+"Synoptique"
 ]
 }

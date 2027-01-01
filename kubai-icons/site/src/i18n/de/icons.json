@@ -5493,5 +5493,398 @@
 "Kombinationsschloss",
 "Vorhängeschloss",
 "Code"
+],
+"iot": [
+"Internet der Dinge",
+"IoT",
+"Vernetzte Geräte"
+],
+"iot-device": [
+"IoT-Gerät",
+"Vernetztes Gerät",
+"Smartes Gerät"
+],
+"smart-home": [
+"Smart Home",
+"Intelligentes Zuhause",
+"Hausautomation"
+],
+"iot-cloud": [
+"IoT-Cloud",
+"Geräte-Cloud",
+"IoT-Plattform"
+],
+"iot-module": [
+"IoT-Modul",
+"Funkmodul",
+"WLAN-Modul"
+],
+"motion-sensor": [
+"Bewegungsmelder",
+"Präsenzmelder",
+"PIR-Sensor"
+],
+"door-sensor": [
+"Türsensor",
+"Fenstersensor",
+"Kontaktsensor"
+],
+"water-leak-sensor": [
+"Wassermelder",
+"Lecksensor",
+"Wasseralarm"
+],
+"gas-detector": [
+"Gasmelder",
+"Gaswarner",
+"Kohlenmonoxidmelder"
+],
+"air-quality-monitor": [
+"Luftqualitätsmesser",
+"CO2-Messgerät",
+"Feinstaub"
+],
+"smart-hub": [
+"Smart-Home-Zentrale",
+"Gateway",
+"Bridge"
+],
+"control-panel": [
+"Bedienpanel",
+"Wanddisplay",
+"Steuerung"
+],
+"smart-plug": [
+"Smarter Stecker",
+"WLAN-Steckdose",
+"Schaltsteckdose"
+],
+"humidifier": [
+"Luftbefeuchter",
+"Diffuser",
+"Luftfeuchtigkeit"
+],
+"robot-mower": [
+"Mähroboter",
+"Rasenroboter",
+"Rasenmäher"
+],
+"pet-feeder": [
+"Futterautomat",
+"Haustierfütterung",
+"Katzenfutter"
+],
+"electricity-meter": [
+"Stromzähler",
+"Smart Meter",
+"Stromverbrauch"
+],
+"device-provisioning": [
+"Gerät einbinden",
+"Einrichtung"
+],
+"device-pairing": [
+"Geräte koppeln",
+"Kopplung"
+],
+"device-group": [
+"Gerätegruppe",
+"Geräteflotte"
+],
+"sub-device": [
+"Untergeordnetes Gerät",
+"Untergerät"
+],
+"device-shadow": [
+"Geräteschatten",
+"Gerätestatus"
+],
+"digital-twin": [
+"Digitaler Zwilling",
+"Virtuelles Abbild"
+],
+"thing-model": [
+"Gerätemodell",
+"Datenschema"
+],
+"device-key": [
+"Geräteschlüssel",
+"Gerätezertifikat"
+],
+"device-simulator": [
+"Gerätesimulator",
+"Virtuelles Gerät"
+],
+"device-map": [
+"Gerätekarte",
+"Gerätestandort"
+],
+"firmware": [
+"Firmware",
+"Eingebettete Software"
+],
+"firmware-update": [
+"Firmware-Update",
+"OTA-Update"
+],
+"telemetry": [
+"Telemetrie",
+"Daten senden"
+],
+"command-downlink": [
+"Befehl an Gerät",
+"Downlink"
+],
+"time-series": [
+"Zeitreihe",
+"Verlaufsdaten"
+],
+"threshold": [
+"Schwellenwert",
+"Grenzwert"
+],
+"payload": [
+"Nutzdaten",
+"Datenpaket"
+],
+"data-forwarding": [
+"Datenweiterleitung",
+"Datenfluss"
+],
+"message-broker": [
+"Nachrichtenbroker",
+"MQTT-Broker"
+],
+"message-queue": [
+"Nachrichtenwarteschlange",
+"Warteschlange"
+],
+"message-topic": [
+"Nachrichtenthema",
+"MQTT-Topic"
+],
+"protocol-adapter": [
+"Protokollumwandlung",
+"Protokolladapter"
+],
+"api-gateway": [
+"API-Gateway",
+"Schnittstelle"
+],
+"rule-engine": [
+"Regelwerk-Engine",
+"Regeln"
+],
+"condition-branch": [
+"Bedingte Verzweigung",
+"Entscheidung"
+],
+"scene-automation": [
+"Szenenautomatisierung",
+"Szene"
+],
+"scheduled-task": [
+"Geplante Aufgabe",
+"Cronjob"
+],
+"remote-debug": [
+"Ferndebugging",
+"Ferndiagnose"
+],
+"remote-config": [
+"Fernkonfiguration",
+"Parameter"
+],
+"version-rollback": [
+"Versions-Rollback",
+"Zurücksetzen"
+],
+"geofence": [
+"Geofence",
+"Virtueller Zaun"
+],
+"energy-analysis": [
+"Energieanalyse",
+"Stromverbrauch"
+],
+"edge-computing": [
+"Edge-Computing",
+"Edge-Knoten"
+],
+"multi-tenant": [
+"Mandantenfähigkeit",
+"Mandanten"
+],
+"data-screen": [
+"Datenwand",
+"Großbildschirm"
+],
+"event-log": [
+"Ereignisprotokoll",
+"Aktivitätsprotokoll"
+],
+"hygrometer": [
+"Hygrometer",
+"Luftfeuchtigkeit"
+],
+"smart-knob": [
+"Drehregler",
+"Drehschalter"
+],
+"video-intercom": [
+"Video-Gegensprechanlage",
+"Türsprechanlage"
+],
+"dehumidifier": [
+"Luftentfeuchter",
+"Entfeuchter"
+],
+"water-heater": [
+"Warmwasserbereiter",
+"Boiler"
+],
+"water-purifier": [
+"Wasserfilter",
+"Wasseraufbereiter"
+],
+"range-hood": [
+"Dunstabzugshaube",
+"Abzugshaube"
+],
+"rice-cooker": [
+"Reiskocher",
+"Reis kochen"
+],
+"air-fryer": [
+"Heißluftfritteuse",
+"Airfryer"
+],
+"light-strip": [
+"LED-Streifen",
+"Lichtband"
+],
+"pet-fountain": [
+"Haustier-Trinkbrunnen",
+"Katzenbrunnen"
+],
+"water-meter": [
+"Wasserzähler",
+"Wasserverbrauch"
+],
+"smart-valve": [
+"Smartes Wasserventil",
+"Absperrventil"
+],
+"circuit-breaker": [
+"Leitungsschutzschalter",
+"Sicherung"
+],
+"sprinkler": [
+"Rasensprenger",
+"Bewässerung"
+],
+"soil-sensor": [
+"Bodensensor",
+"Bodenfeuchte"
+],
+"weather-station": [
+"Wetterstation",
+"Windmesser"
+],
+"device-online": [
+"Gerät online",
+"Online-Status"
+],
+"device-offline": [
+"Gerät offline",
+"Offline-Status"
+],
+"device-restart": [
+"Gerät neu starten",
+"Neustart"
+],
+"factory-reset": [
+"Werkseinstellungen",
+"Auf Werkseinstellungen zurücksetzen"
+],
+"device-inspection": [
+"Geräteinspektion",
+"Routineprüfung"
+],
+"maintenance-plan": [
+"Wartungsplan",
+"Vorbeugende Wartung"
+],
+"device-calibration": [
+"Gerätekalibrierung",
+"Kalibrieren"
+],
+"device-diagnosis": [
+"Gerätediagnose",
+"Gerätezustand"
+],
+"alarm-rule": [
+"Alarmregel",
+"Alarmbedingung"
+],
+"alarm-log": [
+"Alarmprotokoll",
+"Alarmverlauf"
+],
+"work-order": [
+"Arbeitsauftrag",
+"Reparaturauftrag"
+],
+"approval": [
+"Genehmigung",
+"Freigabe"
+],
+"data-collection": [
+"Datenerfassung",
+"Messdaten sammeln"
+],
+"point-table": [
+"Datenpunktliste",
+"Messstellenliste"
+],
+"serial-port": [
+"Serielle Schnittstelle",
+"COM-Port"
+],
+"fieldbus": [
+"Feldbus",
+"Modbus"
+],
+"mesh-network": [
+"Mesh-Netzwerk",
+"Vermaschtes Netz"
+],
+"driver-manager": [
+"Treiberverwaltung",
+"Gerätetreiber"
+],
+"product-management": [
+"Produktverwaltung",
+"Produktkatalog"
+],
+"role-permission": [
+"Rollenberechtigung",
+"Zugriffsrechte"
+],
+"allowlist": [
+"Zulassungsliste",
+"Whitelist"
+],
+"canary-release": [
+"Canary-Release",
+"Schrittweise Einführung"
+],
+"data-usage": [
+"Datenverbrauch",
+"Datenvolumen"
+],
+"scada-screen": [
+"SCADA-Bildschirm",
+"Prozessbild"
 ]
 }

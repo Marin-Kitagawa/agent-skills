@@ -5040,5 +5040,398 @@
 "자물쇠",
 "비밀번호",
 "번호 자물쇠"
+],
+"iot": [
+"사물인터넷",
+"IoT",
+"연결된 기기"
+],
+"iot-device": [
+"IoT 기기",
+"스마트 기기",
+"연결 기기"
+],
+"smart-home": [
+"스마트홈",
+"홈 자동화",
+"스마트 하우스"
+],
+"iot-cloud": [
+"IoT 클라우드",
+"IoT 플랫폼",
+"기기 관리"
+],
+"iot-module": [
+"IoT 모듈",
+"무선 모듈",
+"통신 모듈"
+],
+"motion-sensor": [
+"동작 감지 센서",
+"인체 감지 센서",
+"모션 센서"
+],
+"door-sensor": [
+"문 열림 센서",
+"창문 센서",
+"도어 센서"
+],
+"water-leak-sensor": [
+"누수 감지 센서",
+"침수 센서",
+"누수 경보"
+],
+"gas-detector": [
+"가스 경보기",
+"가스 누출",
+"일산화탄소"
+],
+"air-quality-monitor": [
+"공기질 측정기",
+"CO2 측정기",
+"미세먼지"
+],
+"smart-hub": [
+"스마트 허브",
+"게이트웨이",
+"홈 허브"
+],
+"control-panel": [
+"월패드",
+"제어 패널",
+"스마트 디스플레이"
+],
+"smart-plug": [
+"스마트 플러그",
+"와이파이 플러그",
+"스마트 콘센트"
+],
+"humidifier": [
+"가습기",
+"디퓨저",
+"습도"
+],
+"robot-mower": [
+"로봇 잔디깎이",
+"잔디깎이",
+"잔디"
+],
+"pet-feeder": [
+"자동 급식기",
+"반려동물 급식기",
+"사료"
+],
+"electricity-meter": [
+"전력량계",
+"스마트 미터",
+"전기 사용량"
+],
+"device-provisioning": [
+"기기 네트워크 설정",
+"프로비저닝"
+],
+"device-pairing": [
+"기기 페어링",
+"기기 연결"
+],
+"device-group": [
+"기기 그룹",
+"기기 관리"
+],
+"sub-device": [
+"하위 기기",
+"자식 기기"
+],
+"device-shadow": [
+"기기 섀도",
+"기기 상태"
+],
+"digital-twin": [
+"디지털 트윈",
+"가상 모델"
+],
+"thing-model": [
+"사물 모델",
+"데이터 스키마"
+],
+"device-key": [
+"기기 키",
+"기기 인증서"
+],
+"device-simulator": [
+"기기 시뮬레이터",
+"가상 기기"
+],
+"device-map": [
+"기기 지도",
+"기기 위치"
+],
+"firmware": [
+"펌웨어",
+"임베디드 소프트웨어"
+],
+"firmware-update": [
+"펌웨어 업데이트",
+"OTA"
+],
+"telemetry": [
+"텔레메트리",
+"데이터 전송"
+],
+"command-downlink": [
+"기기 명령 전송",
+"다운링크"
+],
+"time-series": [
+"시계열 데이터",
+"이력 데이터"
+],
+"threshold": [
+"임계값",
+"상한"
+],
+"payload": [
+"페이로드",
+"데이터 패킷"
+],
+"data-forwarding": [
+"데이터 전달",
+"데이터 흐름"
+],
+"message-broker": [
+"메시지 브로커",
+"MQTT"
+],
+"message-queue": [
+"메시지 큐",
+"대기열"
+],
+"message-topic": [
+"메시지 토픽",
+"구독"
+],
+"protocol-adapter": [
+"프로토콜 변환",
+"어댑터"
+],
+"api-gateway": [
+"API 게이트웨이",
+"인터페이스"
+],
+"rule-engine": [
+"규칙 엔진",
+"규칙"
+],
+"condition-branch": [
+"조건 분기",
+"판단"
+],
+"scene-automation": [
+"장면 자동화",
+"장면"
+],
+"scheduled-task": [
+"예약 작업",
+"크론"
+],
+"remote-debug": [
+"원격 디버깅",
+"원격 진단"
+],
+"remote-config": [
+"원격 설정",
+"매개변수"
+],
+"version-rollback": [
+"버전 롤백",
+"이전 버전"
+],
+"geofence": [
+"지오펜스",
+"가상 울타리"
+],
+"energy-analysis": [
+"에너지 분석",
+"전력 사용량"
+],
+"edge-computing": [
+"엣지 컴퓨팅",
+"엣지 노드"
+],
+"multi-tenant": [
+"멀티테넌트",
+"테넌트"
+],
+"data-screen": [
+"데이터 전광판",
+"대형 화면"
+],
+"event-log": [
+"이벤트 로그",
+"활동 기록"
+],
+"hygrometer": [
+"온습도계",
+"습도 센서"
+],
+"smart-knob": [
+"회전 스위치",
+"다이얼"
+],
+"video-intercom": [
+"비디오 인터폰",
+"비디오폰"
+],
+"dehumidifier": [
+"제습기",
+"습기 제거"
+],
+"water-heater": [
+"온수기",
+"보일러"
+],
+"water-purifier": [
+"가정용 정수기",
+"정수 필터"
+],
+"range-hood": [
+"레인지 후드",
+"주방 환풍기"
+],
+"rice-cooker": [
+"전기밥솥",
+"밥 짓기"
+],
+"air-fryer": [
+"에어프라이어",
+"무유 튀김기"
+],
+"light-strip": [
+"LED 스트립",
+"띠 조명"
+],
+"pet-fountain": [
+"반려동물 정수기",
+"고양이 급수기"
+],
+"water-meter": [
+"수도 계량기",
+"물 사용량"
+],
+"smart-valve": [
+"스마트 수도 밸브",
+"차단 밸브"
+],
+"circuit-breaker": [
+"회로 차단기",
+"두꺼비집"
+],
+"sprinkler": [
+"스프링클러",
+"관개"
+],
+"soil-sensor": [
+"토양 센서",
+"토양 수분"
+],
+"weather-station": [
+"기상 관측소",
+"풍속계"
+],
+"device-online": [
+"기기 온라인",
+"온라인 상태"
+],
+"device-offline": [
+"기기 오프라인",
+"오프라인 상태"
+],
+"device-restart": [
+"기기 재시작",
+"재부팅"
+],
+"factory-reset": [
+"공장 초기화",
+"출고 시 설정"
+],
+"device-inspection": [
+"설비 점검",
+"순회 점검"
+],
+"maintenance-plan": [
+"유지보수 계획",
+"예방 정비"
+],
+"device-calibration": [
+"기기 보정",
+"캘리브레이션"
+],
+"device-diagnosis": [
+"기기 진단",
+"고장 진단"
+],
+"alarm-rule": [
+"알람 규칙",
+"경보 조건"
+],
+"alarm-log": [
+"알람 기록",
+"경보 이력"
+],
+"work-order": [
+"작업 지시서",
+"수리 요청"
+],
+"approval": [
+"결재",
+"승인 절차"
+],
+"data-collection": [
+"데이터 수집",
+"데이터 취득"
+],
+"point-table": [
+"포인트 테이블",
+"태그 목록"
+],
+"serial-port": [
+"시리얼 포트",
+"COM 포트"
+],
+"fieldbus": [
+"필드버스",
+"Modbus"
+],
+"mesh-network": [
+"메시 네트워크",
+"메시 와이파이"
+],
+"driver-manager": [
+"드라이버 관리",
+"장치 드라이버"
+],
+"product-management": [
+"제품 관리",
+"제품 카탈로그"
+],
+"role-permission": [
+"역할 권한",
+"접근 제어"
+],
+"allowlist": [
+"허용 목록",
+"화이트리스트"
+],
+"canary-release": [
+"카나리 배포",
+"단계적 배포"
+],
+"data-usage": [
+"데이터 사용량",
+"트래픽 사용량"
+],
+"scada-screen": [
+"SCADA 화면",
+"공정 화면"
 ]
 }
