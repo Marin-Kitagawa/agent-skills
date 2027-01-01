@@ -4,7 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Glide } from "@/components/kit/glide";
 import { IntentLink } from "@/components/kit/intent-link";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
-import { raised, well } from "@/components/kit/styles";
+import { thumb, well } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
 /** A one-of-several switch: Color/Soft, sizes, badge colours. When it doesn't fit, it scrolls sideways. */
@@ -35,7 +35,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, d
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <Glide selector="[aria-pressed=true]" className={cn("rounded-(--radius-in-3)", raised)} />
+        <Glide selector="[aria-pressed=true]" className={cn("rounded-(--radius-in-3)", thumb)} />
       </div>
     </div>
   );
@@ -59,12 +59,12 @@ export function SegmentedLinks({ value, options, label, fill = false }: {
             key={o.value}
             href={o.href}
             aria-current={o.value === value ? "page" : undefined}
-            className={cn("tap focus-inset relative inline-flex h-[26px] min-w-fit shrink-0 items-center justify-center rounded-(--radius-in-3) px-3 text-control font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground pointer-coarse:h-[34px] pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0] max-sm:px-1")}
+            className={cn("tap focus-inset relative inline-flex h-[26px] min-w-fit shrink-0 items-center justify-center rounded-(--radius-in-3) px-3 text-control whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground pointer-coarse:h-[34px] pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0] max-sm:px-1")}
           >
             {o.label}
           </IntentLink>
         ))}
-        <Glide selector="[aria-current=page]" className={cn("rounded-(--radius-in-3)", raised)} />
+        <Glide selector="[aria-current=page]" className={cn("rounded-(--radius-in-3)", thumb)} />
       </div>
     </nav>
   );

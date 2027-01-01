@@ -52,7 +52,7 @@ export function ShapeCommand({ via }: { via: string }) {
   const code = shapeCommand(shape);
   return (
     <>
-      <CodeBlock code={code} onCopy={() => track("shape_copy", { via, shape: code.split("@latest ")[1] })} />
+      <CodeBlock code={code} className="rounded-control" onCopy={() => track("shape_copy", { via, shape: code.split("@latest ")[1] })} />
       <StyleCommandNote className="text-caption" />
     </>
   );
@@ -63,12 +63,12 @@ function Alpha() {
   const tr = useTr();
   return (
     <Popover>
-      <PopoverTrigger openOnHover delay={100} dir="ltr" aria-label={tr("Alpha: in testing", "Alpha 测试阶段")} className="tap relative inline-flex h-5 items-center rounded-pill bg-muted px-1.5 text-caption font-medium text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground">
+      <PopoverTrigger openOnHover delay={100} dir="ltr" aria-label={tr("Alpha: in testing", "Alpha 测试阶段")} className="tap relative inline-flex h-5 items-center rounded-pill bg-muted px-1.5 text-caption font-semibold text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground">
         alpha
       </PopoverTrigger>
       <PopoverContent side="top" className="w-fit max-w-xs gap-0 rounded-md px-3 py-1.5">
-        <PopoverDescription className="text-caption text-popover-foreground">
-          <span className="font-medium tabular-nums">{ENGINE_VERSION}</span> · {tr("The style engine is in alpha; rendering details may still change.", "风格引擎尚处测试阶段，部分绘制细节仍在调优。")}{" "}
+        <PopoverDescription className="text-popover-foreground">
+          <span className="tabular-nums">{ENGINE_VERSION}</span> · {tr("The style engine is in alpha; rendering details may still change.", "风格引擎尚处测试阶段，部分绘制细节仍在调优。")}{" "}
           <FeedbackLink className={textLink}>{tr("Feedback is welcome", "欢迎反馈")}</FeedbackLink>
         </PopoverDescription>
       </PopoverContent>
@@ -80,9 +80,9 @@ function Alpha() {
 function ApplyStyle() {
   const tr = useTr();
   const phone = usePhone();
-  const button = <Button variant="outline" className="max-sm:grow" />, name = tr("Use in project", "应用风格");
+  const button = <Button variant="outline" className="max-sm:grow pointer-coarse:h-10" />, name = tr("Use in project", "应用风格");
   const title = tr("Use this style in a project", "把当前风格应用到项目");
-  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid 与原生 JavaScript）。");
+  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid、React Native 与原生 JavaScript）。");
   const guide = <DocLink href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />;
   if (phone) {
     return (
@@ -105,7 +105,7 @@ function ApplyStyle() {
       <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] gap-3 p-4">
         <PopoverTitle>{title}</PopoverTitle>
         <ShapeCommand via="controls" />
-        <PopoverDescription className="text-caption">{note}</PopoverDescription>
+        <PopoverDescription>{note}</PopoverDescription>
         {guide}
       </PopoverContent>
     </Popover>
@@ -126,15 +126,16 @@ export function LineShapeControls({ className }: { className?: string }) {
   const at = pointOf(shape), name = tr("Style engine", "风格引擎"), separate = tr("Adjust separately", "分项微调");
   return (
     <div className={className} onPointerEnter={warm} onFocus={warm}>
-      {/* On phones the slider takes the line below. Where the name and the buttons don't fit on one line,
+      {/* What sets the style stands together, in flat frames, and takes the free space; the button that uses it ends
+          the row. On phones the settings take the line below. Where the name and the button don't fit on one line,
           each fills its own; on one line, the name takes nearly all the free space. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-3 sm:flex-nowrap">
         <div className="flex shrink-0 items-center gap-1.5 max-sm:grow-[999]" data-kubai-trigger>
           <RocketIcon className="size-4 shrink-0" />
-          <span className="text-control font-medium">{name}</span>
+          <span className="text-control font-semibold">{name}</span>
           <Alpha />
         </div>
-        <div className="min-w-0 flex-1 max-sm:order-last max-sm:basis-full sm:mx-1">
+        <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:order-last max-sm:basis-full sm:ms-1">
           <StyleSlider
             value={at ?? Math.round((1 - shape.corner) * 100)}
             stops={LINE_SHAPES.map((x) => ({ at: pointOf(x.shape) ?? 0, label: tr(x.en, x.zh) }))}
@@ -143,12 +144,10 @@ export function LineShapeControls({ className }: { className?: string }) {
             label={name}
             weight={s}
           />
+          {/* Opens the row below, with the same style as four separate values. */}
+          <Button variant="ghost" size="icon" aria-expanded={apart} aria-label={separate} data-tip={separate} onClick={() => setApart((v) => !v)} className="border-input-edge bg-input-fill text-muted-foreground shadow-(--control-field-shadow) pointer-coarse:size-10"><SlidersIcon className="size-4" /></Button>
         </div>
-        <div className="flex shrink-0 items-center gap-2 max-sm:grow max-sm:gap-1.5">
-          <ApplyStyle />
-          {/* Last in the row: it opens the row below, across the whole width. */}
-          <Button variant="ghost" size="icon" aria-expanded={apart} aria-label={separate} data-tip={separate} onClick={() => setApart((v) => !v)} className="text-muted-foreground"><SlidersIcon className="size-4" /></Button>
-        </div>
+        <ApplyStyle />
       </div>
       {engine === "failed" && (
         <p role="status" className="pt-2 text-caption text-muted-foreground">

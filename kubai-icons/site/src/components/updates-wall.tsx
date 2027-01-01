@@ -70,10 +70,10 @@ const Cell = memo(function Cell({ item, away, held, onOpen, onIntent }: { item: 
         className={cn("group relative block size-full overflow-hidden rounded-card bg-surface", away && "opacity-0")}
       >
         <Cover item={item} held={held} />
-        <span aria-hidden className="absolute start-2 bottom-2 flex max-w-[calc(100%-1rem)] translate-y-1 items-center gap-2 rounded-[calc(var(--radius-card)-0.5rem*var(--nest))] bg-background px-2.5 py-1 text-caption font-medium opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 [:root:not([data-pointer])_&]:group-focus-visible:translate-y-0 [:root:not([data-pointer])_&]:group-focus-visible:opacity-100 motion-reduce:translate-y-0">
+        <span aria-hidden className="absolute start-2 bottom-2 flex max-w-[calc(100%-1rem)] translate-y-1 items-center gap-2 rounded-[calc(var(--radius-card)-0.5rem*var(--nest))] bg-background px-2.5 py-1 text-caption opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 [:root:not([data-pointer])_&]:group-focus-visible:translate-y-0 [:root:not([data-pointer])_&]:group-focus-visible:opacity-100 motion-reduce:translate-y-0">
           <span className="truncate">{item.title}</span>
           {item.film && (
-            <span className="inline-flex shrink-0 items-center gap-1 font-normal text-muted-foreground tabular-nums">
+            <span className="inline-flex shrink-0 items-center gap-1 text-muted-foreground tabular-nums">
               <PlayFillIcon size={12} />
               {clock(item.film.seconds)}
             </span>

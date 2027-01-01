@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IconsPage({ params }: Props) {
   const locale = await pageLanguage(params);
   return (
-    <Container className="pt-8 lg:pt-stick">
+    <Container className="pt-page">
       <h1 className="sr-only">{translated(locale, "Search animated SVG icons")}</h1>
       <IconBrowser categories={allCategories()} fresh={freshStyles()} />
     </Container>

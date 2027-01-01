@@ -44,53 +44,45 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Site tokens. Components use these names, never raw values. */
+  /* Corners: controls and whatever sits inside a card, then cards, tiles and windows. */
   --radius-control: var(--radius-lg);
-  --radius-card: var(--radius-xl);
-  --radius-tile: var(--radius-2xl);
-  --radius-panel: var(--radius-3xl);
+  --radius-card: calc(var(--radius) * 1.8);
   --radius-pill: 9999px;
+  /* The one shadow of what floats over the page: menus, popovers, hints and docks. */
+  --shadow-float: 0 10px 28px -6px rgb(0 0 0 / 0.16), 0 3px 8px -3px rgb(0 0 0 / 0.1);
   --spacing-gutter: var(--gutter);
   --spacing-section: var(--section);
   --spacing-header: var(--header);
+  --spacing-page: var(--page-top);
   --spacing-stick: var(--stick);
   --spacing-panel: var(--panel);
   --spacing-card: var(--card-pad);
   --spacing-tiles: var(--grid-gap);
-  /* Type scale. Every text size on the site is one of these. */
-  --text-display: clamp(2.25rem, 1.77rem + 1.92vw, 3.5rem);
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.03em;
-  --text-title: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.015em;
-  --text-heading: 1.375rem;
-  --text-heading--line-height: 1.3;
-  --text-heading--letter-spacing: -0.01em;
-  --text-subheading: 1rem;
-  --text-subheading--line-height: 1.45;
-  --text-subheading--letter-spacing: var(--text-tracking);
-  --text-lead: 1.125rem;
-  --text-lead--line-height: 1.6;
-  --text-lead--letter-spacing: calc(var(--text-tracking) * 1.5);
-  --text-body: 0.9375rem;
-  --text-body--line-height: 1.7;
+  /* Type scale: five sizes, set under "Type" below. Tailwind's own text sizes are taken out, so a
+     class such as text-sm does nothing. A new name also goes into TEXT in lib/utils.ts. */
+  --text-*: initial;
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-line);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-title: var(--type-title);
+  --text-title--line-height: var(--type-title-line);
+  --text-title--letter-spacing: var(--type-title-tracking);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-line);
   --text-body--letter-spacing: var(--text-tracking);
-  --text-field: 1rem;
-  --text-field--line-height: 1.5;
-  --text-field--letter-spacing: var(--text-tracking);
-  --text-control: 0.875rem;
-  --text-control--line-height: 1.25rem;
+  --text-control: var(--type-control);
+  --text-control--line-height: var(--type-control-line);
   --text-control--letter-spacing: var(--text-tracking);
-  --text-code: 0.8125rem;
-  --text-code--line-height: 1.65;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.125rem;
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-line);
+
+  /* Two weights: semibold for titles, buttons and the names of things, normal for the rest. A class
+     such as font-medium does nothing. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
 
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
@@ -104,18 +96,51 @@
   --color-float-edge: var(--float-edge);
 }
 
-/* Spacing scale: page gutter, vertical rhythm between sections, header height, the gap
-   under the header that the page and its sticky controls share, inner
+/* Spacing scale: page gutter, vertical rhythm between sections, header height, where a
+   page's content starts under the header, the gap its sticky controls keep there, inner
    padding of panels and cards, and the gap between tiles. */
 :root {
   --gutter: 1rem;
   --section: 4rem;
   --header: 3.5rem;
+  --page-top: 2rem;
   --stick: 1rem;
   --panel: 1.25rem;
   --card-pad: 1rem;
   --grid-gap: 0.625rem;
 }
+
+/* Type. Sizes are in rem, so they follow the reader's browser setting; at the default, 1rem is 16px.
+   Every language shares the sizes. Line heights are ratios, and differ by script. */
+:root {
+  --type-display: clamp(2.25rem, 1.77rem + 1.92vw, 3.5rem); /* 36-56px: the home page's headline */
+  --type-title: clamp(1.75rem, 1.625rem + 0.5vw, 2rem);     /* 28-32px: page titles */
+  --type-body: 1rem;                                        /* 16px: running text, headings, fields on touch */
+  --type-control: 0.875rem;                                 /* 14px: buttons, menus, navigation, tables, code */
+  --type-caption: 0.75rem;                                  /* 12px: labels, badges, notes */
+
+  --type-display-line: 1.1;
+  --type-title-line: 1.2;
+  --type-body-line: 1.625;
+  --type-control-line: calc(20 / 14);
+  --type-caption-line: calc(16 / 12);
+
+  --type-display-tracking: -0.03em;
+  --type-title-tracking: -0.015em;
+}
+/* Chinese and the other non-Latin scripts fill more of the line, so lines sit further apart,
+   and headings keep their natural spacing. */
+:root:is([lang="zh-CN"], [lang="zh-Hant"], [lang="ja"], [lang="ko"], [lang="ar"], [lang="hi"]) {
+  --type-display-line: 1.25;
+  --type-title-line: 1.25;
+  --type-body-line: 1.75;
+  --type-control-line: calc(22 / 14);
+  --type-caption-line: calc(18 / 12);
+
+  --type-display-tracking: 0em;
+  --type-title-tracking: 0em;
+}
+:root:is([lang="ar"], [lang="hi"]) { --type-display-line: 1.3; --type-title-line: 1.3; }
 
 /* Spacing of running text and controls, in the Latin and Cyrillic scripts. The sans face has
    a narrow space, so words get a little more room. Code keeps its own even columns. */
@@ -124,6 +149,7 @@
 :is(pre, code, kbd, .font-mono) { --text-tracking: 0em; --word-gap: 0em; }
 @layer base {
   *, ::before, ::after { word-spacing: var(--word-gap); }
+  b, strong { font-weight: 600; }
 }
 @media (min-width: 40rem) {
   :root { --gutter: 1.5rem; --panel: 1.75rem; }
@@ -159,8 +185,11 @@
   --knob: var(--button-raised);
   --knob-border: var(--button-raised-border);
   --knob-shadow: var(--button-raised-shadow);
-  --control-well: oklch(0.955 0 0);
-  --control-well-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.03);
+  --control-well: var(--muted);
+  --control-well-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.05), inset 0 0 0 1px rgb(0 0 0 / 0.035);
+  --control-thumb: var(--button-raised);
+  --control-thumb-border: oklch(0.915 0 0);
+  --control-thumb-shadow: 0 1px 1.5px rgb(0 0 0 / 0.05);
   --control-field-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.05);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -247,6 +276,9 @@
   /* See-through white, so tracks and fields are a step lighter than the page, a panel or a tile alike. */
   --control-well: oklch(1 0 0 / 9%);
   --control-well-shadow: 0 0 transparent;
+  --control-thumb: linear-gradient(to bottom, oklch(0.395 0 0), oklch(0.375 0 0));
+  --control-thumb-border: transparent;
+  --control-thumb-shadow: 0 1px 1.5px rgb(0 0 0 / 0.22);
   --control-field-shadow: 0 0 transparent;
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 19%);
@@ -330,15 +362,15 @@
   }
 }
 
-/* For an area that fills a rounded panel's corner: the ring sits inside it, with its own corners.
-   `--area` is the panel's radius as a multiple of the base one: 2.2 for rounded-panel, 1.4 for rounded-card. */
+/* For an area that fills a card's corner: the ring sits inside it, with its own corners.
+   `--area` is the card's radius as a multiple of the base one: 1.8 for rounded-card, 1 for rounded-control. */
 @utility focus-area {
   outline: none;
   &::after {
     content: "";
     position: absolute;
     inset: 6px;
-    border-radius: calc(var(--area, 2.2) * var(--radius) - 6px * var(--nest));
+    border-radius: calc(var(--area, 1.8) * var(--radius) - 6px * var(--nest));
     pointer-events: none;
   }
   &:focus-visible::after,
@@ -360,6 +392,10 @@
     outline-offset: 2px;
   }
   .sr-only:focus-visible {
+    outline: none;
+  }
+  /* An icon listens for focus, so Chromium focuses it on a click and draws its own ring on any focused SVG. */
+  svg:focus:not(:focus-visible) {
     outline: none;
   }
   body {
@@ -433,6 +469,13 @@
   from { scale: 0.6; }
 }
 .swap-pop { animation: swap-pop 0.28s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+
+/* The passage a search result led to (docs/found-passage.tsx), lit up for a moment. The spread reaches
+   past the text without moving it. */
+@keyframes found {
+  0%, 45% { background-color: color-mix(in oklab, var(--brand) 18%, transparent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 18%, transparent); }
+}
+[data-found] { border-radius: 2px; animation: found 2.4s ease-out; }
 
 /* A name that takes another's place in a short list: both slide the way the list goes (--way, 1 or -1),
    out of sight at the edges. The easing is Material 3's "emphasized". */
@@ -548,13 +591,6 @@
   .skeleton, .skeleton-in { animation-duration: 1ms; }
 }
 
-/* Non-Latin scripts have no use for the tight tracking set for Latin headings, and tall scripts need more room. */
-html:is([lang="zh-CN"], [lang="zh-Hant"], [lang="ja"], [lang="ko"], [lang="ar"], [lang="hi"]) :is(h1, h2, h3, .font-heading, [data-slot="sheet-title"], [data-slot="dialog-title"]) {
-  letter-spacing: 0;
-}
-html:is([lang="zh-CN"], [lang="zh-Hant"], [lang="ja"], [lang="ko"]) h1 { line-height: 1.25; }
-html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
-
 /* Icons: colour changes cross-fade, since every derived colour follows currentColor. */
 .kubai-icon { transition: color 0.3s ease; }
 /* A line icon's light tone and fill mix toward the page, so they hold in the dark theme. */
@@ -569,7 +605,7 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
 /* A link to GitHub in running text carries the GitHub mark (GithubIcon) before its name, in every
    language. The mark is what sets it apart, so the dashed line of other links only shows on hover.
    The mark sits in the link's own padding, so it never parts from the name at a line end. */
-.prose-table a[href^="https://github.com/"]:not([data-slot]) { position: relative; margin-inline-start: 0.15em; padding-inline-start: 1.3em; font-weight: 500; }
+.prose-table a[href^="https://github.com/"]:not([data-slot]) { position: relative; margin-inline-start: 0.15em; padding-inline-start: 1.3em; font-weight: 600; }
 .prose-table a[href^="https://github.com/"]:not([data-slot]):not(:hover) { text-decoration-color: transparent; }
 /* At the start of a table cell or a list item the mark lines up with the edge. */
 .prose-table :is(td, li) > a[href^="https://github.com/"]:not([data-slot]):first-child { margin-inline-start: 0; }
@@ -609,7 +645,7 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
     &, :is(tbody, tr, td) { display: block; }
     thead { display: none; }
     td { padding-inline-end: 0; }
-    td:first-child { padding-bottom: 0.25rem; font-weight: 500; }
+    td:first-child { padding-bottom: 0.25rem; font-weight: 600; }
     td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
     td:last-child { padding-bottom: 0.625rem; }
   }

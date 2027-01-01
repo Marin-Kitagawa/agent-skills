@@ -8,9 +8,8 @@ import { asset, withSource } from "@/lib/site";
 export function LinksPage({ locale }: { locale: Locale }) {
   const friends = FRIENDS.map((f) => ({ ...f, site: withSource(f.site), host: friendHost(f.site), image: asset(`/friends/${f.slug}.webp`) }));
   return (
-    <Container className="min-h-[calc(100dvh-var(--header))] pt-10 pb-section">
-      <h1 className="sr-only">{pick(locale, "Partners", "合作伙伴")}</h1>
-      <FriendWall friends={friends} />
+    <Container className="min-h-[calc(100dvh-var(--header))] pt-page pb-section">
+      <FriendWall title={<h1 className="font-heading text-title font-semibold">{pick(locale, "Partners", "合作伙伴")}</h1>} friends={friends} />
     </Container>
   );
 }

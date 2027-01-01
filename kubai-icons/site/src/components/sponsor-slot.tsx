@@ -1,6 +1,6 @@
 "use client";
 import { ExternalLinkIcon, PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
-import { quietLink } from "@/components/kit/styles";
+import { cells, heading, quietLink } from "@/components/kit/styles";
 import { SponsorOffer } from "@/components/sponsor-offer";
 import { track } from "@/lib/analytics";
 import { asset, SPONSOR, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
@@ -16,13 +16,13 @@ const trackOpen = (place: "hero" | `card_${number}`, sponsor: Sponsor | null) =>
 /**
  * The first screen's paid place: who sponsors the project, with the sponsor's own line below in
  * small text, or a link to the post about the place while it is open. It takes the width of what
- * holds it, so it lines up with the boxes above.
+ * holds it, so it lines up with the install box above.
  */
 export function SponsorSlot({ className }: { className?: string }) {
   const tr = useTr();
   const locale = useLocale();
   const place = cn("block space-y-1.5 text-caption contain-inline-size pointer-coarse:py-1", quietLink, className);
-  const row = "flex items-center gap-1.5 font-medium text-foreground";
+  const row = "flex items-center gap-1.5 font-semibold text-foreground";
   if (SPONSOR) {
     // The name keeps its place in each language's sentence.
     const [before, after] = tr("Specially sponsored by {name}", "由 {name} 特别赞助").split("{name}").map((part) => part.trim());
@@ -34,7 +34,7 @@ export function SponsorSlot({ className }: { className?: string }) {
           <span>{SPONSOR.name}</span>
           {after && <span>{after}</span>}
         </span>
-        <span className={cn("block text-xs", !CJK_LOCALES.has(locale) && "text-pretty")}>{tr(SPONSOR.line.en, SPONSOR.line.zh)}</span>
+        <span className={cn("block text-caption", !CJK_LOCALES.has(locale) && "text-pretty")}>{tr(SPONSOR.line.en, SPONSOR.line.zh)}</span>
       </a>
     );
   }
@@ -45,7 +45,7 @@ export function SponsorSlot({ className }: { className?: string }) {
         <span aria-hidden className="size-3.5 shrink-0 rounded-sm border border-dashed border-current opacity-60" />
         <span>{tr("Your product here", "虚位以待")}</span>
       </span>
-      <span className="flex items-center gap-1 text-xs">
+      <span className="flex items-center gap-1 text-caption">
         <XBrandIcon aria-hidden className="size-3 shrink-0" />
         {tr("Message on X", "在 X 上联系")}
       </span>
@@ -63,8 +63,8 @@ export function SponsorCards({ className }: { className?: string }) {
   const place = "relative before:absolute before:-inset-px focus-inset flex flex-col gap-3.5 bg-background p-panel transition-colors dark:bg-box xl:flex-row xl:items-center hover:bg-surface dark:hover:bg-popover";
   return (
     <section className={cn("space-y-2.5", className)}>
-      <h2 className="text-control font-medium text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
-      <div className="grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding md:grid-cols-3">
+      <h2 className="text-control font-semibold text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
+      <div className={cn(cells, "md:grid-cols-3")}>
         {places.map((sponsor, i) =>
           sponsor ? (
             <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} data-kubai-trigger className={cn("group/place", place)}>
@@ -77,11 +77,11 @@ export function SponsorCards({ className }: { className?: string }) {
               </span>
               <span className="min-w-0 space-y-1">
                 {/* The dash stays with the name, so a wrapped title never starts a line with it. */}
-                <span className={cn("block text-body leading-snug font-medium", !CJK_LOCALES.has(locale) && "text-balance", locale === "ko" && "break-keep")}>
+                <span className={cn("block", heading, !CJK_LOCALES.has(locale) && "text-balance", locale === "ko" && "break-keep")}>
                   {sponsor.name}
                   {sponsor.tagline && `\u00a0- ${tr(sponsor.tagline.en, sponsor.tagline.zh)}`}
                 </span>
-                <span className={cn("block text-caption leading-snug text-muted-foreground", !CJK_LOCALES.has(locale) && "text-pretty")}>{tr(sponsor.line.en, sponsor.line.zh)}</span>
+                <span className={cn("block text-control leading-snug text-muted-foreground", !CJK_LOCALES.has(locale) && "text-pretty")}>{tr(sponsor.line.en, sponsor.line.zh)}</span>
               </span>
             </a>
           ) : (
@@ -94,8 +94,8 @@ export function SponsorCards({ className }: { className?: string }) {
                 <PlusIcon className="size-4" />
               </span>
               <span className="min-w-0 space-y-1">
-                <span className="block text-body leading-snug font-medium">{tr("Your product here", "虚位以待")}</span>
-                <span className="block text-caption leading-snug text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
+                <span className={cn("block", heading)}>{tr("Your product here", "虚位以待")}</span>
+                <span className="block text-control leading-snug text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
               </span>
             </SponsorOffer>
           ),

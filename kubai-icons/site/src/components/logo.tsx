@@ -64,6 +64,22 @@ function ease(x: number) {
   return ((ay * t + by) * t + cy) * t;
 }
 
+/** An eye as a closed path, cut out of the mark below. */
+const eyeHole = ({ x, y }: (typeof EYES)[number]) => {
+  const r = EYE_W / 2, side = EYE_H - EYE_W;
+  return `M${x} ${f(y + r)}a${f(r)} ${f(r)} 0 0 1 ${EYE_W} 0v${f(side)}a${f(r)} ${f(r)} 0 0 1 ${-EYE_W} 0z`;
+};
+const MARK_D = BACK_D + EYES.map(eyeHole).join("");
+
+/** The logo in one colour, for use beside small text. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 25 25" width={16} height={16} fill="currentColor" fillRule="evenodd" aria-hidden className={className}>
+      <path d={MARK_D} />
+    </svg>
+  );
+}
+
 export function Logo({ size = 24, className }: { size?: number; className?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const svg = useRef<SVGSVGElement>(null);

@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { IntentLink } from "@/components/kit/intent-link";
-import { ghostLink, quietLink } from "@/components/kit/styles";
+import { ghostLink, quietLink, heading } from "@/components/kit/styles";
 import { ChevronRightIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { CloseButton } from "@/components/ui/close-button";
 import { UpdateIcons } from "@/components/update-icons";
@@ -145,14 +145,14 @@ function Stage({ item, cell, film, closer, onClosed }: { item: UpdateItem; cell:
         className="fixed inset-0 z-50 m-auto h-fit outline-none"
         style={{ width: `min(100vw - 2 * var(--gutter), 72rem, (100dvh - 9rem) * ${ratio})` }}
       >
-        <div ref={frame} data-stage data-arrived={arrived || undefined} className="overflow-hidden rounded-panel bg-background will-change-transform" style={{ aspectRatio: ratio }}>
+        <div ref={frame} data-stage data-arrived={arrived || undefined} className="overflow-hidden rounded-card bg-background will-change-transform" style={{ aspectRatio: ratio }}>
           <div ref={content} className="relative size-full will-change-transform">
             {item.icons && <div className="size-full bg-surface"><UpdateIcons icons={item.icons} held={resting} /></div>}
             <canvas ref={cover} aria-hidden className="pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-150" />
           </div>
         </div>
         <div className={cn("dark absolute inset-x-0 top-full flex items-center justify-between gap-4 px-1 pt-4 text-foreground", late)}>
-          <DialogPrimitive.Title className="min-w-0 text-subheading font-medium">
+          <DialogPrimitive.Title className={cn("min-w-0", heading)}>
             {item.href ? (
               <IntentLink href={item.href} className={cn(ghostLink, "inline-flex max-w-[calc(100%+0.75rem)] items-center")}>
                 <span className="truncate">{item.title}</span>

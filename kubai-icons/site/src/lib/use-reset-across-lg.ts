@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 
-/** Tailwind's `lg`, where the header swaps its narrow menu for the full bar. */
+/** Tailwind's `lg`, from which the header's bar has all its links. */
 const LG = "(min-width: 64rem)";
 
 /**
- * A key that changes each time the window crosses `lg`. A header menu keyed by it starts over,
- * closed, at once: the button that opened it is hidden on the other side, so a menu left open
- * there would float with nothing to close it from, and a closing animation would only linger.
+ * A key that changes each time the window crosses `lg`. The header's menu, keyed by it, starts over,
+ * closed, at once: on the other side it holds other rows and hangs from another place.
  */
 export function useResetAcrossLg() {
   const [key, setKey] = useState(0);

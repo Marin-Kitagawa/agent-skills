@@ -115,7 +115,7 @@ function Panel({ value, onChange, hexLabel, presets }: { value: string; onChange
       >
         <Knob color={pure} style={{ left: `${(hsv.h / 360) * 100}%`, top: "50%" }} />
       </div>
-      <Input value={text} onChange={(e) => type(e.target.value)} maxLength={7} spellCheck={false} aria-label={hexLabel} className="h-8 font-mono text-code pointer-coarse:h-10 pointer-coarse:text-field" />
+      <Input value={text} onChange={(e) => type(e.target.value)} maxLength={7} spellCheck={false} aria-label={hexLabel} className="h-8 font-mono text-control pointer-coarse:h-10 pointer-coarse:text-body" />
     </>
   );
 }
@@ -132,7 +132,7 @@ export function ColorPopover({ value, onChange, hexLabel, presets, children }: {
   return (
     <Popover>
       {children}
-      <PopoverContent align="start" sideOffset={10} className="w-56 gap-3 rounded-card p-3">
+      <PopoverContent align="start" sideOffset={10} className="w-56 gap-3 p-3">
         <Panel value={value} onChange={onChange} hexLabel={hexLabel} presets={presets} />
       </PopoverContent>
     </Popover>

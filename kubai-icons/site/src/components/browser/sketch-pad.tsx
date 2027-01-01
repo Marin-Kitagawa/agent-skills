@@ -458,7 +458,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
         />
         <p
           aria-live="polite"
-          className={cn("pointer-events-none absolute inset-x-3 bottom-2 text-center text-caption text-muted-foreground/80", !hasStrokes && !error && "sr-only")}
+          className={cn("pointer-events-none absolute inset-x-3 bottom-2 text-center text-caption text-muted-foreground", !hasStrokes && !error && "sr-only")}
         >
           {note && <span className="rounded-sm bg-popover px-1.5 py-0.5 [box-decoration-break:clone]">{note}</span>}
         </p>

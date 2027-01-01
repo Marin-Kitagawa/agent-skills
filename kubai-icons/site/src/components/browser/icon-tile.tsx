@@ -10,6 +10,7 @@ import { TileName } from "@/components/kit/tile-name";
 import { toggleSaved, useSaved } from "@/lib/collection";
 import { useIconSeen } from "@/lib/seen-new";
 import { loadIcon, loadKeywordsLater, localName, onKeywords, peekIcon, peekKeywords, type IconMeta } from "@/lib/icons";
+import { NewMark } from "@/components/kit/new-mark";
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
@@ -73,12 +74,12 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : (
           <IconWait size={size} />
         )}
-        {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white dark:text-background">{tr("New", "新")}</span>}
+        {meta.new && !seen && <NewMark className="pointer-events-none absolute top-1.5 start-1.5" />}
         <TileName shown={activeState}>{name}</TileName>
       </button>
       {meta.style ? null : selecting ? (
         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
-          {saved ? <CircleCheckFillIcon className="size-4 text-foreground" /> : <CircleIcon className="size-4 text-muted-foreground/50" />}
+          {saved ? <CircleCheckFillIcon className="size-4 text-foreground" /> : <CircleIcon className="size-4 text-muted-foreground" />}
         </span>
       ) : (
         // Keyboard users save from the select mode or the detail panel, so tiles stay one tab stop.

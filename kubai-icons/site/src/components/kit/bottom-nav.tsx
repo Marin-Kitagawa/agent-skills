@@ -27,13 +27,13 @@ export function BottomNav({ label, title, progress, trailing, raised = false, cl
       <div
         inert={footer}
         className={cn(
-          "pointer-events-auto flex max-w-full items-center gap-1 rounded-pill border border-float-edge bg-popover/90 p-1 shadow-lg backdrop-blur-xl transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+          "pointer-events-auto flex max-w-full items-center gap-1 rounded-pill border border-float-edge bg-popover p-1 shadow-float transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
           raised && "-translate-y-14",
           footer && "pointer-events-none translate-y-3 opacity-0",
         )}
       >
         <Drawer open={open} onOpenChange={setOpen}>
-          <DrawerTrigger className="tap focus-inset flex h-9 min-w-0 items-center gap-2 rounded-pill ps-3 pe-2.5 text-control font-medium transition-colors hover:bg-muted aria-expanded:bg-muted">
+          <DrawerTrigger className="tap focus-inset flex h-9 min-w-0 items-center gap-2 rounded-pill ps-3 pe-2.5 text-control font-semibold transition-colors hover:bg-muted aria-expanded:bg-muted">
             {progress !== undefined && <ProgressRing value={progress} />}
             <span className="min-w-0 truncate">{label}</span>
             <ChevronUpIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />

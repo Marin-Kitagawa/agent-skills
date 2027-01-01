@@ -42,30 +42,28 @@ export function IconPageView({ meta, styles, categories, heading }: { meta: Icon
   const dark = useDark(), lineInk = useLineInk();
   const color = colorFor(prefs, style, dark);
   return (
-    <div className="overflow-hidden rounded-panel border border-box-edge bg-box">
-      <IconDetail
-        meta={current}
-        related={styles[style] ?? []}
-        categories={categories}
-        color={color !== MIXED ? color : style === "line" ? lineInk(mixedColor(meta.name)) : mixedColor(meta.name)}
-        variant={prefs.variant}
-        badge={prefs.badge}
-        onBadge={(badge) => setPrefs({ badge })}
-        onColor={(next) => setPrefs(pickColor(next, style, dark))}
-        onOpen={setCurrent}
-        title="h1"
-        // The page is about the whole family, so its title stays put while a badged version is shown.
-        heading={heading}
-        description="p"
-        controls={options.length > 1 && (
-          <Segmented value={style} onChange={pickStyle} label={tr("Style", "风格")} options={options.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} />
-        )}
-        // Shown in the page's HTML until the live icon has loaded.
-        placeholder={current.name === meta.name && style === "layered" ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset(`/icons/${meta.name}/preview.svg`)} alt={heading} width={PREVIEW_SIZE} height={PREVIEW_SIZE} />
-        ) : null}
-      />
-    </div>
+    <IconDetail
+      meta={current}
+      related={styles[style] ?? []}
+      categories={categories}
+      color={color !== MIXED ? color : style === "line" ? lineInk(mixedColor(meta.name)) : mixedColor(meta.name)}
+      variant={prefs.variant}
+      badge={prefs.badge}
+      onBadge={(badge) => setPrefs({ badge })}
+      onColor={(next) => setPrefs(pickColor(next, style, dark))}
+      onOpen={setCurrent}
+      title="h1"
+      // The page is about the whole family, so its title stays put while a badged version is shown.
+      heading={heading}
+      description="p"
+      controls={options.length > 1 && (
+        <Segmented value={style} onChange={pickStyle} label={tr("Style", "风格")} options={options.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} />
+      )}
+      // Shown in the page's HTML until the live icon has loaded.
+      placeholder={current.name === meta.name && style === "layered" ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={asset(`/icons/${meta.name}/preview.svg`)} alt={heading} width={PREVIEW_SIZE} height={PREVIEW_SIZE} />
+      ) : null}
+    />
   );
 }

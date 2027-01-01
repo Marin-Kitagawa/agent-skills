@@ -37,6 +37,12 @@ export { SWATCHES, mixedColor, mixedColors } from "@/lib/palette";
 export const PREVIEW_SIZE = 160;
 const KEY = "kubai-icons:preferences";
 
+const styleIn = (saved: { style?: unknown } | null, otherwise: IconStyle): IconStyle => (saved?.style === "duotone" || saved?.style === "line" ? saved.style : otherwise);
+/** The style the visitor last chose, for code outside a component. */
+export function savedStyle(): IconStyle {
+  try { return styleIn(JSON.parse(localStorage.getItem(KEY) || "null"), DEFAULT_PREFS.style); } catch { return DEFAULT_PREFS.style; }
+}
+
 /** Viewer preferences, remembered in this browser when storage is available. */
 export function usePrefs() {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
@@ -45,7 +51,7 @@ export function usePrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
       // A colour saved before `picked` existed counts as chosen unless it is the mixed default.
-      if (saved) setPrefs((p) => ({ ...p, color: saved.color ?? p.color, picked: saved.picked ?? (saved.color != null && saved.color !== MIXED), exact: saved.exact === true, variant: saved.variant ?? p.variant, badge: saved.badge ?? p.badge, size: saved.size ?? p.size, style: saved.style === "duotone" || saved.style === "line" ? saved.style : p.style }));
+      if (saved) setPrefs((p) => ({ ...p, color: saved.color ?? p.color, picked: saved.picked ?? (saved.color != null && saved.color !== MIXED), exact: saved.exact === true, variant: saved.variant ?? p.variant, badge: saved.badge ?? p.badge, size: saved.size ?? p.size, style: styleIn(saved, p.style) }));
     } catch {
       // Storage may be blocked; defaults are fine.
     }

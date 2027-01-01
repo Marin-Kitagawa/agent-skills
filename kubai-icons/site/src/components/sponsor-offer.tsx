@@ -9,7 +9,7 @@ import LineStar from "kubai-icons-react/line/icons/star";
 import LineUsers from "kubai-icons-react/line/icons/users";
 import { COUNTS } from "@/components/hero-stats";
 import { CreditCardIcon, XBrandIcon } from "@/components/kit/ui-icons";
-import { box } from "@/components/kit/styles";
+import { card } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
@@ -78,7 +78,7 @@ function Stage() {
   return (
     <div aria-hidden className="flex h-32 shrink-0 items-center max-sm:h-28 justify-center gap-4 bg-surface">
       {side(CHEERS[0], 2)}
-      <span data-kubai-trigger className="grid size-17 shrink-0 place-items-center rounded-2xl border-[1.5px] border-dashed border-muted-foreground/50 bg-background">
+      <span data-kubai-trigger className="grid size-17 shrink-0 place-items-center rounded-card border-[1.5px] border-dashed border-muted-foreground/50 bg-background">
         <span key={turn} className="swap-pop"><PlayOnce Icon={Product} color={color} size={40} delay={250} /></span>
       </span>
       {side(CHEERS[1], 0)}
@@ -98,12 +98,12 @@ function Stats() {
     [tr("Total downloads", "npm 累计下载"), COUNTS.total, LinePackage],
   ];
   return (
-    <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 rounded-card px-4 py-3.5 max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", box)}>
+    <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 p-card max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", card)}>
       {stats.map(([label, count, Icon], i) => (
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
-          <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground/80" />
+          <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground" />
           <dt className="order-last col-start-2 text-caption text-muted-foreground max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-0.5">{label}</dt>
-          <dd className="text-lg leading-snug font-medium tracking-tight tabular-nums">{written(atLeast(count))}</dd>
+          <dd className="text-body leading-snug font-semibold tabular-nums">{written(atLeast(count))}</dd>
         </div>
       ))}
     </dl>
@@ -136,7 +136,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
       <div className="flex items-center justify-between gap-3">
         <p className="text-control text-muted-foreground">
           {before}
-          <span className="text-[2rem] leading-none font-semibold tracking-tight text-foreground tabular-nums">${price}</span>
+          <span className="text-title leading-none font-semibold text-foreground tabular-nums">${price}</span>
           {after}
         </p>
         <a href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
@@ -160,7 +160,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
             <Stage />
             <div className="flex flex-col gap-5 px-panel py-5">
               <div className="flex flex-col gap-0.5">
-                <DrawerTitle className="text-heading font-semibold">{title}</DrawerTitle>
+                <DrawerTitle>{title}</DrawerTitle>
                 <DrawerDescription className="text-pretty">{lead}</DrawerDescription>
               </div>
               <Stats />
@@ -182,7 +182,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
           <Stage />
           <div className="flex flex-col gap-5 p-panel">
             <div className="flex flex-col gap-0.5">
-              <DialogTitle className="text-heading font-semibold">{title}</DialogTitle>
+              <DialogTitle>{title}</DialogTitle>
               <DialogDescription className="text-pretty">{lead}</DialogDescription>
             </div>
             <Stats />

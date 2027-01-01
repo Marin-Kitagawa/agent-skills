@@ -55,8 +55,8 @@ function SizePanel({ value, onChange, min, max, step = 1, presets, label, common
  * A size as a field: the icon size in pixels, and the line style's stroke width. It has its icon, the
  * number to type, and the common presets and a slider in a panel. The slider, the arrow keys and typed
  * values all snap to `step`; `decimals` allows typing a decimal point (stroke widths such as 2.25).
- * The icon keeps the field equally narrow in every language, with the name in its hint; on phones, which
- * have the room and no hover, the name is written out. Focus shows on the edge of the whole field.
+ * The icon keeps the field equally narrow in every language, with the name in its hint. Focus shows on
+ * the edge of the whole field.
  */
 export function SizeField({ icon: Icon, className, ...props }: SizeProps & { icon: React.ComponentType<{ className?: string }>; className?: string }) {
   const id = useId();
@@ -64,8 +64,7 @@ export function SizeField({ icon: Icon, className, ...props }: SizeProps & { ico
   return (
     <div className={cn("field flex h-8 min-w-0 items-center rounded-lg border border-input-edge bg-input-fill shadow-(--control-field-shadow) transition-[border-color] pointer-coarse:h-10", className)}>
       <label htmlFor={id} className="flex h-full min-w-0 items-center text-control text-muted-foreground">
-        <span data-tip={label} className="grid h-full place-items-center ps-2.5 max-sm:hidden"><Icon className="size-4" /></span>
-        <span className="truncate ps-2.5 sm:hidden">{label}</span>
+        <span data-tip={label} className="grid h-full place-items-center ps-2.5"><Icon className="size-4" /></span>
       </label>
       <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="ms-auto h-full w-10 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full max-sm:w-12 dark:bg-transparent" />
       <Popover>

@@ -5,7 +5,8 @@ import { Star } from "kubai-icons-react";
 import { buttonVariants } from "./ui/button";
 import { REPO, fetchStars } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { useTr } from "@/lib/use-locale";
+import { useLocale, useTr } from "@/lib/use-locale";
+import { LONG_NAV } from "@/lib/i18n";
 
 /** v2: the first key stamped a failed request as a new reading, so its counts cannot be trusted. */
 const KEY = "kubai-github-stars-v2";
@@ -39,6 +40,8 @@ function savedStars(reading: Reading | null): number | null {
 /** A link to the repository showing its current star count. */
 export function GitHubStars({ className }: { className?: string }) {
   const tr = useTr();
+  // The logo waits for a wider screen there, so the nav keeps its room.
+  const longNav = LONG_NAV.has(useLocale());
   const [stars, setStars] = useState(AT_BUILD);
 
   // A saved count is shown before the first paint of the app, so it never visibly swaps.
@@ -82,11 +85,11 @@ export function GitHubStars({ className }: { className?: string }) {
       data-kubai-trigger
       aria-label={label}
       data-tip={label}
-      className={cn(buttonVariants({ variant: "outline" }), "gap-0 ps-2 pe-2.5 text-muted-foreground tabular-nums", className)}
+      className={cn(buttonVariants({ variant: "outline" }), "gap-0 ps-2 pe-2.5 text-muted-foreground tabular-nums", !longNav && "max-sm:min-[375px]:ps-1.5 max-sm:min-[375px]:pe-2", className)}
     >
-      {/* Narrow bars keep the count, which says more than the logo does. */}
-      <GithubIcon className="size-[18px] max-sm:hidden" />
-      <span className="inline-flex h-4 items-center gap-1 sm:ms-2 sm:border-s sm:ps-2">
+      {/* The narrowest bars keep only the count, which says more than the logo does. */}
+      <GithubIcon className={cn("hidden size-4 text-foreground sm:block sm:size-[18px]", !longNav && "min-[375px]:block")} />
+      <span className={cn("inline-flex h-4 items-center gap-1 sm:ms-2 sm:border-s sm:ps-2", !longNav && "max-sm:min-[375px]:ms-1.5 max-sm:min-[375px]:border-s max-sm:min-[375px]:ps-1.5")}>
         <Star size={16} color="#F59E0B" trigger="parent" className="size-4" />
         {/* Three digits of room are held even before a count is known. */}
         <span className="inline-block min-w-[3ch]">{stars ?? ""}</span>

@@ -2,34 +2,33 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { CopyIcon, PageNewTabIcon, RulerIcon, SearchIcon, SketchSearchIcon } from "@/components/kit/ui-icons";
-import { Search } from "kubai-icons-react";
-import { Search as SearchDuo } from "kubai-icons-react/duotone";
+import { PageNewTabIcon, RulerIcon, SearchIcon, SketchSearchIcon } from "@/components/kit/ui-icons";
 import { copyText } from "@/components/copy-button";
 import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Segmented } from "@/components/kit/segmented";
 import { SizeField } from "@/components/kit/size-control";
-import { LineIcon } from "@/components/kit/line-icon";
 import { warmIcon } from "@/components/kit/icon-image";
 import { Swatches } from "@/components/kit/swatches";
 import { Glide } from "@/components/kit/glide";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { navItem, tile as tileStyle } from "@/components/kit/styles";
+import { controlsCard, heading, navItem, textLink } from "@/components/kit/styles";
 import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
-import { useLineSetting } from "@/lib/line-settings";
 import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
+import { onBrowseRequest } from "@/lib/browse-request";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketch, searchSketch } from "@/lib/sketch";
 import type { Stroke } from "@/lib/sketch-ink";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
+import { NewDot } from "@/components/kit/new-mark";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import { usePhone } from "@/lib/use-phone";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
@@ -112,9 +111,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const tr = useTr();
   const loc = useLocalize();
   const locale = useLocale();
+  const phone = usePhone();
   const [index, setIndex] = useState<IconIndex | null>(null);
   const keywords = useSyncExternalStore(onKeywords, () => peekKeywords(locale), noKeywords);
   const [styleKey, setStyleKey] = useState<IconStyle>("layered");
+  // Whether the style was switched here. The one the page opens in is in place at once, without the switch's motion.
+  const [switched, setSwitched] = useState(false);
   const listOf = (ix: IconIndex, style: IconStyle) => (style === "duotone" ? ix.duotone : style === "line" ? ix.line : ix.icons);
   const list = useMemo(() => (index ? prepare(listOf(index, styleKey), keywords ?? {}, locale) : []), [index, keywords, locale, styleKey]);
   const [q, setQ] = useState("");
@@ -143,7 +145,6 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const dark = useDark(), lineInk = useLineInk();
   const color = colorFor(prefs, styleKey, dark), palette = swatchesFor(styleKey, dark);
   const openMixed = mixedColor(open?.base ?? open?.name ?? "");
-  const lineVariant = useLineSetting("variant"), lineStroke = useLineSetting("s");
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -161,9 +162,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       setSketchOpen(true);
     }
     // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
-    if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
+    if (u.style === "layered" || u.style === "duotone" || u.style === "line") setPrefs({ style: u.style });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Until the icons are here nothing has to wait for them, so the page takes the visitor's style before it is painted.
+  useLayoutEffect(() => { if (!index) setStyleKey(prefs.style); }, [index, prefs.style]);
   const load = useCallback(() => {
     setFailed(false);
     loadIndex().then((ix) => {
@@ -176,6 +179,13 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   }, []);
   useEffect(load, [load]);
   useEffect(() => { if (index) writeUrl({ q, cat, icon: open?.name ?? "", style: prefs.style, sketch: encodeSketchStrokes(strokes) }); }, [q, cat, open, index, prefs.style, strokes]);
+  // An icon found with the site's search on this page opens here.
+  useEffect(() => onBrowseRequest(({ style, icon }) => {
+    setPrefs({ style });
+    setOpenColor(null);
+    setOpen((index && listOf(index, style).find((i) => i.name === icon)) ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [index]);
   const sketchActive = strokes.length > 0;
   const needSketch = sketchOpen || sketchActive;
   useEffect(() => {
@@ -207,8 +217,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const gridBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const target = prefs.style;
-    if (target === styleKey) return;
-    if (!index) { setStyleKey(target); return; }
+    if (target === styleKey || !index) return;
     let live = true;
     // What the drawing finds in the new style, shown along with it.
     let hits: Searchable[] | null = null;
@@ -216,6 +225,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       if (!live) return;
       startTransition(() => {
         if (hits) setFound({ style: target, items: hits });
+        setSwitched(true);
         setStyleKey(target);
       });
     };
@@ -245,7 +255,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const styleCats = useMemo(() => (duo && index ? cats.filter((c) => listOf(index, styleKey).some((i) => i.category === c.id)) : cats), [duo, index, cats, styleKey]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && document.activeElement?.tagName !== "INPUT") {
+      // ⌘K opens the site's search, on this page too.
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && document.activeElement?.tagName !== "INPUT") {
         e.preventDefault();
         input.current?.focus();
         // The shortcut puts the caret in the field as a click would, so the field's edge stays plain too.
@@ -377,7 +388,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         {hasNew && (
           <button type="button" aria-current={cat === NEW_CAT} onClick={() => pickCat(NEW_CAT)} className={cn(navItem({ active: cat === NEW_CAT }), big)}>
             <span className="truncate">{tr("New", "新增")}</span>
-            {index && !newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
+            {index && !newSeen && <NewDot />}
           </button>
         )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
@@ -411,7 +422,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const tile = 64 + gridSize * 1.5;
   // Rendered in the panel on wide screens and in the bottom bar on narrow ones, where it is quiet beside the category.
   const selectButton = (className: string, quiet = false) => (
-    <Button className={className} variant={selecting ? "default" : quiet ? "ghost" : "outline"} size="sm" aria-pressed={selecting} onClick={() => setSelecting((v) => !v)}>
+    <Button className={className} variant={selecting ? "default" : quiet ? "ghost" : "outline"} aria-pressed={selecting} onClick={() => setSelecting((v) => !v)}>
       {selecting ? tr("Done", "完成") : tr("Select", "多选")}
     </Button>
   );
@@ -419,7 +430,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        {/* The list scrolls from the header to just above the bottom of the window; its padding lines the first row up with the panel. */}
+        {/* The list scrolls from the header to just above the bottom of the window; its padding lines the first row up with the search box. */}
         <div className="sticky top-header -mt-stick">
           <ScrollArea bar={false} arrows="plain" className="max-h-[calc(100dvh-var(--header)-0.75rem)]" viewClassName="pt-stick pb-10">
             <nav className="relative isolate space-y-0.5">{categoryList()}</nav>
@@ -428,23 +439,25 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       </aside>
       <div className="min-w-0 space-y-5 lg:space-y-3">
         {/* The opaque band reaches up to the header, so tiles scrolling past never show
-            between the header and the panel or round the panel's corners. */}
-        <div ref={bar} className="relative z-30 max-lg:contents lg:pointer-events-none lg:sticky lg:top-header lg:-mt-stick lg:-mb-1 lg:pt-stick lg:pb-6 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/65 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
-          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto lg:rounded-panel lg:border lg:border-box-edge lg:bg-box lg:p-4">
-          {/* Below the desktop layout only the search box stays in view. */}
-          <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl">
+            between the header and the search box, and fade out below the controls. */}
+        <div ref={bar} className="relative z-30 max-lg:contents lg:pointer-events-none lg:sticky lg:top-header lg:-mt-stick lg:-mb-1 lg:pt-stick lg:pb-6 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/85 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
+          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto">
+          {/* Below the desktop layout only the search box stays in view. The band around it reaches above it, so its margin
+              keeps the box where every page starts. */}
+          <div className="max-lg:sticky max-lg:-mt-2 max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl">
           <div className="relative">
             <SearchIcon className="pointer-events-none absolute top-1/2 start-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
             <Input
               ref={input}
+              data-own-search
               value={q}
               onChange={(e) => { setQ(e.target.value); }}
               onFocus={() => { loadKeywords(locale).catch(() => { /* names and tags still search */ }); }}
-              placeholder={tr("Search by name, shape or meaning", "按名称、形状或含义搜索")}
-              className="h-11 rounded-card pe-20 ps-10 text-field"
+              placeholder={phone ? tr("Search icons", "搜索图标") : tr("Search by name, shape or meaning", "按名称、形状或含义搜索")}
+              className="h-11 rounded-card pe-20 ps-10 text-body max-sm:pe-12"
               aria-label={tr("Search icons", "搜索图标")}
             />
-            <Kbd className="absolute top-1/2 end-11 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
+            <Kbd className="absolute top-1/2 end-11 -translate-y-1/2 max-sm:hidden pointer-coarse:hidden">/</Kbd>
             <button
               ref={sketchButton}
               type="button"
@@ -456,11 +469,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
               <SketchSearchIcon className="size-[18px]" />
-              {!sketchSeen && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-pill bg-destructive" />}
+              {!sketchSeen && <NewDot className="absolute top-1 end-1" />}
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
-            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-float-edge max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
+            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-float ring-1 ring-float-edge max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={draw}
@@ -471,8 +484,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </div>
           </div>
           </div>
-          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:border-box-edge max-lg:bg-box max-lg:p-3">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className={cn(controlsCard, "max-lg:mt-2 max-lg:mb-3")}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Swatches
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
@@ -487,7 +500,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             />
             {/* The style and its variants (彩色/柔和, or the line variants) share a row; on phones
                 each takes a full row, its items equally wide. */}
-            <div className="flex grow flex-wrap items-center gap-x-3 gap-y-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
+            <div className="flex grow flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
             <Segmented
               fill
               value={prefs.style}
@@ -506,11 +519,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               />
             )}
             </div>
-            {!duo && selectButton("max-lg:hidden")}
-            {/* Size, and in the line style the stroke width, end the row. The style switches take the free
+            {/* The button to pick several icons, the size, and in the line style the stroke width, end the row. The style switches take the free
                 space, so on one line these stand at its end, and where they wrap, at the start of the next.
                 On phones they share a full row. */}
             <div className="flex gap-2 max-sm:w-full">
+              {!duo && selectButton("max-lg:hidden")}
               <SizeField
                 icon={RulerIcon}
                 className="max-sm:flex-1"
@@ -529,7 +542,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
           </div>
             {/* The row opens and closes by its height, so the grid below slides instead of jumping. Only its height
                 is clipped: the slider's bead stands at the very edge, and its shadow reaches past the sides. */}
-            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid", switched && "transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="min-h-0 overflow-y-clip">
                 <LineShapeControls className="mt-3 border-t pt-3" />
               </div>
@@ -541,7 +554,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
           {openSet && (
             // The set on show, with a link that opens its own page in a new tab.
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h2 className="min-w-0 truncate font-heading text-subheading font-semibold">{openSet.title}</h2>
+              <h2 className={cn("min-w-0 truncate", heading)}>{openSet.title}</h2>
               <span className="text-control text-muted-foreground">{locale === "zh" ? `${openSet.icons.length} 个图标` : `${openSet.icons.length} icons`}</span>
               <a href={asset(loc(setPath(styleKey, openSet.id)))} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "ghost", size: "sm", className: "max-sm:-ms-2.5 sm:-me-2.5 sm:ms-auto font-normal text-muted-foreground" })}>
                 <PageNewTabIcon data-icon="inline-start" />{locale === "zh" ? "打开合集页" : "Open set page"}
@@ -550,7 +563,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </div>
           )}
           {failed ? (
-            <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
+            <div className="grid place-items-center gap-3 rounded-card border border-dashed py-20 text-center">
               <p className="text-muted-foreground">{tr("The icons could not be loaded.", "图标加载失败")}</p>
               <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
             </div>
@@ -558,33 +571,24 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             // As tall as a long list, so the images of the section below it are not loaded as if near the view.
             <div className={cn(!cat && !q && "min-h-[calc(100dvh+2600px)]")}><IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} /></div>
           ) : shown.length === 0 ? (
-            <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
-              {/* drawn in the style being browsed, at its current line variant and stroke */}
-              <div className={cn(tileStyle({ interactive: false }), "size-20")}>
-                {styleKey === "line" ? (
-                  <LineIcon name="search" size={40} color={lineInk("#5393FF")} variant={lineVariant} s={lineStroke} />
-                ) : styleKey === "duotone" ? (
-                  <SearchDuo size={40} color="#5393FF" trigger="parent" />
-                ) : (
-                  <Search size={40} color="#5393FF" trigger="parent" />
-                )}
-              </div>
-              <h2 className="mt-5 max-w-full truncate text-subheading font-semibold">
+            // One quiet line, with what to do about it as links.
+            <div className="flex flex-col items-center gap-2 px-4 py-16 text-center text-control text-muted-foreground">
+              <SearchIcon className="size-5" />
+              <p className="max-w-full truncate">
                 {query.trim()
                   ? tr("No icons for “{query}”", "未找到与“{query}”相关的图标", { query: query.trim() })
                   : sketchActive
                     ? tr("No icons match your drawing", "没有与手绘匹配的图标")
                     : tr("No icons here yet", "暂无图标")}
-              </h2>
+              </p>
               {(query.trim() || !sketchActive) && (
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={buttonVariants()}>
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-foreground">
+                  <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={cn("tap relative", textLink)}>
                     {tr("Request this icon", "申请此图标")}
                   </a>
-                  <Button variant="outline" onClick={() => { copyText(agentPrompt(query, locale)); track("request_icon", { q: query, via: "agent_prompt" }); }}>
-                    <CopyIcon data-icon="inline-start" />
+                  <button type="button" onClick={() => { copyText(agentPrompt(query, locale)); track("request_icon", { q: query, via: "agent_prompt" }); }} className={cn("tap relative", textLink)}>
                     {tr("Copy agent prompt", "复制提示词")}
-                  </Button>
+                  </button>
                 </div>
               )}
             </div>

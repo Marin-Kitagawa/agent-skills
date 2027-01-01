@@ -108,7 +108,7 @@ type Item = { kind: "icon"; k: number } | { kind: "card"; card: WallCard };
  * loosely through the wall and icons fill the rest, looping their motion on staggered beats
  * while the wall is on screen. The wall grows by whole rows to fit its cards.
  */
-export function IconWall({ cards }: { cards: WallCard[] }) {
+export function IconWall({ title, cards }: { title: ReactNode; cards: WallCard[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const running = useWallLoop(ref);
 
@@ -129,7 +129,7 @@ export function IconWall({ cards }: { cards: WallCard[] }) {
   return (
     <div className="@container">
       {/* Above the wall, which can run several screens tall, so it is found before the motion. */}
-      <div className="mb-2 flex justify-end"><WallPause /></div>
+      <div className="mb-8 flex items-center justify-between gap-4">{title}<WallPause /></div>
       <div
         ref={ref}
         className="grid grid-flow-row-dense grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-tiles [--cols:4] sm:[--cols:6] lg:[--cols:8] xl:[--cols:10]"
@@ -169,7 +169,7 @@ function OpenCard({ style }: { style: CSSProperties }) {
           type="button"
           data-kubai-trigger
           data-tip={tr("Message on X", "在 X 上联系")}
-          className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 text-start leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
+          className="group rise-in col-span-4 flex items-center gap-3 rounded-card border border-dashed border-muted-foreground/50 px-4 text-start leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
           style={style}
         />
       )}
@@ -178,7 +178,7 @@ function OpenCard({ style }: { style: CSSProperties }) {
         <PlusIcon className="size-4" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-control font-medium">{tr("Become a partner", "成为合作伙伴")}</span>
+        <span className="block truncate text-control font-semibold">{tr("Become a partner", "成为合作伙伴")}</span>
         <span className="block truncate text-control text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
       </span>
     </PartnerOffer>
@@ -186,7 +186,7 @@ function OpenCard({ style }: { style: CSSProperties }) {
 }
 
 /** Partners' sites, each share image taking two tiles, with the open place in the middle. */
-export function FriendWall({ friends }: { friends: WallFriend[] }) {
+export function FriendWall({ title, friends }: { title: ReactNode; friends: WallFriend[] }) {
   const sites: WallCard[] = friends.map((f) => ({
     key: f.slug,
     tall: true,
@@ -196,11 +196,11 @@ export function FriendWall({ friends }: { friends: WallFriend[] }) {
         target="_blank"
         rel={f.sponsored ? "sponsored noopener" : "noopener"}
         aria-label={`${f.name} (${f.host})`}
-        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-tile sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-box-edge transition-shadow hover:ring-foreground/20"
+        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-card sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-box-edge transition-shadow hover:ring-foreground/20"
         style={style}
       >
         <img src={f.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-float-edge backdrop-blur-sm">
+        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-float-edge backdrop-blur-sm">
           <span className="truncate">{f.name}</span>
         </span>
       </a>
@@ -211,5 +211,5 @@ export function FriendWall({ friends }: { friends: WallFriend[] }) {
     key: "open",
     render: (style) => <OpenCard style={style} />,
   });
-  return <IconWall cards={cards} />;
+  return <IconWall title={title} cards={cards} />;
 }

@@ -46,7 +46,7 @@ export function CategoryPageBody({ id, locale }: { id: string; locale: Locale })
   const icons = iconsIn(id);
   const name = nameIn(category, locale);
   return (
-    <Container className="space-y-12 pt-8 pb-section">
+    <Container className="space-y-12 pt-page pb-section">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -61,7 +61,7 @@ export function CategoryPageBody({ id, locale }: { id: string; locale: Locale })
           trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]}
           title={titleFor(name, locale)}
           lead={visibleLead(icons.length, locale)}
-          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}><SearchIcon data-icon="inline-start" />{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
+          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants()}><SearchIcon data-icon="inline-start" />{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
         />
         <IconLinks icons={icons} locale={locale} />
       </div>

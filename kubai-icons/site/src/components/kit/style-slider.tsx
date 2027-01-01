@@ -50,7 +50,7 @@ function pull(x: number, stops: number[]) {
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The arrows beside the name. */
-const arrow = "tap relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground transition-colors hover:text-foreground pointer-coarse:size-10 [&_svg]:size-4 rtl:[&_svg]:rotate-180";
+const arrow = "focus-inset grid h-full w-7 shrink-0 cursor-pointer place-items-center rounded-(--radius-in-1) text-muted-foreground transition-colors hover:text-foreground pointer-coarse:w-9 [&_svg]:size-4 rtl:[&_svg]:rotate-180";
 
 /** `value` runs from 0 to 100. The name shown is always one of the stops: the one `value` is on or closest to. */
 export function StyleSlider({ value, stops, off = false, onChange, label, weight = 2 }: {
@@ -188,7 +188,7 @@ export function StyleSlider({ value, stops, off = false, onChange, label, weight
   };
 
   return (
-    <div className="flex w-full items-center gap-2">
+    <div className="flex min-w-0 flex-1 items-center gap-3">
       <SliderPrimitive.Root
         value={value}
         min={0}
@@ -201,8 +201,7 @@ export function StyleSlider({ value, stops, off = false, onChange, label, weight
           const n = Array.isArray(v) ? v[0] : v;
           if (n !== value || off) land(n);
         }}
-        // On phones it takes what the name leaves of its line.
-        className="min-w-0 flex-1 sm:max-w-52"
+        className="min-w-0 flex-1"
       >
         <SliderPrimitive.Control onPointerEnter={warmSound} onPointerDown={press} className="flex h-9 w-full cursor-pointer touch-none items-center select-none pointer-coarse:h-11">
           <SliderPrimitive.Track ref={box} className="relative w-full" style={{ height: RAIL }}>
@@ -233,10 +232,11 @@ export function StyleSlider({ value, stops, off = false, onChange, label, weight
           </SliderPrimitive.Track>
         </SliderPrimitive.Control>
       </SliderPrimitive.Root>
-      <div className="flex shrink-0 items-center">
+      {/* One field, framed as the size fields are. */}
+      <div className="flex h-8 shrink-0 items-center rounded-control border border-input-edge bg-input-fill shadow-(--control-field-shadow) pointer-coarse:h-10">
         <button type="button" onClick={() => go(previous.at, -1)} aria-label={tr("Previous: {name}", "上一个：{name}", { name: previous.label })} className={arrow}><ChevronLeftIcon /></button>
         {/* As wide as the longest name, so the arrows stay where they are. */}
-        <span className="grid overflow-hidden mask-x-from-[calc(100%-6px)] px-1.5 text-center text-control whitespace-nowrap rtl:[--rtl:-1]" style={{ "--way": way } as CSSProperties}>
+        <span className="grid overflow-hidden mask-x-from-[calc(100%-6px)] px-1 text-center text-control whitespace-nowrap rtl:[--rtl:-1]" style={{ "--way": way } as CSSProperties}>
           {stops.map((s) => <span key={s.at} aria-hidden className="invisible col-start-1 row-start-1">{s.label}</span>)}
           {name.before && <span key={`${name.turn} before`} aria-hidden className="slide-out col-start-1 row-start-1 motion-reduce:hidden">{name.before}</span>}
           <span key={name.turn} className={cn("col-start-1 row-start-1 motion-reduce:animate-none", name.before && "slide-in")}>{name.now}</span>

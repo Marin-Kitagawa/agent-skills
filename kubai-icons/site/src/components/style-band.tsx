@@ -21,8 +21,7 @@ import {
 import { DocLink } from "@/components/doc-link";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/kit/segmented";
-import { panel, tile } from "@/components/kit/styles";
-import { WallPause } from "@/components/kit/wall-pause";
+import { card, tile } from "@/components/kit/styles";
 import type { IconStyle } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import { LineVariantSwitch } from "@/components/browser/line-look";
@@ -72,7 +71,7 @@ const BandTile = memo(function BandTile({ Icon, style, variant, stroke, offset, 
     <div
       ref={ref}
       aria-hidden
-      className={cn(tile(), "@container aspect-square rounded-control min-[480px]:rounded-card lg:rounded-tile")}
+      className={cn(tile(), "@container aspect-square rounded-control min-[480px]:rounded-card")}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
     >
@@ -107,8 +106,9 @@ export function StyleBand({ className }: { className?: string }) {
   );
 
   return (
-    <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:p-10", className)}>
-      <div className="space-y-6">
+    // The gap is twice the padding, so the second half starts in line with the third feature card below.
+    <section aria-labelledby="style-band" className={cn(card, "grid gap-8 p-panel md:grid-cols-2 md:items-center md:gap-x-[calc(2*var(--panel))]", className)}>
+      <div className="min-w-0 space-y-6">
         <div className="space-y-3">
           <h2 id="style-band" className="font-heading text-title font-semibold text-balance">{tr("One name. Three styles.", "一套图标，三种风格")}</h2>
           <p className="max-w-md text-body text-muted-foreground text-pretty">
@@ -119,20 +119,8 @@ export function StyleBand({ className }: { className?: string }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch">
-          {style === "line" ? (
-            <>
-              {styleSwitch}
-              <div className="flex items-center gap-2">
-                <LineVariantSwitch />
-                <WallPause />
-              </div>
-            </>
-          ) : (
-            <div className="flex items-center gap-2">
-              {styleSwitch}
-              <WallPause />
-            </div>
-          )}
+          {styleSwitch}
+          {style === "line" && <LineVariantSwitch />}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
           <Button size="lg" nativeButton={false} className="w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto" render={<Link href={loc(style === "layered" ? "/icons/" : `/icons/?style=${style}`)} />}>

@@ -11,7 +11,8 @@ const TOKENS = new RegExp(
     /(\/?>)/,
     // `name=` in a tag, `name:` in an object or a Swift or Go argument, with Vue's leading colon.
     /(:?[A-Za-z][\w-]*)(?==["{]|:\s)/,
-    new RegExp(`(\\b(?:${KEYWORDS})\\b)`),
+    // With a bracket after it, it is a function, such as `Hsla::from(` in Rust.
+    new RegExp(`(\\b(?:${KEYWORDS})\\b)(?!\\()`),
     /(\b[A-Za-z]\w*)(?=\()/,
     /(\b(?:0x[\dA-Fa-f]+|\d+(?:\.\d+)?|true|false)\b)/,
   ].map((r) => r.source).join("|"),

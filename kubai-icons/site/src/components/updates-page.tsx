@@ -32,8 +32,8 @@ export function UpdatesPage({ locale }: { locale: Locale }) {
     icons: u.icons && resolve(u.icons, locale),
   }));
   return (
-    <Container className="min-h-[calc(100dvh-var(--header))] pt-10 pb-section">
-      <div className="mb-6 flex items-center justify-between gap-4">
+    <Container className="min-h-[calc(100dvh-var(--header))] pt-page pb-section">
+      <div className="mb-8 flex items-center justify-between gap-4">
         <h1 className="font-heading text-title font-semibold">{pick(locale, "Videos", "相关视频")}</h1>
         <WallPause />
       </div>

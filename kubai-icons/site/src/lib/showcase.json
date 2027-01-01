@@ -260,6 +260,35 @@
     }
   },
   {
+    "slug": "yingxia",
+    "name": "Yingxia",
+    "logo": "yingxia.webp",
+    "site": "https://yingxia.getmegaportal.com/",
+    "category": "opensource",
+    "featured": true,
+    "badge": "878 ★",
+    "via": "kubai-icons",
+    "iconCount": 226,
+    "icons": [
+      "tv",
+      "radio-tower",
+      "film",
+      "search",
+      "heart",
+      "library",
+      "playlist",
+      "music",
+      "book-open",
+      "subtitles",
+      "download",
+      "cast"
+    ],
+    "summary": {
+      "en": "Open-source TVBox player for Apple TV, iPhone, iPad and Mac, with Kubai layered icons across its interface and line icons in its menus.",
+      "zh": "开源的 TVBox 播放器，支持 Apple TV、iPhone、iPad 和 Mac，界面使用 Kubai 分层图标，菜单使用线性图标。"
+    }
+  },
+  {
     "slug": "tomoru",
     "name": "Tomoru",
     "logo": "tomoru.webp",
@@ -407,6 +436,37 @@
     "summary": {
       "en": "Open-source screen recorder and studio editor for macOS, with Kubai line icons across its interface.",
       "zh": "开源的 macOS 录屏与视频编辑工具，界面使用 Kubai 线性图标。"
+    }
+  },
+  {
+    "slug": "lovern",
+    "name": "Lovern",
+    "logo": "lovern.webp",
+    "mark": "lovern.svg",
+    "site": "https://lovern.muhraufan.com/",
+    "category": "commercial",
+    "featured": true,
+    "badge": "macOS",
+    "via": "kubai-icons-swift",
+    "style": "line",
+    "iconCount": 26,
+    "icons": [
+      "inbox",
+      "folder",
+      "quote",
+      "lightbulb",
+      "pencil",
+      "eye",
+      "search",
+      "filter",
+      "plug",
+      "bot",
+      "moon",
+      "play"
+    ],
+    "summary": {
+      "en": "Mac app for saving good design and writing down why you like it, with Kubai line icons across its interface.",
+      "zh": "收藏好设计并写下喜欢理由的 Mac 应用，界面使用 Kubai 线性图标。"
     }
   },
   {
@@ -752,6 +812,65 @@
     "summary": {
       "en": "Free, lightweight open-source Mac screenshot tool built with MyGo and on-device OCR.",
       "zh": "基于 MyGo 开发的免费轻量级开源 Mac 截图工具，支持贴图、标注与本地 OCR。"
+    }
+  },
+  {
+    "slug": "livedoki",
+    "name": "LiveDoki",
+    "site": "https://github.com/Lonely0710/live-doki-app",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons/packages/mygo",
+    "style": "line",
+    "iconCount": 28,
+    "icons": [
+      "ticket",
+      "megaphone",
+      "map-pinned",
+      "sync",
+      "history",
+      "sliders",
+      "flask",
+      "disc",
+      "radio-tower",
+      "rss",
+      "command",
+      "file-text"
+    ],
+    "summary": {
+      "en": "Native macOS and Windows calendar for concerts in Japan, with ticket lottery deadlines and results, using Kubai line icons.",
+      "zh": "原生 macOS 和 Windows 日历，记录日本演唱会的场次、抽票截止和结果，界面使用 Kubai 线性图标。"
+    }
+  },
+  {
+    "slug": "myvnc",
+    "name": "MyVNC",
+    "logo": "myvnc.svg",
+    "site": "https://github.com/si-mods/MyVNC",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons/packages/mygo",
+    "style": "duotone",
+    "iconCount": 40,
+    "icons": [
+      "monitor",
+      "app-window",
+      "keyboard",
+      "clipboard",
+      "key-round",
+      "lock",
+      "shield",
+      "plug",
+      "sync",
+      "power",
+      "bot",
+      "settings"
+    ],
+    "summary": {
+      "en": "Open-source remote desktop client for Windows and macOS, covering VNC, Apple Remote Desktop and RDP, with Kubai duotone icons that move on hover.",
+      "zh": "开源的 Windows 和 macOS 远程桌面客户端，支持 VNC、Apple 远程桌面和 RDP，界面使用带悬停动效的 Kubai 双色图标。"
     }
   },
   {

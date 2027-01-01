@@ -2,12 +2,9 @@
 import { useTheme } from "next-themes";
 import { flushSync } from "react-dom";
 import { MoonIcon, SunIcon } from "@/components/kit/ui-icons";
-import { Moon, Sun } from "kubai-icons-react/line";
-import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { sound } from "@/lib/sound";
 import { useTr } from "@/lib/use-locale";
-import { cn } from "@/lib/utils";
 
 function useThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -33,22 +30,5 @@ export function ThemeMenuItem({ className }: { className?: string }) {
       <span className="dark:hidden">{tr("Switch to dark mode", "切换到深色模式")}</span>
       <span className="hidden dark:inline">{tr("Switch to light mode", "切换到浅色模式")}</span>
     </DropdownMenuItem>
-  );
-}
-
-export function ThemeToggle({ className }: { className?: string }) {
-  const toggle = useThemeSwitch();
-  const tr = useTr();
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={tr("Toggle dark mode", "切换深色模式")}
-      onClick={toggle}
-      className={cn("text-muted-foreground hover:text-foreground", className)}
-    >
-      <Sun size={18} color="currentColor" trigger="parent" className="size-[18px] dark:hidden" />
-      <Moon size={18} color="currentColor" trigger="parent" className="hidden size-[18px] dark:block" />
-    </Button>
   );
 }

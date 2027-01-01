@@ -163,7 +163,7 @@ export function LanguageHint() {
       lang={tag}
       dir={dir ?? "ltr"}
       data-leaving={leaving || undefined}
-      className="fixed end-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-float-edge bg-popover/95 p-4 pe-11 text-control text-popover-foreground shadow-lg backdrop-blur-xl animate-in fade-in-0 slide-in-from-bottom-3 duration-300 ease-out data-leaving:animate-out data-leaving:fade-out-0 data-leaving:slide-out-to-bottom-2 data-leaving:duration-200 data-leaving:fill-mode-forwards motion-reduce:slide-in-from-bottom-0 motion-reduce:data-leaving:slide-out-to-bottom-0 max-sm:inset-x-3 max-sm:bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.5rem)] max-sm:w-auto"
+      className="fixed end-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 w-[min(21rem,calc(100vw-2rem))] rounded-card border border-float-edge bg-popover p-4 pe-11 text-control text-popover-foreground shadow-float animate-in fade-in-0 slide-in-from-bottom-3 duration-300 ease-out data-leaving:animate-out data-leaving:fade-out-0 data-leaving:slide-out-to-bottom-2 data-leaving:duration-200 data-leaving:fill-mode-forwards motion-reduce:slide-in-from-bottom-0 motion-reduce:data-leaving:slide-out-to-bottom-0 max-sm:inset-x-3 max-sm:bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.5rem)] max-sm:w-auto"
     >
       <p className="mb-3">{offer}</p>
       <div className="flex flex-wrap items-center gap-1.5">

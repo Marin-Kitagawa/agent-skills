@@ -8,7 +8,7 @@ import { useBandStyle } from "@/lib/band-style";
 import { useLineSettings } from "@/lib/line-settings";
 import { Segmented } from "@/components/kit/segmented";
 import { Swatches } from "@/components/kit/swatches";
-import { tile } from "@/components/kit/styles";
+import { cell, cells, heading } from "@/components/kit/styles";
 import { colorFor, pickColor, swatchesFor } from "@/components/browser/prefs";
 import { SWATCHES, lineTone } from "@/lib/palette";
 import { useDark } from "@/lib/use-dark";
@@ -36,10 +36,10 @@ const ICON = 36;
 
 function Card({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-6 bg-background dark:bg-box p-panel">
+    <div className={cn("flex flex-col gap-6", cell)}>
       <div className="space-y-1">
-        <h2 className="text-body font-medium">{title}</h2>
-        <p className="text-body text-muted-foreground">{body}</p>
+        <h2 className={heading}>{title}</h2>
+        <p className="text-control text-muted-foreground">{body}</p>
       </div>
       {/* Pinned to the bottom, so the examples line up across cards whose text wraps differently. */}
       <div className="mt-auto flex min-h-22 flex-col justify-between gap-3">{children}</div>
@@ -59,7 +59,7 @@ function MotionCard() {
       <Row>
         {MOTION[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={ink(MOTION_COLORS[i])} {...extra} />)}
       </Row>
-      <p className="flex h-8 items-center text-body text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
+      <p className="flex h-8 items-center text-control text-muted-foreground">{tr("Hover or tap", "悬停或点击")}</p>
     </Card>
   );
 }
@@ -93,7 +93,7 @@ function BadgesCard() {
       {style !== "duotone" ? (
         <Segmented fill value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
       ) : (
-        <p className="flex h-8 items-center text-body text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
+        <p className="flex h-8 items-center text-control text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
       )}
     </Card>
   );
@@ -112,17 +112,18 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
   const summary = known ? tr("{count} imported, {size} KB gzipped", "已引入 {count} 个，gzip 后 {size} KB", { count: picked.length, size }) : tr("{count} imported", "已引入 {count} 个", { count: picked.length });
   return (
     <Card title={tr("Per-icon modules", "按需引入")} body={tr("One ES module per icon. Unused icons never ship.", "独立 ES 模块，未引入的不打包")}>
-      <div className="flex items-center gap-1.5">
+      {/* An imported icon has its colour, the others are grey. */}
+      <Row>
         {MODULES[style].map((Icon, i) => {
           const on = picked.includes(i);
           return (
-            <button key={i} type="button" aria-pressed={on} aria-label={tr("Import {name}", "引入 {name}", { name: MODULE_DEMO[i] })} data-kubai-trigger onClick={() => toggle(i)} className={cn(tile({ active: on }), "size-11 rounded-card")}>
-              <Icon key={style} size={26} color={ink("#8B5CF6")} trigger="parent" {...extra} />
+            <button key={i} type="button" aria-pressed={on} aria-label={tr("Import {name}", "引入 {name}", { name: MODULE_DEMO[i] })} data-kubai-trigger onClick={() => toggle(i)} className={cn("tap relative rounded-control transition-[opacity,filter]", !on && "opacity-60 grayscale hover:opacity-100")}>
+              <Icon key={style} size={ICON} color={ink("#8B5CF6")} trigger="parent" {...extra} />
             </button>
           );
         })}
-      </div>
-      <p key={summary} className="flex h-8 items-center text-body text-muted-foreground tabular-nums">{summary}</p>
+      </Row>
+      <p key={summary} className="flex h-8 items-center text-control text-muted-foreground tabular-nums">{summary}</p>
     </Card>
   );
 }
@@ -130,7 +131,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
 /** What sets the library apart, each point with something to try. */
 export function FeatureCards({ moduleBytes, className }: { moduleBytes: Record<IconStyle, number[]>; className?: string }) {
   return (
-    <section className={cn("grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding sm:grid-cols-2 xl:grid-cols-4", className)}>
+    <section className={cn(cells, "sm:grid-cols-2 xl:grid-cols-4", className)}>
       <MotionCard />
       <ColorCard />
       <BadgesCard />

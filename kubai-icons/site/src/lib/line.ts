@@ -51,6 +51,6 @@ export function shapeCommand(shape: LineShape): string {
   return `npx kubai-icons-style@latest ${what}`;
 }
 /** The style engine's version: ENGINE_VERSION in styles/line/styles.mjs. */
-export const ENGINE_VERSION = "0.2.0";
+export const ENGINE_VERSION = "0.2.2";
 /** The icons as the packages ship them; any other shape is drawn by the engine (line-shape.ts). */
 export const isRound = (shape: LineShape) => sameShape(shape, ROUND);

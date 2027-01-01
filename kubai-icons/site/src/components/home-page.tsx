@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ChevronRightIcon, XBrandIcon } from "@/components/kit/ui-icons";
-import { AuthorLink } from "@/components/author-link";
+import { ChevronRightIcon } from "@/components/kit/ui-icons";
+import { FollowButton } from "@/components/follow-button";
 import { JsonLd } from "@/components/json-ld";
 import { SkillPrompt } from "@/components/skill-prompt";
 import { absolute, HOME_DESCRIPTION, HOME_DESCRIPTION_ZH, SITE_NAME } from "@/lib/seo";
@@ -42,13 +42,13 @@ export function HomePage({ locale }: { locale: Locale }) {
       />
       {/* On wide screens the first view holds the hero, a third of the way down the free space, and the projects at the bottom. */}
       <div className="lg:grid lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-1 lg:grid-rows-[1fr_auto_2fr_auto]">
-        <section className="grid gap-12 py-section lg:row-start-2 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-5">
+        <section className="grid gap-x-8 gap-y-12 py-section lg:row-start-2 lg:grid-cols-2 lg:items-center lg:py-5">
           {/* min-w-0: a long install line (the Swift package URL) truncates instead of widening the column. */}
           <div className="min-w-0 space-y-7">
             <div className="space-y-4">
               <SkillBadge className="rise-in" />
               <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
-              <HeroIntro className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]" />
+              <HeroIntro className="rise-in max-w-xl text-body text-muted-foreground text-pretty [--i:2]" />
             </div>
             {/* Tighter on a phone, so the three buttons share one line where the labels allow. */}
             <div className="rise-in flex flex-wrap gap-3 max-sm:gap-2 [--i:3]">
@@ -57,14 +57,15 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ChevronRightIcon data-icon="inline-end" className="max-[399px]:hidden rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
               </Link>
               <AgentGuide className="max-sm:flex-1 max-sm:px-2.5" />
-              <AuthorLink place="home" label={pick(locale, "Meet the author", "了解作者")} tip className={buttonVariants({ size: "icon-xl", variant: "outline" })}>
-                <XBrandIcon className="size-4" />
-              </AuthorLink>
+              <FollowButton />
             </div>
-            <div className="rise-in w-fit max-w-full space-y-3 [--i:4]">
+            <div className="rise-in w-fit max-w-full space-y-6 [--i:4]">
               <InstallTabs />
-              <HeroStats icons={iconCount() + duotoneCount() + lineCount()} />
-              <SponsorSlot className="mt-6" />
+              {/* The sponsor and the figures sit close, as one group, with more room on a phone, where the sponsor's line wraps. */}
+              <div className="space-y-6 sm:space-y-4">
+                <SponsorSlot />
+                <HeroStats icons={iconCount() + duotoneCount() + lineCount()} />
+              </div>
             </div>
           </div>
           <HeroWall />
@@ -72,12 +73,13 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <FeaturedShowcase className="pb-8 lg:row-start-4 lg:pb-6" />
       </div>
+      {/* The styles and the features read as one group; the wider gaps set the sponsors and the skill apart. */}
       {/* On a phone the sponsor cards come right after the projects; wider screens show them below the feature cards. */}
       <SponsorCards className="reveal sm:hidden" />
       <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
-      <SponsorCards className="reveal mt-8 max-sm:hidden" />
-      <SkillPrompt className="reveal mt-8 rounded-panel px-panel py-5" />
+      <SponsorCards className="reveal mt-12 max-sm:hidden" />
+      <SkillPrompt className="reveal mt-12" />
     </Container>
   );
 }

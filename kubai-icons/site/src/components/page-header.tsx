@@ -4,16 +4,16 @@ import { Heading } from "@/components/kit/layout";
 
 /**
  * The top of a listing page: the trail to it, its title, count and lead, and what can be done with the
- * whole page. The actions sit at the end of the trail's row; on narrow screens, where that row has
- * no room for them, they follow the lead.
+ * whole page. The actions stand at the end of the title's first line; on narrow screens, where that
+ * line has no room for them, they follow the lead.
  */
 export function PageHeader({ trail, title, count, lead, actions }: { trail: Crumb[]; title: ReactNode; count?: ReactNode; lead?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="grid grid-cols-[minmax(0,1fr)] gap-x-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-      <div className="min-w-0"><Breadcrumbs trail={trail} /></div>
-      <Heading level={1} title={title} note={count} lead={lead} className="mt-8 md:col-span-2" />
-      {/* The buttons are taller than the trail. The negative margin keeps the title at the same height with or without them. */}
-      {actions && <div className="flex flex-wrap items-center gap-3 max-md:mt-4 md:col-start-2 md:row-start-1 md:-my-2">{actions}</div>}
+    <header className="grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="min-w-0 lg:col-span-2"><Breadcrumbs trail={trail} /></div>
+      <Heading level={1} title={title} note={count} lead={lead} className="mt-8" />
+      {/* Beside the title, the row is one line of it tall, which centres the buttons on that line. */}
+      {actions && <div className="flex flex-wrap items-center gap-3 text-title max-lg:mt-4 lg:mt-8 lg:h-lh lg:flex-nowrap">{actions}</div>}
     </header>
   );
 }

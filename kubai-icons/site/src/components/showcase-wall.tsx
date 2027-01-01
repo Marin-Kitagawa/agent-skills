@@ -72,7 +72,7 @@ function LogoRow({ projects, shift, pace }: { projects: ShowcaseProject[]; shift
           >
             {projects.map((p) => (
               <li key={p.slug}>
-                <a href={p.site} target="_blank" rel="noreferrer" tabIndex={copy ? -1 : undefined} className="group/item relative flex items-center gap-1.5 font-medium whitespace-nowrap text-muted-foreground transition-colors after:absolute after:-inset-3 hover:text-foreground">
+                <a href={p.site} target="_blank" rel="noreferrer" tabIndex={copy ? -1 : undefined} className="group/item relative flex items-center gap-1.5 whitespace-nowrap text-muted-foreground transition-colors after:absolute after:-inset-3 hover:text-foreground">
                   <ShowcaseLogo project={p} monochrome eager className="size-5" />
                   {p.name}
                 </a>
@@ -113,7 +113,7 @@ export function FeaturedShowcase({ className }: { className?: string }) {
   return (
     <section aria-label={tr("Projects using Kubai Icons", "使用 Kubai Icons 的项目")} className={cn("space-y-5 py-2", className)}>
       <div className="flex items-center justify-between gap-4 text-caption text-muted-foreground">
-        <h2 className="text-control font-medium">{tr("Used in production", "这些项目正在使用")}</h2>
+        <h2 className="text-control font-semibold">{tr("Used in production", "这些项目正在使用")}</h2>
         <Link href={loc("/showcase/")} className={cn("tap relative -me-1 inline-flex items-center gap-0.5 whitespace-nowrap", quietLink)}>
           {tr("View showcase", "查看全部")}
           <ChevronRightIcon className="size-3.5 rtl:rotate-180" />

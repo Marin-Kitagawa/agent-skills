@@ -33,9 +33,6 @@ const SLOGANS: Record<Locale, readonly [string, string]> = {
 /** Short enough to sit on one line, as the Chinese headline does. */
 const ONE_LINE = new Set<Locale>(["zh", "zh-hant", "ja", "ko"]);
 
-/** Scripts whose marks reach above and below the line need more room between lines. */
-const TALL_SCRIPTS = new Set<Locale>(["ar", "hi"]);
-
 /** A Chinese phrase drawn as outlines. Its text stays for search engines and screen readers. */
 function OutlinedPhrase({ text }: { text: string }) {
   const outline = HERO_TITLE_ZH[text];
@@ -81,7 +78,7 @@ export function HeroHeadline({ className }: { className?: string }) {
   }
   const longest = Math.max(before.length + 2, after.length);
   return (
-    <h1 ref={ref} className={cn(className, TALL_SCRIPTS.has(locale) && "leading-[1.35]", "[&>span]:[font-size:min(1em,calc(15em/var(--longest)))] lg:[&>span]:[font-size:min(1em,calc(17em/var(--longest)))]")} style={{ "--longest": longest } as React.CSSProperties}>
+    <h1 ref={ref} className={cn(className, "[&>span]:[font-size:min(1em,calc(15em/var(--longest)))] lg:[&>span]:[font-size:min(1em,calc(17em/var(--longest)))]")} style={{ "--longest": longest } as React.CSSProperties}>
       <span className="flex items-center gap-[.24em]">{before}{slot}</span>{" "}
       <span className="block">{after}</span>
     </h1>

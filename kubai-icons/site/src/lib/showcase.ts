@@ -9,6 +9,8 @@ export type ShowcaseProject = {
   name: string;
   /** The project's own colour logo or app icon, a file in public/showcase/. */
   logo?: string;
+  /** A one-colour mark the home page shows in place of the logo, a file in public/showcase/mono/. */
+  mark?: string;
   site: string;
   category: ShowcaseCategory;
   featured: boolean;

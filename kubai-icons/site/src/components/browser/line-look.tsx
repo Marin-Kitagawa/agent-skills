@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LineIcon, useLineIcon } from "@/components/kit/line-icon";
 import { LineVariantSample } from "@/components/kit/line-variant-sample";
+import { controlsCard } from "@/components/kit/styles";
 import { Segmented } from "@/components/kit/segmented";
 import { SizeField } from "@/components/kit/size-control";
 import { StrokeWidthIcon } from "@/components/kit/ui-icons";
@@ -62,13 +63,13 @@ const reach = () => { if (!reached) { reached = true; waiting.forEach((l) => l()
 const onReach = (l: () => void) => { waiting.add(l); return () => { waiting.delete(l); }; };
 
 /**
- * The panel of controls above a page of line icons, laid out as the icon browser's: `children`, such as the
+ * The controls above a page of line icons, laid out as the icon browser's: `children`, such as the
  * style switch, then the variant and the stroke width, and the style engine in a row of its own.
  */
 export function LineToolbar({ children }: { children?: ReactNode }) {
   return (
-    <div onPointerEnter={reach} onFocus={reach} className="rounded-card border border-box-edge bg-box p-3 lg:rounded-panel lg:p-4">
-      <div className="flex flex-wrap items-center gap-3 max-sm:flex-col max-sm:items-stretch">
+    <div onPointerEnter={reach} onFocus={reach} className={controlsCard}>
+      <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch">
         {children}
         <LineVariantSwitch />
         <LineStrokeField className="sm:ms-auto" />

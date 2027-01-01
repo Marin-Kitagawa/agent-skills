@@ -112,7 +112,7 @@ export function CollectionDock() {
       </div>
       <ScrollArea arrows={!phone} className="flex-1" viewClassName="overscroll-contain px-panel pb-4">
         {failed ? (
-          <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
+          <div className="grid place-items-center gap-3 rounded-card border border-dashed py-20 text-center">
             <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
             <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
           </div>
@@ -154,7 +154,7 @@ export function CollectionDock() {
         <div
           inert={!count}
           className={cn(
-            "flex items-center gap-1 rounded-pill border border-float-edge bg-popover p-1 shadow-lg transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+            "flex items-center gap-1 rounded-pill border border-float-edge bg-popover p-1 shadow-float transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
             count ? "pointer-events-auto" : "translate-y-3 opacity-0",
           )}
         >

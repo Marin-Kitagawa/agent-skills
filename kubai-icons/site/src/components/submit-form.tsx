@@ -8,7 +8,7 @@ import { track } from "@/lib/analytics";
 import { loadIndex } from "@/lib/icons";
 import { submitUrl } from "@/lib/site";
 import { MAX_BYTES, nameProblem, submissionFiles, svgProblems } from "@/lib/submission";
-import { textLink } from "@/components/kit/styles";
+import { card, textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
@@ -79,7 +79,7 @@ export function SubmitForm() {
 
   return (
     <div
-      className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel border border-box-edge bg-box sm:grid-cols-[17rem_minmax(0,1fr)]"
+      className={cn(card, "grid grid-cols-[minmax(0,1fr)] overflow-hidden sm:grid-cols-[17rem_minmax(0,1fr)]")}
       onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
       onDragLeave={(e) => { if (e.currentTarget === e.target) setDragging(false); }}
       onDrop={(e) => { e.preventDefault(); setDragging(false); take([...e.dataTransfer.files]); }}
@@ -112,15 +112,15 @@ export function SubmitForm() {
 
       <div className="flex min-w-0 flex-col gap-5 p-panel">
         <div className="space-y-1.5">
-          <label htmlFor="submit-name" className="text-caption font-medium text-muted-foreground">{tr("Name", "名称")}</label>
+          <label htmlFor="submit-name" className="block text-control font-semibold">{tr("Name", "名称")}</label>
           <Input id="submit-name" value={name} onChange={(e) => { setName(e.target.value); setSent(false); }} placeholder="snow-globe" spellCheck={false} autoCapitalize="none" className="h-10" />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="submit-motion" className="text-caption font-medium text-muted-foreground">{tr("What it does on hover", "悬停动效")}</label>
+          <label htmlFor="submit-motion" className="block text-control font-semibold">{tr("What it does on hover", "悬停动效")}</label>
           <Input id="submit-motion" value={motion} onChange={(e) => { setMotion(e.target.value); setSent(false); }} placeholder={tr("The globe shakes and the snow swirls.", "水晶球摇晃，雪花飞舞")} className="h-10" />
         </div>
         <div className="space-y-1.5">
-          <p className="text-caption font-medium text-muted-foreground">{tr("Motion source (optional)", "动效源码（可选）")}</p>
+          <p className="text-control font-semibold">{tr("Motion source (optional)", "动效源码（可选）")}</p>
           {source ? (
             <div className="flex h-10 items-center gap-2 text-control">
               <FileCodeIcon className="size-4 shrink-0 text-muted-foreground" />

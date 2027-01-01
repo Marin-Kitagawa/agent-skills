@@ -6,7 +6,7 @@ import { Container } from "@/components/kit/layout";
 import { IntentLink } from "@/components/kit/intent-link";
 import { IconLinks } from "@/components/browser/icon-links";
 import { IconPageView } from "@/components/browser/icon-page-view";
-import { quietLink, textLink } from "@/components/kit/styles";
+import { ground, heading, inset, quietLink, textLink } from "@/components/kit/styles";
 import { GithubIcon } from "@/components/kit/ui-icons";
 import { cn } from "@/lib/utils";
 import { allCategories, familyOf, iconByName, relatedTo, stylesOf, localNameOf, zhWords } from "@/lib/catalog";
@@ -17,7 +17,6 @@ import { localBadgeName, pascal } from "@/lib/icons";
 import { collectionsWith } from "@/learn/collections";
 import { Faq, type Qa } from "@/learn/faq";
 import { Facts, PageSection, Tags } from "@/learn/ui";
-import { MotionDemo } from "@/learn/motion-demo";
 import motionEn from "@/learn/motion/en.json";
 import motionZh from "@/learn/motion/zh.json";
 
@@ -86,7 +85,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
   const motion = motionOf(name, locale);
   const sets = collectionsWith(name);
   return (
-    <Container className="space-y-12 pt-8 pb-section">
+    <Container className="space-y-12 pt-page pb-section">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -107,16 +106,14 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
           { name: label, path: localize(`/icons/${name}/`, locale) },
         ]}
       />
-      <div className="grid gap-x-8 gap-y-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+      {/* One ground holds the icon, its details and the facts about it. The two panels are as tall as each other, a panel's inset apart. */}
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_21rem]", ground)}>
         <IconPageView meta={meta} styles={stylesOf(name)} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
-        {/* A card like the panel beside it, so the two line up at the top. */}
-        <section aria-labelledby="about-icon" className="overflow-hidden rounded-panel border border-box-edge bg-box">
-          <h2 id="about-icon" className="border-b px-4 py-3 font-heading text-subheading font-semibold">{pick(locale, "About this icon", "关于此图标")}</h2>
+        <section aria-labelledby="about-icon" className={cn(inset, "flex flex-col gap-gutter max-xl:mt-0 xl:ms-0")}>
+          <h2 id="about-icon" className={heading}>{pick(locale, "About this icon", "关于此图标")}</h2>
           <Facts
-            bare
-            stackAtXl
             rows={[
-              ...(motion ? [{ label: pick(locale, "Hover motion", "悬停动效"), value: <MotionDemo meta={meta} text={motion} /> }] : []),
+              ...(motion ? [{ label: pick(locale, "Hover motion", "悬停动效"), value: motion }] : []),
               ...(category ? [{ label: pick(locale, "Category", "分类"), value: <IntentLink href={localize(`/icons/category/${category.id}/`, locale)} className={textLink}>{categoryName}</IntentLink> }] : []),
               ...(badgeNames.length ? [{
                 label: pick(locale, "Badged versions ({count})", "带角标的版本（{count} 个）", { count: badgeNames.length }),
@@ -135,7 +132,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
               ...(terms.length ? [{ label: pick(locale, "Search words", "相关词"), value: <Tags items={terms} /> }] : []),
             ]}
           />
-          <p className="border-t px-4 py-3 text-control text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1.5", quietLink)}><GithubIcon className="size-3.5 shrink-0" />{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
+          <p className="mt-auto text-caption text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1.5", quietLink)}><GithubIcon className="size-3.5 shrink-0" />{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
         </section>
       </div>
       {related.length > 0 && (

@@ -13,9 +13,9 @@ export function TileName({ shown = false, children }: { shown?: boolean; childre
       data-name
       className={cn(
         // 8px (0.5rem) inset + rounded-pill (10px radius) stays concentric inside the 18px-equivalent tile curve.
-        "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption font-medium text-muted-foreground ring-1 ring-foreground/[0.06] transition-[opacity,color,background-color] duration-150",
-        "group-hover/named:bg-background group-hover/named:text-foreground/85 group-focus-visible/named:bg-background group-focus-visible/named:text-foreground/85 group-active/named:bg-background group-active/named:text-foreground/85",
-        shown ? "bg-background text-foreground/85" : "opacity-0 group-hover/named:opacity-100 group-focus-visible/named:opacity-100 group-active/named:opacity-100",
+        "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption text-muted-foreground ring-1 ring-foreground/[0.06] transition-[opacity,color,background-color] duration-150",
+        "group-hover/named:bg-background group-hover/named:text-foreground group-focus-visible/named:bg-background group-focus-visible/named:text-foreground group-active/named:bg-background group-active/named:text-foreground",
+        shown ? "bg-background text-foreground" : "opacity-0 group-hover/named:opacity-100 group-focus-visible/named:opacity-100 group-active/named:opacity-100",
       )}
     >
       {children}

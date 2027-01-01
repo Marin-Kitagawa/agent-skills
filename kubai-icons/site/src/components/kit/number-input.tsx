@@ -45,7 +45,7 @@ export function NumberInput({ value, onChange, min, max, step = 1, leap = 4, dec
       onFocus={(e) => e.target.select()}
       inputMode={decimals ? "decimal" : "numeric"}
       aria-label={label}
-      className={cn("h-7 w-11 shrink-0 px-1 text-center text-caption tabular-nums pointer-coarse:h-9 pointer-coarse:w-12 pointer-coarse:text-field", className)}
+      className={cn("h-7 w-11 shrink-0 px-1 text-center text-caption tabular-nums pointer-coarse:h-9 pointer-coarse:w-12 pointer-coarse:text-body", className)}
     />
   );
 }
