@@ -4,7 +4,7 @@
 // by a straight line from its end to its start; that line must stay hidden, under a stroke or the
 // clear band of a part in front. A style that changes corners or clear space can uncover it: a
 // wedge of tint past the outline.
-import { layersOf, tintOf, gapOf } from './kit.mjs';
+import { layersOf, tintOf, gapOf, drawnCut } from './kit.mjs';
 import { parse, flatten, distance, inside } from './ends.mjs';
 
 const N = 24;
@@ -45,7 +45,7 @@ export function tintLeaks(icon, s) {
       if (m.k === 'solid' ? inside(p, P) : distance(p, P) <= h + 0.01) return true;
       if (j <= i || m.part === l.part) return false;
       if (m.cutD) return inside(p, flatten(m.cutD));
-      if (m.cut) return distance(p, flatten(m.cut.d)) <= m.cut.w / 2;
+      if (m.cut) { const c = drawnCut(m); return distance(p, flatten(c.d)) <= c.w / 2; }
       if (!(m.gap || m.occ)) return false;
       const area = m.occ || m.k === 'solid';
       return (area && inside(p, P)) || distance(p, P) <= (m.k === 'solid' ? 0 : h) + gapOf(s);

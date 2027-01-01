@@ -53,7 +53,7 @@
  * draws icons differently, and note the change in CHANGELOG.md. The site shows it, and `npx kubai-icons-style`
  * writes it into the file it makes, so any drawing can be traced to the engine that made it.
  */
-export const ENGINE_VERSION = '0.2.0';
+export const ENGINE_VERSION = '0.2.2';
 
 export const STYLES = {
   /** As designed: large, smoothed corners. */

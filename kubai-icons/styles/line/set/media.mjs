@@ -988,7 +988,9 @@ export default {
   'music-off': off({ ...slash(lineFix(named('music'), (L, g) => L.flatMap((l) => { if (l.n !== 'h2') return [l]; const d = ringSide(g, 17, 16, 4, 2); return d ? [{ ...l, k: 'line', d }] : []; })), { label: '音乐关闭' }), allow: { ...SLASH_CUT, keyline: '音乐整体左移 1，斜线仍按方形参考线画' } }, 'music', { t: 'keys', on: ['stems', 'h1', 'h2'], o: [11, 22], s: [0.9], ms: 240 }),
   // above the slash only the corner of the right cup's top is kept; a short end of its top edge
   // beyond the band goes
-  'headphones-off': off({ ...slash(lineFix(named('headphones'), (L, g) => [...L, eraseUp(g, [15, 12.5, 19.7, 16.5])]), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
+  // the cups end 2 higher than in headphones: at full length the right one fills the corner the
+  // slash comes out at
+  'headphones-off': off({ ...slash(lineFix({ ...named('headphones'), draw: (g, ctx) => named('headphones').draw(g, ctx).map((l) => (l.n === 'c1' || l.n === 'c2' ? { ...l, d: g.box(l.n === 'c1' ? 1 : 17, 14, 6, 7, 2.25) } : l)) }, (L, g) => [...L, eraseUp(g, [15, 12.5, 19.7, 16.5])]), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
   // the body's top right corner is left alone above the slash's band: it goes
   'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [7.5, 3, 15, 12])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [20, 12], s: [0.8], ms: 240 }),
   'square-pause': { ...enclose(named('pause'), 'square', { label: '暂停（方形）', k: 0.5 }), fx: { t: 'keys', on: ['p1', 'p2'], by: true, sy: [0.8], o: [12, 12], ms: 420 } },

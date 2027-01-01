@@ -227,9 +227,21 @@ function coverCorners(corners, lines, h, limit, apart, fill, out) {
  * beside them gives way.
  */
 const END_CLOSE = 0.4;
+// the share of it an end keeps to the sides of a sharp point, which run on past the end: less than to the point itself
+const SIDE_CLOSE = 0.3;
 // how deep a corner of a clear band may lie in a stroke behind, and the two corners of a band's flat end
 const NICK = 0.03;
 const bandCorners = ([x, y], [ux, uy], out, w) => [-1, 1].map((k) => [x + ux * out - uy * w * k, y + uy * out + ux * w * k]);
+// the two sides of a sharp point t, from where they leave the round of radius r about its corner c
+const tipSides = (t, c, r) => {
+  const dx = c[0] - t[0], dy = c[1] - t[1], m = Math.hypot(dx, dy);
+  if (m <= r + 1e-3) return null;
+  const sin = r / m, cos = Math.sqrt(1 - sin * sin);
+  const [a, b] = [-1, 1].map((k) => [t[0] + cos * (dx * cos - k * dy * sin), t[1] + cos * (dy * cos + k * dx * sin)]);
+  return [a, t, b];
+};
+// the steps an end is followed in, from its end point to its full reach
+const OUT = 16;
 function holdEnds(L, s, free, fill = false) {
   const h = s / 2, live = L.filter((l) => !l.ghost && l.d && !l.tf), clear = clearOf(s), near1 = space().near ?? 0, keep = Math.max(clear * END_CLOSE, CORNER * near1);
   // every subpath with its half width, the points its corners reach and, where its ends are free, their flat faces
@@ -251,12 +263,32 @@ function holdEnds(L, s, free, fill = false) {
         if (b === a || (o.l !== q.l && (front.gap || front.occ || front.cut || front.cutD))) return false;
         o.had = distance(q.ends[e], [o.P]) - h - o.r;
         return o.had > 0.1 && o.had < 3 * h + clear;
-      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
+      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []), sides: (o.sides ??= o.tips.map((t) => tipSides(t, nearestOn(t, o.P), o.r)).filter(Boolean)) }));
       if (!near.length) return;
-      const short = (k) => { const F = face(q, e, k); return Math.max(...near.map(({ o, b, least, tips }) => least - Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1])), ...faces[b].map((G) => distance(p, [G]))))))); };
-      if (short(1) < 0.1) return;
-      let lo = 0, hi = 1;
-      for (let pass = 0; pass < 8; pass++) { const k = (lo + hi) / 2; if (short(k) <= 0) lo = k; else hi = k; }
+      // the space each of them has to the flat face at k, its points to that face, and the sides of those points
+      const spaces = (k) => { const F = face(q, e, k); return near.map(({ o, b }) => Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...faces[b].map((G) => distance(p, [G])))))); };
+      const points = (k) => { const F = face(q, e, k); return near.map(({ tips }) => Math.min(...F.flatMap((p) => tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1]))))); };
+      const beside = (k) => { const F = face(q, e, k); return near.map(({ sides }) => Math.min(...F.flatMap((p) => sides.map((G) => distance(p, [G]))))); };
+      const full = spaces(1), fullPoints = points(1);
+      // A face that has gone past a point is clear of it again, with that point against the side of the line:
+      // what it came closest to on the way counts too. (Not for a line cut out of a filled shape, which runs
+      // along that shape's own corners, nor for one shorter than its stroke is wide, a sun's ray: it would be
+      // left a stub.)
+      const first = points(0), way = [first], close = clear * END_CLOSE;
+      const long = !(fill && q.l.on) && q.P.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - q.P[i - 1][0], p[1] - q.P[i - 1][1]) : 0), 0) > s;
+      if (long && near.some(({ tips }) => tips.length)) for (let i = 1; i <= OUT; i++) way.push(points(i / OUT).map((v, o) => Math.min(v, way[i - 1][o])));
+      const passed = near.map((_, o) => way.length > 1 && way[OUT][o] < Math.min(close, first[o] - 0.1));
+      if (!near.some(({ least }, o) => least - Math.min(full[o], fullPoints[o]) >= 0.1 || passed[o])) return;
+      // The farthest it reaches with each at its space. Where that is less at the end point already, going
+      // back gives nothing more, and the end has only to leave it as it is.
+      const off = beside(0).map((v) => Math.min(v - 1e-3, clear * SIDE_CLOSE));
+      const keeps = spaces(0).map((v, o) => Math.min(near[o].least - 1e-6, v - 1e-3, first[o] - 1e-3));
+      const fits = (k, i) => { const tip = points(k); return tip.every((v, o) => v >= keeps[o] && (!passed[o] || Math.min(v, way[i][o]) >= Math.min(close, keeps[o]))) && spaces(k).every((v, o) => v >= keeps[o]) && beside(k).every((v, o) => v >= off[o]); };
+      let i = OUT;
+      while (i > 0 && !fits(i / OUT, i)) i--;
+      if (i === OUT) return;
+      let lo = i / OUT, hi = (i + 1) / OUT;
+      for (let pass = 0; pass < 4; pass++) { const k = (lo + hi) / 2; if (fits(k, i)) lo = k; else hi = k; }
       q.free[e] = { k: +lo.toFixed(3) };
     });
   });
@@ -1644,6 +1676,32 @@ function layersRaw(icon, s, variant) {
 }
 
 /**
+ * The clear band of a slash as it is drawn: { d, w }. cut covers the slash and the gap beside it,
+ * which is what the parts behind are laid out against. Drawn so, its inner edge would lie right on
+ * the slash's own edge, and the two smoothed edges together let a hairline of the background through
+ * where the slash joins the object. So the band drawn starts at the slash's centre line, with the
+ * object running on under the near half of the slash; its outer edge, and so the gap, is the same.
+ * inked, given where the cut runs on past a slash with flat ends (slash(), mitered joins), is the
+ * slash as long as its ink: ends is then the rest of cut past it, { d, w } with flat ends, where
+ * the object is cut off along the slash's near edge.
+ */
+export function drawnCut({ d, cut }, inked) {
+  const [a, b] = flatten(cut.d)[0], p = flatten(d)[0][0], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+  // how far the middle of cut lies from the slash's centre line, and to which side (v)
+  const o = (a[1] - p[1]) * u[0] - (a[0] - p[0]) * u[1], v = o < 0 ? [u[1], -u[0]] : [-u[1], u[0]], off = Math.abs(o);
+  if (off < 1e-3) return cut;
+  const w = off + cut.w / 2, move = w / 2 - off, round = bandCap() === 'round';
+  // A narrower band ends sooner. A round one runs on until it reaches as far up and across as cut
+  // did, a square one as far along the slash.
+  const on = ((cut.w - w) / 2) * (round ? Math.SQRT2 - 1 : 1);
+  const at = (e, k, m = move) => `${n(e[0] + v[0] * m + u[0] * k)} ${n(e[1] + v[1] * m + u[1] * k)}`;
+  const drawn = { d: `M${at(a, -on)}L${at(b, on)}`, w: n(w) };
+  if (!inked) return drawn;
+  const ink = flatten(inked)[0], r = cut.w / 2;
+  return { ...drawn, ends: { d: `M${at(a, -r, 0)}L${at(ink[0], 0, off)}M${at(ink.at(-1), 0, off)}L${at(b, r, 0)}`, w: n(cut.w) } };
+}
+
+/**
  * SVG markup of one icon.
  *   weight     a WEIGHTS name, or s for a stroke width
  *   variant    'outline', 'line-duo', 'fill' or 'solid-tint' (GUIDE.md §4)
@@ -1764,7 +1822,11 @@ export function render(icon, o = {}) {
     L.forEach((m, j) => {
       if (j <= i || m.part === l.part || depth(m, l) || (m.ghost && !motion)) return;
       if (m.cutD) B.push(tagged(m, `<path d="${m.cutD}" fill="${ink}"${m.tf ? ` transform="${m.tf}"` : ''}/>`));
-      else if (m.cut) B.push(tagged(m, `<path d="${m.cut.d}" fill="none" stroke="${ink}" stroke-width="${n(m.cut.w)}" stroke-linecap="${bandCap()}"${pathLen}/>`));
+      else if (m.cut) {
+        const on = flat && activeStyle().join === 'miter' && flatEnds(m.d, free.get(m.d), s / 2, 0, inkBox);
+        const c = drawnCut(m, on), band = ({ d, w }, cap) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${n(w)}" stroke-linecap="${cap}"${pathLen}/>`;
+        B.push(tagged(m, band(c, bandCap()) + (c.ends ? band(c.ends, 'butt') : '')));
+      }
       else if (m.gap || m.occ) B.push(tagged(m, shape(m, ink, 2 * bandOn(l, m), m.occ ? true : solidForm(m))));
     });
     return B;
@@ -1854,14 +1916,57 @@ export function keylineSvg({ size = 240, key, strong = '#2F5BFF', round = '#FF3B
  * (SLASH.side: -1 above right, the default; +1 below left); on the other side the slash joins
  * the object. The object loses half as much and stays in one piece.
  */
-export const SLASH = { side: -1 };
+export const SLASH = { side: -1, past: 2.5, most: 10.5, bare: 1 };
+/**
+ * How far a slash's ink reaches past the object at each of its two ends, along the slash:
+ * [start, end], below 0 where the object reaches further. L: the object's layers, d: the slash's
+ * line, s: the stroke; sharp: corners meet at a point and ends are cut flat (a
+ * flat end at 45 degrees reaches FLAT of half the stroke past the line's end, flatEnds). The object
+ * counts as wide as the slash is, holes and clear bands left aside.
+ */
+const FLAT = Math.SQRT2 - 1;
+export function slashPast(L, d, s, sharp = false) {
+  const h = s / 2, line = flatten(d)[0], a = line[0], b = line.at(-1), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const shapes = L.filter((l) => l.d && !l.on && !l.ghost && !l.cutD).map((l) => ({ P: flatten(l.d).map((q) => placed(l, q)), area: l.k === 'solid' || (l.k === 'shell' && /Z\s*$/i.test(l.d)), r: l.k === 'solid' ? 0 : h }));
+  const gone = L.filter((l) => l.cutD).map((l) => flatten(l.cutD));
+  // (a pointed corner reaches further than half a stroke: the point of a square one is taken)
+  const near = (p, P, r) => distance(p, P) <= r || (sharp && P.some((line) => line.some((q) => Math.abs(p[0] - q[0]) <= r && Math.abs(p[1] - q[1]) <= r)));
+  const ink = (p) => shapes.some(({ P, area, r }) => (area && inside(p, P)) || (r > 0 && near(p, P, r))) && !gone.some((P) => inside(p, P));
+  return [[a, -1], [b, 1]].map(([e, k]) => {
+    // inwards from the object's furthest point that way, across the width of the slash
+    const far = Math.max(-len, ...shapes.map(({ P, r }) => Math.max(...P.flat().map((q) => k * ((q[0] - e[0]) * u[0] + (q[1] - e[1]) * u[1]))) + r * Math.SQRT2));
+    const at = (t) => [-4, -3, -2, -1, 0, 1, 2, 3, 4].some((o) => ink([e[0] + u[0] * k * t - (u[1] * h * o) / 4, e[1] + u[1] * k * t + (u[0] * h * o) / 4]));
+    for (let t = Math.ceil(far * 5) / 5; t > -len; t -= 0.2) if (at(t)) { let f = t + 0.15; while (f > t && !at(f)) f -= 0.05; return n(h * (sharp ? FLAT : 1) - Math.max(t, f)); }
+    return Infinity;
+  });
+}
+// Half the slash's extent across (and down): from the key shape, or longer where the object would
+// reach nearly as far, until both ends stand SLASH.past clear of it; SLASH.most keeps its ink inside
+// 1..23 at every stroke. Read at the regular stroke, so an icon's slash is as long at every weight.
+// Measured once per icon and style (a fit draws the icon many times over).
+const PAST = new WeakMap(), ROUND = {};
+function pastAt(icon, key, measure) {
+  const style = activeStyle() ?? ROUND;
+  if (!PAST.has(style)) PAST.set(style, new Map());
+  const known = PAST.get(style), of = known.get(icon) ?? known.set(icon, new Map()).get(icon);
+  if (!of.has(key)) of.set(key, measure());
+  return of.get(key);
+}
+const slashHalf = (icon) => pastAt(icon, 'half', () => {
+  const style = activeStyle();
+  const [x0, y0, x1, y1] = keyBox(icon.key), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, g = geo(2);
+  const least = icon.key === 'circle' ? 8.4 : Math.min(x1 - x0, y1 - y0) / 2 - 0.5, d = g.span(cx - least, cy - least, cx + least, cy + least);
+  const past = Math.min(...['outline', 'fill'].flatMap((variant) => slashPast(icon.draw(g, { variant }).filter((l) => !l.only || l.only === variant), d, 2, style?.join === 'miter')));
+  const half = Math.max(least, Math.min(SLASH.most, Math.ceil((least + Math.max(0, SLASH.past - past) / Math.SQRT2) * 4) / 4));
+  return half;
+});
 export function slash(icon, { label } = {}) {
   return {
     ...icon, label: label ?? `${icon.label}（关闭）`, base: icon.name, kind: 'slash', weights: null,
     draw(g, ctx) {
       const [x0, y0, x1, y1] = keyBox(icon.key);
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      const half = icon.key === 'circle' ? 8.4 : Math.min(x1 - x0, y1 - y0) / 2 - 0.5;
+      const half = slashHalf(icon);
       // (bandLeast: the band keeps this share of its designed width where a style narrows it, for an
       // object whose far edge lies just under the band: a narrower one would leave a scrap of it)
       const gp = Math.max(gapOf(g.s), (icon.bandLeast ?? 0) * (0.5 * g.s + 0.75)), o = (SLASH.side * gp) / 2 / Math.SQRT2;
@@ -1872,7 +1977,12 @@ export function slash(icon, { label } = {}) {
       const on = g.style?.join === 'miter' ? -3 : 0;
       const [t0, t1] = on ? [on, on] : ctx?.variant === 'fill' ? (icon.fillCut ?? [0, 0]).map((v) => v / Math.SQRT2) : [0, 0];
       const cut = { d: `M${n(cx - half - o + t0)} ${n(cy - half + o + t0)}L${n(cx + half - o - t1)} ${n(cy + half + o - t1)}`, w: g.s + gp };
-      return [...icon.draw(g, ctx), line(g.span(cx - half, cy - half, cx + half, cy + half), { n: 'slash', role: 'primary', cut, part: 'slash' })];
+      const L = icon.draw(g, ctx), d = g.span(cx - half, cy - half, cx + half, cy + half);
+      // A pointed corner can reach as far as the slash's end: it is cut off square to the slash,
+      // SLASH.bare short of that end, so the slash still comes out of the object.
+      const past = on ? pastAt(icon, `${g.s} ${ctx?.variant}`, () => slashPast(L, d, g.s, true)) : [];
+      const corners = past.map((v, i) => (v >= SLASH.bare ? '' : ((k, c) => g.polygon([[cx - k * 14, cy - k * 14], [cx + k * (14 - c), cy - k * 14], [cx - k * 14, cy + k * (14 - c)]]))(i ? -1 : 1, 2 * half - (SLASH.bare + g.h * (1 - FLAT)) * Math.SQRT2))).join('');
+      return [...L, ...(corners ? [line(`M${cx} ${cy}`, { n: 'corner', role: 'primary', part: 'erase', cutD: corners })] : []), line(d, { n: 'slash', role: 'primary', cut, part: 'slash', ...(on ? { free: true } : {}) })];
     }
   };
 }
@@ -1886,12 +1996,12 @@ const MARKS = {
   check: (g, x, y) => line(g.pl([[x - MARK + g.h, y + 0.15], [x - 1.05, y + 2.6 - g.h / 2], [x + MARK - g.h, y - 2.4 + g.h / 2]])),
   x: (g, x, y) => { const k = MARK * 0.78 - g.h * 0.7; return line(`${g.seg(x - k, y - k, x + k, y + k)}${g.seg(x + k, y - k, x - k, y + k)}`); }
 };
-/** The icon with a mark (plus, minus, check, x) in the bottom-right corner, in a round notch. */
+/** The icon with a mark (plus, minus, check, x) in the bottom-right corner, in a round notch: the corner of its key shape, or icon.corner [x, y] for an object that reaches past that. */
 export function badge(icon, mark, { label, drop = [] } = {}) {
   return {
     ...icon, label: label ?? icon.label, base: icon.name, kind: 'badge', weights: null,
     draw(g, ctx) {
-      const [, , x1, y1] = keyBox(icon.key);
+      const [x1, y1] = icon.corner ?? keyBox(icon.key).slice(2);
       const x = x1 - MARK, y = y1 - MARK;
       const b = MARKS[mark](g, x, y);
       const own = icon.draw(g, ctx).filter((l) => !drop.includes(l.n));

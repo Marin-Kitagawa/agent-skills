@@ -1,7 +1,8 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // One file per catalogue category (catalog.mjs), each exporting its icons as a default object
 // { name: icon } drawn with parts.mjs and kit.mjs, by the rules in GUIDE.md; alternates.mjs holds
-// second drawings of objects the set already has, whatever their category.
+// second drawings of objects the set already has and iot.mjs the internet of things, whatever their
+// category.
 import set_interface from './interface.mjs';
 import set_arrows from './arrows.mjs';
 import set_layout from './layout.mjs';
@@ -29,5 +30,8 @@ import set_health from './health.mjs';
 import set_sports from './sports.mjs';
 import set_shapes from './shapes.mjs';
 import set_alternates from './alternates.mjs';
+import set_iot from './iot.mjs';
+import set_iot_console from './iot-console.mjs';
+import set_iot_ops from './iot-ops.mjs';
 
-export const SETS = [set_interface, set_arrows, set_layout, set_text, set_files, set_communication, set_people, set_security, set_devices, set_media, set_charts, set_commerce, set_time, set_weather, set_nature, set_home, set_food, set_travel, set_transport, set_tools, set_development, set_science, set_education, set_health, set_sports, set_shapes, set_alternates];
+export const SETS = [set_interface, set_arrows, set_layout, set_text, set_files, set_communication, set_people, set_security, set_devices, set_media, set_charts, set_commerce, set_time, set_weather, set_nature, set_home, set_food, set_travel, set_transport, set_tools, set_development, set_science, set_education, set_health, set_sports, set_shapes, set_alternates, set_iot, set_iot_console, set_iot_ops];

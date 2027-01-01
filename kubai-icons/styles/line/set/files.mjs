@@ -455,7 +455,7 @@ const set = {
 // is shorter there, so two lines still fit under it a stroke apart.
 const clipBottom = (g) => 7 - 2 * Math.max(0, g.s - 2);
 // dx moves the board across (clipboard-copy leaves room for its arrow on the right).
-function board(g, ctx, dx = 0) {
+export function board(g, ctx, dx = 0) {
   const { h } = g, x0 = 3 + dx + h, x1 = 21 + dx - h, y0 = 3 + h, yb = 23 - h, c = 4.25 - h, cl = 8 + dx + h, cr = 16 + dx - h;
   const fill = ctx?.variant === 'fill';
   return [
@@ -642,6 +642,7 @@ Object.assign(more, {
 // The folder (folder in icons.mjs): the outline with its tab, and the front line in the outline.
 const folderBase = {
   name: 'folder', label: '文件夹', key: 'landscape',
+  corner: [23, 23], // the folder is taller than the key shape: its badges sit lower, clear of the front line
   draw(g) {
     const { h, s } = g, y = 5 + h + s + counterOf(s);
     return [
@@ -657,7 +658,7 @@ function markBadge(icon, label, mark, reach = 4) {
   return notched({
     ...icon, label, base: icon.name, kind: 'badge', weights: null,
     draw(g, ctx) {
-      const [, , x1, y1] = keyBox(icon.key), x = x1 - 4, y = y1 - 4;
+      const [x1, y1] = icon.corner ?? keyBox(icon.key).slice(2), x = x1 - 4, y = y1 - 4;
       return [...icon.draw(g, ctx), line(mark(g, x, y), { n: 'badge', role: P, part: 'badge', cutD: g.circ(x, y, reach + 0.4 + g.g), at: [x, y] })];
     }
   });
@@ -1097,7 +1098,7 @@ Object.assign(more, {
     // 联网: the node lights and the network runs out from it
     fx: [{ t: 'keys', on: ['node'], o: [12, 21], s: [1.3, 1], ms: 260 }, { t: 'draw', on: ['wires'] }]
   },
-  'folder-symlink': { ...markBadge(folderBase, '文件夹快捷方式', (g, x, y) => g.bent([[x - 2, y + 3], [x - 2, y - 1, g.arcOf(2)], [x + 2.5, y - 1]]) + g.pl([[x + 0.5, y - 3], [x + 2.5, y - 1], [x + 0.5, y + 1]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
+  'folder-symlink': { ...markBadge(folderBase, '文件夹快捷方式', (g, x, y) => g.bent([[x - 2, y + Math.min(3, 4 - g.h)], [x - 2, y - 1, g.arcOf(2)], [x + 2.5, y - 1]]) + g.pl([[x + 0.5, y - 3], [x + 2.5, y - 1], [x + 0.5, y + 1]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
   // the T is written stroke by stroke (as file-type): its mark is split into the bar and the stem
   'clipboard-type': ((v) => ({ ...v, draw: (g, ctx) => v.draw(g, ctx).flatMap((l) => (l.n === 'mark' ? l.d.split(/(?=M)/).map((d, i) => ({ ...l, d, n: i ? 'stem' : 'bar' })) : [l])) }))(
     clipMark('剪贴板文字', '字母 T（横和竖，与字体文件相同）', (g, x, y, k) => { const a = 3.2 * k; return g.seg(x - a, y - a, x + a, y - a) + g.seg(x, y - a, x, y + a); }, 3.2, 14, { t: 'draw', on: ['bar', 'stem'], stagger: 170 }))
@@ -1111,8 +1112,8 @@ const variants = {
   'folder-search': { ...markBadge(folderBase, '搜索文件夹', (g, x, y) => { const c = [x - 1, y - 1], r = 2.25 - g.h * 0.5, k = r / Math.SQRT2; return g.circ(c[0], c[1], r) + g.seg(c[0] + k, c[1] + k, x + 4 - g.h, y + 4 - g.h); }), fx: { t: 'orbit', on: ['badge'], R: 0.6 } },
   'folder-lock': { ...markBadge(folderBase, '加密文件夹', (g, x, y) => { const L = lockMark(g, x, y); return L.shackle + L.body; }, LOCK_REACH), fx: { t: 'keys', on: ['badge'], y: [-0.8, 0.2], ms: 260 } },
   'folder-up': { ...markBadge(folderBase, '上传到文件夹', (g, x, y) => { const L = Math.min(3, 4 - g.h); return g.seg(x, y + 4 - g.h, x, y - 4 + g.h) + g.pl([[x - L, y - 4 + g.h + L], [x, y - 4 + g.h], [x + L, y - 4 + g.h + L]]); }), fx: { t: 'keys', on: ['badge'], y: [-0.8, 0.2], ms: 260 } },
-  'folder-input': { ...markBadge(folderBase, '导入文件夹', (g, x, y) => g.seg(x + 4 - g.h, y, x - 4 + g.h, y) + g.pl([[x - 1 + g.h, y - 3], [x - 4 + g.h, y], [x - 1 + g.h, y + 3]])), fx: { t: 'keys', on: ['badge'], x: [-0.8, 0.2], ms: 260 } },
-  'folder-output': { ...markBadge(folderBase, '导出文件夹', (g, x, y) => g.seg(x - 4 + g.h, y, x + 4 - g.h, y) + g.pl([[x + 1 - g.h, y - 3], [x + 4 - g.h, y], [x + 1 - g.h, y + 3]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
+  'folder-input': { ...markBadge(folderBase, '导入文件夹', (g, x, y) => { const L = Math.min(3, 4 - g.h); return g.seg(x + 4 - g.h, y, x - 4 + g.h, y) + g.pl([[x - 4 + g.h + L, y - L], [x - 4 + g.h, y], [x - 4 + g.h + L, y + L]]); }), fx: { t: 'keys', on: ['badge'], x: [-0.8, 0.2], ms: 260 } },
+  'folder-output': { ...markBadge(folderBase, '导出文件夹', (g, x, y) => { const L = Math.min(3, 4 - g.h); return g.seg(x - 4 + g.h, y, x + 4 - g.h, y) + g.pl([[x + 4 - g.h - L, y - L], [x + 4 - g.h, y], [x + 4 - g.h - L, y + L]]); }), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
   'folder-down': { ...markBadge(folderBase, '下载到文件夹', (g, x, y) => { const L = Math.min(3, 4 - g.h); return g.seg(x, y - 4 + g.h, x, y + 4 - g.h) + g.pl([[x - L, y + 4 - g.h - L], [x, y + 4 - g.h], [x + L, y + 4 - g.h - L]]); }), fx: { t: 'keys', on: ['badge'], y: [0.8, -0.2], ms: 260 } },
   // the slot comes within the mark's clear band (the notch, in the fill), which would leave only
   // a scrap of it, so it is left out

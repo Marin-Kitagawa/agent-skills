@@ -326,7 +326,8 @@ jobs.forEach((j, i) => {
     // in a style: what sharpening adds on a side that passes the key shape, and what the fit took
     // on a side that falls short, are taken off before the side is judged
     const room = styled && icon.kind !== 'badge' ? styleRoom(icon, j.s) : null;
-    const seen = room ? miss.map((m, k) => +(m < 0 ? Math.min(0, m + room.grow[k]) : Math.max(0, m - room.took[k])).toFixed(2)) : miss;
+    // (a slash comes out of the object, and with it out of the key shape: only a side that falls short counts)
+    const seen = (room ? miss.map((m, k) => +(m < 0 ? Math.min(0, m + room.grow[k]) : Math.max(0, m - room.took[k])).toFixed(2)) : miss).map((m) => (icon.kind === 'slash' ? Math.max(0, m) : m));
     // a badge variant keeps its base icon's place: its outline is cut back round the mark (GUIDE.md §4.4)
     if (icon.kind !== 'badge' && axes.some((k) => Math.abs(seen[k]) > 0.4)) add('keyline', `离关键形状 左 ${miss[0]} 上 ${miss[1]} 右 ${miss[2]} 下 ${miss[3]}${room ? `；扣除本风格的角多出和适配缩掉的量后 左 ${seen[0]} 上 ${seen[1]} 右 ${seen[2]} 下 ${seen[3]}` : ''}`);
     else if (room && room.slack > 0.4) add('keyline', `适配缩得过多：缩放后墨迹每一边离可用范围都超过 0.4，最近的一边还有 ${+room.slack.toFixed(2)}`);

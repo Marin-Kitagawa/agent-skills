@@ -374,6 +374,7 @@ export default {
   'dna-off': off({ ...slash(SET.dna, { label: 'DNA 关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'dna', { t: 'keys', on: ['rungs'], a: [0.15], ms: 260 }),
   // the slash runs almost along the right wall, and its band would leave a thin strip of it: the
   // wall goes below the shoulder, on the band's upper side
-  'flask-off': off({ ...offFill(slash(lineFix(SET.flask, (L, g) => [...L, eraseUp(g, [13.6, 9.3, 23, 23])]), { label: '烧瓶关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'flask', { t: 'keys', on: ['liquid'], a: [0.15], ms: 260 }),
+  // (in the fill the scrap of the wall between the surface and the slash's band goes too)
+  'flask-off': off({ ...offFill(slash({ ...SET.flask, draw: (g, ctx) => [...SET.flask.draw(g, ctx), eraseUp(g, ctx?.variant === 'fill' ? [13.6, 12.5, 23, 23] : [13.6, 9.3, 23, 23])] }, { label: '烧瓶关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'flask', { t: 'keys', on: ['liquid'], a: [0.15], ms: 260 }),
   //VAR
 };

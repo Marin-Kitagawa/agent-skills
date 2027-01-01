@@ -1,4 +1,4 @@
-# 1663 个图标清单
+# 1770 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
@@ -8,36 +8,36 @@
 | 箭头 | 102 | 102 |
 | 布局 | 94 | 94 |
 | 文字与编辑 | 91 | 91 |
-| 文件 | 100 | 100 |
-| 沟通 | 90 | 90 |
-| 人物 | 54 | 54 |
-| 安全 | 54 | 54 |
-| 设备 | 74 | 74 |
-| 电源与连接 | 38 | 38 |
+| 文件 | 103 | 103 |
+| 沟通 | 93 | 93 |
+| 人物 | 56 | 56 |
+| 安全 | 58 | 58 |
+| 设备 | 111 | 111 |
+| 电源与连接 | 43 | 43 |
 | 游戏与玩具 | 8 | 8 |
 | 音乐与音频 | 33 | 33 |
 | 媒体 | 66 | 66 |
-| 图表 | 54 | 54 |
+| 图表 | 58 | 58 |
 | 商业与金融 | 67 | 67 |
 | 建筑 | 20 | 20 |
-| 时间 | 39 | 39 |
-| 天气 | 46 | 46 |
-| 自然 | 20 | 20 |
-| 动物 | 13 | 13 |
-| 家居 | 43 | 43 |
+| 时间 | 42 | 42 |
+| 天气 | 48 | 48 |
+| 自然 | 23 | 23 |
+| 动物 | 15 | 15 |
+| 家居 | 63 | 63 |
 | 饮食 | 25 | 25 |
-| 厨房 | 14 | 14 |
-| 出行与地图 | 52 | 52 |
+| 厨房 | 18 | 18 |
+| 出行与地图 | 54 | 54 |
 | 交通 | 51 | 51 |
 | 工具 | 58 | 58 |
-| 开发 | 81 | 81 |
+| 开发 | 94 | 94 |
 | 科学 | 23 | 23 |
 | 教育 | 25 | 25 |
 | 健康 | 39 | 39 |
 | 运动 | 22 | 22 |
 | 形状 | 28 | 28 |
 | 服饰与美妆 | 9 | 9 |
-| **合计** | **1663** | **1663** |
+| **合计** | **1770** | **1770** |
 
 ## 界面（130）
 
@@ -476,7 +476,7 @@
 | copy-ai | 智能仿写 | — | ✓ |
 | signature-ai | 智能签名 | — | ✓ |
 
-## 文件（100）
+## 文件（103）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -580,8 +580,11 @@
 | archive-ai | 智能归档 | — | ✓ |
 | inbox-ai | 智能收件箱 | — | ✓ |
 | stamp-ai | 智能盖章 | — | ✓ |
+| work-order | 工单 | — | ✓ |
+| approval | 审批 | — | ✓ |
+| point-table | 点位表 | — | ✓ |
 
-## 沟通（90）
+## 沟通（93）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -675,8 +678,11 @@
 | reply-ai | 智能回复 | — | ✓ |
 | megaphone-ai | 智能营销 | — | ✓ |
 | send-ai | 智能发送 | — | ✓ |
+| message-broker | 消息代理 | — | ✓ |
+| message-queue | 消息队列 | — | ✓ |
+| message-topic | 消息主题 | — | ✓ |
 
-## 人物（54）
+## 人物（56）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -734,8 +740,10 @@
 | users-ai | 智能团队 | — | ✓ |
 | heart-ai | 智能陪伴 | — | ✓ |
 | thumbs-up-ai | 智能评价 | — | ✓ |
+| multi-tenant | 多租户 | — | ✓ |
+| role-permission | 角色权限 | — | ✓ |
 
-## 安全（54）
+## 安全（58）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -793,8 +801,12 @@
 | shield-ai | 智能防护 | — | ✓ |
 | fingerprint-ai | 智能指纹 | — | ✓ |
 | lock-ai | 智能加密 | — | ✓ |
+| motion-sensor | 人体传感器 | `sensor` | ✓ |
+| door-sensor | 门窗传感器 | — | ✓ |
+| device-key | 设备密钥 | — | ✓ |
+| allowlist | 白名单 | — | ✓ |
 
-## 设备（74）
+## 设备（111）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -823,6 +835,8 @@
 | smartphone-nfc | 手机感应 | — | ✓ |
 | phone-vibrate | 振动 | `iphone.radiowaves.left.and.right` | ✓ |
 | tablet-smartphone | 多设备 | `ipad.and.iphone` | ✓ |
+| rotate-to-landscape | 旋转至横屏 | `rectangle.landscape.rotate` | ✓ |
+| rotate-to-portrait | 旋转至竖屏 | `rectangle.portrait.rotate` | ✓ |
 | projector | 投影仪 | `videoprojector` | ✓ |
 | projector-screen | 投影幕布 | — | ✓ |
 | remote | 遥控器 | `appletvremote.gen4` | ✓ |
@@ -872,8 +886,43 @@
 | hard-drive-ai | 本地模型 | — | ✓ |
 | memory-stick-ai | 模型内存 | — | ✓ |
 | scan-barcode-ai | 智能扫码 | — | ✓ |
+| iot | 物联网 | — | ✓ |
+| iot-device | 物联网设备 | — | ✓ |
+| iot-cloud | 设备上云 | — | ✓ |
+| iot-module | 物联网模组 | — | ✓ |
+| smart-glasses | 智能眼镜 | — | ✓ |
+| robot-arm | 机械臂 | — | ✓ |
+| vr-headset | VR 眼镜 | `vision.pro` | ✓ |
+| drone | 无人机 | `drone` | ✓ |
+| device-provisioning | 设备配网 | — | ✓ |
+| device-pairing | 设备配对 | — | ✓ |
+| device-group | 设备分组 | — | ✓ |
+| sub-device | 子设备 | — | ✓ |
+| device-shadow | 设备影子 | — | ✓ |
+| digital-twin | 数字孪生 | — | ✓ |
+| firmware | 固件 | — | ✓ |
+| firmware-update | 固件升级 | — | ✓ |
+| telemetry | 数据上报 | — | ✓ |
+| command-downlink | 指令下发 | — | ✓ |
+| remote-config | 远程配置 | — | ✓ |
+| device-online | 设备在线 | — | ✓ |
+| device-offline | 设备离线 | — | ✓ |
+| device-restart | 设备重启 | — | ✓ |
+| factory-reset | 恢复出厂 | — | ✓ |
+| device-inspection | 设备巡检 | — | ✓ |
+| device-calibration | 设备校准 | — | ✓ |
+| device-diagnosis | 设备诊断 | — | ✓ |
+| alarm-rule | 告警规则 | — | ✓ |
+| alarm-log | 告警记录 | — | ✓ |
+| data-collection | 数据采集 | — | ✓ |
+| serial-port | 串口 | — | ✓ |
+| fieldbus | 总线 | — | ✓ |
+| mesh-network | Mesh 组网 | — | ✓ |
+| product-management | 产品管理 | — | ✓ |
+| data-usage | 流量用量 | — | ✓ |
+| scada-screen | 组态画面 | — | ✓ |
 
-## 电源与连接（38）
+## 电源与连接（43）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -915,6 +964,11 @@
 | modem | 调制解调器 | — | ✓ |
 | plug-zap | 插头通电 | — | ✓ |
 | plug-ai | 智能接入 | — | ✓ |
+| smart-hub | 智能网关 | — | ✓ |
+| smart-plug | 智能插头 | — | ✓ |
+| electricity-meter | 智能电表 | — | ✓ |
+| battery-backup | 不间断电源 | — | ✓ |
+| circuit-breaker | 断路器 | — | ✓ |
 
 ## 游戏与玩具（8）
 
@@ -1038,7 +1092,7 @@
 | clapperboard-ai | 智能短片 | — | ✓ |
 | subtitles-ai | 智能字幕 | — | ✓ |
 
-## 图表（54）
+## 图表（58）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1096,6 +1150,10 @@
 | gauge-ai | 智能评测 | — | ✓ |
 | chart-line-ai | 智能走势 | — | ✓ |
 | chart-area-ai | 智能趋势图 | — | ✓ |
+| time-series | 时序数据 | — | ✓ |
+| threshold | 阈值 | — | ✓ |
+| energy-analysis | 能耗分析 | — | ✓ |
+| data-screen | 数据大屏 | — | ✓ |
 
 ## 商业与金融（67）
 
@@ -1194,7 +1252,7 @@
 | factory-ai | 智能制造 | — | ✓ |
 | landmark-ai | 智能政务 | — | ✓ |
 
-## 时间（39）
+## 时间（42）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1237,8 +1295,11 @@
 | history-ai | 智能记忆 | — | ✓ |
 | clock-ai | 智能定时 | — | ✓ |
 | timer-ai | 智能计时 | — | ✓ |
+| scheduled-task | 定时任务 | — | ✓ |
+| event-log | 事件日志 | — | ✓ |
+| maintenance-plan | 维保计划 | — | ✓ |
 
-## 天气（46）
+## 天气（48）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1288,8 +1349,10 @@
 | sun-medium | 中等日照 | `sun.min` | ✓ |
 | sun-ai | 智能补光 | — | ✓ |
 | cloud-ai | 智能云 | — | ✓ |
+| hygrometer | 温湿度计 | — | ✓ |
+| weather-station | 气象站 | — | ✓ |
 
-## 自然（20）
+## 自然（23）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1313,8 +1376,11 @@
 | volcano | 火山 | — | ✓ |
 | solar-panel | 太阳能板 | — | ✓ |
 | leaf-ai | 植物识别 | — | ✓ |
+| wind-turbine | 风力发电机 | — | ✓ |
+| sprinkler | 灌溉喷头 | — | ✓ |
+| soil-sensor | 土壤传感器 | — | ✓ |
 
-## 动物（13）
+## 动物（15）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1331,8 +1397,10 @@
 | bee | 蜜蜂 | — | ✓ |
 | ladybug | 瓢虫 | `ladybug` | ✓ |
 | owl | 猫头鹰 | — | ✓ |
+| litter-box | 猫砂盆 | — | ✓ |
+| pet-fountain | 宠物饮水机 | — | ✓ |
 
-## 家居（43）
+## 家居（63）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1379,6 +1447,26 @@
 | broom-sparkles | 智能清理 | — | ✓ |
 | smart-lock | 智能门锁 | — | ✓ |
 | lightbulb-ai | 智能灵感 | — | ✓ |
+| smart-home | 智能家居 | `homekit` | ✓ |
+| water-leak-sensor | 水浸传感器 | — | ✓ |
+| gas-detector | 燃气报警器 | — | ✓ |
+| air-quality-monitor | 空气检测仪 | — | ✓ |
+| control-panel | 智能中控屏 | — | ✓ |
+| humidifier | 加湿器 | `humidifier` | ✓ |
+| robot-mower | 割草机器人 | — | ✓ |
+| pet-feeder | 自动喂食器 | — | ✓ |
+| air-purifier | 空气净化器 | `air.purifier` | ✓ |
+| ceiling-fan | 吊扇 | `fan.ceiling` | ✓ |
+| smart-bulb | 智能灯泡 | — | ✓ |
+| scene-automation | 场景联动 | — | ✓ |
+| smart-knob | 旋钮开关 | — | ✓ |
+| video-intercom | 可视对讲 | — | ✓ |
+| dehumidifier | 除湿机 | — | ✓ |
+| water-heater | 热水器 | — | ✓ |
+| water-purifier | 净水器 | — | ✓ |
+| light-strip | 灯带 | — | ✓ |
+| water-meter | 智能水表 | — | ✓ |
+| smart-valve | 智能水阀 | — | ✓ |
 
 ## 饮食（25）
 
@@ -1410,7 +1498,7 @@
 | soup | 汤 | — | ✓ |
 | burger | 汉堡 | — | ✓ |
 
-## 厨房（14）
+## 厨房（18）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1428,8 +1516,12 @@
 | teapot | 茶壶 | — | ✓ |
 | chef-hat-ai | 智能食谱 | — | ✓ |
 | cooking-pot-ai | 智能烹饪 | — | ✓ |
+| coffee-machine | 咖啡机 | — | ✓ |
+| range-hood | 油烟机 | — | ✓ |
+| rice-cooker | 电饭煲 | — | ✓ |
+| air-fryer | 空气炸锅 | — | ✓ |
 
-## 出行与地图（52）
+## 出行与地图（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1485,6 +1577,8 @@
 | map-pin-ai | 智能定位 | — | ✓ |
 | luggage-ai | 智能旅行 | — | ✓ |
 | route-ai | 智能路线 | — | ✓ |
+| device-map | 设备分布 | — | ✓ |
+| geofence | 电子围栏 | — | ✓ |
 
 ## 交通（51）
 
@@ -1605,7 +1699,7 @@
 | hammer-ai | 智能构建 | — | ✓ |
 | toolbox-ai | 智能工具箱 | — | ✓ |
 
-## 开发（81）
+## 开发（94）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1690,6 +1784,19 @@
 | braces-ai | 智能代码段 | — | ✓ |
 | variable-ai | 智能变量 | — | ✓ |
 | binary-ai | 智能数据 | — | ✓ |
+| thing-model | 物模型 | — | ✓ |
+| device-simulator | 设备模拟器 | — | ✓ |
+| payload | 数据报文 | — | ✓ |
+| data-forwarding | 数据流转 | — | ✓ |
+| protocol-adapter | 协议转换 | — | ✓ |
+| api-gateway | API 网关 | — | ✓ |
+| rule-engine | 规则引擎 | — | ✓ |
+| condition-branch | 条件分支 | — | ✓ |
+| remote-debug | 远程调试 | — | ✓ |
+| version-rollback | 版本回滚 | — | ✓ |
+| edge-computing | 边缘计算 | — | ✓ |
+| driver-manager | 驱动管理 | — | ✓ |
+| canary-release | 灰度发布 | — | ✓ |
 
 ## 科学（23）
 

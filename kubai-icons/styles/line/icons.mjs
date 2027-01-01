@@ -914,7 +914,7 @@ export const VARIANTS = named({
   'mic-off': off({ ...slash(ICONS.mic, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'mic', { t: 'keys', on: ['head', 'stand', 'foot'], o: [12, 22], s: [0.88], ms: 240 }),
   'wifi-off': off({ ...slash(ICONS.wifi, { label: '网络断开' }), tidy: { scrap: 2.5 }, allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'wifi', { t: 'keys', on: [['a3'], ['a2'], ['a1'], ['dot']], by: true, stagger: 70, a: [0.2], ms: 220 }),
   'speaker-off': off({ ...slash(ICONS.speaker, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'volume', { t: 'keys', on: ['speaker'], o: [12, 12], s: [0.86], ms: 240 }),
-  'folder-plus': { ...tidy(notched(badge(ICONS.folder, 'plus', { label: '新建文件夹' }))), swap: 'folder', fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'folder-plus': { ...tidy(notched(badge({ ...ICONS.folder, corner: [23, 23] }, 'plus', { label: '新建文件夹' }))), swap: 'folder', fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'user-check': { ...tidy(notched(badge(ICONS.user, 'check', { label: '已认证' }))), fx: { t: 'draw', on: ['badge'] } },
   'calendar-plus': { ...tidy(notched(badge(ICONS.calendar, 'plus', { label: '添加日程', drop: ['d2', 'd5'] }), calendarDots)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'file-x': { ...tidy(notched(badge(ICONS['file-text'], 'x', { label: '删除文档', drop: ['l3'] }), firstLine)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },

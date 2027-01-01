@@ -1008,7 +1008,7 @@ export default {
   // cloud-backup's: open at the left, the head on the upper end of the opening.
   'database-backup': { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' }, ...tidy(notched(markBadge(canPts, (g, x, y) => line(backupRing(g, x, y)), { label: '数据库备份', reach: BACKUP_R }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: -360, oBadge: true } },
   // A database with a bolt: it is sped up.
-  'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
+  'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), trim: ['badge'], fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
   // A globe with a code mark: the code of a web page. The globe turns as globe does.
   'globe-code': { ...eastToEquator(tidy(notched(markBadge({ name: 'globe', key: 'circle', label: '地球', light: ['west', 'east', 'equator', 'back'], draw: globeParts }, (g, x, y) => line(g.pl([[x - 1.75, y - 2.25], [x - 3 - g.h * 0.3, y], [x - 1.75, y + 2.25]]) + g.pl([[x + 1.75, y - 2.25], [x + 3 + g.h * 0.3, y], [x + 1.75, y + 2.25]])), { label: '网页代码' }), globeClear))), fx: globeTurn, allow: { poke: '经线转到球的边缘时与赤道的端点重合，是立体转动的一部分，不是穿出' } },
   //VAR
